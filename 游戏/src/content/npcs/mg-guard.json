@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "mg-guard",
+  "label": "莫卧儿兵",
+  "kind": "person",
+  "speed": 1.3,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "守城堡的莫卧儿兵。"
+}

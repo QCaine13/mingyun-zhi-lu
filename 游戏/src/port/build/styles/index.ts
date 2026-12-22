@@ -7,16 +7,47 @@ import { chinese } from './chinese';
 import { english } from './english';
 import { iberian } from './iberian';
 import { indian } from './indian';
+import { italian } from './italian';
+import { japanese } from './japanese';
+import { northern } from './northern';
+import { ottoman } from './ottoman';
 import { sahel } from './sahel';
 import { swahili } from './swahili';
 
-const KITS: Partial<Record<StyleId, StyleKit>> = { iberian, arabian, swahili, indian, sahel, chinese, english };
+const KITS: Partial<Record<StyleId, StyleKit>> = { iberian, arabian, swahili, indian, sahel, chinese, english, northern, italian, ottoman, japanese };
 
 export const FALLBACK_STYLE: StyleId = 'iberian';
 
 export function styleKit(id: StyleId): StyleKit {
   return KITS[id] ?? iberian;
 }
+
+const TROPICS: StyleKit['wildTrees'] = ['coconut', 'broadleaf', 'coconut', 'banana', 'broadleaf', 'coconut'];
+const BALTIC: StyleKit['wildTrees'] = ['pine', 'poplar', 'pine', 'broadleaf', 'pine', 'poplar'];
+/** Cities that borrow a kit from another country but have their own flag (art/openings/cityFlags.ts) or countryside, by port name (the part before a `·`). */
+const CITY: Record<string, { flag?: string } & Partial<Pick<StyleKit, 'wildTrees' | 'country' | 'shipFlag'>>> = {
+  里窝那: { flag: 'flag.livorno' },
+  斯德哥尔摩: { flag: 'flag.stockholm', wildTrees: BALTIC },
+  但泽: { flag: 'flag.danzig', wildTrees: BALTIC },
+  马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
+  埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
+  萨尔瓦多: { wildTrees: TROPICS },
+  哈瓦那: { wildTrees: TROPICS },
+  马尼拉: { wildTrees: TROPICS },
+  巴达维亚: { wildTrees: TROPICS },
+  韦拉克鲁斯: { country: 'sand', wildTrees: ['coconut', 'olive', 'coconut', 'coconut', 'olive', 'coconut'] },
+};
+
+/** The kit a whole port is built with: its style's, with what is the city's own. */
+export function portKit(L: { name: string; style: StyleId }): StyleKit {
+  const kit = styleKit(L.style);
+  const own = CITY[L.name.split('·')[0]];
+  return own ? { ...kit, ...own, ...(own.flag ? { shipFlag: own.flag } : {}) } : kit;
+}
+
+/** Single buildings and ships that fly somebody else's flag: the Dutch flag platform on Dejima, the Dutch forts at Elmina and the Bahia ship there. Port name -> building or prop id -> flag. */
+const OWN_FLAG: Record<string, Record<string, string>> = { 长崎: { qitai: 'flag.nl' }, 埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' } };
+export const ownFlag = (port: string, id: string | undefined): string | undefined => (id ? OWN_FLAG[port]?.[id] : undefined);
 
 /** ids that have a dedicated kit (must equal the registry's `ready` styles; checked in the browser test hook) */
 export const KIT_IDS = Object.keys(KITS) as StyleId[];

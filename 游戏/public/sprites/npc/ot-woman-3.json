@@ -1,0 +1,86 @@
+{
+  "name": "ot-woman-3",
+  "variant": "grid",
+  "image": "ot-woman-3.png",
+  "frameWidth": 64,
+  "frameHeight": 76,
+  "columns": 9,
+  "rows": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "walk": {
+    "down": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "left": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "idle": {
+    "down": 0,
+    "left": 0,
+    "right": 0,
+    "up": 0
+  },
+  "fps": {
+    "down": 10,
+    "left": 10,
+    "right": 10,
+    "up": 10
+  },
+  "stride": null,
+  "texelsPerUnit": 32,
+  "baseline": 4,
+  "anchorX": 32,
+  "figureHeight": 64,
+  "paletteSize": 52,
+  "source": {
+    "file": "townswoman-3.png"
+  },
+  "qa": {
+    "lightFringeInSource": 0,
+    "lightFringeRemaining": 0,
+    "defringe": "on",
+    "semiTransparent": 0,
+    "transparentTexelsWithColourInSource": 0
+  },
+  "generator": "tools/sprites/minnan.mjs"
+}

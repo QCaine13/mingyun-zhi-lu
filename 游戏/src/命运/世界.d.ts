@@ -15,7 +15,7 @@ declare module '*/经济.mjs' {
 interface 本体型 {
   天气: Record<string, { 范围: [number, number, number, number]; 月: number[]; 常见: number }>;
   物: Record<string, { 级?: string; 不远运?: boolean }>;
-  路: Record<string, { 连着: string[]; 走: string; 几季: number }>;
+  路: Record<string, { 连着: string[]; 走: string; 几季: number; 不搭客?: boolean }>;
   事: Record<string, { 落在: string; 减产?: Record<string, number>; 减口?: number; 毁存货?: number; 阻断?: number }>;
 }
 interface 世型 {

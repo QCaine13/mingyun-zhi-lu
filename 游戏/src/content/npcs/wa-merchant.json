@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "wa-merchant",
+  "label": "商人",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "披大幅彩布、露一肩的埃尔米纳商人。"
+}

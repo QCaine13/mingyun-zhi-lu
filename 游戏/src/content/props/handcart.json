@@ -22,7 +22,11 @@
     "indian": { "absent": true },
     "sahel": { "absent": true },
     "chinese": {},
-    "english": {}
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": {},
+    "japanese": {}
   },
   "budget": { "triangles": 100 },
   "notes": "两轮手推车，车斗里装着一只木箱；可转向（rot）。"

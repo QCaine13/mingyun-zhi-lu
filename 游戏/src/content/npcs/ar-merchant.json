@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "ar-merchant",
+  "label": "商人",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "缠条纹头巾、腰插弯刀的也门和阿曼商人。"
+}

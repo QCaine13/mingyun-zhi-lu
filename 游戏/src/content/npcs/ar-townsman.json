@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "ar-townsman",
+  "label": "市民",
+  "kind": "person",
+  "speed": 1.3,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "穿长衫或围裙布的阿拉伯海岸居民。"
+}

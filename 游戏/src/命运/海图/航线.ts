@@ -9,10 +9,18 @@ export const 到点 = (p: 点): LonLat => [((p.x / 8) % 360 + 360) % 360 - 180, 
 export const 距 = (a: 点, b: 点) => Math.hypot(a.x - b.x, a.z - b.z);
 
 export const 是海 = (w: World, x: number, z: number) => w.mask[Math.max(0, Math.min(w.grid.height - 1, Math.floor(z))) * w.grid.width + ((Math.floor(x) % w.grid.width) + w.grid.width) % w.grid.width] === SEA;
+/** 大船绕着走的浅滩和碎岛 [西, 南, 东, 北]：航线按八分之一度算，太碎的岛它看不清 */
+const 绕开: [number, number, number, number][] = [
+  [78.8, 8.8, 80.2, 9.6], // 亚当桥：印度和锡兰之间一串浅滩，得从锡兰南边绕
+  [-79.2, 24.2, -75.6, 27.4], // 巴哈马的浅滩：出哈瓦那的船顺着海流往北，过了它才往东
+  [18.6, 57.8, 19.7, 58.7], // 哥得兰岛北头的沙岛
+  [26.7, 36.35, 28.4, 37.6], [25.9, 37.35, 27.4, 37.95], // 罗得岛西北和萨摩斯岛边上的碎岛
+];
+const 浅滩 = ([x, z]: readonly [number, number]) => 绕开.some(([西, 南, 东, 北]) => x > (180 + 西) * 8 && x < (180 + 东) * 8 && z > (90 - 北) * 8 && z < (90 - 南) * 8);
 /** 两点之间直着走，一路是不是都离岸有余地 */
 export function 通(w: World, a: 点, b: 点): boolean {
-  const n = Math.ceil(距(a, b) / 0.35), dx = (b.x - a.x) / n, dz = (b.z - a.z) / n;
-  for (let i = 0; i <= n; i++) { const x = a.x + dx * i, z = a.z + dz * i; if (!是海(w, x, z) || !是海(w, x + 0.8, z) || !是海(w, x - 0.8, z) || !是海(w, x, z + 0.8) || !是海(w, x, z - 0.8)) return false; }
+  const n = Math.ceil(距(a, b) / 0.35), dx = (b.x - a.x) / n, dz = (b.z - a.z) / n, 里 = 浅滩([a.x, a.z]); // 已经在浅滩里头了，就先让它出来
+  for (let i = 0; i <= n; i++) { const x = a.x + dx * i, z = a.z + dz * i; if (!是海(w, x, z) || !是海(w, x + 0.8, z) || !是海(w, x - 0.8, z) || !是海(w, x, z + 0.8) || !是海(w, x, z - 0.8) || (!里 && 浅滩([x, z]))) return false; }
   return true;
 }
 /** 离这儿最近、能走船的水 */
@@ -27,10 +35,8 @@ export function 近水(w: World, ll: LonLat, 宽 = 1): 点 {
 }
 /** 极地的冰海不走船：北纬 66 度以北、南纬 58 度以南不通（不然伦敦去泉州会抄北极近路） */
 const 北界 = (90 - 66) * 8, 南界 = (90 + 58) * 8;
-/** 亚当桥：印度和锡兰之间一串浅滩，大船过不去，得从锡兰南边绕 */
-const 浅滩 = ([x, z]: readonly [number, number]) => x > (180 + 78.8) * 8 && x < (180 + 80.2) * 8 && z > (90 - 9.6) * 8 && z < (90 - 8.8) * 8;
 export function 找路(w: World, 从: 点, 到: 点): 点[] | null {
-  const r = routeBetween(w, 到点(从), 到点(到), { blocked: (e) => e.kind === 'sea' && (e.to[1] < 北界 || e.to[1] > 南界 || 浅滩(e.to)) }); if (!r) return null;
+  const r = routeBetween(w, 到点(从), 到点(到), { blocked: (e) => e.kind === 'sea' && (e.to[1] < 北界 || e.to[1] > 南界 || (浅滩(e.to) && !浅滩(e.from))) }); if (!r) return null;
   const 格 = [从, ...r.cells.map((c) => ({ x: c[0] + 0.5, z: c[1] + 0.5 })), 到], 出 = [从];
   for (let i = 0; i < 格.length - 1;) { let j = Math.min(格.length - 1, i + 90); while (j > i + 1 && !通(w, 格[i], 格[j])) j--; 出.push(格[j]); i = j; }
   return 出;

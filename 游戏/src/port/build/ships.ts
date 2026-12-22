@@ -321,8 +321,9 @@ const STATIONS = 16;
 const stationT = (i: number) => 0.5 - 0.5 * Math.cos((Math.PI * i) / STATIONS);
 
 /** Builds one ship as a group of merged meshes. */
-export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occluderId = 0): THREE.Group {
-  const S = shipSpec(p, flavor);
+export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occluderId = 0, flag?: string): THREE.Group {
+  const S0 = shipSpec(p, flavor);
+  const S = flag && S0.flag && S0.flag !== 'flag.cn' ? { ...S0, flag } : S0;
   const kit = new Kit();
   // local geometry: phases come from the ship's world position (twin ships do not move in step)
   kit.phaseOrigin = [p.x, 0, p.z];

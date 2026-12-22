@@ -19,7 +19,11 @@
     "indian": { "tints": { "flags": ["#c23a22", "#e3a82a", "#3f6b3a", "#f0e6cf"] } },
     "sahel": { "tints": { "flags": ["#a98c5a", "#3a3f6a", "#8c2a1c", "#e8e2d2"] } },
     "chinese": { "tints": { "flags": ["#b8331f", "#e2b04a", "#2f6a58", "#efe6cf"] } },
-    "english": { "tints": { "flags": ["#b23228", "#ece8dc", "#33476a", "#d9b04a"] } }
+    "english": { "tints": { "flags": ["#b23228", "#ece8dc", "#33476a", "#d9b04a"] } },
+    "northern": { "tints": { "flags": ["#b23228", "#ece8dc", "#33476a", "#d9b04a"] } },
+    "italian": { "tints": { "flags": ["#c8402a", "#e0b04a", "#3a5a9a", "#f1ede2"] } },
+    "ottoman": { "tints": { "flags": ["#2f7a4c", "#f1ede2", "#b8402a", "#d9b04a"] } },
+    "japanese": { "tints": { "flags": ["#b8331f", "#e2b04a", "#2f6a58", "#efe6cf"] } }
   },
   "budget": { "triangles": 360 },
   "notes": "节日彩旗串：集市、广场上方。旗片按种子取色，随风摆动。"

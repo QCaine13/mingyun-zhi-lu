@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "it-gentleman",
+  "label": "绅士",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "威尼斯和里窝那的绅士，有的戴白面具、披黑斗篷。"
+}

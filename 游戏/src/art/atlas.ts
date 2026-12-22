@@ -4,9 +4,14 @@
 // (pure, DOM-free) so the build code can import ATLAS without generating any pixels.
 import { GLYPHS } from './glyphs';
 import { Pix, type RGB, clamp01, hex, pick, ramp } from './pixel';
+import { cityFlags } from './openings/cityFlags';
+import { italianOpenings } from './openings/italian';
+import { japaneseOpenings } from './openings/japanese';
+import { northernOpenings } from './openings/northern';
+import { ottomanOpenings } from './openings/ottoman';
 
 export const ATLAS_W = 256;
-export const ATLAS_H = 512;
+export const ATLAS_H = 1024;
 
 type Draw = (c: Pix, e: Pix, w: number, h: number) => void;
 interface Entry {
@@ -1390,6 +1395,10 @@ def('flag.en', 24, 14, (c, _e, w, h) => {
     }
 });
 
+// The kits after English keep their entries in files of their own (art/openings/).
+const MORE = [northernOpenings, italianOpenings, ottomanOpenings, japaneseOpenings, cityFlags];
+for (const m of MORE) for (const [id, [w, h, draw]] of Object.entries(m)) def(id, w, h, draw);
+
 // ---------- packing ----------
 export interface AtlasRect {
   x: number;
@@ -1405,9 +1414,9 @@ function pack(): Record<string, AtlasRect> {
   // (every port built before them renders the same pixels)
   const byH = (a: string, b: string) => E[b].h - E[a].h || a.localeCompare(b);
   // later styles' entries pack after everything before them, each group after the previous one
-  const group = (id: string) => (id.startsWith('en.') || id.startsWith('sign.en.') || id === 'flag.en' ? 5 : id.startsWith('cn.') || id === 'flag.cn' ? 4 : id.startsWith('sa.') || id === 'flag.sa' ? 3 : id.startsWith('in.') || id === 'flag.in' ? 2 : id.startsWith('sw.') || id === 'flag.sw' ? 1 : 0);
+  const group = (id: string) => (MORE.some((m) => id in m) ? 6 + MORE.findIndex((m) => id in m) : id.startsWith('en.') || id.startsWith('sign.en.') || id === 'flag.en' ? 5 : id.startsWith('cn.') || id === 'flag.cn' ? 4 : id.startsWith('sa.') || id === 'flag.sa' ? 3 : id.startsWith('in.') || id === 'flag.in' ? 2 : id.startsWith('sw.') || id === 'flag.sw' ? 1 : 0);
   const late = (id: string) => group(id) === 1;
-  const ids = [0, 1, 2, 3, 4, 5].flatMap((g) => Object.keys(E).filter((id) => group(id) === g).sort(byH));
+  const ids = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((g) => Object.keys(E).filter((id) => group(id) === g).sort(byH));
   void late;
   let x = 1;
   let y = 1;

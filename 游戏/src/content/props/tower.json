@@ -13,7 +13,11 @@
     "indian": {},
     "sahel": {},
     "chinese": {},
-    "english": {}
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": {},
+    "japanese": {}
   },
   "glyph": "]",
   "notes": "城塔：比本格略大的方塔，箭孔 + 雉堞，顶上旗帜飘动（风格包 tower + props.ts towerFlag）。阿拉伯风格更高。"

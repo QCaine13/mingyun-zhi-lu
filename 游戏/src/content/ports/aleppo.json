@@ -400,7 +400,9 @@
     { "id": "tuo-1", "label": "等着卸货的骆驼", "x": 29, "z": 62, "facing": "right", "palette": "teal", "archetype": "camel", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "tuo-2", "label": "备好了的骆驼", "x": 42, "z": 62, "facing": "left", "palette": "teal", "archetype": "camel", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-ying", "label": "利凡特公司的英国商人", "x": 40, "z": 60, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-tuo", "label": "从巴士拉回来的商队头领", "x": 31, "z": 60, "facing": "down", "palette": "teal", "archetype": "sy-merchant", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-tuo", "label": "从马斯喀特穿沙漠来的商队头领", "x": 31, "z": 60, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-venice", "label": "威尼斯商人", "x": 26, "z": 59, "facing": "down", "palette": "teal", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-constantinople", "label": "君士坦丁堡来的商人", "x": 45, "z": 60, "facing": "down", "palette": "teal", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "tuochang", "label": "驼队场", "tags": ["work"], "rects": [{ "x": 18, "z": 58, "w": 12, "d": 11 }, { "x": 41, "z": 58, "w": 14, "d": 11 }] },

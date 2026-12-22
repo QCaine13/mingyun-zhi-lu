@@ -333,7 +333,10 @@
     { "id": "xin-lie", "label": "黎凡特公司的商人", "x": 38, "z": 46, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "gengfu", "label": "守夜人", "x": 36, "z": 30, "facing": "down", "palette": "teal", "archetype": "en-townsman", "routine": [{ "when": "dusk", "do": "patrol", "pause": [2, 6], "path": [[36, 30], [60, 30], [36, 31], [12, 31]] }, { "when": "night", "do": "patrol", "pause": [2, 6], "path": [[36, 30], [60, 30], [36, 31], [12, 31]] }, { "when": "*", "do": "absent" }] },
     { "id": "shuili", "label": "海关税吏", "x": 44, "z": 45, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "day", "do": "patrol", "pause": [2, 6], "path": [[44, 45], [38, 46], [50, 46]] }, { "when": "*", "do": "absent" }] },
-    { "id": "dengfu", "label": "点灯人", "x": 34, "z": 33, "facing": "down", "palette": "teal", "archetype": "en-townsman", "routine": [{ "when": "dusk", "do": "patrol", "pause": [2, 6], "path": [[34, 33], [34, 16], [36, 33], [36, 43]] }, { "when": "*", "do": "absent" }] }
+    { "id": "dengfu", "label": "点灯人", "x": 34, "z": 33, "facing": "down", "palette": "teal", "archetype": "en-townsman", "routine": [{ "when": "dusk", "do": "patrol", "pause": [2, 6], "path": [[34, 33], [34, 16], [36, 33], [36, 43]] }, { "when": "*", "do": "absent" }] },
+    { "id": "xin-amsterdam", "label": "阿姆斯特丹来的商人", "x": 24, "z": 46, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-stockholm", "label": "运铁来的瑞典船长", "x": 18, "z": 46, "facing": "down", "palette": "teal", "archetype": "nl-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-lisbon", "label": "里斯本来的酒商", "x": 49, "z": 46, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "码头", "tags": ["quay", "work"], "rects": [{ "x": 12, "z": 45, "w": 62, "d": 5 }] },

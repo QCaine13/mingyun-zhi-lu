@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "mg-merchant",
+  "label": "商人",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "戴高帽的帕西商人和缠红头巾的巴尼亚商人。"
+}

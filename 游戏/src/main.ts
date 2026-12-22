@@ -33,7 +33,10 @@ async function 开场(): Promise<void> {
   const 档 = 读档();
   const 世 = 档 ? 补齐(本体, 档.世) : 起始(本体, (Date.now() % 100000) + 1);
   const 我: 我型 = 档?.我 ?? { 在: '泉州', 银: 60, 舱: [], 记: {}, 前: {} };
-  const 存 = () => { try { localStorage.setItem(存处, JSON.stringify({ 世, 我 })); } catch { /* 存不下就不存 */ } };
+  // 小数留五位有效数字，存档小一半；整数（种子、季）一位也不能动
+  const 短 = (_: string, v: unknown) => typeof v === 'number' && !Number.isInteger(v) ? +v.toPrecision(5) : v;
+  let 存坏 = false;
+  const 存 = () => { try { localStorage.setItem(存处, JSON.stringify({ 世, 我 }, 短)); 存坏 = false; } catch (e) { console.error(e); if (!存坏) { 存坏 = true; setTimeout(() => 说('浏览器里存不下了，这一趟的进度没有记住。'), 1200); } } };
   const 价 = (物: string) => 标价(本体, 世.价[我.在][物]);
 
   const app = await App.create(document.getElementById('app') as HTMLCanvasElement, 城们[我.在].港);
@@ -123,7 +126,8 @@ async function 开场(): Promise<void> {
     }
     const 泊 = app.layout.spots.find((s) => s.kind === 'berth') as { x: number; z: number } | undefined;
     if (泊) {
-      const 元 = 造('div', '渡', 层), 去处 = Object.entries(本体.路).filter(([, 路]) => 路.连着.includes(我.在)).map(([名, 路]) => ({ 名, 路, 到: 路.连着.find((d) => d !== 我.在)! })).filter((q) => 城们[q.到] && q.路.走 === '海');
+      const 元 = 造('div', '渡', 层), 去处 = Object.entries(本体.路).filter(([, 路]) => 路.连着.includes(我.在)).map(([名, 路]) => ({ 名, 路, 到: 路.连着.find((d) => d !== 我.在)! })).filter((q) => 城们[q.到] && q.路.走 === '海' && !q.路.不搭客);
+      if (去处.length > 4) 元.classList.add('多');
       for (const { 名, 路, 到 } of 去处) {
         const 断 = 世.事.some((事) => 事.处 === 名 && 本体.事[事.类].阻断), e = 造('button', 断 ? '断' : '', 元, `${像(城.外港 ? '驼' : '船')}<b>${到}</b><small>${断 ? '在打仗' : '●'.repeat(路.几季)}</small>`);
         e.setAttribute('aria-label', 断 ? `${到}，在打仗，去不了` : `去${到}，走${路.几季}季`);

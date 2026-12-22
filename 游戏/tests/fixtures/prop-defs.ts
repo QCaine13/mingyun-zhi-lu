@@ -17,7 +17,7 @@ export const SHOP_SIGN = def({
     { id: 'board', shape: 'card', material: 'ornament', at: [0, -0.35, 0.5], size: [0.6, 0.5] },
   ],
   animation: [{ part: 'board', motion: 'sway', amplitude: 0.12, frequency: 0.4, pivot: 'top', axis: 'x', followsWind: true }],
-  styles: { iberian: {}, arabian: { tints: { board: ['#c08040', '#3f5f7a'] } }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {} },
+  styles: { iberian: {}, arabian: { tints: { board: ['#c08040', '#3f5f7a'] } }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {}, northern: {}, italian: {}, ottoman: {}, japanese: {} },
   budget: { triangles: 40 },
 });
 
@@ -41,6 +41,10 @@ export const LAUNDRY_LINE = def({
     indian: {},
     sahel: {},
     english: {},
+    northern: {},
+    italian: {},
+    ottoman: {},
+    japanese: {},
     chinese: {},
   },
   budget: { triangles: 120 },
@@ -79,7 +83,7 @@ export const BANNER = def({
     { id: 'flag', shape: 'cloth', material: 'canvas', at: [0.4, 1.2, 0], size: [0.8, 0.5], segments: [4, 2] },
   ],
   animation: [{ part: 'flag', motion: 'flutter', amplitude: 0.3, frequency: 0.85, pivot: 'left', followsWind: true }],
-  styles: { iberian: {}, arabian: { tints: { flag: ['#2f6f4f'] } }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {} },
+  styles: { iberian: {}, arabian: { tints: { flag: ['#2f6f4f'] } }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {}, northern: {}, italian: {}, ottoman: {}, japanese: {} },
   budget: { triangles: 60 },
 });
 
@@ -112,7 +116,7 @@ export const BRAZIER = def({
     { id: 'glow', shape: 'light', at: [0, 1.2, 0], color: '#ffb060', intensity: 1.5, radius: 6 },
   ],
   animation: [{ part: 'flame', motion: 'flipbook', frames: 6, fps: 9 }],
-  styles: { iberian: {}, arabian: { tints: { bowl: ['#c89048'] } }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {} },
+  styles: { iberian: {}, arabian: { tints: { bowl: ['#c89048'] } }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {}, northern: {}, italian: {}, ottoman: {}, japanese: {} },
   budget: { triangles: 60 },
 });
 

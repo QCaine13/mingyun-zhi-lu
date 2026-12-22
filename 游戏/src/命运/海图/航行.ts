@@ -6,9 +6,8 @@ import type { LonLat } from '../../world/grid.ts';
 import { hash2 } from '../../sea/coords.ts';
 import type { 大海图 } from './海图.ts';
 import type { 船种 } from './小影.ts';
-import 位表 from './城位.json';
+import { 泊处 } from './小城.ts';
 
-const 城位 = 位表 as unknown as Record<string, [number, number, number]>;
 export type 天气表 = Record<string, { 范围: [number, number, number, number]; 月: number[]; 常见: number }>;
 
 export interface 船事 { 说: (句: string) => void; 丢货: () => string | null; 换季: (第几季: number) => void }
@@ -19,7 +18,7 @@ export class 航行 {
   private 暴点: 点 | null = null; private 报过 = false; private 淋 = 0; private 丢过 = false; private 季 = 0; private 换 = 0; private 重算 = 0;
 
   constructor(readonly 图: 大海图, readonly 世界: World, 从: string, readonly 到城: string, 季: number, readonly 几季: number, 天气: 天气表, private 事: 船事) {
-    this.起季 = 季; this.处 = 近水(世界, [城位[从][0], 城位[从][1]]); this.终 = 近水(世界, [城位[到城][0], 城位[到城][1]]);
+    this.起季 = 季; this.处 = 近水(世界, 泊处(从)); this.终 = 近水(世界, 泊处(到城));
     this.路 = 找路(世界, this.处, this.终) ?? [this.处, this.终]; this.全长 = 长(this.路); this.快 = 外海速(this.全长, 几季);
     this.航 = 起航向(this.路);
     const 夏 = Math.cos(((this.月(0.3) - 7) / 6) * Math.PI) >= 0 ? 1 : -1; 图.浪向 = { x: 0.8 * 夏, z: -0.6 * 夏 }; 图.风.x = 0.6 * 夏; 图.风.z = -0.5 * 夏;
@@ -45,7 +44,7 @@ export class 航行 {
     if (宽.length) { this.暴点 = 宽[Math.floor(hash2(this.起季, 3, 502) * 宽.length)]; const [经, 纬] = 到点(this.暴点); this.图.暴 = { 经, 纬, 半径: 8, 强: 1 }; } else this.图.暴 = null;
   }
 
-  private 种们([lon, lat]: LonLat): 船种[] { return lat > 30 && lon > 5 && lon < 42 ? ['阿拉伯帆船', '三桅船', '渔船'] : lon > 98 ? ['戎克', '福船', '舢板', '大帆船'] : lon > 60 ? ['印度帆船', '阿拉伯帆船', '大帆船', '渔船'] : lon > 30 ? ['阿拉伯帆船', '缝合船', '大帆船'] : ['大帆船', '三桅船', '渔船']; }
+  private 种们([lon, lat]: LonLat): 船种[] { return lat > 30 && lat < 46 && lon > 5 && lon < 42 ? ['阿拉伯帆船', '三桅船', '渔船'] : lon > 98 ? ['戎克', '福船', '舢板', '大帆船'] : lon > 60 ? ['印度帆船', '阿拉伯帆船', '大帆船', '渔船'] : lon > 30 ? ['阿拉伯帆船', '缝合船', '大帆船'] : ['大帆船', '三桅船', '渔船']; }
   private 放路船(): void {
     for (const q of this.图.路船.splice(0)) this.图.scene.remove(q.影.牌);
     for (const 种 of [...new Set([...this.种们(到点(this.处)), ...this.种们(到点(this.终))])]) { this.图.加路船(种, 0, 0, 0, 0.25 + Math.random() * 0.35); this.图.路船.at(-1)!.纬 = 89; }

@@ -19,17 +19,18 @@ export const GROUND_TYPES = [
 /** Regional architectural styles. `ready` = the renderer has a dedicated look for it. */
 export const STYLES = [
   { id: 'iberian', label: '伊比利亚', ready: true },
-  { id: 'northern', label: '北欧·汉萨', ready: false },
-  { id: 'ottoman', label: '奥斯曼', ready: false },
+  { id: 'northern', label: '北欧·荷兰', ready: true },
+  { id: 'ottoman', label: '奥斯曼', ready: true },
   { id: 'arabian', label: '阿拉伯·北非', ready: true },
   { id: 'swahili', label: '斯瓦希里', ready: true },
   { id: 'sahel', label: '西非·萨赫勒', ready: true },
   { id: 'indian', label: '印度', ready: true },
   { id: 'malay', label: '东南亚', ready: false },
   { id: 'chinese', label: '中国·闽南', ready: true },
-  { id: 'japanese', label: '日本', ready: false },
+  { id: 'japanese', label: '日本', ready: true },
   { id: 'newworld', label: '美洲', ready: false },
   { id: 'english', label: '英格兰·伦敦', ready: true },
+  { id: 'italian', label: '意大利', ready: true },
 ] as const;
 
 /** Building function types. `functional` buildings must have a free, reachable door cell. */

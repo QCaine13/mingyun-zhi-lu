@@ -13,7 +13,11 @@
     "indian": {},
     "sahel": {},
     "chinese": {},
-    "english": {}
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": {},
+    "japanese": {}
   },
   "glyph": "|",
   "notes": "城墙：与相邻城墙 / 城塔 / 建筑连接的厚墙，顶上雉堞（风格包 cityWall）。阿拉伯风格墙更高、雉堞为阶梯形。"

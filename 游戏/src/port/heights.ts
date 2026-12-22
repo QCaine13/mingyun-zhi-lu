@@ -21,6 +21,7 @@
 import type { Building, StyleId } from './layout.ts';
 import { chineseFacets } from './heightsChinese.ts';
 import { EN, enMasses, enPrepare } from './englishShape.ts';
+import { SHAPES, type Mass, type Shape } from './shapes.ts';
 
 /** a piece of geometry must cover at least this much of a cell (world units²) to set its top */
 export const MIN_TOP_AREA = 0.03;
@@ -172,6 +173,10 @@ export const STYLE_HEIGHTS = {
     flatExtra: 'none',
     kinds: 'all crowns are listed piece by piece in englishShape.ts (enMasses), which the kit draws from',
   },
+  northern: SHAPES.northern.heights,
+  italian: SHAPES.italian.heights,
+  ottoman: SHAPES.ottoman.heights,
+  japanese: SHAPES.japanese.heights,
 } as const satisfies Record<string, StyleHeights>;
 
 export type HeightStyle = keyof typeof STYLE_HEIGHTS;
@@ -393,7 +398,8 @@ const DOME_RISE = (r: number, point: number) => r * (1 + point * 0.45); // geom.
 export function buildingModel(b0: Building, portStyle: StyleId | string, base: number): BuildingModel {
   const style = heightStyle(b0.style ?? portStyle);
   const T: StyleHeights = STYLE_HEIGHTS[style];
-  const b: Building = style === 'english' ? enPrepare(b0) : T.templeRidgeZ && b0.kind === 'temple' && b0.roof === 'gable' ? { ...b0, ridge: 'z' } : b0;
+  const shape: Shape | null = style in SHAPES ? SHAPES[style as keyof typeof SHAPES] : null;
+  const b: Building = style === 'english' ? enPrepare(b0) : shape ? shape.prepare(b0) : T.templeRidgeZ && b0.kind === 'temple' && b0.roof === 'gable' ? { ...b0, ridge: 'z' } : b0;
   const feats = new Set<string>([...b.features, ...(T.crenelKinds.includes(b.kind) ? ['crenellated'] : [])]);
   const ch = variantChoices(b.variant);
   const x0 = b.x;
@@ -462,18 +468,18 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     });
     return { style, base, eave: H, tower: tw, solids: S };
   }
-  /** the english kit's own pieces (englishShape.ts) as solids */
-  const english = () => {
-    for (const m of enMasses(b, ch, tw, base)) {
+  /** the kit's own pieces (englishShape.ts, shapes.ts) as solids */
+  const pieces = () => {
+    for (const m of shape ? shape.masses(b, ch, tw, base) : (enMasses(b, ch, tw, base) as Mass[])) {
       if (m.t === 'box') box(m, m.y1);
       else if (m.t === 'dome') domeS(m.x, m.z, m.r, m.y0, m.point, m.segs, m.rings);
       else if (m.r1 > 0) disc(m.x, m.z, m.r1, m.y1, m.seg);
       else S.push({ t: 'cone', cx: m.x, cz: m.z, r: m.r0, y0: m.y0, h: m.y1 - m.y0, inner: m.r0 * Math.cos(Math.PI / m.seg) });
     }
   };
-  if (tw && style === 'english' && tw.crown === 'belfry') {
-    if (b.kind !== 'landmark') box(FP, H);
-    english();
+  if (tw && (style === 'english' || shape) && tw.crown === 'belfry') {
+    if (shape || b.kind !== 'landmark') box(FP, H);
+    pieces();
     return { style, base, eave: H, tower: tw, solids: S };
   }
   if (tw) {
@@ -686,9 +692,9 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     return cone(x, z, R, yE - 0.4 * T.pitch * 0.6, R * T.pitch);
   }
 
-  if (style === 'english') {
+  if (style === 'english' || shape) {
     if (crenel) crenellate(T.crenel.parapet, T.crenel.merlon);
-    english();
+    pieces();
     return { style, base, eave: H, tower: tw, solids: S };
   }
 

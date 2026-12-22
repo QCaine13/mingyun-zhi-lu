@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "br-child",
+  "label": "孩童",
+  "kind": "person",
+  "speed": 1.7,
+  "pause": [1, 3],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [0.9, 1.8],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "萨尔瓦多的孩童。"
+}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "nl-gentleman",
+  "label": "绅商",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "黑衣白领、戴宽边毡帽的北方商人。"
+}

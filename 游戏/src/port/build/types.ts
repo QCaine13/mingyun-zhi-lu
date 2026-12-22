@@ -131,6 +131,8 @@ export interface StyleKit {
   stall?(P: PortCtx, cx: number, cz: number, h: number): void;
   /** hull / rig flavour of this style's ships (ships.ts) */
   shipFlavor: ShipFlavor;
+  /** flag flown by the local ships when the kit borrows another kit's hulls (junks keep their own) */
+  shipFlag?: string;
   /** atlas id of this style's flag (tower props, harbour offices) */
   flag: string;
   treeSprite(v: TreeVariant): TreeSpriteId;

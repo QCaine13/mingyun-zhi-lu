@@ -44,6 +44,7 @@
 
 .渡 { display: grid; gap: 4px; }
 .渡.近 { opacity: 1; z-index: 4; gap: 7px; pointer-events: auto; }
+.渡.多 { grid-template-columns: repeat(2, max-content); }
 .渡:not(.近) button { font-size: 14px; padding: 2px 16px 2px 6px; gap: 4px; }
 .渡:not(.近) img { width: 24px; height: 24px; }
 .渡:not(.近) small { display: none; }

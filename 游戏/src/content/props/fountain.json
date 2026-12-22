@@ -13,7 +13,11 @@
     "indian": {},
     "sahel": {},
     "chinese": {},
-    "english": {}
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": {},
+    "japanese": {}
   },
   "glyph": ":",
   "notes": "喷泉：水池 + 帧动画水花（风格包 fountain + props.ts fountainWater）。伊比利亚石池 / 阿拉伯釉砖池。"

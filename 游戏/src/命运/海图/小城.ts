@@ -29,9 +29,84 @@ export const 城样们: Record<string, 城样> = {
     { x: 11, z: 1, w: 5, d: 4, kind: 'house', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'plaster', variant: 6 }, { x: 0, z: 7, w: 5, d: 4, kind: 'house', roof: 'flat', roofTile: 'plastered', wall: 'whitewash', variant: 3 },
     { x: 6, z: 7, w: 5, d: 5, kind: 'market', roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['arcade'], variant: 8 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', roof: 'flat', roofTile: 'plastered', wall: 'stone', variant: 11 },
   ] },
+  阿姆斯特丹: { 风格: 'northern', 宽: 22, 深: 16, 高: 15, 比: 0.15, 屋: [
+    { x: 1, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 3 }, { x: 7, z: 0, w: 10, d: 7, kind: 'palace', floors: 3, roof: 'hip', roofTile: 'slate', wall: 'stone', variant: 2 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 1 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 4 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 7 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 10 }, { x: 17, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 13 },
+  ] },
+  斯德哥尔摩: { 风格: 'northern', 宽: 20, 深: 16, 高: 15, 比: 0.14, 屋: [
+    { x: 2, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 2 }, { x: 9, z: 1, w: 8, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 1 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 3 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 5 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 7 },
+  ] },
+  但泽: { 风格: 'northern', 宽: 20, 深: 16, 高: 15, 比: 0.14, 屋: [
+    { x: 1, z: 0, w: 8, d: 9, kind: 'temple', floors: 2, floorHeight: 3, wall: 'brick', features: ['belltower'], variant: 3 }, { x: 12, z: 2, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 6 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 2 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 5 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 8 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 11 },
+  ] },
+  里斯本: { 风格: 'iberian', 宽: 22, 深: 16, 高: 14, 比: 0.15, 屋: [
+    { x: 1, z: 0, w: 7, d: 6, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 11, z: 1, w: 7, d: 7, kind: 'temple', floors: 3, wall: 'stone', features: ['belltower'], variant: 3 }, { x: 1, z: 10, w: 5, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 1 }, { x: 7, z: 10, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 6 }, { x: 13, z: 11, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 4 }, { x: 18, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 9 },
+  ] },
+  加的斯: { 风格: 'iberian', 宽: 18, 深: 14, 高: 13, 比: 0.14, 屋: [
+    { x: 2, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'terracotta', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 7, z: 0, w: 7, d: 7, kind: 'temple', floors: 2, wall: 'stone', variant: 4 }, { x: 0, z: 9, w: 4, d: 4, kind: 'house', floors: 3, wall: 'whitewash', variant: 2 }, { x: 5, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 7 }, { x: 10, z: 9, w: 3, d: 4, kind: 'house', floors: 3, wall: 'whitewash', variant: 10 }, { x: 14, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 12 },
+  ] },
+  里窝那: { 风格: 'italian', 宽: 18, 深: 14, 高: 12, 比: 0.14, 屋: [
+    { x: 1, z: 1, w: 6, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 2 }, { x: 9, z: 0, w: 6, d: 7, kind: 'temple', floors: 2, wall: 'plaster', variant: 3 }, { x: 0, z: 9, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 1 }, { x: 6, z: 9, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 5 }, { x: 12, z: 9, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 8 },
+  ] },
+  威尼斯: { 风格: 'italian', 宽: 22, 深: 16, 高: 17, 比: 0.11, 屋: [
+    { x: 1, z: 3, w: 4, d: 4, kind: 'landmark', floors: 6, roof: 'flat', roofTile: 'terracotta', wall: 'brick', features: ['belltower'], variant: 1 }, { x: 7, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 16, z: 1, w: 6, d: 7, kind: 'palace', floors: 2, wall: 'plaster', features: ['arcade'], variant: 2 }, { x: 1, z: 11, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 1 }, { x: 8, z: 11, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 5 }, { x: 15, z: 11, w: 5, d: 5, kind: 'house', floors: 2, wall: 'brick', variant: 9 },
+  ] },
+  奥斯曼港: { 风格: 'ottoman', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
+    { x: 5, z: 0, w: 9, d: 8, kind: 'temple', floors: 2, roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 1, z: 3, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 16, z: 3, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 6 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 11 },
+  ] },
+  摩卡: { 风格: 'arabian', 宽: 18, 深: 13, 高: 11, 比: 0.13, 屋: [
+    { x: 2, z: 0, w: 6, d: 6, kind: 'temple', roof: 'dome', roofTile: 'plastered', wall: 'whitewash', variant: 1 }, { x: 10, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', features: ['belltower'], variant: 1 }, { x: 0, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 1, roof: 'flat', roofTile: 'plastered' }, { x: 6, z: 8, w: 5, d: 4, kind: 'house', floors: 3, wall: 'whitewash', variant: 5, roof: 'flat', roofTile: 'plastered' }, { x: 12, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 9, roof: 'flat', roofTile: 'plastered' },
+  ] },
+  马斯喀特: { 风格: 'arabian', 宽: 18, 深: 13, 高: 11, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 6, d: 5, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 }, { x: 12, z: 0, w: 6, d: 5, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 5 }, { x: 0, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 3, roof: 'flat', roofTile: 'plastered' }, { x: 6, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 7, roof: 'flat', roofTile: 'plastered' }, { x: 12, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 11, roof: 'flat', roofTile: 'plastered' },
+  ] },
+  苏拉特: { 风格: 'indian', 宽: 20, 深: 15, 高: 12, 比: 0.14, 屋: [
+    { x: 0, z: 1, w: 7, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 1 }, { x: 10, z: 0, w: 8, d: 7, kind: 'palace', floors: 2, roof: 'hip', wall: 'plaster', features: ['balcony'], variant: 4 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 2, roof: 'hip' }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 7, roof: 'hip' }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 12, roof: 'hip' },
+  ] },
+  埃尔米纳: { 风格: 'iberian', 宽: 18, 深: 13, 高: 11, 比: 0.14, 屋: [
+    { x: 3, z: 0, w: 9, d: 7, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', features: ['crenellated'], variant: 1 }, { x: 13, z: 2, w: 3, d: 3, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', features: ['crenellated'], variant: 2 }, { x: 1, z: 9, w: 4, d: 3, kind: 'house', floors: 1, wall: 'adobe', variant: 1 }, { x: 7, z: 9, w: 4, d: 3, kind: 'house', floors: 1, wall: 'adobe', variant: 4 }, { x: 13, z: 9, w: 4, d: 3, kind: 'house', floors: 1, wall: 'adobe', variant: 7 },
+  ] },
+  巴达维亚: { 风格: 'northern', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
+    { x: 0, z: 1, w: 6, d: 6, kind: 'landmark', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 9, z: 0, w: 8, d: 7, kind: 'palace', floors: 2, roof: 'hip', roofTile: 'terracotta', wall: 'whitewash', variant: 2 }, { x: 0, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 1, roofTile: 'terracotta' }, { x: 5, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 4, roofTile: 'terracotta' }, { x: 10, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 7, roofTile: 'terracotta' }, { x: 15, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 10, roofTile: 'terracotta' },
+  ] },
+  马尼拉: { 风格: 'iberian', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
+    { x: 1, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, wall: 'stone', features: ['belltower'], variant: 2 }, { x: 12, z: 1, w: 6, d: 5, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 4 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 6 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 11 },
+  ] },
+  长崎: { 风格: 'japanese', 宽: 20, 深: 15, 高: 12, 比: 0.14, 屋: [
+    { x: 1, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'timber', features: ['belltower'], variant: 1 }, { x: 8, z: 0, w: 8, d: 7, kind: 'temple', floors: 1, roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 2 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 1, roofTile: 'slate' }, { x: 7, z: 10, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 3 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 8, roofTile: 'slate' },
+  ] },
+  萨尔瓦多: { 风格: 'iberian', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
+    { x: 6, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, wall: 'stone', features: ['belltower'], variant: 6 }, { x: 0, z: 3, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 1 }, { x: 15, z: 3, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 6 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 9 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 12 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 14 },
+  ] },
+  哈瓦那: { 风格: 'iberian', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 8, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 3 }, { x: 10, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'terracotta', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 15, z: 2, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 3 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'plaster', variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 8 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'plaster', variant: 12 },
+  ] },
+  韦拉克鲁斯: { 风格: 'iberian', 宽: 20, 深: 15, 高: 12, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 9, d: 6, kind: 'landmark', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 }, { x: 11, z: 1, w: 3, d: 3, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'terracotta', wall: 'stone', features: ['belltower'], variant: 3 }, { x: 15, z: 2, w: 5, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 4 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 2 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 9 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 13 },
+  ] },
   闽村: { 风格: 'chinese', 宽: 14, 深: 11, 高: 7, 比: 0.12, 屋: [{ x: 0, z: 0, w: 6, d: 5, kind: 'temple', wall: 'brick', variant: 2 }, { x: 8, z: 1, w: 5, d: 4, floors: 2, wall: 'brick', variant: 5 }, { x: 1, z: 7, w: 4, d: 4, wall: 'stone', variant: 6 }, { x: 7, z: 7, w: 5, d: 4, wall: 'brick', variant: 14 }] },
 };
 /** 站：引擎港口 id、岸上那座城的中文名、经纬、用哪个摆件。内陆的城写它的外港（阿勒颇的船停在伊斯肯德伦） */
 export const 站: [string, string, number, number, string][] = [
-  ['fujian', '泉州', 118.6, 24.88, '泉州'], ['coromandel', '马德拉斯', 80.27, 13.03, '印度'], ['london', '伦敦', 0.6, 51.66, '伦敦'], ['aleppo', '伊斯肯德伦', 36.17, 36.58, '黎凡特港'], ['yuegang', '月港', 117.85, 24.41, '闽村'], ['canton', '广州', 113.25, 23.12, '闽村'],
+  ['fujian', '泉州', 118.6, 24.88, '泉州'], ['coromandel', '马德拉斯', 80.27, 13.03, '印度'], ['london', '伦敦', 0.6, 51.66, '伦敦'], ['aleppo', '伊斯肯德伦', 36.17, 36.58, '黎凡特港'],
+  ['amsterdam', '阿姆斯特丹', 4.9, 52.38, '阿姆斯特丹'],
+  ['stockholm', '斯德哥尔摩', 18.07, 59.33, '斯德哥尔摩'],
+  ['danzig', '但泽', 18.68, 54.38, '但泽'],
+  ['lisbon', '里斯本', -9.15, 38.71, '里斯本'],
+  ['cadiz', '加的斯', -6.29, 36.53, '加的斯'],
+  ['livorno', '里窝那', 10.29, 43.55, '里窝那'],
+  ['venice', '威尼斯', 12.4, 45.42, '威尼斯'],
+  ['constantinople', '特内多斯', 26.02, 39.83, '奥斯曼港'],
+  ['mocha', '摩卡', 43.25, 13.32, '摩卡'],
+  ['muscat', '马斯喀特', 58.59, 23.62, '马斯喀特'],
+  ['surat', '苏拉特', 72.7, 21.1, '苏拉特'],
+  ['batavia', '巴达维亚', 106.82, -6.12, '巴达维亚'],
+  ['manila', '马尼拉', 120.95, 14.58, '马尼拉'],
+  ['nagasaki', '长崎', 129.86, 32.74, '长崎'],
+  ['elmina', '埃尔米纳', -1.35, 5.08, '埃尔米纳'],
+  ['salvador', '萨尔瓦多', -38.51, -12.97, '萨尔瓦多'],
+  ['havana', '哈瓦那', -82.35, 23.15, '哈瓦那'],
+  ['veracruz', '韦拉克鲁斯', -96.13, 19.2, '韦拉克鲁斯'],
+  ['yuegang', '月港', 117.85, 24.41, '闽村'], ['canton', '广州', 113.25, 23.12, '闽村'],
 ];
+/** 船从哪儿下水：港口本来的经纬。摆件可能为了站稳挪到半岛另一侧，不能拿它找水 */
+export const 泊处 = (id: string): [number, number] => { const q = 站.find((s) => s[0] === id); if (!q) throw new Error(`站 表里没有 ${id}`); return [q[2], q[3]]; };

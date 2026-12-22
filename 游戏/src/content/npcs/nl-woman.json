@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "nl-woman",
+  "label": "妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "戴白亚麻软帽、系围裙的北方妇人。"
+}

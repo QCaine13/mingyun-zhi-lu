@@ -1,0 +1,23 @@
+// Flags of single cities that share a building kit with another country's city (styles/index.ts portKit).
+// Same format as art/atlas.ts. Simplified designs from general knowledge, not exact copies of real flags.
+import { hex } from '../pixel';
+import type { Openings } from './italian';
+
+const RED = ['#b23228', '#a02a22'], WHITE = ['#ece8dc', '#dcd6c6'], BLUE = ['#2f5f94', '#28527f'], GOLD = ['#e0b544', '#c99a35'];
+/** a flag from a picker: which cloth at (x, y); a slight weave as in the older flags */
+const flag = (at: (x: number, y: number) => string[]): Openings[string] => [24, 14, (c, _e, w, h) => {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) c.set(x, y, hex(at(x, y)[(x + y) % 5 === 0 ? 1 : 0]));
+}];
+const cross = (x: number, y: number, cx: number, cy: number) => (x === cx && Math.abs(y - cy) < 2) || (y === cy && Math.abs(x - cx) < 2);
+
+export const cityFlags: Openings = {
+  // Livorno, the Grand Duke of Tuscany's port: white field, red cross with knobbed ends
+  'flag.livorno': flag((x, y) => {
+    const dx = Math.abs(x - 11.5), dy = Math.abs(y - 6.5);
+    return (dx < 1 && dy < 5) || (dy < 1 && dx < 5) || (dx < 2 && dy > 3.4 && dy < 5) || (dy < 2 && dx > 3.4 && dx < 5) ? RED : WHITE;
+  }),
+  // Stockholm: blue with a yellow cross set towards the hoist
+  'flag.stockholm': flag((x, y) => ((x > 6 && x < 10) || (y > 5 && y < 8) ? GOLD : BLUE)),
+  // Danzig: red, two white crosses under a crown near the hoist
+  'flag.danzig': flag((x, y) => (cross(x, y, 6, 11) || cross(x, y, 6, 7) ? WHITE : (y === 4 && x > 3 && x < 9) || (y === 3 && x % 2 === 0 && x > 3 && x < 9) ? GOLD : RED)),
+};

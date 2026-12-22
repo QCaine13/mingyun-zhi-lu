@@ -12,7 +12,7 @@ import { type MatKey, Materials } from './build/materials';
 import { buildProp } from './build/props';
 import { buildPropFromDef } from './build/propDef';
 import { Fleet, buildShip } from './build/ships';
-import { styleKit } from './build/styles';
+import { ownFlag, portKit, styleKit } from './build/styles';
 import { type PortCtx, WHITE } from './build/types';
 import { ANIM_SUFFIX, Kit, type Tint } from './kit';
 import { OcclusionFade } from '../render/occlusion';
@@ -62,7 +62,7 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
   const W = L.width;
   const D = L.depth;
   const inGrid = (x: number, z: number) => x >= 0 && z >= 0 && x < W && z < D;
-  const portStyle = styleKit(L.style);
+  const portStyle = portKit(L);
   const { cell, elev } = edgeLookups(L, portStyle.country);
 
   const buildingAt = new Int16Array(W * D).fill(-1);
@@ -116,7 +116,10 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
     buildStairs(P);
   });
   // every building / prop / tree is one occluder (its own id + box) for the play-mode cut-away
-  for (const b of L.buildings) kit.occluders.scope(() => runBuilding(P, b, styleKit(b.style ?? L.style)));
+  for (const b of L.buildings) {
+    const flag = ownFlag(L.name, b.id);
+    kit.occluders.scope(() => runBuilding(flag ? { ...P, port: { ...portStyle, flag } } : P, b, styleKit(b.style ?? L.style)));
+  }
 
   const group = new THREE.Group();
   group.name = `port:${L.name}`;
@@ -125,7 +128,7 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
   for (const p of L.props) {
     if (isBoatProp(p)) {
       const id = kit.occluders.scope(() => {});
-      const ship = buildShip(p, portStyle.shipFlavor, mats, id);
+      const ship = buildShip(p, portStyle.shipFlavor, mats, id, ownFlag(L.name, p.id) ?? portStyle.shipFlag);
       ship.position.set(p.x, 0, p.z);
       if (p.heading === 'z') ship.rotation.y = Math.PI / 2;
       ship.userData.kind = p.kind;
