@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import 本体 from './经济本体.mjs';
-import { 起始, 补齐, 过一季, 发生, 活货, 灵通 } from './经济.mjs';
+import { 起始, 补齐, 过一季, 发生, 活货, 灵通, 做得起来 } from './经济.mjs';
 
 const 抄 = (改 = () => {}) => { const o = structuredClone(本体); 改(o); return o; };
 const 太平 = (o) => { for (const 事 of Object.values(o.事)) 事.几率 = 0; return o; };
@@ -26,11 +26,11 @@ test('人为灾害：仓库被烧，价格上涨；删掉“毁存货”就不�
   assert.ok(比(静世(), '伦敦', '茶', 8, 烧) > 1.1);
   assert.ok(Math.abs(比(静世((o) => { delete o.事.焚仓.毁存货; }), '伦敦', '茶', 8, 烧) - 1) < 0.001);
 });
-test('战争断了航路：买的一头涨，产的一头跌；删掉“阻断”就不变', () => {
+test('战争断了航路：买的一头涨，产的一头跌；删掉“阻断”和“毁运具”就不变', () => {
   const 战 = (o, 世) => { 发生(o, 世, '战争', '茶叶航线'); 发生(o, 世, '战争', '季风航线'); };
   assert.ok(比(静世(), '伦敦', '茶', 10, 战) > 1.3);
   assert.ok(比(静世(), '泉州', '茶', 10, 战) < 0.9);
-  assert.ok(Math.abs(比(静世((o) => { delete o.事.战争.阻断; }), '伦敦', '茶', 10, 战) - 1) < 0.001);
+  assert.ok(Math.abs(比(静世((o) => { delete o.事.战争.阻断; delete o.事.战争.毁运具; }), '伦敦', '茶', 10, 战) - 1) < 0.001);
 });
 test('新技术兴起，原料跟着涨价；删掉“用”这条关系就不涨', () => {
   const 学 = (o, 世) => 世.掌握.伦敦.push('纺织机');
@@ -40,10 +40,10 @@ test('新技术兴起，原料跟着涨价；删掉“用”这条关系就不�
 });
 test('只改本体、不改算法，就能加一门新技术和它的原料', () => {
   const o = 静世((o) => {
-    o.物.煤 = { 类: '矿产', 想要: { 伦敦: 0.1 } }; o.物.铁器 = { 类: '手工', 想要: { 伦敦: 0.2, 泉州: 0.2 } };
-    o.地.伦敦.出产.煤 = 1.5; o.技术.高炉 = { 做: '铁器', 用: { 煤: 1 }, 顶几人: 3, 难学: 200 };
+    o.物.锡 = { 类: '矿产', 想要: { 伦敦: 0.1 } }; o.物.锡器 = { 类: '手工', 想要: { 伦敦: 0.2, 泉州: 0.2 } };
+    o.地.伦敦.出产.锡 = 1.5; o.技术.锡坊 = { 做: '锡器', 用: { 锡: 1 }, 顶几人: 3, 难学: 200 };
   });
-  assert.ok(比(o, '伦敦', '煤', 60, (o, 世) => 世.掌握.伦敦.push('高炉')) > 1.3);
+  assert.ok(比(o, '伦敦', '锡', 60, (o, 世) => 世.掌握.伦敦.push('锡坊')) > 1.3);
 });
 test('同样的种子，得到同样的世界', () => { const 走 = () => { const 世 = 起始(本体, 7); for (let i = 0; i < 100; i++) 过一季(本体, 世); return JSON.stringify(世); }; assert.equal(走(), 走()); });
 test('算法里没有写任何货名、地名、技术名、事件名', () => {
@@ -115,7 +115,7 @@ test('四级都有货；有人要的货一定有人产，原料一定有人用�
   for (const 级 of Object.keys(本体.级)) assert.ok(活货(本体).filter((物) => 本体.物[物].级 === 级).length >= 3, 级);
   for (const 物 of 活货(本体)) {
     assert.ok(产地(物).length || Object.values(本体.地).some((地) => 地.掌握.some((技) => 本体.技术[技].做 === 物)), `${物}没有来路`);
-    assert.ok(Object.values(本体.物[物].想要).some((量) => 量 > 0) || Object.values(本体.技术).some((技) => 技.用[物]), `${物}没有去处`);
+    assert.ok(Object.values(本体.物[物].想要).some((量) => 量 > 0) || Object.values(本体.技术).some((技) => 技.用[物]) || Object.values(本体.运具).some((具) => 具.用 === 物), `${物}没有去处`);
   }
   for (const 技 of Object.values(本体.技术)) for (const 物 of [技.做, ...Object.keys(技.用)]) assert.ok(活货(本体).includes(物), 物);
 });
@@ -144,4 +144,45 @@ test('旧存档补货：缺的补齐，原有的价钱一分不动，往后也�
   for (const 表 of [世.价, 世.存货]) for (const 行 of Object.values(表)) for (const 数 of Object.values(行)) assert.ok(Number.isFinite(数));
   for (const 地 of Object.keys(本体.地)) assert.ok(世.人口[地] > 0 && 世.兴旺[地] < 2, `${地} ${世.兴旺[地]}`);
   const 齐 = 起始(本体, 3), 照 = JSON.stringify(齐); 补齐(本体, 齐); assert.equal(JSON.stringify(齐), 照, '不缺就什么也不动');
+});
+
+// ── 工业的底：船决定运力，手艺有先后，以后加城加路不用动算法 ──
+const 海路 = Object.keys(本体.路).filter((路) => 本体.运具[本体.路[路].走]);
+test('船少了，远方的货就贵；删掉“运具”就没这回事', () => {
+  const 沉 = (o, 世) => { for (const 路 of Object.keys(世.运具)) 世.运具[路] *= 0.3; };
+  assert.ok(比(静世(), '伦敦', '茶', 24, 沉) > 1.12);
+  assert.equal(比(静世((o) => { delete o.运具; }), '伦敦', '茶', 24, 沉), 1);
+});
+test('打仗会沉船，仗打完了船再一条一条造回来', () => {
+  const o = 静世(), 世 = 起始(o), 路 = '茶叶航线', 原 = 世.运具[路]; 发生(o, 世, '战争', 路);
+  assert.ok(世.运具[路] < 原 * 0.7);
+  for (let i = 0; i < 160; i++) 过一季(o, 世);
+  assert.ok(世.运具[路] > 原 * 0.85, `${世.运具[路]} 对 ${原}`);
+});
+test('没木头就造不起船：木材歉收，海船涨价，跑海的船变少', () => {
+  const o = 静世(), 平 = 起始(o), 荒 = 起始(o), 荒本 = structuredClone(o); for (const 地 of Object.values(荒本.地)) if (地.出产.木材) 地.出产.木材 *= 0.3;
+  for (let i = 0; i < 80; i++) { 过一季(o, 平); 过一季(荒本, 荒); }
+  assert.ok(荒.价.泉州.海船 > 平.价.泉州.海船 * 1.1); const 条 = (世) => 海路.reduce((和, 路) => 和 + 世.运具[路], 0);
+  assert.ok(条(荒) < 条(平) * 0.95, `${条(荒)} 对 ${条(平)}`);
+});
+test('没有运具的路照旧，运力不变；不远运的货从不上路', () => {
+  const 世 = 起始(本体, 3); for (let i = 0; i < 60; i++) { 过一季(本体, 世); for (const 件 of 世.在途) assert.ok(!本体.物[件.物].不远运, 件.物); }
+  assert.deepEqual(Object.keys(世.运具).sort(), [...海路].sort());
+});
+test('手艺有先后：没学会前一门、本地缺离不开的东西，就学不会', () => {
+  const 世 = 起始(本体);
+  世.掌握.伦敦 = 世.掌握.伦敦.filter((技) => 技 !== '黄铜坊'); assert.ok(!做得起来(本体, 世, '伦敦', '钟表坊')); 世.掌握.伦敦.push('黄铜坊'); assert.ok(做得起来(本体, 世, '伦敦', '钟表坊'));
+  assert.ok(!做得起来(本体, 世, '泉州', '煤火铁坊')); const o = 抄((o) => { o.地.泉州.有 = ['煤']; }); assert.ok(做得起来(o, 世, '泉州', '煤火铁坊'), '写在“有”里也算');
+  const 快学 = 静世((o) => { for (const 技 of Object.values(o.技术)) 技.难学 = 5; }), 后 = 起始(快学); for (let i = 0; i < 200; i++) 过一季(快学, 后);
+  assert.ok(!后.掌握.泉州.includes('煤火铁坊') && !后.掌握.阿勒颇.includes('船坊') && 后.掌握.泉州.includes('钟表坊'));
+});
+test('开局会的手艺，都合乎自己的先后', () => { const 世 = 起始(本体); for (const [地, 定] of Object.entries(本体.地)) for (const 技 of 定.掌握) assert.ok(做得起来(本体, 世, 地, 技), `${地} ${技}`); });
+test('以后加一座城、一条路：旧存档接得上，老城的价钱不动', () => {
+  const 世 = 起始(本体, 9); for (let i = 0; i < 25; i++) 过一季(本体, 世);
+  const 大 = 抄((o) => { o.地.巴达维亚 = { 在: '亚洲', 位置: [106.8, -6.1], 人口: 4, 学识: 1, 增长: 0.0006, 出产: { 粮食: 5, 木材: 3 }, 掌握: ['炭火铁坊'] }; o.物.粮食.想要.巴达维亚 = 1; o.路.香料航线 = { 连着: ['马德拉斯', '巴达维亚'], 走: '海', 几季: 2, 运力: 2 }; });
+  const 前 = structuredClone(世.价); 补齐(大, 世);
+  for (const 地 of Object.keys(前)) assert.deepEqual(世.价[地], 前[地]);
+  assert.ok(世.运具.香料航线 > 0 && 世.听闻.马德拉斯.巴达维亚 && 世.听闻.巴达维亚.马德拉斯);
+  for (let i = 0; i < 80; i++) 过一季(大, 世);
+  for (const 表 of [世.价, 世.存货]) for (const 行 of Object.values(表)) for (const 数 of Object.values(行)) assert.ok(Number.isFinite(数));
 });

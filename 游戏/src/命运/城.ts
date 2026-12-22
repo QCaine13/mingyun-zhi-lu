@@ -11,15 +11,15 @@ export interface 城型 {
 export const 城们: Record<string, 城型> = {
   泉州: {
     港: 'fujian', 栈: 'kezhan', 信: { 马德拉斯: 'xin-ke', 伦敦: 'xin-yang' },
-    铺: { chazhuang: ['茶'], cipu: ['白瓷'], buzhan: ['绸缎', '绣品', '印花棉布', '呢绒'], mianhang: ['棉花', '生丝'], mipu: ['粮食'], dangpu: ['自鸣钟', '水晶杯'], huiguan: ['铜', '黄铜'] },
+    铺: { chazhuang: ['茶'], cipu: ['白瓷'], buzhan: ['绸缎', '绣品', '印花棉布', '呢绒'], mianhang: ['棉花', '生丝'], mipu: ['粮食'], dangpu: ['自鸣钟', '水晶杯'], huiguan: ['铜', '黄铜'], chuanchang: ['木材', '铁', '铁器'] },
   },
   马德拉斯: {
     港: 'coromandel', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 伦敦: 'xin-ying', 阿勒颇: 'xin-tuo' },
-    铺: { chahang: ['茶', '白瓷'], buhang: ['印花棉布', '花树帐', '绸缎'], mianhang: ['棉花'], mipu: ['粮食'], huozhan: ['黄铜', '呢绒', '水晶杯', '自鸣钟'], nawab: ['金刚石'] }, // 大颗的石头先归地方官，要到官邸去买
+    铺: { chahang: ['茶', '白瓷'], buhang: ['印花棉布', '花树帐', '绸缎'], mianhang: ['棉花'], mipu: ['粮食'], huozhan: ['黄铜', '呢绒', '水晶杯', '自鸣钟'], nawab: ['金刚石'], chuan: ['木材', '铁', '铁器'] }, // 大颗的石头先归地方官，要到官邸去买
   },
   伦敦: {
     港: 'london', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 马德拉斯: 'xin-yin', 阿勒颇: 'xin-lie' },
-    铺: { chahang: ['茶', '白瓷'], buhang: ['印花棉布', '绸缎', '花树帐'], mianhang: ['棉花', '羊毛'], mipu: ['粮食'], guild: ['呢绒'], exch: ['铜', '黄铜'], bank: ['自鸣钟', '金刚石'], eic: ['绣品', '生丝'], ware1: ['水晶杯', '月桂皂'] },
+    铺: { chahang: ['茶', '白瓷'], buhang: ['印花棉布', '绸缎', '花树帐'], mianhang: ['棉花', '羊毛'], mipu: ['粮食'], guild: ['呢绒'], exch: ['铜', '黄铜'], bank: ['自鸣钟', '金刚石'], eic: ['绣品', '生丝'], ware1: ['水晶杯', '月桂皂'], yard: ['木材', '铁', '铁器', '煤'] },
   },
 };
 /** 这座城的铺子里摆着的货 */

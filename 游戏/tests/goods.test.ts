@@ -19,7 +19,8 @@ test('每种活货都有自己的图', () => {
 
 test('每种活货至少有一座城买得到', () => {
   const 有 = new Set(Object.keys(城们).flatMap(摆着));
-  for (const 物 of 货) assert.ok(有.has(物), 物);
+  const 自己跑 = new Set(Object.values(本体.运具 as Record<string, { 用: string }>).map((具) => 具.用)); // 船卖给航线上的商人，不装进货舱
+  for (const 物 of 货) assert.ok(有.has(物) !== 自己跑.has(物), 物);
 });
 
 test('铺子都在真的楼里，一家最多四样，一座城里不重样', () => {

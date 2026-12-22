@@ -78,6 +78,31 @@ const 画法: Record<string, (p: Pix) => void> = {
     锭(6, 4); 锭(0, 13); 锭(12, 13);
     for (const [x, y] of [[9, 9], [4, 18], [17, 19], [8, 17]]) p.put(x, y, hex('#5f9a80'));
   },
+  木材(p) { // 三根剥了皮的原木，露着年轮
+    const 皮 = ramp('#3b2412', '#5d3b1f', '#855a31', '#ab7c48'), 心 = ramp('#a8763f', '#d0a062', '#ecc88b');
+    for (const [y0, x0] of [[4, 5], [13, 1], [13, 8]]) {
+      const 长 = 14;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 长; x++) p.put(x0 + x, y0 + y, pick(皮, 0.86 - y * 0.1 - (y % 3 === 2 && (x * 5 + y) % 7 < 4 ? 0.22 : 0), x, y, 0.3));
+      for (let y = -1; y < 9; y++) for (let x = -1; x < 8; x++) { const d = Math.hypot((x - 3) / 0.86, y - 3.5); if (d < 4.4) p.put(x0 + x, y0 + y, d > 3.7 ? 皮[1] : Math.floor(d * 1.3) % 2 ? 心[0] : pick(心, 0.85 - (x + y) * 0.03, x, y, 0.2)); }
+    }
+  },
+  铁(p) { // 一摞生铁条
+    const 铁 = ramp('#1f2329', '#383f48', '#59636e', '#87929d', '#b9c2c9');
+    const 条 = (x0: number, y0: number) => { for (let y = 0; y < 6; y++) for (let x = 0; x < 11; x++) p.put(x0 + x + (y < 2 ? 1 - y : 0), y0 + y, y < 2 ? pick(铁, 0.9 - x * 0.03, x, y, 0.3) : pick(铁, 0.45 - (x > 8 ? 0.2 : 0) - (y - 2) * 0.05, x, y, 0.5)); };
+    条(6, 3); 条(1, 10); 条(12, 10); 条(6, 17);
+    for (const [x, y] of [[9, 7], [4, 14], [18, 13], [13, 21], [20, 15]]) p.put(x, y, hex('#8a4a2a'));
+  },
+  煤(p) { // 柳条筐里的煤
+    const 煤 = ramp('#0d0d12', '#1e1f28', '#363946', '#6a7183'), 筐 = ramp('#4c3218', '#7a5429', '#a87c42', '#cfa566');
+    for (let y = 2; y < 13; y++) for (let x = 2; x < 22; x++) if (((x - 12) / 9.6) ** 2 + ((y - 11) / 8) ** 2 < 1 + 0.12 * Math.sin(x * 2.1)) { const 块 = (Math.floor((x + (Math.floor(y / 4) % 2) * 2) / 4) * 5 + Math.floor(y / 4) * 3) % 4; p.put(x, y, (x % 4 === 1 && y % 4 === 0) ? 煤[3] : pick(煤, 0.2 + 块 * 0.16 - (y % 4) * 0.05, x, y, 0.3)); }
+    for (let y = 12; y < 22; y++) { const 半 = 9.6 - (y - 12) * 0.28; for (let x = Math.ceil(11.5 - 半); x <= 11.5 + 半; x++) p.put(x, y, y === 12 ? 筐[3] : pick(筐, ((x >> 1) + (y >> 1)) % 2 ? 0.72 : 0.34, x, y, 0.2)); }
+  },
+  铁器(p) { // 锤子和锄头交叉
+    const 铁 = ramp('#2a3038', '#4d5762', '#808c97', '#bcc6cd', '#eef2f4'), 柄 = ramp('#5a3a1c', '#8a5d30', '#b98a50');
+    for (let i = 0; i < 18; i++) { for (let w = 0; w < 2; w++) { p.put(4 + i + w, 21 - i, 柄[w + 1]); p.put(19 - i + w, 21 - i, 柄[w]); } }
+    for (let y = 1; y < 8; y++) for (let x = 13; x < 23; x++) { const u = (x - 18) + (y - 4), v = (x - 18) - (y - 4); if (Math.abs(u) < 5.2 && Math.abs(v) < 3.2) p.put(x, y, pick(铁, 0.75 - u * 0.05 - v * 0.08, x, y, 0.2)); }
+    for (let y = 2; y < 11; y++) for (let x = 1; x < 10; x++) { const d = Math.hypot(x - 9, y - 10); if (d > 5.6 && d < 9 && x + y < 13) p.put(x, y, pick(铁, d > 8 ? 1 : 0.62 - (d - 5.6) * 0.06, x, y, 0.2)); }
+  },
   绸缎(p) { // 斜搭着的一匹，发亮的褶
     const 青 = ramp('#0f3b3a', '#1b625d', '#2f9187', '#72c9b6', '#d6f7e6');
     for (let y = 2; y < 8; y++) for (let x = 2; x < 22; x++) if (Math.abs(y - 4.5) < 2.6 - (x < 3 || x > 20 ? 1 : 0)) p.put(x, y, pick(青, 0.9 - Math.abs(y - 4) * 0.2, x, y, 0.2));
@@ -187,6 +212,8 @@ const 画法: Record<string, (p: Pix) => void> = {
     for (const [x0, w, y0, y1] of [[7, 8, 2, 15], [16, 5, 7, 15], [2, 3, 8, 13]]) for (let y = y0; y < y1; y++) for (let x = x0; x < x0 + w - (y - y0 < 2 ? 2 - (y - y0) : 0); x++) p.put(x, y, (y - y0) % 3 === 2 ? 帆[0] : 帆[x - x0 < w / 2 ? 2 : 1]);
   },
 };
+
+画法.海船 = 画法.船;
 
 export const 有图 = (名: string): boolean => 名 in 画法;
 
