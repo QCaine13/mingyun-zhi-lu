@@ -2,6 +2,7 @@
   "name": "mingyun-zhi-lu",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "命运之路",
   "scripts": {
