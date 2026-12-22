@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+*.log
+__pycache__/
+.trash/
+.claude/settings.local.json
+# 检查工具的临时报告
+游戏/tools/world/preview-output/
+# 旧项目留下的大立绘，新游戏没有用到，只留在本地
+游戏/public/portraits/

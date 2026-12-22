@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "treadwheel-crane",
+  "label": "踏轮吊车",
+  "category": "harbor",
+  "placement": { "kind": "rect", "w": 2, "d": 2, "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": 3.6 },
+  "parts": [
+    { "id": "base", "shape": "box", "material": "deck", "at": [0, 0, 0], "size": [1.9, 0.2, 1.7] },
+    { "id": "tread-1", "shape": "box", "material": "deck", "at": [-0.55, 1.785, 0.97], "pitch": -72, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-2", "shape": "box", "material": "deck", "at": [-0.55, 2.295, 0.6], "pitch": -36, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-3", "shape": "box", "material": "deck", "at": [-0.55, 2.49, 0], "pitch": 0, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-4", "shape": "box", "material": "deck", "at": [-0.55, 2.295, -0.6], "pitch": 36, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-5", "shape": "box", "material": "deck", "at": [-0.55, 1.785, -0.97], "pitch": 72, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-6", "shape": "box", "material": "deck", "at": [-0.55, 1.155, -0.97], "pitch": -72, "roll": 180, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-7", "shape": "box", "material": "deck", "at": [-0.55, 0.645, -0.6], "pitch": -36, "roll": 180, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-8", "shape": "box", "material": "deck", "at": [-0.55, 0.45, 0], "pitch": 0, "roll": 180, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-9", "shape": "box", "material": "deck", "at": [-0.55, 0.645, 0.6], "pitch": 36, "roll": 180, "size": [0.68, 0.06, 0.5] },
+    { "id": "tread-10", "shape": "box", "material": "deck", "at": [-0.55, 1.155, 0.97], "pitch": 72, "roll": 180, "size": [0.68, 0.06, 0.5] },
+    { "id": "wheel-w", "shape": "card", "atlas": "treadwheel", "at": [-0.92, 0.22, 0], "yaw": 90 },
+    { "id": "wheel-e", "shape": "card", "atlas": "treadwheel", "at": [-0.18, 0.22, 0], "yaw": 90 },
+    { "id": "post-w", "shape": "box", "material": "timber", "at": [-1, 0.2, 0], "size": [0.12, 1.32, 0.14] },
+    { "id": "post-e", "shape": "box", "material": "timber", "at": [-0.08, 0.2, 0], "size": [0.12, 1.32, 0.14] },
+    { "id": "axle", "shape": "box", "material": "iron", "at": [-0.54, 1.42, 0], "size": [1.04, 0.1, 0.1] },
+    { "id": "mast", "shape": "box", "material": "timber", "at": [0.55, 0.2, -0.6], "size": [0.18, 2.3, 0.18] },
+    { "id": "jib", "shape": "box", "material": "timber", "at": [0.55, 2.83, 0.2], "pitch": 36.9, "size": [0.14, 0.14, 2] },
+    { "id": "brace", "shape": "box", "material": "timber", "at": [0.55, 2.1, -0.125], "pitch": 62.2, "size": [0.1, 0.1, 2.035] },
+    { "id": "rope", "shape": "box", "material": "timber", "at": [0.55, 1.45, 1], "tint": "#6b5a44", "size": [0.03, 2.1, 0.03] },
+    { "id": "load", "shape": "box", "material": "clapboard", "at": [0.55, 1.05, 1], "size": [0.4, 0.4, 0.4] }
+  ],
+  "animation": [
+    { "part": "wheel-w", "motion": "rotate", "frequency": 0.04 },
+    { "part": "wheel-e", "motion": "rotate", "frequency": 0.04 }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": { "absent": true },
+    "indian": { "absent": true },
+    "sahel": { "absent": true },
+    "chinese": { "absent": true },
+    "english": {}
+  },
+  "budget": { "triangles": 400 },
+  "notes": "码头踏轮吊车（2×2 格）：木平台；西半边是带厚度的踏轮（木板鼓面＋两侧辐条轮片，轮片缓缓转动），东半边是立柱、斜伸的吊臂（俯仰 37°）和斜撑，吊绳从臂端垂下吊着一只木箱。四个朝向都能读出：正面看鼓面，侧面看辐条轮。摆放：rot 让吊臂朝水面（吊臂沿 out 方向伸出）。"
+}

@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "游戏",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "cd 游戏 && exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5198 --strictPort"
+      ],
+      "port": 5198
+    }
+  ]
+}

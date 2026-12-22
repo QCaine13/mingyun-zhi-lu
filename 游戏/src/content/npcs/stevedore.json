@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "stevedore",
+  "label": "码头搬运工",
+  "kind": "person",
+  "speed": 1.5,
+  "pause": [1, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "码头搬运工：步子快、停得短；港口里常用 carry 日程在船和仓库之间搬货。"
+}

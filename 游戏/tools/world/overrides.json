@@ -1,0 +1,921 @@
+[
+  {
+    "id": "bosphorus",
+    "label": "博斯普鲁斯海峡",
+    "surface": "sea",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          28.99,
+          40.948
+        ],
+        [
+          29.005,
+          41.015
+        ],
+        [
+          29.048,
+          41.07
+        ],
+        [
+          29.059,
+          41.122
+        ],
+        [
+          29.1,
+          41.18
+        ],
+        [
+          29.12,
+          41.22
+        ],
+        [
+          29.13,
+          41.28
+        ]
+      ]
+    },
+    "reason": "北至黑海、南至马尔马拉海的窄而曲折水道在底图和导航格上有中断。按交通引导图中心线保留一格级通道。",
+    "sources": [
+      "https://vda.org.tr/upload/duyuru/TSVTS_User_Guide_21.05.20.pdf",
+      "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/TUR_1994_Regulations.pdf"
+    ]
+  },
+  {
+    "id": "gallipoli-neck",
+    "label": "加里波利半岛地峡",
+    "surface": "land",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          26.6,
+          40.49
+        ],
+        [
+          26.75,
+          40.517
+        ],
+        [
+          26.89,
+          40.6
+        ]
+      ]
+    },
+    "reason": "博拉耶尔附近陆颈须连成一体，堵住萨罗斯湾跨陆去马尔马拉海的虚假捷径。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bolay%C4%B1r",
+      "https://www.britannica.com/place/Gallipoli-Peninsula"
+    ]
+  },
+  {
+    "id": "dardanelles",
+    "label": "达达尼尔海峡",
+    "surface": "sea",
+    "channel": {
+      "bounds": [
+        25.875,
+        39.75,
+        27.25,
+        40.625
+      ],
+      "from": [
+        26.05,
+        39.96
+      ],
+      "to": [
+        27.05,
+        40.51
+      ]
+    },
+    "reason": "细海岸仍包含真实水道。封闭加里波利陆颈的虚假捷径后，单独保留真实水道。",
+    "sources": [
+      "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/TUR_1994_Regulations.pdf",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "magellan",
+    "label": "麦哲伦海峡",
+    "surface": "sea",
+    "channel": {
+      "bounds": [
+        -75.625,
+        -54.625,
+        -67.625,
+        -51.75
+      ],
+      "from": [
+        -75.08,
+        -52.65
+      ],
+      "to": [
+        -68,
+        -52.55
+      ]
+    },
+    "reason": "保留智利海事局记载的天然航道。沿较细海岸栅格搜索，只补粗格遗漏的格子。",
+    "sources": [
+      "https://www.directemar.cl/directemar/general-information-on-the-strait-of-magellan",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "rion",
+    "label": "里翁海峡",
+    "surface": "sea",
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          21.678,
+          38.301
+        ],
+        [
+          21.77278,
+          38.32139
+        ],
+        [
+          21.895,
+          38.35
+        ]
+      ]
+    },
+    "reason": "保留科林斯湾向西经过里翁的天然通道。跨海大桥的已公布位置标识亚格宽入口。",
+    "sources": [
+      "https://www.nafpaktos.gr/en/rio-antirrio-bridge-en",
+      "https://en.wikipedia.org/wiki/Rio%E2%80%93Antirrio_Bridge"
+    ]
+  },
+  {
+    "id": "suez",
+    "label": "苏伊士运河",
+    "surface": "land",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        32.34417,
+        30.705
+      ]
+    },
+    "reason": "关闭近代运河水道，保持 1550 年的地峡分隔。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Suez_Canal",
+      "https://www.britannica.com/topic/Suez-Canal"
+    ]
+  },
+  {
+    "id": "panama",
+    "label": "巴拿马运河加通船闸",
+    "surface": "land",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -79.92266,
+        9.27215
+      ]
+    },
+    "reason": "加通船闸与近代开凿水道处在历史断面上，保留地峡陆格。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Panama_Canal",
+      "https://www.usace.army.mil/Media/Fact-Sheets/Fact-Sheets-View/Article/4464434/126-100th-anniversary-of-the-opening-of-the-panama-canal/"
+    ]
+  },
+  {
+    "id": "kiel",
+    "label": "基尔运河",
+    "surface": "land",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        9.133,
+        53.883
+      ]
+    },
+    "reason": "保持基尔地峡在 1550 年的陆路分隔。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kiel_Canal",
+      "https://www.britannica.com/topic/Kiel-Canal"
+    ]
+  },
+  {
+    "id": "corinth",
+    "label": "科林斯运河",
+    "surface": "land",
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        22.98389,
+        37.93472
+      ]
+    },
+    "reason": "关闭近代运河，保持科林斯地峡陆地。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "https://orbi.uliege.be/bitstream/2268/292377/1/BCa_Poster_Colloquium2022.pdf"
+    ]
+  },
+  {
+    "id": "tagus-estuary",
+    "label": "塔霍河内湾",
+    "surface": "sea",
+    "channel": {
+      "bounds": [
+        -9.42,
+        38.55,
+        -8.85,
+        38.92
+      ],
+      "from": [
+        -9.35,
+        38.66
+      ],
+      "to": [
+        -9.1,
+        38.73
+      ]
+    },
+    "reason": "低分辨率河口外的连通性栅格遗漏塔霍河潮汐入口",
+    "sources": [
+      "https://www.portodelisboa.pt/en/acessibilidades"
+    ]
+  },
+  {
+    "id": "zuiderzee",
+    "label": "须德海（阿夫鲁戴克大坝）",
+    "surface": "sea",
+    "lakeSourceId": 1159126631,
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          5.23,
+          53.01
+        ],
+        [
+          5.29,
+          52.97
+        ]
+      ]
+    },
+    "reason": "1932 年才筑坝。恢复前身须德海和瓦登海的连通，水域沿现有艾瑟尔湖的公开多边形",
+    "sources": [
+      "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-afsluitdijk",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/"
+    ]
+  },
+  {
+    "id": "nile-first-cataract",
+    "label": "尼罗河第一瀑布",
+    "kind": "river-stop",
+    "at": [
+      32.87,
+      24.08
+    ],
+    "toleranceKm": 12,
+    "reason": "历史花岗岩急流形成连续航行障碍。阻断距离独立地名点最近的河段及其上游",
+    "sources": [
+      "https://assets.cambridge.org/97805218/59073/excerpt/9780521859073_excerpt.pdf",
+      "https://en.wikipedia.org/wiki/Cataracts_of_the_Nile"
+    ]
+  },
+  {
+    "id": "gibraltar-middle",
+    "label": "直布罗陀海峡中段",
+    "kind": "marine-area",
+    "area": "gibraltar",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -5.83,
+            35.8
+          ],
+          [
+            -5.38,
+            35.8
+          ],
+          [
+            -5.38,
+            36.15
+          ],
+          [
+            -5.83,
+            36.15
+          ],
+          [
+            -5.83,
+            35.8
+          ]
+        ]
+      ]
+    },
+    "reason": "Natural Earth 海峡与阿尔沃兰小多边形叠压。按 IHO 塔拉法以西的海峡范围补足重叠格",
+    "sources": [
+      "https://iho.int/uploads/user/pubs/standards/s-23/S-23_Ed3_1953_EN.pdf"
+    ]
+  },
+  {
+    "id": "luzon-strait",
+    "label": "吕宋海峡",
+    "kind": "marine-area",
+    "area": "luzon",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            119.9,
+            18.42
+          ],
+          [
+            123,
+            18.42
+          ],
+          [
+            123,
+            21.88
+          ],
+          [
+            119.9,
+            21.88
+          ],
+          [
+            119.9,
+            18.42
+          ]
+        ]
+      ]
+    },
+    "reason": "Natural Earth 的标签多边形只剩台湾岸边极小碎片。用吕宋、台湾及巴士海峡一带的经纬范围恢复海格",
+    "sources": [
+      "https://www.britannica.com/place/Luzon-Strait",
+      "https://en.wikipedia.org/wiki/Luzon_Strait"
+    ]
+  },
+  {
+    "id": "amazon-estuary",
+    "label": "亚马逊主河口",
+    "kind": "marine-area",
+    "area": "amazon-estuary",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -51.6,
+            -0.15
+          ],
+          [
+            -48.9,
+            -0.15
+          ],
+          [
+            -48.9,
+            1.25
+          ],
+          [
+            -51.6,
+            1.25
+          ],
+          [
+            -51.6,
+            -0.15
+          ]
+        ]
+      ]
+    },
+    "reason": "Natural Earth 河口多边形沿内河而止。补给马拉若岛以北与阿马帕岸外的主河口海格，岛南的帕拉河保留原归属",
+    "sources": [
+      "https://www.britannica.com/place/Amazon-River",
+      "https://en.wikipedia.org/wiki/Amazon_River"
+    ]
+  },
+  {
+    "id": "tagus-channel",
+    "label": "塔霍河口航道",
+    "kind": "estuary-route",
+    "port": "lisbon",
+    "seaNear": [
+      -9.3,
+      38.67
+    ],
+    "bounds": [
+      -9.45,
+      38.58,
+      -8.96,
+      38.85
+    ],
+    "maxGapPixels": 0,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.portodelisboa.pt/en/acessibilidades",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "zuiderzee-channel",
+    "label": "艾河—须德海—特塞尔水道",
+    "kind": "estuary-route",
+    "port": "amsterdam",
+    "seaNear": [
+      4.64,
+      52.99
+    ],
+    "bounds": [
+      4.58,
+      52.29,
+      5.88,
+      53.27
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-afsluitdijk",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "via": [
+      [
+        4.8,
+        53.0
+      ],
+      [
+        5.2,
+        53.02
+      ]
+    ],
+    "includeLakes": true,
+    "reachId": 20312363,
+    "endpointToleranceM": 10000
+  },
+  {
+    "id": "gironde-channel",
+    "label": "吉伦特河口航道",
+    "kind": "estuary-route",
+    "port": "bordeaux",
+    "seaNear": [
+      -1.2,
+      45.59
+    ],
+    "bounds": [
+      -1.42,
+      44.91,
+      -0.48,
+      45.76
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.bordeaux-port.fr/en/port/estuary",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 20504148
+  },
+  {
+    "id": "scheldt-channel",
+    "label": "西斯海尔德河口航道",
+    "kind": "estuary-route",
+    "port": "antwerp",
+    "seaNear": [
+      3.49,
+      51.46
+    ],
+    "bounds": [
+      3.38,
+      51.14,
+      4.46,
+      51.62
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.portofantwerpbruges.com/en/shipping/nautical",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 20342955,
+    "endpointToleranceM": 12000
+  },
+  {
+    "id": "thames-channel",
+    "label": "泰晤士河口航道",
+    "kind": "estuary-route",
+    "port": "london",
+    "seaNear": [
+      1.03,
+      51.52
+    ],
+    "bounds": [
+      0.24,
+      51.34,
+      1.26,
+      51.67
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://pla.co.uk/port-london",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 20336821,
+    "endpointToleranceM": 12000
+  },
+  {
+    "id": "elbe-channel",
+    "label": "易北河口航道",
+    "kind": "estuary-route",
+    "port": "hamburg",
+    "seaNear": [
+      8.57,
+      53.91
+    ],
+    "bounds": [
+      8.39,
+      53.43,
+      9.98,
+      54.03
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.hamburg-port-authority.de/en/waterways/",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 20282220
+  },
+  {
+    "id": "dvina-channel",
+    "label": "北德维纳河口航道",
+    "kind": "estuary-route",
+    "port": "arkhangelsk",
+    "seaNear": [
+      40.18,
+      64.9
+    ],
+    "bounds": [
+      39.91,
+      64.44,
+      40.74,
+      65.03
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Northern_Dvina",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 20081953
+  },
+  {
+    "id": "hooghly-channel",
+    "label": "胡格利潮汐航道",
+    "kind": "estuary-route",
+    "port": "hooghly",
+    "seaNear": [
+      88.09,
+      21.83
+    ],
+    "bounds": [
+      87.87,
+      21.73,
+      88.3,
+      22.37
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://smp.smportkolkata.shipping.gov.in/",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 41113806,
+    "endpointToleranceM": 12000
+  },
+  {
+    "id": "yangon-channel",
+    "label": "仰光河口航道",
+    "kind": "estuary-route",
+    "port": "syriam",
+    "seaNear": [
+      96.44,
+      16.42
+    ],
+    "bounds": [
+      96.04,
+      16.31,
+      96.58,
+      16.86
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.mpa.gov.mm/yangon-port/",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 41274222
+  },
+  {
+    "id": "pearl-channel",
+    "label": "珠江口与狮子洋航道",
+    "kind": "estuary-route",
+    "port": "canton",
+    "seaNear": [
+      113.65,
+      22.63
+    ],
+    "bounds": [
+      113.3,
+      22.48,
+      114.03,
+      23.17
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.britannica.com/place/Pearl-River",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 41073910
+  },
+  {
+    "id": "guayas-channel",
+    "label": "瓜亚斯三角洲航道",
+    "kind": "estuary-route",
+    "port": "guayaquil",
+    "seaNear": [
+      -79.81,
+      -2.77
+    ],
+    "bounds": [
+      -80.05,
+      -2.94,
+      -79.65,
+      -2.34
+    ],
+    "maxGapPixels": 2,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.britannica.com/place/Guayas-River",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 60557376
+  },
+  {
+    "id": "congo-channel",
+    "label": "刚果河口索约水域",
+    "kind": "estuary-route",
+    "port": "mpinda",
+    "seaNear": [
+      12.21,
+      -6.03
+    ],
+    "bounds": [
+      12.1,
+      -6.28,
+      12.53,
+      -5.91
+    ],
+    "maxGapPixels": 0,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.britannica.com/place/Congo-River",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "cochin-channel",
+    "label": "科钦外海至潟湖入口",
+    "kind": "estuary-route",
+    "port": "cochin",
+    "seaNear": [
+      76.18,
+      9.97
+    ],
+    "bounds": [
+      76.11,
+      9.83,
+      76.39,
+      10.12
+    ],
+    "maxGapPixels": 1,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.cochinport.gov.in/",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "includeLakes": true
+  },
+  {
+    "id": "sierra-leone-channel",
+    "label": "塞拉利昂河口航道",
+    "kind": "estuary-route",
+    "port": "serra-leoa",
+    "seaNear": [
+      -13.39,
+      8.54
+    ],
+    "bounds": [
+      -13.53,
+      8.38,
+      -12.99,
+      8.75
+    ],
+    "maxGapPixels": 0,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.ramsar.org/wetland/sierra-leone",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "plata-channel",
+    "label": "拉普拉塔河口航道",
+    "kind": "estuary-route",
+    "port": "buenos-aires",
+    "seaNear": [
+      -56.36,
+      -35.54
+    ],
+    "bounds": [
+      -58.57,
+      -35.9,
+      -56.13,
+      -33.97
+    ],
+    "maxGapPixels": 0,
+    "reason": "外流河源线退至潮汐区内缘或缺少宽水面上的中心线。用发布海岸矢量在河口内追踪水路。",
+    "sources": [
+      "https://www.britannica.com/place/Rio-de-la-Plata",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "maputo-coast",
+    "label": "马普托湾西岸",
+    "kind": "marine-area",
+    "area": "maputo",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            32.48,
+            -26.3
+          ],
+          [
+            32.95,
+            -26.3
+          ],
+          [
+            32.95,
+            -25.71
+          ],
+          [
+            32.48,
+            -25.71
+          ],
+          [
+            32.48,
+            -26.3
+          ]
+        ]
+      ]
+    },
+    "reason": "原标签多边形未覆盖马普托城岸边。沿航路指南中因哈卡岛以西的湾内水域扩展。",
+    "sources": [
+      "https://msi.nga.mil/api/publications/download?key=16694491%2FSFH00000%2FPub171bk.pdf"
+    ]
+  },
+  {
+    "id": "aceh-western-approach",
+    "label": "班达亚齐西北水域",
+    "kind": "marine-area",
+    "area": "andaman",
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            94.95,
+            5.43
+          ],
+          [
+            95.36,
+            5.43
+          ],
+          [
+            95.36,
+            5.92
+          ],
+          [
+            94.95,
+            5.92
+          ],
+          [
+            94.95,
+            5.43
+          ]
+        ]
+      ]
+    },
+    "reason": "安达曼海和马六甲海峡的交界按亚齐北岸说明处理。标签填补苏门答腊岛北端、西北接近航道处的缺口。",
+    "sources": [
+      "https://dkp.acehprov.go.id/media/2024.03/profil_dkp_2024_new_merged1.pdf"
+    ]
+  },
+  {
+    "id": "brunei-channel",
+    "label": "文莱河—文莱湾航道",
+    "kind": "estuary-route",
+    "port": "brunei",
+    "seaNear": [
+      115.075,
+      5.064
+    ],
+    "bounds": [
+      114.88,
+      4.83,
+      115.26,
+      5.17
+    ],
+    "maxGapPixels": 2,
+    "endpointToleranceM": 7500,
+    "reason": "FAO 的河段停在潮汐水域内侧。沿公开海岸矢量追踪缺失的河口段。",
+    "sources": [
+      "https://www.britannica.com/place/Bandar-Seri-Begawan",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ]
+  },
+  {
+    "id": "jiulong-channel",
+    "label": "九龙江河口潮汐航道",
+    "kind": "estuary-route",
+    "port": "yuegang",
+    "seaNear": [
+      118.105,
+      24.376
+    ],
+    "bounds": [
+      117.74,
+      24.31,
+      118.2,
+      24.53
+    ],
+    "maxGapPixels": 2,
+    "endpointToleranceM": 7500,
+    "reason": "FAO 的河段停在潮汐水域内侧。沿公开海岸矢量追踪缺失的河口段。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jiulong_River",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 41004934
+  },
+  {
+    "id": "amazon-north-channel",
+    "label": "亚马逊北水道",
+    "kind": "estuary-route",
+    "port": null,
+    "seaNear": [
+      -49.65,
+      0.73
+    ],
+    "bounds": [
+      -51.52,
+      -0.94,
+      -49.33,
+      1.12
+    ],
+    "maxGapPixels": 2,
+    "endpointToleranceM": 7500,
+    "reason": "FAO 的河段停在潮汐水域内侧。沿公开海岸矢量追踪缺失的河口段。",
+    "sources": [
+      "https://www.marinha.mil.br/chm/dados-do-segnav/cartas-raster",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 60443230
+  },
+  {
+    "id": "yangtze-estuary-channel",
+    "label": "长江口南支航道",
+    "kind": "estuary-route",
+    "port": null,
+    "seaNear": [
+      122.33,
+      31.32
+    ],
+    "bounds": [
+      120.1,
+      31.12,
+      122.57,
+      32.28
+    ],
+    "maxGapPixels": 2,
+    "endpointToleranceM": 7500,
+    "reason": "FAO 的河段停在潮汐水域内侧。沿公开海岸矢量追踪缺失的河口段。",
+    "sources": [
+      "https://essd.copernicus.org/articles/17/917/2025/index.html",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "reachId": 40613666
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "stall",
+  "label": "摊位",
+  "category": "clutter",
+  "builder": "code:stall",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "params": [
+    { "id": "awning", "label": "篷布", "type": "enum", "values": ["red", "blue", "green"], "valueLabels": ["红", "蓝", "绿"], "default": "red", "write": "always" }
+  ],
+  "styles": "any",
+  "glyph": "$",
+  "notes": "摊位：木架 + 柜台 + 两只小桶，条纹遮阳篷的边缘随风掀动（src/port/build/props.ts buildStall）。篷布颜色 awning。不分地域。"
+}

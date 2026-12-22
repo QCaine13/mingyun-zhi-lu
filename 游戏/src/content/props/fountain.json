@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "fountain",
+  "label": "喷泉",
+  "category": "civic",
+  "builder": "code:fountain",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": ":",
+  "notes": "喷泉：水池 + 帧动画水花（风格包 fountain + props.ts fountainWater）。伊比利亚石池 / 阿拉伯釉砖池。"
+}

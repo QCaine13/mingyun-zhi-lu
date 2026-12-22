@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "spice-baskets",
+  "label": "香料筐",
+  "category": "clutter",
+  "placement": { "kind": "cell", "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "goods", "shape": "sprite-stack", "atlas": "baskets", "count": 5 }
+  ],
+  "styles": "any",
+  "budget": { "triangles": 50 },
+  "notes": "胡椒与香料货：一筐黑胡椒、一筐姜黄 / 干姜、扎口的黄麻袋，按位置种子叠成一小堆。马拉巴尔码头和货栈前；里斯本、休达的码头也可以摆（胡椒就是运到那里去的）。挡路，不挡视线。"
+}

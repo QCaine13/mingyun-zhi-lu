@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "beached-canoe",
+  "label": "岸上独木舟",
+  "category": "harbor",
+  "placement": { "kind": "rect", "w": 3, "d": 1, "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "roller-w", "shape": "cylinder", "material": "deck", "at": [-0.8, 0.08, 0.45], "pitch": 90, "tint": "#d8bca0", "radius": 0.08, "height": 0.9, "segments": 6 },
+    { "id": "roller-e", "shape": "cylinder", "material": "deck", "at": [0.8, 0.08, 0.45], "pitch": 90, "tint": "#d8bca0", "radius": 0.08, "height": 0.9, "segments": 6 },
+    { "id": "hull", "shape": "box", "material": "deck", "at": [0, 0.16, 0], "tint": "#e8cfb0", "size": [2.3, 0.36, 0.56] },
+    { "id": "hollow", "shape": "box", "material": "deck", "at": [0, 0.53, 0], "tint": "#8a6a50", "size": [2, 0.02, 0.4] },
+    { "id": "bow", "shape": "box", "material": "deck", "at": [1.25, 0.2, 0], "roll": -28, "tint": "#e8cfb0", "size": [0.4, 0.3, 0.42] },
+    { "id": "stern", "shape": "box", "material": "deck", "at": [-1.25, 0.2, 0], "roll": 28, "tint": "#e8cfb0", "size": [0.4, 0.3, 0.42] },
+    { "id": "paddle", "shape": "box", "material": "deck", "at": [0.25, 0.53, 0], "yaw": 90, "tint": "#ffffff", "size": [0.9, 0.03, 0.09] }
+  ],
+  "styles": "any",
+  "budget": { "triangles": 120 },
+  "notes": "拖上岸的独木舟（整木挖成），架在两根滚木上，船里横着一支桨。注册表里的船只能浮在水上，海滩上的船用它来表现。3×1 格，可旋转，挡路，不挡视线。"
+}

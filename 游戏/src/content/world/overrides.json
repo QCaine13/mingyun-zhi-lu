@@ -1,0 +1,360 @@
+[
+  {
+    "id": "bosphorus",
+    "label": "博斯普鲁斯海峡",
+    "surface": "sea",
+    "reason": "北至黑海、南至马尔马拉海的窄而曲折水道在底图和导航格上有中断。按交通引导图中心线保留一格级通道。",
+    "sources": [
+      "https://vda.org.tr/upload/duyuru/TSVTS_User_Guide_21.05.20.pdf",
+      "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/TUR_1994_Regulations.pdf"
+    ],
+    "cells": [
+      [
+        1672,
+        390
+      ],
+      [
+        1673,
+        390
+      ],
+      [
+        1672,
+        391
+      ]
+    ],
+    "bounds": [
+      1671,
+      389,
+      1673,
+      392
+    ]
+  },
+  {
+    "id": "gallipoli-neck",
+    "label": "加里波利半岛地峡",
+    "surface": "land",
+    "reason": "博拉耶尔附近陆颈须连成一体，堵住萨罗斯湾跨陆去马尔马拉海的虚假捷径。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bolay%C4%B1r",
+      "https://www.britannica.com/place/Gallipoli-Peninsula"
+    ],
+    "cells": [
+      [
+        1653,
+        395
+      ],
+      [
+        1653,
+        396
+      ]
+    ],
+    "bounds": [
+      1652,
+      395,
+      1655,
+      396
+    ]
+  },
+  {
+    "id": "dardanelles",
+    "label": "达达尼尔海峡",
+    "surface": "sea",
+    "reason": "细海岸仍包含真实水道。封闭加里波利陆颈的虚假捷径后，单独保留真实水道。",
+    "sources": [
+      "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/TUR_1994_Regulations.pdf",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "cells": [
+      [
+        1653,
+        396
+      ],
+      [
+        1651,
+        397
+      ],
+      [
+        1653,
+        397
+      ],
+      [
+        1650,
+        398
+      ],
+      [
+        1651,
+        398
+      ],
+      [
+        1649,
+        399
+      ]
+    ],
+    "bounds": [
+      1648,
+      395,
+      1656,
+      400
+    ]
+  },
+  {
+    "id": "magellan",
+    "label": "麦哲伦海峡",
+    "surface": "sea",
+    "reason": "保留智利海事局记载的天然航道。沿较细海岸栅格搜索，只补粗格遗漏的格子。",
+    "sources": [
+      "https://www.directemar.cl/directemar/general-information-on-the-strait-of-magellan",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/"
+    ],
+    "cells": [
+      [
+        883,
+        1139
+      ],
+      [
+        883,
+        1140
+      ],
+      [
+        876,
+        1141
+      ],
+      [
+        867,
+        1150
+      ],
+      [
+        862,
+        1151
+      ],
+      [
+        859,
+        1152
+      ]
+    ],
+    "bounds": [
+      839,
+      1139,
+      896,
+      1153
+    ]
+  },
+  {
+    "id": "rion",
+    "label": "里翁海峡",
+    "surface": "sea",
+    "reason": "保留科林斯湾向西经过里翁的天然通道。跨海大桥的已公布位置标识亚格宽入口。",
+    "sources": [
+      "https://www.nafpaktos.gr/en/rio-antirrio-bridge-en",
+      "https://en.wikipedia.org/wiki/Rio%E2%80%93Antirrio_Bridge"
+    ],
+    "cells": [
+      [
+        1614,
+        413
+      ],
+      [
+        1615,
+        413
+      ]
+    ],
+    "bounds": [
+      1613,
+      413,
+      1615,
+      413
+    ]
+  },
+  {
+    "id": "suez",
+    "label": "苏伊士运河",
+    "surface": "land",
+    "reason": "关闭近代运河水道，保持 1550 年的地峡分隔。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Suez_Canal",
+      "https://www.britannica.com/topic/Suez-Canal"
+    ],
+    "cells": [],
+    "bounds": [
+      1698,
+      474,
+      1698,
+      474
+    ]
+  },
+  {
+    "id": "panama",
+    "label": "巴拿马运河加通船闸",
+    "surface": "land",
+    "reason": "加通船闸与近代开凿水道处在历史断面上，保留地峡陆格。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Panama_Canal",
+      "https://www.usace.army.mil/Media/Fact-Sheets/Fact-Sheets-View/Article/4464434/126-100th-anniversary-of-the-opening-of-the-panama-canal/"
+    ],
+    "cells": [
+      [
+        800,
+        645
+      ]
+    ],
+    "bounds": [
+      800,
+      645,
+      800,
+      645
+    ]
+  },
+  {
+    "id": "kiel",
+    "label": "基尔运河",
+    "surface": "land",
+    "reason": "保持基尔地峡在 1550 年的陆路分隔。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kiel_Canal",
+      "https://www.britannica.com/topic/Kiel-Canal"
+    ],
+    "cells": [],
+    "bounds": [
+      1513,
+      288,
+      1513,
+      288
+    ]
+  },
+  {
+    "id": "corinth",
+    "label": "科林斯运河",
+    "surface": "land",
+    "reason": "关闭近代运河，保持科林斯地峡陆地。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "https://orbi.uliege.be/bitstream/2268/292377/1/BCa_Poster_Colloquium2022.pdf"
+    ],
+    "cells": [],
+    "bounds": [
+      1623,
+      416,
+      1623,
+      416
+    ]
+  },
+  {
+    "id": "tagus-estuary",
+    "label": "塔霍河内湾",
+    "surface": "sea",
+    "reason": "低分辨率河口外的连通性栅格遗漏塔霍河潮汐入口",
+    "sources": [
+      "https://www.portodelisboa.pt/en/acessibilidades"
+    ],
+    "cells": [
+      [
+        1365,
+        410
+      ],
+      [
+        1367,
+        410
+      ]
+    ],
+    "bounds": [
+      1365,
+      410,
+      1367,
+      410
+    ]
+  },
+  {
+    "id": "zuiderzee",
+    "label": "须德海（阿夫鲁戴克大坝）",
+    "surface": "sea",
+    "reason": "1932 年才筑坝。恢复前身须德海和瓦登海的连通，水域沿现有艾瑟尔湖的公开多边形",
+    "sources": [
+      "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-afsluitdijk",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/"
+    ],
+    "cells": [
+      [
+        1480,
+        296
+      ],
+      [
+        1481,
+        296
+      ],
+      [
+        1482,
+        296
+      ],
+      [
+        1481,
+        297
+      ],
+      [
+        1482,
+        297
+      ],
+      [
+        1483,
+        297
+      ],
+      [
+        1484,
+        297
+      ],
+      [
+        1482,
+        298
+      ],
+      [
+        1483,
+        298
+      ],
+      [
+        1484,
+        298
+      ],
+      [
+        1480,
+        299
+      ],
+      [
+        1481,
+        299
+      ],
+      [
+        1482,
+        299
+      ],
+      [
+        1483,
+        299
+      ],
+      [
+        1481,
+        300
+      ],
+      [
+        1486,
+        300
+      ],
+      [
+        1481,
+        301
+      ],
+      [
+        1482,
+        301
+      ],
+      [
+        1484,
+        301
+      ]
+    ],
+    "bounds": [
+      1480,
+      295,
+      1486,
+      301
+    ]
+  }
+]

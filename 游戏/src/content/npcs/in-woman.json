@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "in-woman",
+  "label": "妇人",
+  "kind": "person",
+  "speed": 1.15,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "科罗曼德海岸的妇人。"
+}

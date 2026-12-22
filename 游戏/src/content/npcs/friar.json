@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "friar",
+  "label": "修士",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "修士：步子慢，常用 goto 往返教堂。"
+}

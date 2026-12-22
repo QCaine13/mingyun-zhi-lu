@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长屋前</title>
+<style>
+html,body{margin:0;height:100%;background:#1b1620}
+body{display:flex;align-items:center;justify-content:center}
+svg{width:100%;max-height:100vh;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mv{transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .6s}
+.tap{cursor:pointer;outline:none}
+.tap:focus-visible .halo,.tap:hover .halo{opacity:.35}
+.halo{opacity:0;transition:opacity .3s}
+#say{font:20px/1 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;fill:#f7e8c8;transition:opacity .4s}
+.breathe{animation:b 1.8s ease-in-out infinite}@keyframes b{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.mv,#say{transition:none}.breathe{animation:none}}
+</style></head><body>
+<svg viewBox="0 0 844 390" role="img" aria-label="黄昏的河岸，长屋前，三个人看着你带来的货">
+<defs>
+  <g id="jar"><path d="M-13-46h26l-3 8c16 5 21 18 18 30-2 9-9 15-14 16h-28c-5-1-12-7-14-16-3-12 2-25 18-30z" fill="#7a5134"/><path d="M-13-46h26l-2 5h-22z" fill="#4f321f"/><path d="M-24-20c14 7 34 7 48 0" stroke="#a87a50" stroke-width="3" fill="none"/><path d="M-20-9c-3-8 1-18 7-22" stroke="#b98d62" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-11" cy="-35" r="3" fill="#4f321f"/><circle cx="11" cy="-35" r="3" fill="#4f321f"/></g>
+  <g id="dish"><ellipse cy="-18" rx="29" ry="26" fill="#eef2f3"/><ellipse cy="-18" rx="24" ry="21" fill="none" stroke="#2f5fa8" stroke-width="2.5"/><path d="M0-6c-2-8-2-14 0-22M0-14c-6-1-10-4-11-9 6 0 10 3 11 9zM0-18c6-1 10-4 11-9-6 0-10 3-11 9z" fill="#2f5fa8" stroke="#2f5fa8" stroke-width="1.5"/><circle cy="-30" r="5" fill="#2f5fa8"/></g>
+  <g id="clock"><path d="M-17 8v-40l17-17 17 17v40z" fill="#c1902f"/><path d="M-21 8h42v-6h-42z" fill="#8c641b"/><circle cy="-22" r="12" fill="#fbf3dc"/><path d="M0-22v-8M0-22l6 3" stroke="#3a2a14" stroke-width="2" stroke-linecap="round"/><circle cy="-52" r="4" fill="#e8bf62"/></g>
+</defs>
+
+<rect width="844" height="390" fill="#e58a55"/>
+<rect width="844" height="70" fill="#8c4a5e"/><rect y="70" width="844" height="50" fill="#c26657"/>
+<circle cx="180" cy="150" r="40" fill="#ffd98c"/>
+<path d="M0 168c90-46 160-20 230-34s150-30 240 4 220-26 374 8v90H0z" fill="#6b3b56"/>
+<path d="M0 188c120-26 200 0 330-8s260-20 514 4v60H0z" fill="#4a2c48"/>
+<path d="M0 205h844v60H0z" fill="#b8664f"/>
+<path d="M140 216h84M120 228h130M150 242h60M330 222h50M40 236h40" stroke="#ffd08a" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 262c200-26 500-20 844-34v162H0z" fill="#3b2632"/>
+<path d="M0 290c260-22 560-22 844-36v136H0z" fill="#4c3036"/>
+
+<g id="house">
+  <path d="M560 100h284v18H548z" fill="#2a1a24"/><path d="M536 122l44-62h264v62z" fill="#3a2430"/>
+  <path d="M556 116l34-48M600 116l24-50M650 116l18-52M700 116l12-52M752 116l6-52M806 116v-52" stroke="#55353f" stroke-width="3"/>
+  <rect x="566" y="122" width="278" height="78" fill="#5a3a36"/>
+  <rect id="glow" x="620" y="134" width="92" height="66" fill="#2b1a22" style="transition:fill 1.2s"/>
+  <path d="M566 200h278v9H556z" fill="#2a1a24"/>
+  <path d="M582 209v52M660 209v50M740 209v46M820 209v42" stroke="#2a1a24" stroke-width="8"/>
+  <path d="M600 262l28-56M616 264l28-56M606 250h16M612 238h16M618 226h16" stroke="#2a1a24" stroke-width="4"/>
+  <g id="home" class="mv" style="opacity:0"><use href="#jar" x="666" y="190"/><path d="M632 198c4-10 10-10 12 0M690 198c4-10 10-10 12 0" stroke="#e8b85c" stroke-width="3" fill="none"/><circle cx="638" cy="187" r="4" fill="#f3d27a"/><circle cx="696" cy="187" r="4" fill="#f3d27a"/></g>
+</g>
+
+<path d="M300 318l250-12 40 34-316 14z" fill="#b98a4e"/><path d="M312 322l232-11M300 334l262-13M288 346l292-14" stroke="#966b38" stroke-width="2"/>
+
+<g id="elder" class="mv"><path d="M-24 0c-3-40 4-66 24-68 21 2 28 28 25 68z" fill="#7d2f33"/><path d="M-22-14h46M-22-24h45" stroke="#e3b458" stroke-width="3"/><circle cy="-84" r="16" fill="#9b6646"/><path d="M-17-86c0-20 34-20 34 0-10-7-24-7-34 0z" fill="#e8e0d4"/><g id="eArm" class="mv"><path d="M-14-52c-14 8-22 16-32 18M-10-46c-14 12-22 20-32 22" stroke="#9b6646" stroke-width="8" stroke-linecap="round" fill="none"/></g></g>
+<g id="youth" class="mv"><path d="M-19 0c-2-38 3-60 19-62 17 2 22 24 20 62z" fill="#2f5a57"/><path d="M-18-12h36" stroke="#e3b458" stroke-width="3"/><circle cy="-76" r="14" fill="#a86f4c"/><path d="M-15-76c-2-22 32-22 30 0-6-9-22-10-30 0z" fill="#20151b"/></g>
+<g id="child" class="mv"><path d="M-13 0c-2-24 2-38 13-40 12 2 15 16 14 40z" fill="#c9793a"/><circle cy="-51" r="12" fill="#a86f4c"/><path d="M-13-51c-1-19 27-19 26 0-6-7-20-7-26 0z" fill="#20151b"/></g>
+<g id="crowd" class="mv" style="opacity:0"><g transform="translate(686 268)"><path d="M-18 0c-2-36 3-58 18-60 16 2 21 22 19 60z" fill="#5c3a63"/><circle cy="-73" r="13" fill="#935f41"/><path d="M-14-73c0-19 28-19 28 0-8-7-20-7-28 0z" fill="#20151b"/></g><g transform="translate(738 272)"><path d="M-17 0c-2-34 3-54 17-56 15 2 20 20 18 56z" fill="#8a5a2e"/><circle cy="-69" r="13" fill="#a86f4c"/><path d="M-14-69c0-19 28-19 28 0-8-7-20-7-28 0z" fill="#3a2a24"/></g></g>
+
+<g id="offer" class="tap" role="button" tabindex="-1" aria-label="收下对方推来的东西">
+  <ellipse class="halo" cx="490" cy="326" rx="86" ry="26" fill="#fff0b8"/>
+  <g id="big" class="mv" style="opacity:0;transform:translateX(70px)">
+    <path d="M428 336c0-20 8-26 14-28h14c6 2 14 8 14 28z" fill="#8f6a44"/><path d="M438 308h22l5-6h-32z" fill="#f0c04c"/><path d="M432 303c8-9 26-9 34 0z" fill="#ffd768"/>
+    <path d="M474 336c0-16 7-21 12-23h12c5 2 12 7 12 23z" fill="#8f6a44"/><path d="M480 311c6-7 20-7 26 0z" fill="#ffd768"/>
+    <path d="M516 336l6-22h44l6 22z" fill="#6d4a2c"/><path d="M522 314l8-10 8 5 8-8 8 6 8-4 4 11z" fill="#f4f1ea"/>
+  </g>
+  <g id="small" class="mv" style="opacity:0;transform:translateX(70px)"><path d="M462 318h54l-7 20h-40z" fill="#8f6a44"/><circle cx="476" cy="315" r="8" fill="#d9572f"/><circle cx="490" cy="311" r="8" fill="#e88b34"/><circle cx="503" cy="315" r="8" fill="#d9572f"/></g>
+</g>
+
+<path d="M0 352c180-14 560-14 844 0v38H0z" fill="#241720"/>
+<g id="goods">
+  <g class="tap" data-k="jar" role="button" tabindex="0" aria-label="拿出粗陶罐"><ellipse class="halo" cx="80" cy="338" rx="42" ry="16" fill="#fff0b8"/><g class="mv it"><use href="#jar" x="80" y="336"/></g><rect x="38" y="280" width="84" height="76" fill="transparent"/></g>
+  <g class="tap" data-k="dish" role="button" tabindex="0" aria-label="拿出青花盘"><ellipse class="halo" cx="164" cy="338" rx="42" ry="16" fill="#fff0b8"/><g class="mv it"><use href="#dish" x="164" y="336"/></g><rect x="124" y="280" width="80" height="76" fill="transparent"/></g>
+  <g class="tap" data-k="clock" role="button" tabindex="0" aria-label="拿出自鸣钟"><ellipse class="halo" cx="246" cy="338" rx="42" ry="16" fill="#fff0b8"/><g class="mv it"><use href="#clock" x="246" y="336"/></g><rect x="206" y="274" width="80" height="82" fill="transparent"/></g>
+</g>
+<text id="say" x="422" y="379" text-anchor="middle" aria-live="polite"></text>
+</svg>
+<script>
+const $=s=>document.querySelector(s),at=(e,x,y,r=0)=>$(e).style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;
+const homeX={jar:80,dish:164,clock:246},items=[...document.querySelectorAll('#goods .tap')];
+let cur=null,done=false;
+const show=(s,on)=>{$(s).style.opacity=on?1:0;$(s).style.transform=on?'none':'translateX(70px)'};
+const say=t=>{const e=$('#say');e.style.opacity=0;setTimeout(()=>{e.textContent=t;e.style.opacity=1},350)};
+function idle(){at('#elder',610,298);at('#youth',662,300);at('#child',566,304);$('#crowd').style.opacity=0;$('#eArm').style.opacity=0;show('#big',0);show('#small',0);$('#offer').tabIndex=-1;$('#offer').style.pointerEvents='none'}
+const react={
+ jar(){at('#elder',588,302,-5);at('#youth',638,294,-3);at('#child',530,282,4);$('#eArm').style.opacity=1;$('#crowd').style.opacity=1;show('#big',1);say('“嘘……它在说话。”')},
+ dish(){at('#elder',622,296);at('#youth',574,302,-6);at('#child',538,300,-6);show('#small',1);say('“好看。可是，祖先住不进去。”')},
+ clock(){at('#elder',700,282,5);at('#youth',668,292,3);at('#child',528,302,-10);say('“它为什么一直催人？”')}
+};
+function place(k){
+  if(done){reset();return}
+  idle();cur=k;
+  items.forEach(g=>g.querySelector('.it').style.transform=g.dataset.k===k?`translate(${372-homeX[k]}px,-4px)`:'none');
+  react[k]();
+  if(k!=='clock'){$('#offer').tabIndex=0;$('#offer').style.pointerEvents='auto'}
+}
+function accept(){
+  if(done||!cur||cur==='clock')return;done=true;
+  const it=items.find(g=>g.dataset.k===cur).querySelector('.it');it.style.opacity=0;
+  const b=cur==='jar'?'#big':'#small';$(b).style.transform=cur==='jar'?'translate(-195px,152px) scale(.55)':'translate(-178px,101px) scale(.7)';
+  if(cur==='jar'){at('#elder',622,300);at('#youth',806,288);at('#child',574,308);$('#eArm').style.opacity=0;$('#home').style.opacity=1;$('#glow').style.fill='#e9a24a';say('这一夜，罐子有了名字。')}
+  else{at('#child',770,306,8);at('#youth',560,302);at('#elder',624,296);it.style.opacity=1;it.style.transform='translate(674px,122px) scale(.5)';say('孩子抱着盘子跑远了。')}
+}
+function reset(){done=false;cur=null;$('#home').style.opacity=0;$('#glow').style.fill='#2b1a22';items.forEach(g=>{const i=g.querySelector('.it');i.style.opacity=1;i.style.transform='none'});idle();say('')}
+const act=(e,f)=>{e.addEventListener('click',ev=>{ev.stopPropagation();f()});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();f()}})};
+items.forEach(g=>act(g,()=>place(g.dataset.k)));act($('#offer'),accept);
+document.addEventListener('click',()=>done&&reset());
+idle();
+</script></body></html>

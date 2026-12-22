@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "water-carrier",
+  "label": "挑水夫",
+  "kind": "person",
+  "speed": 1.3,
+  "pause": [1, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "挑水夫：在水井、喷泉和住宅区之间来回。"
+}

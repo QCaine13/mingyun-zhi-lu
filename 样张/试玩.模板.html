@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>命运之路 · 试玩</title>
+<style>
+html,body{margin:0;height:100%;background:#e9e2d2}body{display:flex;align-items:center;justify-content:center}
+#台{position:relative;width:min(100vw,calc(100vh*844/390));aspect-ratio:844/390;overflow:hidden}#台>*{position:absolute;inset:0;width:100%;height:100%}canvas{display:block;touch-action:manipulation}
+svg{display:block;transition:opacity .5s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+text{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif}
+.tap{cursor:pointer;outline:none}.tap:focus-visible .hl,.tap:hover .hl{opacity:.3}.hl{opacity:0;transition:opacity .2s}
+.no{opacity:.35}
+#all{transition:opacity .45s}
+.spin{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.远{filter:blur(1.1px)}.近{filter:blur(2.2px)}.闪{animation:shan 3.2s ease-in-out infinite}@keyframes shan{50%{opacity:.15}}.drift{animation:drift 60s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(60px)}}
+.bob{animation:bob 3.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}
+.fly{animation:fly 1.1s ease-in-out infinite;transform-origin:center;transform-box:fill-box}@keyframes fly{50%{transform:scaleY(.45)}}
+@media (prefers-reduced-motion:reduce){.闪,.spin,.drift,.bob,.fly{animation:none}#all{transition:none}}
+</style></head><body>
+<div id="台"><canvas id="海底"></canvas><canvas id="海面" aria-label="海图：点海面或港口，船就往那里开"></canvas><svg viewBox="0 0 844 390" role="application" aria-label="港口集市"><defs><g id="mo"></g><radialGradient id="ri" gradientUnits="userSpaceOnUse" cx="60" cy="30" r="620"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".5"/><stop offset=".5" stop-color="#ffd98a" stop-opacity=".12"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="shu2" gradientUnits="userSpaceOnUse" x1="58" y1="50" x2="520" y2="330"><stop offset="0" stop-color="#fff2c0" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></linearGradient><radialGradient id="an" gradientUnits="userSpaceOnUse" cx="430" cy="190" r="520" gradientTransform="translate(0 76) scale(1 .6)"><stop offset=".62" stop-color="#3a2a4a" stop-opacity="0"/><stop offset="1" stop-color="#3a2a4a" stop-opacity=".24"/></radialGradient><pattern id="grain" width="200" height="200" patternUnits="userSpaceOnUse"><image id="gr" width="200" height="200"/></pattern></defs><g id="all"></g><rect width="844" height="390" fill="url(#grain)" pointer-events="none"/></svg></div>
+<script>
+/*经济*/
+const 图源 = /*图*/null;
+const 一季秒 = 16, 船速 = 3.6, 一天秒 = 24;
+/*画*/
+const 货 = 活货(本体), 舱位 = 6, $ = document.querySelector('#all');
+let 世 = 起始(本体, (Date.now() % 100000) + 1), 我 = { 在: '泉州', 银: 60, 舱: [], 记: {} }, 忙 = false;
+const 价 = (物, 地 = 我.在) => 标价(本体, 世.价[地][物]);
+const 路们 = () => Object.entries(本体.路).filter(([, 路]) => 路.连着.includes(我.在)).map(([名, 路]) => ({ 名, 到: 路.连着.find((地) => 地 !== 我.在), ...路, 断: 世.事.some((事) => 事.处 === 名) }));
+const 有事 = (键) => 世.事.some((事) => 事.处 === 我.在 && 本体.事[事.类][键]);
+const 抖 = (n) => { const x = Math.sin(n * 91.7) * 4375.5; return x - Math.floor(x); };
+
+const { 移, 组, 样子, 墨 } = 画具, 字 = `stroke="#f6f0e2" stroke-width="4" stroke-linejoin="round" paint-order="stroke" fill="${墨}"`;
+{ // 纸上的颗粒
+  const c = document.createElement('canvas'); c.width = c.height = 400; const x = c.getContext('2d'); for (let i = 0; i < 5200; i++) { const a = 抖(i + .5), b = 抖(i * 1.7 + 9), 亮 = i % 3 === 0; x.fillStyle = 亮 ? `rgba(255,253,245,${.25 + a * .35})` : `rgba(70,52,40,${.05 + b * .1})`; x.fillRect(a * 400, b * 400, 1 + 抖(i + 3) * 1.6, 1 + 抖(i + 4) * 1.6); } document.querySelector('#gr').setAttribute('href', c.toDataURL());
+}
+// 一座城里谁住哪儿：里=挨着地标和主街，中=寻常街坊，外=城边，滨=码头一带；独=全城只有一座
+const 街坊 = {
+  泉州: { 里: [1, 0], 中: [3, 0, 1], 外: [2, 3], 滨: [0, 3] },
+  马德拉斯: { 里: [2, 2, 1], 中: [0, 2, 1], 外: [0, 1], 滨: [3, 3, 2] }, // 泥墙草顶最多；白灰砖楼都在海边
+  阿勒颇: { 里: [1, 0], 中: [0, 1], 外: [0], 滨: [2, 2, 0], 独: 3 }, // 商栈挨着集市
+  伦敦: { 里: [0, 2], 中: [2, 0, 1], 外: [1, 2], 滨: [0, 2], 独: 3 },
+};
+const 街 = { 泉州: [0, 2, 3, 1, 0, 3, 2, 1, 3, 0], 马德拉斯: [0, 1, 0, 2, 1, 0, 1, 0, 3, 1, 2, 0], 阿勒颇: [0, 1, 0, 2, 1, 0, 1, 0, 2, 1, 0], 伦敦: [0, 2, 1, 0, 2, 0, 1, 0, 2, 0, 1] };
+let 模键 = '';
+function 备模() { // 房子只画一次，后面都是引用
+  const 键 = 我.在 + (年份(本体, 世) >= 1710); if (键 === 模键) return; 模键 = 键; const s = 样子(我.在);
+  document.querySelector('#mo').innerHTML = s.屋.map((f, i) => `<g id="wu${i}">${组(f())}</g>`).join('') + `<g id="biao">${组(s.标(年份(本体, 世)))}</g><g id="fang">${组(画具.作坊(我.在))}</g><g id="shu">${组(s.树())}</g><g id="tan">${组(画具.摊(s.顶[0]))}</g><g id="peng">${组(画具.摊棚(s.顶[0]))}</g>` + ['粮食', '棉花', '茶'].flatMap((物) => [0, 1].map((旱) => `<g id="tian${物}${旱}">${组(画具.田(物, 旱))}</g>`)).join('');
+}
+const 用 = (名, x, y, 大 = 1) => `<use href="#${名}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})${大 === 1 ? '' : ` scale(${大})`}"/>`;
+// ── 城市图：i 往右下，j 往左下，一格约一座房 ──
+const 位 = (i, j) => [556 + (i - j) * 22.5, 68 + (i + j) * 13], 片 = (点, 色, 额 = '') => `<path d="M${点.map(([i, j]) => 位(i, j).map((n) => n.toFixed(1)).join(' ')).join('L')}z" fill="${色}" ${额}/>`;
+const 不动 = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function 城() {
+  const s = 样子(我.在), 陆城 = 我.在 === '阿勒颇', 滩 = 我.在 === '马德拉斯', 人 = 世.人口[我.在], 工 = Object.values(世.开工[我.在]).reduce((a, b) => a + b, 0), 新 = 世.掌握[我.在].some((技) => 本体.技术[技].兴起), 出产 = 本体.地[我.在].出产, 件 = [];
+  let 荫 = ''; const 投 = (i, j, 半, 长) => { 荫 += 片([[i - 半, j + 半], [i - 半, j - 半], [i + 半, j - 半], [i + 半 + 长, j - 半 + 长 * .3], [i + 半 + 长, j + 半 * .7 + 长 * .3], [i + 半, j + 半]], '#3a2a4a', 'stroke="none"'); };
+  const 放 = (i, j, 名, 大 = 1, dx = 0, dy = 0) => { if (名 === 'biao') 投(i, j, .7, 1.7); else if (名 === 'shu') 投(i, j, .13, .75); else 投(i, j, .5, .6); const [x, y] = 位(i, j); 件.push([i + j, 用(名, x + dx, y + dy, 大)]); }, 摆 = (i, j, 内, 大 = 1) => { const [x, y] = 位(i, j); 件.push([i + j, 移(x.toFixed(1), y.toFixed(1), 组(内), 大)]); };
+  const 路色 = 陆城 || 滩 ? '#f3dfb2' : '#e4d2a6', 石 = 陆城 ? '#efdcb2' : 滩 ? '#f5e2b4' : '#e9dcc0', 水 = 我.在 === '伦敦' ? '#8fb6c4' : '#79c6d6', 边 = 'stroke-width=".8" stroke-opacity=".55"';
+  // 底：河、桥、街、集市、码头
+  let 出 = '';
+  出 += 片([[-6.5, 4], [15, 4], [15, 4.65], [-6.5, 4.65]], 路色, 边) + 片([[4.6, 3.6], [5.4, 3.6], [5.4, 8.2], [4.6, 8.2]], 路色, 边) + 片([[3, .2], [7.2, .2], [7.2, 3.7], [3, 3.7]], 石, 边) + 片([[8.85, -1.2], [9.15, -1.2], [9.15, 8.2], [8.85, 8.2]].map(([i, j]) => [i - .1, j]), 路色, 边);
+  出 += 片([[-2.5, 8.2], [17, 8.2], [17, 滩 ? 11.2 : 12], [-2.5, 滩 ? 11.2 : 12]], 石, 边);
+  if (!陆城 && !滩) { for (let i = -2; i < 14; i += 1.3) 出 += `<path d="M${位(i, 11.1).join(' ')}L${位(i, 12).join(' ')}" ${边}/>`; 出 += `<path d="M${位(-2.5, 11.1).join(' ')}L${位(14, 11.1).join(' ')}" ${边}/>`; }
+  出 += 片([[-.55, -.3], [.55, -.3], [.6, 3], [.4, 7], [.6, 12.05], ...(陆城 ? [[-7, 19.4], [-8, 18.6], [-.8, 11.2]] : [[-.6, 12.05]]), [-.8, 7], [-.6, 3]], 水, 'stroke-width="1"');
+  出 += [[0, 1], [-.1, 2.6], [.1, 5.8], [-.1, 7.6], [0, 9.2]].map(([i, j]) => { const [x, y] = 位(i, j); return `<path class="闪" style="animation-delay:-${j}s" d="M${x - 5} ${y + 2}l7-4" stroke="#fff" stroke-width="1.3"/>`; }).join('');
+  for (const j of [4.33, 10]) { const [x, y] = 位(0, j), 宽 = j > 9 ? 13 : 6; 出 += `<path d="M${x - 17} ${y - 12 - 宽 * .4}q17 1 34 19l${-宽 * 1.7} ${宽}q-15-18-34-19z" fill="${石}"/><path d="M${x - 17 - 宽 * 1.7} ${y - 12 + 宽 * .6}q19 1 34 19v5q-15-17-34-18z" fill="${陆城 ? '#d2b98c' : '#c9b592'}"/>`; }
+  // 田在城外：河那边和东头
+  const 田数 = Math.min(9, Math.round(Object.values(出产).reduce((a, b) => a + b, 0) / 3 * (世.学识[我.在] / 本体.地[我.在].学识) ** .6)), 旱 = 有事('减产') ? 1 : 0, 份 = Object.entries(出产).flatMap(([物, 量]) => Array(Math.max(1, Math.round(量 / 3))).fill(物)).sort((a, b) => (b === '茶') - (a === '茶'));
+  [[-4, 7.2], [-4, 5.8], [-5.4, 8.6], [-4, 8.6], [-5.4, 7.2], [11.1, 0], [11.1, -1.35], [11.1, 1.35], [9.9, -2.2]].slice(0, 田数).forEach(([i, j], k) => { const [x, y] = 位(i, j); 出 += 用('tian' + 份[k % 份.length] + 旱, x, y); });
+  // 作坊挨着河：有了新机器，就成了水轮带动的工坊
+  [[-1.75, 5.6], [-1.75, 7.05], [-1.75, 2.9], [-1.75, 1.4], [-3.2, 3.1], [-1.75, 8.5 + 1.2], [-3.1, 1.7]].slice(0, Math.min(7, Math.round(工 * .8))).forEach(([i, j], k) => { if (新 && k < 3) { const [x, y] = 位(i + .15, j); 件.push([i + j, `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(-.92 .92)">${组(画具.水坊(我.在, true))}</g>`]); } else 放(i, j, 'fang', 1); });
+  // 地标和它的广场
+  if (我.在 === '泉州') { 放(3.5, 1.7, 'biao', .92); 放(6.7, 1.7, 'biao', .92); 放(5.1, 1.5, 'wu1', 1.25); }
+  else 放(5.05, 陆城 ? 1.7 : 2, 'biao', 陆城 ? 1.05 : 1.18);
+  if (滩) 出 += 片([[6.3, 1.5], [7.5, 1.5], [7.5, 3], [6.3, 3]], '#d9c59a') + 片([[6.5, 1.7], [7.3, 1.7], [7.3, 2.8], [6.5, 2.8]], '#6cc0cc'); // 庙前的水池
+  // 街坊：从主街往外长
+  const 坊 = 街坊[我.在] ?? 街坊.伦敦, 地块 = [];
+  for (const i of [1.75, 3.25, 6.55, 7.9, 10.1]) for (const j of [-.9, .35, 1.6, 2.85, 5.6, 6.9]) { if (i > 2.5 && i < 7.6 && j > 0 && j < 3.5) continue; 地块.push([i, j, Math.hypot(i - 5, j - 5) + (j < 0 ? .8 : 0)]); }
+  for (const a of [[-3.3, 5.6], [-3.3, 7], [11.5, 5.6], [11.5, 6.9]]) 地块.push([...a, 9 + a[1] / 10]);
+  地块.sort((a, b) => a[2] - b[2]); const 数 = Math.min(地块.length, Math.round(人 * 2)), 次 = { 里: 0, 中: 0, 外: 0, 滨: 0 };
+  地块.forEach(([i, j, 距], k) => { if (k >= 数) { if (k % 2) 放(i, j, 'shu', 1.1); return; } const 区 = j > 6.5 && i > 1 && i < 11 ? '滨' : 距 < 3.3 ? '里' : 距 < 6 ? '中' : '外'; 放(i, j, 'wu' + (坊.独 && k === 9 ? 坊.独 : 坊[区][次[区]++ % 坊[区].length]), 区 === '外' ? .92 : 1.02, 抖(k) * 4 - 2, 抖(k + 7) * 3 - 1.5); });
+  for (const [i, j] of [[4.25, 5.2], [5.75, 5.2], [4.25, 7.7], [5.75, 7.7], [2.6, 3.6], [7.5, 3.6], [-2.9, 9], [9.5, 4.9], [-5.8, 5.4], [12.6, 3.3]]) 放(i, j, 'shu', .95);
+  // 街上的人：从码头到集市，再到主街和桥上
+  const 走 = [[[-2, 10.7], [14, 10.7]], [[4.85, 11], [4.85, 3.9]], [[-6, 4.3], [14, 4.3]], [[13, 8.6], [1.5, 8.6]], [[8.9, 8.2], [8.9, -1]], [[14, 4.5], [5.2, 4.5], [5.2, 10.5]], [[1.5, 11.3], [13, 11.3]]], 衣 = ['#4f86a8', '#c9654a', '#7f9a4e', '#e3b13c', '#8a5f86'];
+  const 行 = Array.from({ length: Math.min(11, 3 + Math.round(人 / 2)) }, (_, k) => { const 路 = 走[k % 走.length].map(([i, j]) => 位(i, j)), 秒 = 26 + k * 5, 货担 = k % 3 === 0 ? '<path d="M-5-7.500h10" stroke-width="1"/><path d="M-6.5-7h3v3.500h-3zM3.5-7h3v3.500h-3z" fill="#d6a56c" stroke-width=".6"/>' : '', 内 = 组(画具.小人(衣[k % 5], s.帽) + 货担), 全 = [...路, ...[...路].reverse().slice(1)]; return 不动 ? 移(路[0][0] + k * 7, 路[0][1] + k * 4, 内, 1.25) : `<g><animateMotion dur="${秒}s" begin="-${k * 7}s" repeatCount="indefinite" path="M${全.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}"/><g transform="scale(1.25)">${内}</g></g>`; }).join('');
+  if (有事('毁存货')) { 摆(7.9, 6.9, 画具.火, 1.2); 摆(3.25, 5.6, 画具.火, .8); }
+  return 组(出) + `<g opacity=".2">${荫}</g>` + 件.sort((a, b) => a[0] - b[0]).map((a) => a[1]).join('') + 行;
+}
+const 地标 = (地, x, y) => 移(x, y, 组(样子(地).标(年份(本体, 世))), .36);
+
+function 传闻() { // 每条陆路海路来的消息，挑差别最大的一件货说
+  return 路们().map((路) => {
+    const 闻 = 世.听闻[我.在][路.到]; if (!闻) return null;
+    const 件 = 货.map((物) => [物, Math.log(闻.价[物] / 世.价[我.在][物])]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
+    return { 到: 路.到, 物: 件[0], 高: 件[1] > 0, 多: Math.abs(件[1]) > .7, 旧: 世.季 - 闻.季, 鸽: 路.走 === '陆' && 世.季 - 闻.季 <= 1, 陆: 路.走 === '陆' };
+  }).filter(Boolean);
+}
+function 画() {
+  备模(); const s = 样子(我.在), 记 = 我.记[我.在], 陆城 = 我.在 === '阿勒颇', 滩 = 我.在 === '马德拉斯', 沙 = 陆城 || 滩, 季 = 世.季 % 4;
+  let g = `<rect width="844" height="390" fill="${画具.纸}"/><rect width="844" height="130" fill="${s.天}" opacity=".6"/>`;
+  // 太阳：点一下，等一季
+  const 日 = [['#fbe08a', '#f7cc5c'], ['#ffd15c', '#f7a93b'], ['#f7b26a', '#e8853f'], ['#f7ecd0', '#ead9ae']][季];
+  g += `<g class="tap" data-do="等" role="button" tabindex="0" aria-label="等一季"><circle class="hl" cx="58" cy="50" r="44" fill="#fff"/>${组(`<path d="${Array.from({ length: 14 }, (_, i) => { const a = i / 14 * 6.283 + .1, c = Math.cos(a), n = Math.sin(a); return `M${(58 + c * 33).toFixed(1)} ${(50 + n * 33).toFixed(1)}l${(c * (i % 2 ? 6 : 10)).toFixed(1)} ${(n * (i % 2 ? 6 : 10)).toFixed(1)}`; }).join('')}" stroke="${日[1]}" stroke-width="2"/><circle cx="58" cy="50" r="27" fill="${日[0]}" stroke-width="1.2"/><circle cx="58" cy="50" r="19" fill="${日[1]}" stroke="none" opacity=".75"/>`)}</g>`;
+  g += `<g class="drift">${移(180, 34, 组(画具.云), .9)}${移(395, 22, 组(画具.云), .65)}${移(735, 84, 组(画具.云), .6)}</g>`;
+  // 远山虚一点，城里实，才有景深
+  const 山色 = 沙 ? ['#d9b98a', '#c9a673'] : ['#a9c59a', '#8fb27f'];
+  g += `<g class="远">${组(`<path d="M-10 112Q120 106 260 112V160H-10z" fill="${s.海[0]}"/><path d="M96 118q60-46 130-30 50-44 120-24 70-44 150-12 80-30 160 6 70-22 200 14v80H96z" fill="${山色[0]}"/><path d="M150 124q70-34 150-16 80-34 170-14 90-30 180 4 90-12 210 26v60H150z" fill="${山色[1]}"/>`, 1)}</g>`;
+  // 海在左下，岸斜着过去；阿勒颇在内陆，这里是城外的商道
+  const [ax, ay] = 位(-7, 12), [bx, by] = 位(13.5, 12);
+  g += 陆城 ? 组(`<path d="M-10 122Q200 116 420 92T860 96V400H-10z" fill="${s.地[0]}"/><path d="M-10 262Q120 236 300 300T520 400H-10z" fill="#e2c48c" stroke="none" opacity=".6"/><path d="M-10 250Q110 226 262 262 380 292 470 330M-10 330Q90 300 200 330" stroke="#b08a52" stroke-width="1" stroke-dasharray="7 6"/>`, 1.1)
+    : 组(`<path d="M-10 124H200L${bx} 400H-10z" fill="${s.海[0]}" stroke="none"/><path d="M-10 230Q120 214 260 300L380 400H-10z" fill="${s.海[1]}" stroke="none" opacity=".6"/>`) + 组([[40, 146], [130, 140], [226, 232], [214, 270], [392, 352], [470, 384], [250, 268], [120, 384], [372, 380], [30, 180]].map(([x, y], i) => `<path class="闪" style="animation-delay:-${i * .7}s" d="M${x - 12} ${y}q4-4 8 0t8 0 8 0" stroke="#fff" stroke-width="1.5"/>`).join(''))
+    + 组(`<path d="M${ax} ${ay}Q${ax - 30} ${ay - 8} ${ax - 26} ${ay - 18}Q240 96 420 90T860 92V400H${bx + 24}L${bx} ${by}z" transform="translate(0 ${滩 ? 4 : 11})" fill="${滩 ? '#fffdf5' : '#a98a66'}"/><path d="M${ax} ${ay}Q${ax - 30} ${ay - 8} ${ax - 26} ${ay - 18}Q240 96 420 90T860 92V400H${bx + 24}L${bx} ${by}z" fill="${s.地[0]}"/>${滩 ? `<path d="M${ax} ${ay}L${bx} ${by}L${bx + 24} 400H${bx + 80}L${位(13.5, 10.2).join(' ')}L${位(-7, 10.9).join(' ')}z" fill="#f8e7bd" stroke="none"/>` : ''}`, 1.2);
+  if (!陆城 && !滩) { const [px, py] = 位(-1.6, 12), [qx, qy] = 位(-1.6, 14.3); g += 组(`<path d="M${px - 8} ${py - 5}L${qx - 8} ${qy - 5}l18 10L${px + 10} ${py + 5}z" fill="#c99a63"/><path d="M${qx - 8} ${qy - 5}l18 10v7l-18-10z" fill="#8f5f3a"/><path d="M${qx + 10} ${qy + 5}L${px + 10} ${py + 5}v7L${qx + 10} ${qy + 12}z" fill="#8f5f3a"/><path d="M${px - 20} ${py + 2}l18 10M${px - 33} ${py + 9}l18 10M${px - 46} ${py + 17}l18 10" stroke-width=".6"/>`, 1.1); }
+  g += 城();
+  if (!陆城) g += 移(448, 378, `<g class="bob">${组(画具.船[s.船]())}</g>`, .62);
+  // 集市：四个摊子一字排开，价牌挂在棚前
+  货.forEach((物, i) => {
+    const [x, y] = 位(2.3 + i * 2.9, 9.65), p = 价(物), 差 = 记 ? p - 记[物] : 0, 堆 = Math.max(0, Math.min(5, Math.round(Math.sqrt(世.存货[我.在][物]) * 1.15))), 能 = 我.银 >= p && 我.舱.length < 舱位 && 世.存货[我.在][物] >= 1;
+    g += `<g class="tap" data-do="买" data-k="${物}" role="button" tabindex="0" aria-label="${物}，${p}两，买一箱"><rect class="hl" x="${x - 34}" y="${y - 78}" width="68" height="94" rx="10" fill="#fff"/><rect x="${x - 34}" y="${y - 78}" width="68" height="94" fill="transparent"/>${用('tan', x, y)}`;
+    [[-8, -19], [7, -11], [-1, -13], [-1, -26], [-14, -13]].slice(0, 堆).sort((a, b) => a[1] - b[1] + (a[1] === -26 ? 99 : 0) - (b[1] === -26 ? 99 : 0)).forEach(([dx, dy]) => g += 移(x + dx, y + dy + 6, 组(画具.货[物] ?? '', 1.7), .56));
+    g += 用('peng', x, y) + `<g>${组(`<path d="M${x - 29} ${y - 72}l57-1 1 22-58 1z" fill="#f9e8bd"/><path d="M${x - 25} ${y - 68}h7M${x + 17} ${y - 54}h8" stroke-width=".6" stroke-opacity=".5"/>`, 1.2)}<text x="${x - (差 ? 6 : 0)}" y="${y - 56}" text-anchor="middle" font-size="15.5" font-weight="600" fill="${墨}" ${能 ? '' : 'opacity=".4"'}>${p}两</text>${差 ? `<path d="M${x + 15} ${y + (差 > 0 ? -57 : -66)}${差 > 0 ? 'h11l-5.5-10z' : 'h11l-5.5 10z'}" fill="${差 > 0 ? '#c9402f' : '#3a8a52'}" stroke="${墨}" stroke-width=".9" stroke-linejoin="round"/>` : ''}</g></g>`;
+  });
+  // 带消息的人：打哪儿来，就是哪儿的打扮
+  传闻().forEach((闻, i) => {
+    const x = 655 + i * 73, y = 380, 淡 = Math.max(.5, 1 - 闻.旧 * .07), 衣 = [['#4f86a8', '#3a6a8a'], ['#c9654a', '#a84c36'], ['#7f9a4e', '#637c3a']][i % 3];
+    g += 移(x, y, 组(闻.陆 && !闻.鸽 ? 画具.骆驼 : 画具.大人(...衣, 样子(闻.到).帽, 样子(闻.到).肤), 1.2), .84);
+    if (闻.鸽) g += 移(x + 23, y - 52, `<g class="fly">${组('<path d="M-10-2c6-14 14-16 20-10-7 2-9 6-11 11z" fill="#fff"/>', 1.1)}</g>${组('<path d="M-13 0c6 5 16 5 22-4l6 1.5-5 3.500c-5 8-18 9-23-1z" fill="#fffdf7"/><circle cx="10" cy="-1.5" r=".7" fill="#2b2422"/>', 1.1)}`);
+    const t = y - 122; g += `${组(`<path d="M${x - 35} ${t + 7}q0-7 7-7h57q7 0 7 7v42q0 7-7 7h-23l-7 8-2-8h-26q-7 0-7-7z" fill="#fffdf7"/>`, 1.2)}<g opacity="${淡}">${地标(闻.到, x - 16, t + 49)}<text x="${x + 1}" y="${t + 13}" text-anchor="middle" font-size="12" font-weight="600" fill="${墨}">${闻.到}</text>${移(x + 12, t + 47, 组(画具.货[闻.物] ?? '', 1.5), .52)}${(闻.多 ? [-5.5, 5.5] : [0]).map((d) => `<path d="M${x + 23} ${t + (闻.高 ? 41 : 32) + d}${闻.高 ? 'h10l-5-9z' : 'h10l-5 9z'}" fill="${闻.高 ? '#c9402f' : '#3a8a52'}" stroke="${墨}" stroke-width=".8" stroke-linejoin="round"/>`).join('')}</g>`;
+  });
+  // 自己的货：到海港在船上，进内陆就驮在骆驼上
+  const 舱处 = (i) => 陆城 ? [[30, 296], [54, 296], [98, 318], [122, 318], [166, 340], [190, 340]][i] : [46 + i * 21, 341];
+  g += 陆城 ? [0, 1, 2].map((k) => 移(42 + k * 68, 334 + k * 22, 组(画具.骆驼, 1), 1.35)).join('') + 组('<path d="M76 288q10 16 24 18M144 310q10 16 24 18" stroke-width="1.1"/>') + '<g>' : `<g transform="translate(-4 36) scale(.92)"><g class="bob">${组(画具.大船(), 1.3)}`;
+  for (let i = 0; i < 舱位; i++) { const [x, y] = 舱处(i), 物 = 我.舱[i];
+    g += 组(陆城 ? `<path d="M${x - 10} ${y - 17}h20l-2 18h-16z" fill="#b98250"/>` : `<rect x="${x - 9}" y="${y - 20}" width="18" height="21" rx="2" fill="#4a2f22"/>`, 1) + (物 ? `<g class="tap" data-do="卖" data-i="${i}" role="button" tabindex="0" aria-label="卖掉${物}"><rect class="hl" x="${x - 11}" y="${y - 30}" width="22" height="42" fill="#fff"/><rect x="${x - 11}" y="${y - 30}" width="22" height="42" fill="transparent"/>${移(x, y, 组(画具.货[物], 1.5), .58)}</g>` : ''); }
+  g += 陆城 ? '</g>' : '</g></g>';
+  // 远近的光
+  g += `<g class="近" pointer-events="none" fill="url(#shu2)"><path d="M58 50L600 210 560 270z"/><path d="M58 50L500 330 430 372z"/><path d="M58 50L700 110 690 150z"/></g>`;
+  g += `<rect width="844" height="390" fill="url(#ri)" pointer-events="none"/><rect width="844" height="390" fill="url(#an)" pointer-events="none"/>`;
+  if (季 === 3) g += '<rect width="844" height="390" fill="#a9c4e0" opacity=".16" pointer-events="none"/>'; if (季 === 2) g += '<rect width="844" height="390" fill="#f0a050" opacity=".08" pointer-events="none"/>';
+  if (有事('减产')) g += '<rect width="844" height="390" fill="#e08a2e" opacity=".14" pointer-events="none"/>';
+  // 路牌：一根柱子，几条路几块板；船走海，骆驼走陆
+  const 路 = 路们(), 顶 = 378 - 路.length * 36; g += 组(`<path d="M250 388V${顶 - 8}" stroke-width="7"/><path d="M250 388V${顶 - 8}" stroke="#a87445" stroke-width="4.4"/>`, 1.2);
+  路.forEach((路, i) => { const y = 顶 + i * 36, x = 226;
+    g += `<g class="tap ${路.断 ? 'no' : ''}" data-do="${路.断 ? '' : '走'}" data-r="${路.名}" role="button" tabindex="0" aria-label="${路.断 ? 路.到 + '，正在打仗，去不了' : '去' + 路.到}"><rect class="hl" x="${x - 4}" y="${y - 4}" width="128" height="38" fill="#fff"/>${组(`<path d="M${x} ${y}l102-1 15 13-15 14-102 1z" fill="#e0ad6c"/><path d="M${x + 26} ${y + 4}h14M${x + 72} ${y + 23}h22" stroke-width=".6" stroke-opacity=".5"/>`, 1.3)}${路.走 === '海' ? 移(x + 15, y + 22, 组(画具.船[样子(路.到).船](), 1.5), .24) : 移(x + 14, y + 24, 组(画具.骆驼, 1.5), .42)}<text x="${x + 64}" y="${y + 16}" text-anchor="middle" font-size="14" font-weight="600" fill="${墨}">${路.到}</text>${组(Array.from({ length: 路.几季 }, (_, k) => `<circle cx="${x + 64 + (k - (路.几季 - 1) / 2) * 9}" cy="${y + 22}" r="2.6" fill="#fa8a16"/>`).join(''), .8)}${路.断 ? `<path d="M${x + 14} ${y - 2}l80 30M${x + 94} ${y - 2}l-80 30" stroke="#c0392b" stroke-width="5"/>` : ''}</g>`; });
+  g += `${移(12, 384, 组('<path d="M0-4c0-6 4-7 8-6 3-3 9-3 12 0 5-1 8 1 8 6q-4 7-14 7T0-4z" fill="#e4e9ea"/><path d="M4-6q10 5 20 0" stroke-width=".8"/>', 1.2))}<text x="46" y="385" font-size="18" font-weight="600" ${字}>${我.银}两</text>`;
+  g += `<text x="830" y="34" text-anchor="end" font-size="26" font-weight="600" ${字}>${我.在}</text><text x="830" y="55" text-anchor="end" font-size="14" ${字}>${年份(本体, 世)}年 ${'春夏秋冬'[季]}</text><g class="近" pointer-events="none">${传闻().length < 3 ? 移(842, 408, 组(s.树()), 2.6) : ''}</g>`;
+  $.innerHTML = g;
+}
+const 记住 = () => { 我.记[我.在] = Object.fromEntries(货.map((物) => [物, 价(物)])); };
+function 过(n, 然后) { if (忙) return; 忙 = true; 记住(); $.style.opacity = 0; setTimeout(() => { for (let i = 0; i < n; i++) 过一季(本体, 世); 然后?.(); 画(); $.style.opacity = 1; 忙 = false; }, 460); }
+const 做 = {
+  等: () => 过(1),
+  买: ({ k }) => { const p = 价(k); if (我.银 < p || 我.舱.length >= 舱位 || 世.存货[我.在][k] < 1) return; 我.银 -= p; 我.舱.push(k); 世.存货[我.在][k] -= 1; 画(); },
+  卖: ({ i }) => { const 物 = 我.舱.splice(+i, 1)[0]; if (!物) return; 我.银 += 价(物); 世.存货[我.在][物] += 1; 画(); },
+  走: ({ r }) => { const 路 = 路们().find((路) => 路.名 === r); if (!路 || 路.断) return; if (路.走 !== '海') return 过(路.几季, () => { 我.在 = 路.到; });
+    忙 = true; 记住(); const 幕 = document.querySelector('svg'); 海.出海(我.在, 路.到, (到) => { 我.在 = 到; 画(); 幕.style.opacity = 1; 幕.style.pointerEvents = 'auto'; 忙 = false; }).then(() => { 幕.style.opacity = 0; 幕.style.pointerEvents = 'none'; }); },
+};
+const 点 = (e) => { const t = e.target.closest?.('[data-do]'); if (t && !忙) 做[t.dataset.do]?.(t.dataset); };
+$.addEventListener('click', 点); $.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); 点(e); } });
+/*海*/
+画();
+</script></body></html>

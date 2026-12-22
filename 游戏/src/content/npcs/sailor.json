@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sailor",
+  "label": "水手",
+  "kind": "person",
+  "speed": 1.4,
+  "pause": [3, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "水手：码头和酒馆一带闲逛；没有原型的固定 NPC 也按水手处理。"
+}

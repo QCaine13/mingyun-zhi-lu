@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "min-porter",
+  "label": "挑夫",
+  "kind": "person",
+  "speed": 1.5,
+  "pause": [1, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "戴斗笠的码头挑夫。"
+}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "min-gentry",
+  "label": "东家",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "穿长衫的商号东家、读书人。"
+}

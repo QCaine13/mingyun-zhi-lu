@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "jars",
+  "label": "陶罐",
+  "category": "clutter",
+  "builder": "code:jars",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": ",",
+  "notes": "陶罐：2–3 只按格子种子摆放的赤陶罐（风格包 jars）。阿拉伯风格用其本地色调。"
+}

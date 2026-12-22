@@ -1,0 +1,2711 @@
+[
+  {
+    "id": "atlantic",
+    "zh": "大西洋",
+    "en": "Atlantic Ocean",
+    "kind": "ocean",
+    "sourceIds": [
+      1159115057,
+      1159115149
+    ],
+    "basis": "采用 Natural Earth 大洋多边形，合并同一大洋的南北分片。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/"
+  },
+  {
+    "id": "pacific",
+    "zh": "太平洋",
+    "en": "Pacific Ocean",
+    "kind": "ocean",
+    "sourceIds": [
+      1159115079,
+      1159115099
+    ],
+    "basis": "采用 Natural Earth 大洋多边形，合并同一大洋的南北分片。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/"
+  },
+  {
+    "id": "indian",
+    "zh": "印度洋",
+    "en": "Indian Ocean",
+    "kind": "ocean",
+    "sourceIds": [
+      1159115123
+    ],
+    "basis": "采用 Natural Earth 大洋多边形，合并同一大洋的南北分片。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/"
+  },
+  {
+    "id": "arctic",
+    "zh": "北冰洋",
+    "en": "Arctic Ocean",
+    "kind": "ocean",
+    "sourceIds": [
+      1159115017
+    ],
+    "basis": "采用 Natural Earth 大洋多边形，合并同一大洋的南北分片。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/"
+  },
+  {
+    "id": "southern",
+    "kind": "ocean",
+    "sourceIds": [
+      1159115037
+    ],
+    "zh": "南大洋",
+    "en": "Southern Ocean",
+    "source": "https://stcsm.sh.gov.cn/hdpt/hdzxft/20200828/14bc559f75fd4f089d247c5b8cc8086b.html",
+    "basis": "采用 Natural Earth 南大洋多边形，中文用上海市科学技术委员会科普用名。"
+  },
+  {
+    "id": "mediterranean",
+    "zh": "地中海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115321
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q4918"
+  },
+  {
+    "id": "caribbean",
+    "zh": "加勒比海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115379
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1247"
+  },
+  {
+    "id": "gulf-mexico",
+    "zh": "墨西哥湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159115399
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q12630"
+  },
+  {
+    "id": "labrador",
+    "zh": "拉布拉多海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115419
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q184189"
+  },
+  {
+    "id": "hudson",
+    "zh": "哈得孙湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159115441
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q3040"
+  },
+  {
+    "id": "baffin",
+    "zh": "巴芬湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159115483
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q37040"
+  },
+  {
+    "id": "norwegian",
+    "zh": "挪威海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115675
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q47545"
+  },
+  {
+    "id": "greenland",
+    "zh": "格陵兰海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115695
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q132868"
+  },
+  {
+    "id": "biscay",
+    "zh": "比斯开湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159115749
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q41573"
+  },
+  {
+    "id": "guinea",
+    "zh": "几内亚湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159115791
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q41430"
+  },
+  {
+    "id": "scotia",
+    "zh": "斯科舍海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115811
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q204703"
+  },
+  {
+    "id": "baltic",
+    "zh": "波罗的海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115831
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q545"
+  },
+  {
+    "id": "north-sea",
+    "zh": "北海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115879
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1693"
+  },
+  {
+    "id": "irish",
+    "zh": "爱尔兰海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115935
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q41735"
+  },
+  {
+    "id": "english-channel",
+    "zh": "英吉利海峡",
+    "parent": "atlantic",
+    "kind": "strait",
+    "sourceIds": [
+      1159116535
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q34640"
+  },
+  {
+    "id": "maine",
+    "zh": "缅因湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117021
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q876470"
+  },
+  {
+    "id": "chesapeake",
+    "zh": "切萨皮克湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117043
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q216868"
+  },
+  {
+    "id": "san-jorge",
+    "zh": "圣豪尔赫湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117077
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1536292"
+  },
+  {
+    "id": "san-matias",
+    "zh": "圣马蒂亚斯湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117475
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1459954"
+  },
+  {
+    "id": "hamilton",
+    "zh": "哈密尔顿湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117665
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "vestfjorden",
+    "zh": "费斯特峡湾",
+    "parent": "norwegian",
+    "kind": "bay",
+    "sourceIds": [
+      1159117697
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1753121"
+  },
+  {
+    "id": "marajo",
+    "zh": "马拉若湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117463
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "sao-marcos",
+    "zh": "圣马科斯湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159117597
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2060432"
+  },
+  {
+    "id": "bahia-blanca",
+    "zh": "布兰卡湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159118573
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "bahia-grande",
+    "zh": "格兰德湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159118629
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "amazon-estuary",
+    "zh": "亚马逊河口",
+    "parent": "atlantic",
+    "kind": "estuary",
+    "sourceIds": [
+      1159119967
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q3783"
+  },
+  {
+    "id": "sargasso",
+    "zh": "马尾藻海",
+    "parent": "atlantic",
+    "kind": "sea",
+    "sourceIds": [
+      1159120667
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q169274"
+  },
+  {
+    "id": "la-plata",
+    "zh": "拉普拉塔河口",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159116815
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q35827"
+  },
+  {
+    "id": "denmark-strait",
+    "zh": "丹麦海峡",
+    "parent": "atlantic",
+    "kind": "strait",
+    "sourceIds": [
+      1159119235
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q152058"
+  },
+  {
+    "id": "saint-lawrence-gulf",
+    "zh": "圣劳伦斯湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159116715
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q169523"
+  },
+  {
+    "id": "delaware",
+    "zh": "特拉华湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159119271
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q738808"
+  },
+  {
+    "id": "long-island",
+    "zh": "长岛湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159119293
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q867460"
+  },
+  {
+    "id": "albemarle",
+    "zh": "阿尔伯马尔湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159119313
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1441345"
+  },
+  {
+    "id": "pamlico",
+    "zh": "帕姆利科湾",
+    "parent": "atlantic",
+    "kind": "bay",
+    "sourceIds": [
+      1159119327
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2033236"
+  },
+  {
+    "id": "philippine",
+    "zh": "菲律宾海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115197
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q159183"
+  },
+  {
+    "id": "coral",
+    "zh": "珊瑚海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115219
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q82931"
+  },
+  {
+    "id": "tasman",
+    "zh": "塔斯曼海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115233
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q33254"
+  },
+  {
+    "id": "south-china",
+    "zh": "南海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115273
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q37660"
+  },
+  {
+    "id": "japan",
+    "zh": "日本海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115305
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q27092"
+  },
+  {
+    "id": "alaska",
+    "zh": "阿拉斯加湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159115503
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q180531"
+  },
+  {
+    "id": "okhotsk",
+    "zh": "鄂霍次克海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115541
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q41602"
+  },
+  {
+    "id": "celebes",
+    "zh": "苏拉威西海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115635
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q19270"
+  },
+  {
+    "id": "sulu",
+    "zh": "苏禄海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115655
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q160194"
+  },
+  {
+    "id": "banda",
+    "zh": "班达海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115717
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q171510"
+  },
+  {
+    "id": "java",
+    "zh": "爪哇海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115959
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q49364"
+  },
+  {
+    "id": "yellow",
+    "zh": "黄海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159115999
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q37960"
+  },
+  {
+    "id": "east-china",
+    "zh": "东海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116027
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q45341"
+  },
+  {
+    "id": "arafura",
+    "zh": "阿拉弗拉海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116081
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q128880"
+  },
+  {
+    "id": "carpentaria",
+    "zh": "卡奔塔利亚湾",
+    "parent": "arafura",
+    "kind": "bay",
+    "sourceIds": [
+      1159116451
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q180844"
+  },
+  {
+    "id": "california",
+    "zh": "加利福尼亚湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159116479
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q132811"
+  },
+  {
+    "id": "bering",
+    "zh": "白令海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159117319
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q44725"
+  },
+  {
+    "id": "bay-of-plenty",
+    "zh": "丰盛湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159116643
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q140290"
+  },
+  {
+    "id": "queen-charlotte-sound",
+    "zh": "夏洛特皇后湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159116679
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2565098"
+  },
+  {
+    "id": "molucca",
+    "zh": "马鲁古海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116731
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q185291"
+  },
+  {
+    "id": "bismarck",
+    "zh": "俾斯麦海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116735
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q199436"
+  },
+  {
+    "id": "solomon",
+    "zh": "所罗门海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116767
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q199479"
+  },
+  {
+    "id": "makassar",
+    "zh": "望加锡海峡",
+    "parent": "celebes",
+    "kind": "strait",
+    "sourceIds": [
+      1159116881
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q194477"
+  },
+  {
+    "id": "ceram",
+    "zh": "塞兰海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116897
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q210855"
+  },
+  {
+    "id": "seto",
+    "zh": "濑户内海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159116927
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q231312"
+  },
+  {
+    "id": "taiwan",
+    "zh": "台湾海峡",
+    "parent": "east-china",
+    "kind": "strait",
+    "sourceIds": [
+      1159116947
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q127031"
+  },
+  {
+    "id": "cook-inlet",
+    "zh": "库克湾",
+    "parent": "alaska",
+    "kind": "bay",
+    "sourceIds": [
+      1159116967
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1129590"
+  },
+  {
+    "id": "bristol-bay",
+    "zh": "布里斯托尔湾",
+    "parent": "bering",
+    "kind": "bay",
+    "sourceIds": [
+      1159116991
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q917872"
+  },
+  {
+    "id": "shelikhov",
+    "zh": "舍利霍夫湾",
+    "parent": "okhotsk",
+    "kind": "bay",
+    "sourceIds": [
+      1159117159
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q639399"
+  },
+  {
+    "id": "bohai",
+    "zh": "渤海",
+    "parent": "yellow",
+    "kind": "sea",
+    "sourceIds": [
+      1159117171
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q181969"
+  },
+  {
+    "id": "panama-bay",
+    "zh": "巴拿马湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159117203
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q645012"
+  },
+  {
+    "id": "barrier-reef",
+    "zh": "大堡礁",
+    "parent": "coral",
+    "kind": "reef",
+    "sourceIds": [
+      1159117285
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q7343"
+  },
+  {
+    "id": "dixon",
+    "zh": "迪克森海峡",
+    "parent": "pacific",
+    "kind": "strait",
+    "sourceIds": [
+      1159117409
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1231779"
+  },
+  {
+    "id": "corcovado",
+    "zh": "科尔科瓦多湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159117489
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2328243"
+  },
+  {
+    "id": "kronotsky",
+    "zh": "克罗诺茨基湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159117867
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2326240"
+  },
+  {
+    "id": "uda",
+    "zh": "乌达湾",
+    "parent": "okhotsk",
+    "kind": "bay",
+    "sourceIds": [
+      1159117883
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1141758"
+  },
+  {
+    "id": "uchiura",
+    "zh": "内浦湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159117901
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1036267"
+  },
+  {
+    "id": "tsugaru",
+    "zh": "津轻海峡",
+    "parent": "japan",
+    "kind": "strait",
+    "sourceIds": [
+      1159117919
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q271521"
+  },
+  {
+    "id": "tatar",
+    "zh": "鞑靼海峡",
+    "parent": "japan",
+    "kind": "strait",
+    "sourceIds": [
+      1159117937
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q110802"
+  },
+  {
+    "id": "norton",
+    "zh": "诺顿湾",
+    "parent": "bering",
+    "kind": "bay",
+    "sourceIds": [
+      1159118005
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1973692"
+  },
+  {
+    "id": "tehuantepec",
+    "zh": "特万特佩克湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159118133
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2272405"
+  },
+  {
+    "id": "guayaquil",
+    "zh": "瓜亚基尔湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159118151
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1138929"
+  },
+  {
+    "id": "la-perouse",
+    "zh": "宗谷海峡",
+    "parent": "japan",
+    "kind": "strait",
+    "sourceIds": [
+      1159118231
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q208054"
+  },
+  {
+    "id": "east-korea",
+    "zh": "东朝鲜湾",
+    "parent": "japan",
+    "kind": "bay",
+    "sourceIds": [
+      1159118247
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q52060"
+  },
+  {
+    "id": "cook-strait",
+    "zh": "库克海峡",
+    "parent": "tasman",
+    "kind": "strait",
+    "sourceIds": [
+      1159118281
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q5023"
+  },
+  {
+    "id": "torres",
+    "zh": "托雷斯海峡",
+    "parent": "coral",
+    "kind": "strait",
+    "sourceIds": [
+      1159118303
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q179188"
+  },
+  {
+    "id": "papua",
+    "zh": "巴布亚湾",
+    "parent": "coral",
+    "kind": "bay",
+    "sourceIds": [
+      1159118329
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1254743"
+  },
+  {
+    "id": "prince-william",
+    "zh": "威廉王子湾",
+    "parent": "alaska",
+    "kind": "bay",
+    "sourceIds": [
+      1159118537
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q631282"
+  },
+  {
+    "id": "magellan",
+    "zh": "麦哲伦海峡",
+    "parent": "pacific",
+    "kind": "strait",
+    "sourceIds": [
+      1159118553
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.directemar.cl/directemar/general-information-on-the-strait-of-magellan",
+    "gazetteer": "Q48365"
+  },
+  {
+    "id": "penas",
+    "zh": "佩纳斯湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159118589
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1536356"
+  },
+  {
+    "id": "hangzhou",
+    "zh": "杭州湾",
+    "parent": "east-china",
+    "kind": "bay",
+    "sourceIds": [
+      1159118783
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q700024"
+  },
+  {
+    "id": "karaginsky",
+    "zh": "卡拉金湾",
+    "parent": "bering",
+    "kind": "bay",
+    "sourceIds": [
+      1159118803
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2391874"
+  },
+  {
+    "id": "kamchatka",
+    "zh": "堪察加湾",
+    "parent": "bering",
+    "kind": "bay",
+    "sourceIds": [
+      1159118817
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2450069"
+  },
+  {
+    "id": "sakhalin",
+    "zh": "萨哈林湾",
+    "parent": "okhotsk",
+    "kind": "bay",
+    "sourceIds": [
+      1159118989
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q715484"
+  },
+  {
+    "id": "bali",
+    "zh": "巴厘海",
+    "parent": "java",
+    "kind": "sea",
+    "sourceIds": [
+      1159120073
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q277014"
+  },
+  {
+    "id": "davao",
+    "zh": "达沃湾",
+    "parent": "celebes",
+    "kind": "bay",
+    "sourceIds": [
+      1159120091
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1536317"
+  },
+  {
+    "id": "halmahera",
+    "zh": "哈马黑拉海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159120109
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q212083"
+  },
+  {
+    "id": "bali-strait",
+    "zh": "巴厘海峡",
+    "parent": "bali",
+    "kind": "strait",
+    "sourceIds": [
+      1159120135
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q604492"
+  },
+  {
+    "id": "tomini",
+    "zh": "托米尼湾",
+    "parent": "molucca",
+    "kind": "bay",
+    "sourceIds": [
+      1159120147
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1507546"
+  },
+  {
+    "id": "flores",
+    "zh": "弗洛勒斯海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159120167
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q150370"
+  },
+  {
+    "id": "sibuyan",
+    "zh": "锡布延海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159120183
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q594834"
+  },
+  {
+    "id": "bohol",
+    "zh": "保和海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159120253
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q242326"
+  },
+  {
+    "id": "surigao",
+    "zh": "苏里高海峡",
+    "parent": "bohol",
+    "kind": "strait",
+    "sourceIds": [
+      1159120289
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1632248"
+  },
+  {
+    "id": "leyte",
+    "zh": "莱特湾",
+    "parent": "philippine",
+    "kind": "bay",
+    "sourceIds": [
+      1159120375
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q240753"
+  },
+  {
+    "id": "visayan",
+    "zh": "米沙鄢海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159120401
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q474708"
+  },
+  {
+    "id": "hecate",
+    "zh": "赫卡特海峡",
+    "parent": "pacific",
+    "kind": "strait",
+    "sourceIds": [
+      1159120441
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1592911"
+  },
+  {
+    "id": "san-francisco",
+    "zh": "旧金山湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159120685
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q232264"
+  },
+  {
+    "id": "monterey",
+    "zh": "蒙特雷湾",
+    "parent": "pacific",
+    "kind": "bay",
+    "sourceIds": [
+      1159120705
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q584588"
+  },
+  {
+    "id": "yangtze-estuary",
+    "zh": "长江口",
+    "parent": "east-china",
+    "kind": "estuary",
+    "sourceIds": [
+      1159120729
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q5413"
+  },
+  {
+    "id": "columbia-estuary",
+    "zh": "哥伦比亚河口",
+    "parent": "pacific",
+    "kind": "estuary",
+    "sourceIds": [
+      1159120745
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2251"
+  },
+  {
+    "id": "salish",
+    "zh": "萨利希海",
+    "parent": "pacific",
+    "kind": "sea",
+    "sourceIds": [
+      1159120759
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2097617"
+  },
+  {
+    "id": "anadyr",
+    "zh": "阿纳德尔湾",
+    "parent": "bering",
+    "kind": "bay",
+    "sourceIds": [
+      1159120779
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q483824"
+  },
+  {
+    "id": "korea",
+    "zh": "朝鲜海峡",
+    "parent": "japan",
+    "kind": "strait",
+    "sourceIds": [
+      1159116907
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q52052"
+  },
+  {
+    "id": "bengal",
+    "zh": "孟加拉湾",
+    "parent": "indian",
+    "kind": "bay",
+    "sourceIds": [
+      1159115253
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q38684"
+  },
+  {
+    "id": "arabian",
+    "zh": "阿拉伯海",
+    "parent": "indian",
+    "kind": "sea",
+    "sourceIds": [
+      1159115343
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q58705"
+  },
+  {
+    "id": "red",
+    "zh": "红海",
+    "parent": "indian",
+    "kind": "sea",
+    "sourceIds": [
+      1159115521
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q23406"
+  },
+  {
+    "id": "persian",
+    "zh": "波斯湾",
+    "parent": "arabian",
+    "kind": "bay",
+    "sourceIds": [
+      1159115597
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q34675"
+  },
+  {
+    "id": "mozambique",
+    "zh": "莫桑比克海峡",
+    "parent": "indian",
+    "kind": "strait",
+    "sourceIds": [
+      1159115771
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q165100"
+  },
+  {
+    "id": "andaman",
+    "zh": "安达曼海",
+    "parent": "bengal",
+    "kind": "sea",
+    "sourceIds": [
+      1159115987
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q47632"
+  },
+  {
+    "id": "timor",
+    "zh": "帝汶海",
+    "parent": "indian",
+    "kind": "sea",
+    "sourceIds": [
+      1159116101
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q131418"
+  },
+  {
+    "id": "laccadive",
+    "zh": "拉克代夫海",
+    "parent": "indian",
+    "kind": "sea",
+    "sourceIds": [
+      1159116143
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q544914"
+  },
+  {
+    "id": "australian-bight",
+    "zh": "大澳大利亚湾",
+    "parent": "indian",
+    "kind": "bay",
+    "sourceIds": [
+      1159116315
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q186733"
+  },
+  {
+    "id": "aden",
+    "zh": "亚丁湾",
+    "parent": "arabian",
+    "kind": "bay",
+    "sourceIds": [
+      1159116333
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q41837"
+  },
+  {
+    "id": "oman",
+    "zh": "阿曼湾",
+    "parent": "arabian",
+    "kind": "bay",
+    "sourceIds": [
+      1159116359
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q79948"
+  },
+  {
+    "id": "malacca",
+    "zh": "马六甲海峡",
+    "parent": "andaman",
+    "kind": "strait",
+    "sourceIds": [
+      1159116835
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q48359"
+  },
+  {
+    "id": "singapore",
+    "zh": "新加坡海峡",
+    "parent": "malacca",
+    "kind": "strait",
+    "sourceIds": [
+      1159116861
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q205655"
+  },
+  {
+    "id": "mannar",
+    "zh": "马纳尔湾",
+    "parent": "laccadive",
+    "kind": "bay",
+    "sourceIds": [
+      1159117135
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q622811"
+  },
+  {
+    "id": "kutch",
+    "zh": "卡奇湾",
+    "parent": "arabian",
+    "kind": "bay",
+    "sourceIds": [
+      1159117185
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q844917"
+  },
+  {
+    "id": "khambhat",
+    "zh": "坎贝湾",
+    "parent": "arabian",
+    "kind": "bay",
+    "sourceIds": [
+      1159117827
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q654010"
+  },
+  {
+    "id": "palk",
+    "zh": "保克海峡",
+    "parent": "laccadive",
+    "kind": "strait",
+    "sourceIds": [
+      1159117845
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q186299"
+  },
+  {
+    "id": "shark",
+    "zh": "鲨鱼湾",
+    "parent": "indian",
+    "kind": "bay",
+    "sourceIds": [
+      1159117955
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q217487"
+  },
+  {
+    "id": "masirah",
+    "zh": "马西拉湾",
+    "parent": "arabian",
+    "kind": "bay",
+    "sourceIds": [
+      1159118175
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "geographe",
+    "zh": "乔格拉菲湾",
+    "parent": "indian",
+    "kind": "bay",
+    "sourceIds": [
+      1159118321
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1503116"
+  },
+  {
+    "id": "antongil",
+    "zh": "安通吉尔湾",
+    "parent": "indian",
+    "kind": "bay",
+    "sourceIds": [
+      1159118761
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q803725"
+  },
+  {
+    "id": "mandeb",
+    "zh": "曼德海峡",
+    "parent": "red",
+    "kind": "strait",
+    "sourceIds": [
+      1159118853
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q83318"
+  },
+  {
+    "id": "st-vincent",
+    "zh": "圣文森特湾",
+    "parent": "australian-bight",
+    "kind": "bay",
+    "sourceIds": [
+      1159118871
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1323629"
+  },
+  {
+    "id": "maputo",
+    "zh": "马普托湾",
+    "parent": "mozambique",
+    "kind": "bay",
+    "sourceIds": [
+      1159118905
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1134899"
+  },
+  {
+    "id": "bonaparte",
+    "zh": "约瑟夫·波拿巴湾",
+    "parent": "timor",
+    "kind": "bay",
+    "sourceIds": [
+      1159118959
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1706655"
+  },
+  {
+    "id": "martaban",
+    "zh": "马达班湾",
+    "parent": "andaman",
+    "kind": "bay",
+    "sourceIds": [
+      1159118975
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q138708"
+  },
+  {
+    "id": "savu",
+    "zh": "萨武海",
+    "parent": "timor",
+    "kind": "sea",
+    "sourceIds": [
+      1159120417
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q193465"
+  },
+  {
+    "id": "beaufort",
+    "zh": "波弗特海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115359
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q131274"
+  },
+  {
+    "id": "barents",
+    "zh": "巴伦支海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159115861
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q45823"
+  },
+  {
+    "id": "chukchi",
+    "zh": "楚科奇海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159116037
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q159252"
+  },
+  {
+    "id": "kara",
+    "zh": "喀拉海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159116231
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q33629"
+  },
+  {
+    "id": "laptev",
+    "zh": "拉普捷夫海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159116253
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q7988"
+  },
+  {
+    "id": "northwest",
+    "zh": "西北水道",
+    "parent": "arctic",
+    "kind": "strait",
+    "sourceIds": [
+      1159116661
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q81136"
+  },
+  {
+    "id": "east-siberian",
+    "zh": "东西伯利亚海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159117337
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q163434"
+  },
+  {
+    "id": "lincoln",
+    "zh": "林肯海",
+    "parent": "arctic",
+    "kind": "sea",
+    "sourceIds": [
+      1159117355
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q243125"
+  },
+  {
+    "id": "amundsen-gulf",
+    "zh": "阿蒙森湾",
+    "parent": "beaufort",
+    "kind": "bay",
+    "sourceIds": [
+      1159117223
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1974744"
+  },
+  {
+    "id": "white",
+    "zh": "白海",
+    "parent": "barents",
+    "kind": "sea",
+    "sourceIds": [
+      1159116395
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q44133"
+  },
+  {
+    "id": "vilkitsky",
+    "zh": "维利基茨基海峡",
+    "parent": "kara",
+    "kind": "strait",
+    "sourceIds": [
+      1159117771
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "mackenzie",
+    "zh": "麦肯齐湾",
+    "parent": "beaufort",
+    "kind": "bay",
+    "sourceIds": [
+      1159117989
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q4275770"
+  },
+  {
+    "id": "kotzebue",
+    "zh": "科策布湾",
+    "parent": "chukchi",
+    "kind": "bay",
+    "sourceIds": [
+      1159118029
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q943234"
+  },
+  {
+    "id": "boothia",
+    "zh": "布西亚湾",
+    "parent": "northwest",
+    "kind": "bay",
+    "sourceIds": [
+      1159118085
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q919520"
+  },
+  {
+    "id": "yana",
+    "zh": "亚纳湾",
+    "parent": "laptev",
+    "kind": "bay",
+    "sourceIds": [
+      1159118193
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q2363133"
+  },
+  {
+    "id": "dmitry-laptev",
+    "zh": "德米特里·拉普捷夫海峡",
+    "parent": "east-siberian",
+    "kind": "strait",
+    "sourceIds": [
+      1159118213
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1149827"
+  },
+  {
+    "id": "olenek",
+    "zh": "奥列尼奥克湾",
+    "parent": "laptev",
+    "kind": "bay",
+    "sourceIds": [
+      1159118351
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": null
+  },
+  {
+    "id": "chaun",
+    "zh": "恰翁湾",
+    "parent": "east-siberian",
+    "kind": "bay",
+    "sourceIds": [
+      1159119047
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q915250"
+  },
+  {
+    "id": "khatanga",
+    "zh": "哈坦加湾",
+    "parent": "laptev",
+    "kind": "bay",
+    "sourceIds": [
+      1159119075
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q939905"
+  },
+  {
+    "id": "ob",
+    "zh": "鄂毕湾",
+    "parent": "kara",
+    "kind": "bay",
+    "sourceIds": [
+      1159119119
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q745945"
+  },
+  {
+    "id": "yenisei",
+    "zh": "叶尼塞湾",
+    "parent": "kara",
+    "kind": "bay",
+    "sourceIds": [
+      1159119141
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1338198"
+  },
+  {
+    "id": "weddell",
+    "zh": "威德尔海",
+    "parent": "southern",
+    "kind": "sea",
+    "sourceIds": [
+      1159115579
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q173343"
+  },
+  {
+    "id": "ross",
+    "zh": "罗斯海",
+    "parent": "southern",
+    "kind": "sea",
+    "sourceIds": [
+      1159115615
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q164466"
+  },
+  {
+    "id": "bellingshausen",
+    "zh": "别林斯高晋海",
+    "parent": "southern",
+    "kind": "sea",
+    "sourceIds": [
+      1159116169
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q183455"
+  },
+  {
+    "id": "amundsen",
+    "zh": "阿蒙森海",
+    "parent": "southern",
+    "kind": "sea",
+    "sourceIds": [
+      1159116181
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q72154"
+  },
+  {
+    "id": "drake",
+    "zh": "德雷克海峡",
+    "parent": "southern",
+    "kind": "strait",
+    "sourceIds": [
+      1159116269
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q143650"
+  },
+  {
+    "id": "sulzberger",
+    "zh": "苏兹贝格湾",
+    "parent": "ross",
+    "kind": "bay",
+    "sourceIds": [
+      1159117531
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q281737"
+  },
+  {
+    "id": "ronne",
+    "zh": "龙尼湾",
+    "parent": "bellingshausen",
+    "kind": "strait",
+    "sourceIds": [
+      1159117543
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q281730"
+  },
+  {
+    "id": "bransfield",
+    "zh": "布兰斯菲尔德海峡",
+    "parent": "southern",
+    "kind": "strait",
+    "sourceIds": [
+      1159117561
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q898839"
+  },
+  {
+    "id": "mcmurdo",
+    "zh": "麦克默多湾",
+    "parent": "ross",
+    "kind": "bay",
+    "sourceIds": [
+      1159117579
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1056751"
+  },
+  {
+    "id": "marguerite",
+    "zh": "玛格丽特湾",
+    "parent": "bellingshausen",
+    "kind": "bay",
+    "sourceIds": [
+      1159118651
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q141727"
+  },
+  {
+    "id": "prydz",
+    "zh": "普里兹湾",
+    "parent": "southern",
+    "kind": "bay",
+    "sourceIds": [
+      1159118669
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q156116"
+  },
+  {
+    "id": "vincennes",
+    "zh": "文森湾",
+    "parent": "davis-sea",
+    "kind": "bay",
+    "sourceIds": [
+      1159118683
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q281808"
+  },
+  {
+    "id": "davis-sea",
+    "zh": "戴维斯海",
+    "parent": "southern",
+    "kind": "sea",
+    "sourceIds": [
+      1159118715
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q509321"
+  },
+  {
+    "id": "lutzow",
+    "zh": "吕措-霍尔姆湾",
+    "parent": "southern",
+    "kind": "bay",
+    "sourceIds": [
+      1159118743
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q156123"
+  },
+  {
+    "id": "black",
+    "zh": "黑海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159115171
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q166"
+  },
+  {
+    "id": "tyrrhenian",
+    "zh": "第勒尼安海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159116377
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q38882"
+  },
+  {
+    "id": "lion",
+    "zh": "利翁湾",
+    "parent": "mediterranean",
+    "kind": "bay",
+    "sourceIds": [
+      1159116571
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q210118"
+  },
+  {
+    "id": "adriatic",
+    "zh": "亚得里亚海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159116607
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q13924"
+  },
+  {
+    "id": "ionian",
+    "zh": "爱奥尼亚海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159116697
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q37495"
+  },
+  {
+    "id": "gibraltar",
+    "zh": "直布罗陀海峡",
+    "parent": "mediterranean",
+    "kind": "strait",
+    "sourceIds": [
+      1159117067
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.britannica.com/place/Strait-of-Gibraltar",
+    "gazetteer": "Q36124"
+  },
+  {
+    "id": "balearic",
+    "zh": "巴利阿里海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159117105
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q200712"
+  },
+  {
+    "id": "aegean",
+    "zh": "爱琴海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159117123
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q34575"
+  },
+  {
+    "id": "gabes",
+    "zh": "加贝斯湾",
+    "parent": "mediterranean",
+    "kind": "bay",
+    "sourceIds": [
+      1159117973
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q323760"
+  },
+  {
+    "id": "sidra",
+    "zh": "锡德拉湾",
+    "parent": "mediterranean",
+    "kind": "bay",
+    "sourceIds": [
+      1159118407
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q187274"
+  },
+  {
+    "id": "crete",
+    "zh": "克里特海",
+    "parent": "aegean",
+    "kind": "sea",
+    "sourceIds": [
+      1159118425
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q193149"
+  },
+  {
+    "id": "ligurian",
+    "zh": "利古里亚海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159118439
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q42820"
+  },
+  {
+    "id": "alboran",
+    "zh": "阿尔沃兰海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159118457
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q199408"
+  },
+  {
+    "id": "bosphorus",
+    "zh": "博斯普鲁斯海峡",
+    "parent": "marmara",
+    "kind": "strait",
+    "sourceIds": [
+      1159118835
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=1115068",
+    "gazetteer": "Q35958"
+  },
+  {
+    "id": "dardanelles",
+    "zh": "达达尼尔海峡",
+    "parent": "marmara",
+    "kind": "strait",
+    "sourceIds": [
+      1159119155
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q6514"
+  },
+  {
+    "id": "marmara",
+    "zh": "马尔马拉海",
+    "parent": "mediterranean",
+    "kind": "sea",
+    "sourceIds": [
+      1159119181
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q35367"
+  },
+  {
+    "id": "azov",
+    "zh": "亚速海",
+    "parent": "black",
+    "kind": "sea",
+    "sourceIds": [
+      1159116409
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q35000"
+  },
+  {
+    "id": "finland",
+    "zh": "芬兰湾",
+    "parent": "baltic",
+    "kind": "bay",
+    "sourceIds": [
+      1159116517
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q14686"
+  },
+  {
+    "id": "bothnia",
+    "zh": "波的尼亚湾",
+    "parent": "baltic",
+    "kind": "bay",
+    "sourceIds": [
+      1159116589
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q122574"
+  },
+  {
+    "id": "kattegat",
+    "zh": "卡特加特海峡",
+    "parent": "baltic",
+    "kind": "strait",
+    "sourceIds": [
+      1159117819
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q131716"
+  },
+  {
+    "id": "riga",
+    "zh": "里加湾",
+    "parent": "baltic",
+    "kind": "bay",
+    "sourceIds": [
+      1159118365
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q174731"
+  },
+  {
+    "id": "oresund",
+    "zh": "厄勒海峡",
+    "parent": "baltic",
+    "kind": "strait",
+    "sourceIds": [
+      1159120609
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q104662"
+  },
+  {
+    "id": "mecklenburg",
+    "zh": "梅克伦堡湾",
+    "parent": "baltic",
+    "kind": "bay",
+    "sourceIds": [
+      1159120643
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q317006"
+  },
+  {
+    "id": "skagerrak",
+    "zh": "斯卡格拉克海峡",
+    "parent": "north-sea",
+    "kind": "strait",
+    "sourceIds": [
+      1159117723
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1695"
+  },
+  {
+    "id": "wadden",
+    "zh": "瓦登海",
+    "parent": "north-sea",
+    "kind": "bay",
+    "sourceIds": [
+      1159118385
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q26080"
+  },
+  {
+    "id": "bristol-channel",
+    "zh": "布里斯托尔湾",
+    "parent": "atlantic",
+    "kind": "strait",
+    "sourceIds": [
+      1159115891
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q188203"
+  },
+  {
+    "id": "sogne",
+    "zh": "松恩峡湾",
+    "parent": "norwegian",
+    "kind": "bay",
+    "sourceIds": [
+      1159117781
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q208495"
+  },
+  {
+    "id": "trondheim",
+    "zh": "特隆赫姆峡湾",
+    "parent": "norwegian",
+    "kind": "bay",
+    "sourceIds": [
+      1159117797
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q279579"
+  },
+  {
+    "id": "bokna",
+    "zh": "博肯峡湾",
+    "parent": "norwegian",
+    "kind": "bay",
+    "sourceIds": [
+      1159118943
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q225004"
+  },
+  {
+    "id": "honduras",
+    "zh": "洪都拉斯湾",
+    "parent": "caribbean",
+    "kind": "bay",
+    "sourceIds": [
+      1159116553
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q795608"
+  },
+  {
+    "id": "uraba",
+    "zh": "乌拉巴湾",
+    "parent": "caribbean",
+    "kind": "bay",
+    "sourceIds": [
+      1159118877
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q761784"
+  },
+  {
+    "id": "campeche",
+    "zh": "坎佩切湾",
+    "parent": "gulf-mexico",
+    "kind": "bay",
+    "sourceIds": [
+      1159116059
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q61304"
+  },
+  {
+    "id": "florida",
+    "zh": "佛罗里达海峡",
+    "parent": "gulf-mexico",
+    "kind": "strait",
+    "sourceIds": [
+      1159116625
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q232912"
+  },
+  {
+    "id": "yucatan",
+    "zh": "尤卡坦海峡",
+    "parent": "gulf-mexico",
+    "kind": "strait",
+    "sourceIds": [
+      1159117301
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q193260"
+  },
+  {
+    "id": "james",
+    "zh": "詹姆斯湾",
+    "parent": "hudson",
+    "kind": "bay",
+    "sourceIds": [
+      1159116431
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q223810"
+  },
+  {
+    "id": "hudson-strait",
+    "zh": "哈得孙海峡",
+    "parent": "hudson",
+    "kind": "strait",
+    "sourceIds": [
+      1159116501
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q207702"
+  },
+  {
+    "id": "ungava",
+    "zh": "昂加瓦湾",
+    "parent": "hudson",
+    "kind": "bay",
+    "sourceIds": [
+      1159117265
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1165951"
+  },
+  {
+    "id": "foxe",
+    "zh": "福克斯湾",
+    "parent": "hudson",
+    "kind": "bay",
+    "sourceIds": [
+      1159118111
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q845217"
+  },
+  {
+    "id": "davis-strait",
+    "zh": "戴维斯海峡",
+    "parent": "baffin",
+    "kind": "strait",
+    "sourceIds": [
+      1159116205
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q189262"
+  },
+  {
+    "id": "disko",
+    "zh": "迪斯科湾",
+    "parent": "baffin",
+    "kind": "bay",
+    "sourceIds": [
+      1159117651
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1135227"
+  },
+  {
+    "id": "suez-gulf",
+    "zh": "苏伊士湾",
+    "parent": "red",
+    "kind": "bay",
+    "sourceIds": [
+      1159119103
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q168277"
+  },
+  {
+    "id": "aqaba",
+    "zh": "亚喀巴湾",
+    "parent": "red",
+    "kind": "bay",
+    "sourceIds": [
+      1159119199
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q81611"
+  },
+  {
+    "id": "luzon",
+    "zh": "吕宋海峡",
+    "parent": "south-china",
+    "kind": "strait",
+    "sourceIds": [
+      1159115729
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q908741"
+  },
+  {
+    "id": "thailand",
+    "zh": "泰国湾",
+    "parent": "south-china",
+    "kind": "bay",
+    "sourceIds": [
+      1159116123
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q131217"
+  },
+  {
+    "id": "tonkin",
+    "zh": "北部湾",
+    "parent": "south-china",
+    "kind": "bay",
+    "sourceIds": [
+      1159116787
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q212428"
+  },
+  {
+    "id": "qiongzhou",
+    "zh": "琼州海峡",
+    "parent": "south-china",
+    "kind": "strait",
+    "sourceIds": [
+      1159118261
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q1075679"
+  },
+  {
+    "id": "benin",
+    "zh": "贝宁湾",
+    "parent": "guinea",
+    "kind": "bay",
+    "sourceIds": [
+      1159118475
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q47530"
+  },
+  {
+    "id": "bonny",
+    "zh": "邦尼湾",
+    "parent": "guinea",
+    "kind": "bay",
+    "sourceIds": [
+      1159118493
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q999031"
+  },
+  {
+    "id": "belle-isle",
+    "zh": "贝尔岛海峡",
+    "parent": "saint-lawrence-gulf",
+    "kind": "strait",
+    "sourceIds": [
+      1159118511
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q815831"
+  },
+  {
+    "id": "saint-lawrence-estuary",
+    "zh": "圣劳伦斯河口",
+    "parent": "saint-lawrence-gulf",
+    "kind": "strait",
+    "sourceIds": [
+      1159119037
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q134750"
+  },
+  {
+    "id": "fundy",
+    "zh": "芬迪湾",
+    "parent": "maine",
+    "kind": "bay",
+    "sourceIds": [
+      1159116797
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q181857"
+  },
+  {
+    "id": "massachusetts",
+    "zh": "马萨诸塞湾",
+    "parent": "maine",
+    "kind": "bay",
+    "sourceIds": [
+      1159119247
+    ],
+    "basis": "译名参照 Natural Earth 地名字段，采用大陆简体用名。上级按其海盆归属或相邻水域的展示需要指定。",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "gazetteer": "Q959127"
+  }
+]

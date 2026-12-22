@@ -1,0 +1,145 @@
+[
+  {
+    "file": "land.zip",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+    "version": "5.1.1",
+    "use": "海陆与细海岸",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "accessed": "2026-11-21",
+    "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+    "bytes": 3269070
+  },
+  {
+    "file": "minor_islands.zip",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_minor_islands.zip",
+    "version": "4.1.0",
+    "use": "海陆与细海岸",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "accessed": "2026-11-21",
+    "sha256": "47c0b3ce26df7b4dbabdbb251023918cb2f5c83462a426288f1f253da7284db2",
+    "bytes": 314932
+  },
+  {
+    "file": "lakes.zip",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+    "version": "5.0.0",
+    "use": "湖泊",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "accessed": "2026-11-21",
+    "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+    "bytes": 2349685
+  },
+  {
+    "file": "rivers_lake_centerlines.zip",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+    "version": "5.0.0",
+    "use": "河流",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "accessed": "2026-11-21",
+    "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+    "bytes": 2079507
+  },
+  {
+    "file": "geography_marine_polys.zip",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_marine_polys.zip",
+    "version": "5.1.0",
+    "use": "海域",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "accessed": "2026-11-21",
+    "sha256": "a2d3395904c41e718e02c3ec5bc988712164c524c236fad32d95d282ca303b2a",
+    "bytes": 940563
+  },
+  {
+    "file": "relief.tif",
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+    "version": "2022 v1, 60 arcsec",
+    "use": "水深与高程",
+    "source": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+    "accessed": "2026-11-21",
+    "sha256": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e",
+    "bytes": 465969062
+  },
+  {
+    "file": "uwnd.10m.nc",
+    "url": "https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis2/Monthlies/LTMs/gaussian_grid/uwnd.10m.mon.ltm.1991-2020.nc",
+    "version": "R-2, 1991–2020",
+    "use": "风东分量",
+    "source": "https://www.psl.noaa.gov/data/gridded/data.ncep.reanalysis2.html",
+    "accessed": "2026-11-21",
+    "sha256": "c9eeb3423fa5ecd9beb5f8766cf646fc8ece31bd18d55cc01f33042e0e8dd4b7",
+    "bytes": 1304148
+  },
+  {
+    "file": "vwnd.10m.nc",
+    "url": "https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis2/Monthlies/LTMs/gaussian_grid/vwnd.10m.mon.ltm.1991-2020.nc",
+    "version": "R-2, 1991–2020",
+    "use": "风北分量",
+    "source": "https://www.psl.noaa.gov/data/gridded/data.ncep.reanalysis2.html",
+    "accessed": "2026-11-21",
+    "sha256": "f0f36ccdc60ccc615a3e803c05338d6dd734cd3f842e20ab7c6c1a49d2a3f1f5",
+    "bytes": 1304148
+  },
+  {
+    "file": "icec.sfc.nc",
+    "url": "https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis2/Monthlies/LTMs/gaussian_grid/icec.sfc.mon.ltm.1991-2020.nc",
+    "version": "R-2, 1991–2020",
+    "use": "海冰",
+    "source": "https://www.psl.noaa.gov/data/gridded/data.ncep.reanalysis2.html",
+    "accessed": "2026-11-21",
+    "sha256": "317d3f8f2b869340fc596ebdd63a620dedc2c6a7ece069435b3033038dda35c1",
+    "bytes": 545006
+  },
+  {
+    "file": "drifter_monthlymeans.nc",
+    "url": "https://erddap.aoml.noaa.gov/gdp/erddap/files/drifter_monthlymeans/drifter_monthlymeans.nc",
+    "version": "drifter_monthlymeans 3.10 through 2023-02-28",
+    "use": "表层洋流及东、北分量标准误差",
+    "source": "https://erddap.aoml.noaa.gov/gdp/erddap/info/drifter_monthlymeans/index.csv",
+    "accessed": "2026-11-21",
+    "sha256": "68fadf083897256e2e652ca35cb64858abcf3625eb49d334c16e12c12275d1ec",
+    "bytes": 532380304
+  },
+  {
+    "file": "2262787.rdf",
+    "url": "https://sws.geonames.org/2262787/about.rdf",
+    "version": "2262787, modified 2017-07-03",
+    "use": "河口位置",
+    "source": "https://www.geonames.org/export/",
+    "accessed": "2026-11-21",
+    "sha256": "e1bc5abed85441cf33b0d8cb64c928b8bd7f70f66d9089aff74e5145de8b86e1",
+    "bytes": 3342
+  },
+  {
+    "file": "350204.rdf",
+    "url": "https://sws.geonames.org/350204/about.rdf",
+    "version": "350204, modified 2015-08-07",
+    "use": "河口位置",
+    "source": "https://www.geonames.org/export/",
+    "accessed": "2026-11-21",
+    "sha256": "47557a4f4066da48be00b0872209891449a84de403007d8a1b20f88371275845",
+    "bytes": 2587
+  },
+  {
+    "file": "noto-sans-sc.otf",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+    "version": "Sans2.004",
+    "use": "预览字体",
+    "source": "https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004",
+    "accessed": "2026-11-21",
+    "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "bytes": 16437364
+  },
+  {
+    "file": "fao-rivers-2026.jsonl.gz",
+    "url": "https://data.apps.fao.org/map/gsrv/gsrv1/aquamaps/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=aquamaps%3Ariver_network&outputFormat=application%2Fjson&sortBy=hyriv_id+A&propertyName=hyriv_id%2Cnext_down%2Cmain_riv%2Clength_km%2Cdist_dn_km%2Cdis_av_cms%2Cgeom&CQL_FILTER=endorheic%3D0+AND+%28dis_av_cms%3E%3D5+OR+%28dis_av_cms%3E%3D1+AND+dist_dn_km%3C%3D100%29%29",
+    "format": "fao-wfs-pages",
+    "version": "FAO AQUASTAT 2026-06-15, 2026-11-21 WFS snapshot",
+    "use": "外流河候选线与多年平均流量",
+    "source": "https://data.fao.org/catalog/dataset/e22667af-3977-4e9f-b58b-67fb91b0fa87",
+    "license": "CC BY 4.0",
+    "accessed": "2026-11-21",
+    "features": 1372430,
+    "sha256": "7bb0a29a612477f09f4b95a5834b80e03a2e209e83b59037623a383f3d270c2e",
+    "bytes": 48542994
+  }
+]

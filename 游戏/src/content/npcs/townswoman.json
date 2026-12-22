@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "townswoman",
+  "label": "市民（女）",
+  "kind": "person",
+  "speed": 1.35,
+  "pause": [2, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "市民（女）：普通人群。"
+}

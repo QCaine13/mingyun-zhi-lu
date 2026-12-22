@@ -1,0 +1,12 @@
+{
+  "freshWater": [
+    {"grade": 3, "minDischargeCms": 75, "maxElevationM": 35},
+    {"grade": 2, "minDischargeCms": 20, "maxElevationM": 100},
+    {"grade": 1, "minDischargeCms": 5, "maxElevationM": 250}
+  ],
+  "tidal": [
+    {"grade": 3, "minDischargeCms": 8, "maxElevationM": 8, "maxDistanceKm": 80},
+    {"grade": 2, "minDischargeCms": 3, "maxElevationM": 12, "maxDistanceKm": 100},
+    {"grade": 1, "minDischargeCms": 1, "maxElevationM": 20, "maxDistanceKm": 100}
+  ]
+}

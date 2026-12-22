@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "barrel",
+  "label": "木桶",
+  "category": "clutter",
+  "builder": "code:barrel",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "styles": "any",
+  "glyph": "%",
+  "notes": "木桶：直立的桶，桶身 + 桶盖两种贴图（src/port/build/props.ts）。不分地域。"
+}

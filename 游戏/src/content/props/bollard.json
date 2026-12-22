@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "bollard",
+  "label": "系缆桩",
+  "category": "harbor",
+  "builder": "code:bollard",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "styles": "any",
+  "glyph": "!",
+  "notes": "系缆桩：码头边的铁桩（src/port/build/props.ts）。不分地域。"
+}

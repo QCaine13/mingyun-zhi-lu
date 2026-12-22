@@ -1,0 +1,206 @@
+{
+  "version": 2,
+  "grid": {
+    "width": 2880,
+    "height": 1440,
+    "west": -180,
+    "north": 90,
+    "step": 0.125
+  },
+  "layers": {
+    "mask": {
+      "file": "mask.bin.gz",
+      "encoding": "gzip:u8",
+      "dimensions": [
+        1440,
+        2880
+      ],
+      "sha256": "d0daa4dcc04ba76667d3ddcf0610057155ecee26a4e4044660204b18baa8bc09",
+      "bytes": 4147200,
+      "storedBytes": 47980
+    },
+    "relief": {
+      "file": "relief.bin.gz",
+      "encoding": "gzip:u8",
+      "dimensions": [
+        1440,
+        2880
+      ],
+      "sha256": "2ca4e9c918b889a174b36d092111be2936996314af45630aea0ef4f90e62043a",
+      "bytes": 4147200,
+      "storedBytes": 229878
+    },
+    "shore": {
+      "file": "shore.bin.gz",
+      "encoding": "gzip:u16-delta-planes",
+      "dimensions": [
+        1440,
+        2880
+      ],
+      "sha256": "6ff0c3351f197cd97145ee81e11fd97217d93dbf5a47f9bcd5a1c1e1c8aaafe4",
+      "bytes": 8294400,
+      "storedBytes": 733319
+    },
+    "areas": {
+      "file": "areas.bin.gz",
+      "encoding": "gzip:u16le",
+      "dimensions": [
+        1440,
+        2880
+      ],
+      "sha256": "7771bcf11c48ac9d313f5f9d4f4302fe8bc7ddd389b18f15e60eb3eadcc7035c",
+      "bytes": 8294400,
+      "storedBytes": 57924
+    },
+    "area-names": {
+      "file": "area-names.json",
+      "encoding": "json",
+      "dimensions": [
+        226
+      ],
+      "sha256": "5fc8b77f1f6614f78311f61886b89d721f8ef53405441a94dfeff9479e244d14",
+      "bytes": 47718,
+      "storedBytes": 47718
+    },
+    "rivers": {
+      "file": "rivers.bin.gz",
+      "encoding": "gzip:river-graph",
+      "dimensions": [
+        127796
+      ],
+      "sha256": "f3dc94ca0c0ae005e416309c1c06bb22eb2ea76c4ee4b0f11b23453ff049d90b",
+      "bytes": 2742286,
+      "storedBytes": 1545315,
+      "scale": 10000,
+      "simplifyKm": 0.45
+    },
+    "overrides": {
+      "file": "overrides.json",
+      "encoding": "json",
+      "dimensions": [
+        11
+      ],
+      "sha256": "a1919605de125aa545ac63ae505e8d0d435ccba87f2d5f7faea13d316904174f",
+      "bytes": 6645,
+      "storedBytes": 6645
+    },
+    "water-corrections": {
+      "file": "water-corrections.json",
+      "encoding": "json",
+      "dimensions": [
+        25
+      ],
+      "sha256": "9b68d5dab4d7094c3add4815b0a85daadc291e557706533a80e766d679bd6855",
+      "bytes": 12371,
+      "storedBytes": 12371
+    },
+    "waterways": {
+      "file": "waterways.bin.gz",
+      "encoding": "gzip:json",
+      "dimensions": [
+        215,
+        17
+      ],
+      "sha256": "abb51aeed7388c5297a59f5d6be41b7292f7f52fdf1b72e2dfd2d7baafa3a804",
+      "bytes": 4726096,
+      "storedBytes": 449392
+    },
+    "ice": {
+      "file": "ice.bin.gz",
+      "encoding": "gzip:u8",
+      "dimensions": [
+        12,
+        90,
+        180
+      ],
+      "sha256": "3b9d451c299dab26bdcb69e4aa6a99c71961be6859980f3a65399017bc2bb697",
+      "bytes": 194400,
+      "storedBytes": 18538,
+      "grid": {
+        "width": 180,
+        "height": 90,
+        "west": -180,
+        "north": 90,
+        "step": 2
+      },
+      "scale": 0.01
+    },
+    "wind": {
+      "file": "wind.bin.gz",
+      "encoding": "gzip:i8",
+      "dimensions": [
+        12,
+        90,
+        180,
+        2
+      ],
+      "sha256": "07c2988a44160395a7076ff4b52ee423d2e1b2eb98548668505ca6849e6f315b",
+      "bytes": 388800,
+      "storedBytes": 298977,
+      "grid": {
+        "width": 180,
+        "height": 90,
+        "west": -180,
+        "north": 90,
+        "step": 2
+      },
+      "scale": 0.125
+    },
+    "doldrums": {
+      "file": "doldrums.bin.gz",
+      "encoding": "gzip:i8",
+      "dimensions": [
+        12,
+        180
+      ],
+      "sha256": "e06b23e2f1b480cfa2df5a00f231bbf1f86a1848687999fcb22db7ea0386be64",
+      "bytes": 2160,
+      "storedBytes": 586,
+      "grid": {
+        "width": 180,
+        "height": 90,
+        "west": -180,
+        "north": 90,
+        "step": 2
+      },
+      "scale": 0.25
+    },
+    "currents": {
+      "file": "currents.bin.gz",
+      "encoding": "gzip:i8",
+      "dimensions": [
+        12,
+        180,
+        360,
+        2
+      ],
+      "sha256": "0959ab357b309a0759e215a8cf7620cd4992a8abca21b4968e30198d26f8ad76",
+      "bytes": 1555200,
+      "storedBytes": 445791,
+      "grid": {
+        "width": 360,
+        "height": 180,
+        "west": -180,
+        "north": 90,
+        "step": 1
+      },
+      "scale": 0.02
+    },
+    "ports": {
+      "file": "ports.json",
+      "encoding": "json",
+      "dimensions": [
+        131
+      ],
+      "sha256": "d3a9f016801a8f1dfe67f173d4a179b10b03274b7b669d912962cd7b879db6a5",
+      "bytes": 70282,
+      "storedBytes": 70282
+    }
+  },
+  "fine": {
+    "file": "fine/index.json",
+    "bytes": 97101,
+    "sha256": "d9e5a7536bb2a7c721492180b649d81dcf4f15cb5e7496327640d907ffcb0a6f",
+    "storedBytes": 1384538
+  }
+}

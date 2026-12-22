@@ -1,0 +1,4011 @@
+[
+  {
+    "id": "lisbon",
+    "zh": "里斯本",
+    "en": "Lisbon",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "L",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -9.1498,
+      38.72509
+    ],
+    "source": {
+      "recordId": 2267057,
+      "url": "https://sws.geonames.org/2267057/about.rdf",
+      "name": "Lisbon",
+      "feature": "P.PPLC"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1365,
+      410
+    ],
+    "approach": [
+      1365,
+      410
+    ],
+    "riverEntry": {
+      "reach": 0,
+      "edge": 5,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "lagos",
+    "zh": "拉古什",
+    "en": "Lagos",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -8.67422,
+      37.10202
+    ],
+    "source": {
+      "recordId": 2267226,
+      "url": "https://sws.geonames.org/2267226/about.rdf",
+      "name": "Lagos",
+      "feature": "P.PPL"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1370,
+      423
+    ],
+    "approach": [
+      1372,
+      425
+    ]
+  },
+  {
+    "id": "porto",
+    "zh": "波尔图",
+    "en": "Porto",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "iberian",
+    "location": [
+      -8.61097,
+      41.1485
+    ],
+    "source": {
+      "recordId": 2735943,
+      "url": "https://sws.geonames.org/2735943/about.rdf",
+      "name": "Porto",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1370,
+      391
+    ],
+    "approach": [
+      1370,
+      391
+    ],
+    "riverEntry": {
+      "reach": 19274,
+      "edge": 1,
+      "fraction": 0.18776978
+    }
+  },
+  {
+    "id": "seville",
+    "zh": "塞维利亚",
+    "en": "Seville",
+    "kind": "port",
+    "water": "river",
+    "tier": "L",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -5.97317,
+      37.38283
+    ],
+    "source": {
+      "recordId": 2510911,
+      "url": "https://sws.geonames.org/2510911/about.rdf",
+      "name": "Seville",
+      "feature": "P.PPLA"
+    },
+    "areaId": "gibraltar",
+    "entry": [
+      1388,
+      425
+    ],
+    "approach": [
+      1388,
+      425
+    ],
+    "riverEntry": {
+      "reach": 20227,
+      "edge": 2,
+      "fraction": 0.19586246
+    }
+  },
+  {
+    "id": "cadiz",
+    "zh": "加的斯",
+    "en": "Cádiz",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -6.2891,
+      36.52672
+    ],
+    "source": {
+      "recordId": 2520600,
+      "url": "https://sws.geonames.org/2520600/about.rdf",
+      "name": "Cadiz",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "gibraltar",
+    "entry": [
+      1389,
+      427
+    ],
+    "approach": [
+      1386,
+      428
+    ]
+  },
+  {
+    "id": "malaga",
+    "zh": "马拉加",
+    "en": "Málaga",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "iberian",
+    "location": [
+      -4.42034,
+      36.72016
+    ],
+    "source": {
+      "recordId": 2514256,
+      "url": "https://sws.geonames.org/2514256/about.rdf",
+      "name": "Málaga",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "alboran",
+    "entry": [
+      1404,
+      426
+    ],
+    "approach": [
+      1406,
+      428
+    ]
+  },
+  {
+    "id": "valencia",
+    "zh": "巴伦西亚",
+    "en": "Valencia",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -0.37966,
+      39.47391
+    ],
+    "source": {
+      "recordId": 2509954,
+      "url": "https://sws.geonames.org/2509954/about.rdf",
+      "name": "Valencia",
+      "feature": "P.PPLA"
+    },
+    "areaId": "balearic",
+    "entry": [
+      1437,
+      404
+    ],
+    "approach": [
+      1441,
+      404
+    ]
+  },
+  {
+    "id": "barcelona",
+    "zh": "巴塞罗那",
+    "en": "Barcelona",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      2.15899,
+      41.38879
+    ],
+    "source": {
+      "recordId": 3128760,
+      "url": "https://sws.geonames.org/3128760/about.rdf",
+      "name": "Barcelona",
+      "feature": "P.PPLA"
+    },
+    "areaId": "balearic",
+    "entry": [
+      1457,
+      389
+    ],
+    "approach": [
+      1459,
+      391
+    ]
+  },
+  {
+    "id": "bilbao",
+    "zh": "毕尔巴鄂",
+    "en": "Bilbao",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "iberian",
+    "location": [
+      -2.92528,
+      43.26271
+    ],
+    "source": {
+      "recordId": 3128026,
+      "url": "https://sws.geonames.org/3128026/about.rdf",
+      "name": "Bilbao",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "biscay",
+    "entry": [
+      1415,
+      372
+    ],
+    "approach": [
+      1415,
+      372
+    ],
+    "riverEntry": {
+      "reach": 18568,
+      "edge": 0,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "funchal",
+    "zh": "丰沙尔",
+    "en": "Funchal",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -16.92547,
+      32.66568
+    ],
+    "source": {
+      "recordId": 2267827,
+      "url": "https://sws.geonames.org/2267827/about.rdf",
+      "name": "Funchal",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1304,
+      459
+    ],
+    "approach": [
+      1304,
+      461
+    ]
+  },
+  {
+    "id": "las-palmas",
+    "zh": "拉斯帕尔马斯",
+    "en": "Las Palmas",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -15.41573,
+      28.10178
+    ],
+    "source": {
+      "recordId": 2515270,
+      "url": "https://sws.geonames.org/2515270/about.rdf",
+      "name": "Las Palmas de Gran Canaria",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1316,
+      494
+    ],
+    "approach": [
+      1316,
+      492
+    ]
+  },
+  {
+    "id": "angra",
+    "zh": "安格拉",
+    "en": "Angra",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -27.21839,
+      38.6539
+    ],
+    "source": {
+      "recordId": 3373348,
+      "url": "https://sws.geonames.org/3373348/about.rdf",
+      "name": "Angra do Heroísmo",
+      "feature": "P.PPL"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1222,
+      411
+    ],
+    "approach": [
+      1222,
+      413
+    ]
+  },
+  {
+    "id": "ribeira-grande",
+    "zh": "大里贝拉",
+    "en": "Ribeira Grande",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      -23.60527,
+      14.91531
+    ],
+    "source": {
+      "recordId": 3374725,
+      "url": "https://sws.geonames.org/3374725/about.rdf",
+      "name": "Cidade Velha",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1250,
+      600
+    ],
+    "approach": [
+      1248,
+      602
+    ]
+  },
+  {
+    "id": "st-helena",
+    "zh": "圣赫勒拿",
+    "en": "Saint Helena",
+    "kind": "anchorage",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "iberian",
+    "from": 1502,
+    "location": [
+      -5.71816,
+      -15.92488
+    ],
+    "source": {
+      "recordId": 3370903,
+      "url": "https://sws.geonames.org/3370903/about.rdf",
+      "name": "Jamestown",
+      "feature": "P.PPLC"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1393,
+      847
+    ],
+    "approach": [
+      1391,
+      848
+    ]
+  },
+  {
+    "id": "ceuta",
+    "zh": "休达",
+    "en": "Ceuta",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "arabian",
+    "location": [
+      -5.32042,
+      35.88919
+    ],
+    "source": {
+      "recordId": 6362987,
+      "url": "https://sws.geonames.org/6362987/about.rdf",
+      "name": "Ceuta",
+      "feature": "P.PPLA"
+    },
+    "areaId": "gibraltar",
+    "entry": [
+      1397,
+      432
+    ],
+    "approach": [
+      1400,
+      432
+    ]
+  },
+  {
+    "id": "safi",
+    "zh": "萨菲",
+    "en": "Safi",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "arabian",
+    "location": [
+      -9.23718,
+      32.29939
+    ],
+    "source": {
+      "recordId": 2537881,
+      "url": "https://sws.geonames.org/2537881/about.rdf",
+      "name": "Safi",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1365,
+      461
+    ],
+    "approach": [
+      1362,
+      461
+    ]
+  },
+  {
+    "id": "algiers",
+    "zh": "阿尔及尔",
+    "en": "Algiers",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      3.08746,
+      36.73225
+    ],
+    "source": {
+      "recordId": 2507480,
+      "url": "https://sws.geonames.org/2507480/about.rdf",
+      "name": "Algiers",
+      "feature": "P.PPLC"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1464,
+      425
+    ],
+    "approach": [
+      1464,
+      423
+    ]
+  },
+  {
+    "id": "tunis",
+    "zh": "突尼斯",
+    "en": "Tunis",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "arabian",
+    "location": [
+      10.16579,
+      36.81897
+    ],
+    "source": {
+      "recordId": 2464470,
+      "url": "https://sws.geonames.org/2464470/about.rdf",
+      "name": "Tunis",
+      "feature": "P.PPLC"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1522,
+      425
+    ],
+    "approach": [
+      1525,
+      421
+    ]
+  },
+  {
+    "id": "tripoli",
+    "zh": "的黎波里",
+    "en": "Tripoli",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      13.18733,
+      32.88743
+    ],
+    "source": {
+      "recordId": 2210247,
+      "url": "https://sws.geonames.org/2210247/about.rdf",
+      "name": "Tripoli",
+      "feature": "P.PPLC"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1545,
+      456
+    ],
+    "approach": [
+      1545,
+      454
+    ]
+  },
+  {
+    "id": "marseille",
+    "zh": "马赛",
+    "en": "Marseille",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      5.38107,
+      43.29695
+    ],
+    "source": {
+      "recordId": 2995469,
+      "url": "https://sws.geonames.org/2995469/about.rdf",
+      "name": "Marseille",
+      "feature": "P.PPLA"
+    },
+    "areaId": "lion",
+    "entry": [
+      1482,
+      373
+    ],
+    "approach": [
+      1479,
+      375
+    ]
+  },
+  {
+    "id": "genoa",
+    "zh": "热那亚",
+    "en": "Genoa",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 1,
+    "style": "italian",
+    "location": [
+      8.94439,
+      44.40478
+    ],
+    "source": {
+      "recordId": 3176219,
+      "url": "https://sws.geonames.org/3176219/about.rdf",
+      "name": "Genoa",
+      "feature": "P.PPLA"
+    },
+    "areaId": "ligurian",
+    "entry": [
+      1511,
+      365
+    ],
+    "approach": [
+      1511,
+      368
+    ]
+  },
+  {
+    "id": "naples",
+    "zh": "那不勒斯",
+    "en": "Naples",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      14.26811,
+      40.85216
+    ],
+    "source": {
+      "recordId": 3172394,
+      "url": "https://sws.geonames.org/3172394/about.rdf",
+      "name": "Naples",
+      "feature": "P.PPLA"
+    },
+    "areaId": "tyrrhenian",
+    "entry": [
+      1554,
+      393
+    ],
+    "approach": [
+      1553,
+      396
+    ]
+  },
+  {
+    "id": "palermo",
+    "zh": "巴勒莫",
+    "en": "Palermo",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      13.3636,
+      38.1166
+    ],
+    "source": {
+      "recordId": 2523920,
+      "url": "https://sws.geonames.org/2523920/about.rdf",
+      "name": "Palermo",
+      "feature": "P.PPLA"
+    },
+    "areaId": "tyrrhenian",
+    "entry": [
+      1547,
+      414
+    ],
+    "approach": [
+      1549,
+      412
+    ]
+  },
+  {
+    "id": "messina",
+    "zh": "墨西拿",
+    "en": "Messina",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      15.55256,
+      38.19394
+    ],
+    "source": {
+      "recordId": 2524170,
+      "url": "https://sws.geonames.org/2524170/about.rdf",
+      "name": "Messina",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "tyrrhenian",
+    "entry": [
+      1564,
+      413
+    ],
+    "approach": [
+      1563,
+      411
+    ]
+  },
+  {
+    "id": "malta",
+    "zh": "马耳他",
+    "en": "Malta (Birgu)",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "italian",
+    "from": 1530,
+    "location": [
+      14.51765,
+      35.89157
+    ],
+    "source": {
+      "recordId": 2562966,
+      "url": "https://sws.geonames.org/2562966/about.rdf",
+      "name": "Birgu",
+      "feature": "P.PPLA"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1556,
+      432
+    ],
+    "approach": [
+      1559,
+      432
+    ]
+  },
+  {
+    "id": "venice",
+    "zh": "威尼斯",
+    "en": "Venice",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      12.33265,
+      45.43713
+    ],
+    "source": {
+      "recordId": 3164603,
+      "url": "https://sws.geonames.org/3164603/about.rdf",
+      "name": "Venice",
+      "feature": "P.PPLA"
+    },
+    "areaId": "adriatic",
+    "entry": [
+      1538,
+      356
+    ],
+    "approach": [
+      1543,
+      358
+    ]
+  },
+  {
+    "id": "ragusa",
+    "zh": "拉古萨",
+    "en": "Ragusa",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      18.10909,
+      42.64125
+    ],
+    "source": {
+      "recordId": 3201047,
+      "url": "https://sws.geonames.org/3201047/about.rdf",
+      "name": "Dubrovnik",
+      "feature": "P.PPLA"
+    },
+    "areaId": "adriatic",
+    "entry": [
+      1584,
+      379
+    ],
+    "approach": [
+      1583,
+      381
+    ]
+  },
+  {
+    "id": "corfu",
+    "zh": "科孚",
+    "en": "Corfu",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      19.92016,
+      39.62441
+    ],
+    "source": {
+      "recordId": 2463679,
+      "url": "https://sws.geonames.org/2463679/about.rdf",
+      "name": "Corfu",
+      "feature": "P.PPLA"
+    },
+    "areaId": "ionian",
+    "entry": [
+      1599,
+      403
+    ],
+    "approach": [
+      1595,
+      405
+    ]
+  },
+  {
+    "id": "candia",
+    "zh": "坎迪亚",
+    "en": "Candia",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      25.14341,
+      35.32787
+    ],
+    "source": {
+      "recordId": 261745,
+      "url": "https://sws.geonames.org/261745/about.rdf",
+      "name": "Heraklion",
+      "feature": "P.PPLA"
+    },
+    "areaId": "crete",
+    "entry": [
+      1641,
+      436
+    ],
+    "approach": [
+      1641,
+      434
+    ]
+  },
+  {
+    "id": "chios",
+    "zh": "希俄斯",
+    "en": "Chios",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "italian",
+    "location": [
+      26.13718,
+      38.36875
+    ],
+    "source": {
+      "recordId": 259973,
+      "url": "https://sws.geonames.org/259973/about.rdf",
+      "name": "Chios",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "aegean",
+    "entry": [
+      1649,
+      413
+    ],
+    "approach": [
+      1649,
+      416
+    ]
+  },
+  {
+    "id": "rhodes",
+    "zh": "罗得",
+    "en": "Rhodes",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      28.22199,
+      36.43556
+    ],
+    "source": {
+      "recordId": 400666,
+      "url": "https://sws.geonames.org/400666/about.rdf",
+      "name": "Rhodes",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1665,
+      428
+    ],
+    "approach": [
+      1669,
+      429
+    ]
+  },
+  {
+    "id": "constantinople",
+    "zh": "君士坦丁堡",
+    "en": "Constantinople",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 2,
+    "style": "ottoman",
+    "location": [
+      28.97838,
+      41.00783
+    ],
+    "source": {
+      "recordId": 12908718,
+      "url": "https://sws.geonames.org/12908718/about.rdf",
+      "name": "Istanbul Old Town",
+      "feature": "P.PPLX"
+    },
+    "areaId": "marmara",
+    "entry": [
+      1671,
+      392
+    ],
+    "approach": [
+      1666,
+      394
+    ]
+  },
+  {
+    "id": "famagusta",
+    "zh": "法马古斯塔",
+    "en": "Famagusta",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "italian",
+    "location": [
+      33.94135,
+      35.12489
+    ],
+    "source": {
+      "recordId": 146617,
+      "url": "https://sws.geonames.org/146617/about.rdf",
+      "name": "Famagusta",
+      "feature": "P.PPLA"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1711,
+      438
+    ],
+    "approach": [
+      1715,
+      438
+    ]
+  },
+  {
+    "id": "tripoli-syria",
+    "zh": "叙利亚的黎波里",
+    "en": "Tripoli of Syria",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      35.84415,
+      34.43352
+    ],
+    "source": {
+      "recordId": 266826,
+      "url": "https://sws.geonames.org/266826/about.rdf",
+      "name": "Tripoli",
+      "feature": "P.PPLA"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1726,
+      444
+    ],
+    "approach": [
+      1723,
+      442
+    ]
+  },
+  {
+    "id": "alexandria",
+    "zh": "亚历山大",
+    "en": "Alexandria",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      29.91582,
+      31.20176
+    ],
+    "source": {
+      "recordId": 361058,
+      "url": "https://sws.geonames.org/361058/about.rdf",
+      "name": "Alexandria",
+      "feature": "P.PPLA"
+    },
+    "areaId": "mediterranean",
+    "entry": [
+      1678,
+      470
+    ],
+    "approach": [
+      1676,
+      468
+    ]
+  },
+  {
+    "id": "caffa",
+    "zh": "卡法",
+    "en": "Caffa",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "ottoman",
+    "location": [
+      35.38153,
+      45.03199
+    ],
+    "source": {
+      "recordId": 709161,
+      "url": "https://sws.geonames.org/709161/about.rdf",
+      "name": "Feodosiya",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "black",
+    "entry": [
+      1723,
+      359
+    ],
+    "approach": [
+      1725,
+      362
+    ]
+  },
+  {
+    "id": "rouen",
+    "zh": "鲁昂",
+    "en": "Rouen",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      1.09932,
+      49.44313
+    ],
+    "source": {
+      "recordId": 2982652,
+      "url": "https://sws.geonames.org/2982652/about.rdf",
+      "name": "Rouen",
+      "feature": "P.PPLA"
+    },
+    "areaId": "english-channel",
+    "entry": [
+      1442,
+      324
+    ],
+    "approach": [
+      1442,
+      324
+    ],
+    "riverEntry": {
+      "reach": 16088,
+      "edge": 1,
+      "fraction": 0.03187124
+    }
+  },
+  {
+    "id": "saint-malo",
+    "zh": "圣马洛",
+    "en": "Saint-Malo",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "northern",
+    "location": [
+      -2.00877,
+      48.64738
+    ],
+    "source": {
+      "recordId": 2978640,
+      "url": "https://sws.geonames.org/2978640/about.rdf",
+      "name": "St-Malo",
+      "feature": "P.PPLA3"
+    },
+    "areaId": "english-channel",
+    "entry": [
+      1423,
+      330
+    ],
+    "approach": [
+      1415,
+      326
+    ]
+  },
+  {
+    "id": "la-rochelle",
+    "zh": "拉罗谢尔",
+    "en": "La Rochelle",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      -1.15222,
+      46.16308
+    ],
+    "source": {
+      "recordId": 3006787,
+      "url": "https://sws.geonames.org/3006787/about.rdf",
+      "name": "La Rochelle",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "biscay",
+    "entry": [
+      1430,
+      351
+    ],
+    "approach": [
+      1424,
+      351
+    ]
+  },
+  {
+    "id": "bordeaux",
+    "zh": "波尔多",
+    "en": "Bordeaux",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      -0.58046,
+      44.84124
+    ],
+    "source": {
+      "recordId": 3031582,
+      "url": "https://sws.geonames.org/3031582/about.rdf",
+      "name": "Bordeaux",
+      "feature": "P.PPLA"
+    },
+    "areaId": "biscay",
+    "entry": [
+      1430,
+      355
+    ],
+    "approach": [
+      1430,
+      355
+    ],
+    "riverEntry": {
+      "reach": 17809,
+      "edge": 1,
+      "fraction": 0.0
+    }
+  },
+  {
+    "id": "antwerp",
+    "zh": "安特卫普",
+    "en": "Antwerp",
+    "kind": "port",
+    "water": "river",
+    "tier": "L",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      4.40026,
+      51.22047
+    ],
+    "source": {
+      "recordId": 2803138,
+      "url": "https://sws.geonames.org/2803138/about.rdf",
+      "name": "Antwerp",
+      "feature": "P.PPL"
+    },
+    "areaId": "north-sea",
+    "entry": [
+      1467,
+      308
+    ],
+    "approach": [
+      1467,
+      308
+    ],
+    "riverEntry": {
+      "reach": 15807,
+      "edge": 15,
+      "fraction": 0.31331082
+    }
+  },
+  {
+    "id": "amsterdam",
+    "zh": "阿姆斯特丹",
+    "en": "Amsterdam",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "L",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      4.88969,
+      52.37403
+    ],
+    "source": {
+      "recordId": 2759794,
+      "url": "https://sws.geonames.org/2759794/about.rdf",
+      "name": "Amsterdam",
+      "feature": "P.PPLC"
+    },
+    "areaId": "north-sea",
+    "entry": [
+      1477,
+      296
+    ],
+    "approach": [
+      1477,
+      296
+    ],
+    "riverEntry": {
+      "reach": 15346,
+      "edge": 0,
+      "fraction": 0.0
+    }
+  },
+  {
+    "id": "london",
+    "zh": "伦敦",
+    "en": "London",
+    "kind": "port",
+    "water": "river",
+    "tier": "L",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      -0.09184,
+      51.51279
+    ],
+    "source": {
+      "recordId": 2643741,
+      "url": "https://sws.geonames.org/2643741/about.rdf",
+      "name": "City of London",
+      "feature": "P.PPLA3"
+    },
+    "areaId": "north-sea",
+    "entry": [
+      1448,
+      307
+    ],
+    "approach": [
+      1448,
+      307
+    ],
+    "riverEntry": {
+      "reach": 15747,
+      "edge": 2,
+      "fraction": 0.6642404
+    }
+  },
+  {
+    "id": "bristol",
+    "zh": "布里斯托尔",
+    "en": "Bristol",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      -2.59665,
+      51.45523
+    ],
+    "source": {
+      "recordId": 2654675,
+      "url": "https://sws.geonames.org/2654675/about.rdf",
+      "name": "Bristol",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "bristol-channel",
+    "entry": [
+      1416,
+      308
+    ],
+    "approach": [
+      1416,
+      308
+    ],
+    "riverEntry": {
+      "reach": 15725,
+      "edge": 0,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "plymouth",
+    "zh": "普利茅斯",
+    "en": "Plymouth",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      -4.14305,
+      50.37153
+    ],
+    "source": {
+      "recordId": 2640194,
+      "url": "https://sws.geonames.org/2640194/about.rdf",
+      "name": "Plymouth",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "english-channel",
+    "entry": [
+      1406,
+      317
+    ],
+    "approach": [
+      1406,
+      320
+    ]
+  },
+  {
+    "id": "leith",
+    "zh": "利斯",
+    "en": "Leith",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "S",
+    "wave": 3,
+    "style": "northern",
+    "location": [
+      -3.1723,
+      55.9713
+    ],
+    "source": {
+      "recordId": 2644641,
+      "url": "https://sws.geonames.org/2644641/about.rdf",
+      "name": "Leith",
+      "feature": "P.PPL"
+    },
+    "areaId": "north-sea",
+    "entry": [
+      1415,
+      271
+    ],
+    "approach": [
+      1415,
+      271
+    ],
+    "riverEntry": {
+      "reach": 13647,
+      "edge": 0,
+      "fraction": 0.18002039
+    }
+  },
+  {
+    "id": "galway",
+    "zh": "戈尔韦",
+    "en": "Galway",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "northern",
+    "location": [
+      -9.05095,
+      53.27245
+    ],
+    "source": {
+      "recordId": 2964180,
+      "url": "https://sws.geonames.org/2964180/about.rdf",
+      "name": "Galway",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1367,
+      294
+    ],
+    "approach": [
+      1359,
+      296
+    ]
+  },
+  {
+    "id": "bergen",
+    "zh": "卑尔根",
+    "en": "Bergen",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      5.32415,
+      60.39299
+    ],
+    "source": {
+      "recordId": 3161732,
+      "url": "https://sws.geonames.org/3161732/about.rdf",
+      "name": "Bergen",
+      "feature": "P.PPLA"
+    },
+    "areaId": "north-sea",
+    "entry": [
+      1480,
+      236
+    ],
+    "approach": [
+      1474,
+      236
+    ]
+  },
+  {
+    "id": "hamburg",
+    "zh": "汉堡",
+    "en": "Hamburg",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      9.99302,
+      53.55073
+    ],
+    "source": {
+      "recordId": 2911298,
+      "url": "https://sws.geonames.org/2911298/about.rdf",
+      "name": "Hamburg",
+      "feature": "P.PPLA"
+    },
+    "areaId": "north-sea",
+    "entry": [
+      1508,
+      288
+    ],
+    "approach": [
+      1508,
+      288
+    ],
+    "riverEntry": {
+      "reach": 14721,
+      "edge": 0,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "lubeck",
+    "zh": "吕贝克",
+    "en": "Lübeck",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      10.68729,
+      53.86893
+    ],
+    "source": {
+      "recordId": 2875601,
+      "url": "https://sws.geonames.org/2875601/about.rdf",
+      "name": "Lübeck",
+      "feature": "P.PPLA3"
+    },
+    "areaId": "mecklenburg",
+    "entry": [
+      1527,
+      287
+    ],
+    "approach": [
+      1527,
+      287
+    ],
+    "riverEntry": {
+      "reach": 14588,
+      "edge": 1,
+      "fraction": 0.71210433
+    }
+  },
+  {
+    "id": "copenhagen",
+    "zh": "哥本哈根",
+    "en": "Copenhagen",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      12.56553,
+      55.67594
+    ],
+    "source": {
+      "recordId": 2618425,
+      "url": "https://sws.geonames.org/2618425/about.rdf",
+      "name": "Copenhagen",
+      "feature": "P.PPLC"
+    },
+    "areaId": "oresund",
+    "entry": [
+      1541,
+      274
+    ],
+    "approach": [
+      1543,
+      279
+    ]
+  },
+  {
+    "id": "danzig",
+    "zh": "但泽",
+    "en": "Danzig",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      18.64912,
+      54.35227
+    ],
+    "source": {
+      "recordId": 3099434,
+      "url": "https://sws.geonames.org/3099434/about.rdf",
+      "name": "Gdansk",
+      "feature": "P.PPLA"
+    },
+    "areaId": "baltic",
+    "entry": [
+      1589,
+      284
+    ],
+    "approach": [
+      1589,
+      284
+    ],
+    "riverEntry": {
+      "reach": 14273,
+      "edge": 2,
+      "fraction": 0.30220073
+    }
+  },
+  {
+    "id": "riga",
+    "zh": "里加",
+    "en": "Riga",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      24.10589,
+      56.946
+    ],
+    "source": {
+      "recordId": 456172,
+      "url": "https://sws.geonames.org/456172/about.rdf",
+      "name": "Riga",
+      "feature": "P.PPLC"
+    },
+    "areaId": "riga",
+    "entry": [
+      1631,
+      263
+    ],
+    "approach": [
+      1631,
+      263
+    ],
+    "riverEntry": {
+      "reach": 13244,
+      "edge": 1,
+      "fraction": 0.14438187
+    }
+  },
+  {
+    "id": "stockholm",
+    "zh": "斯德哥尔摩",
+    "en": "Stockholm",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "northern",
+    "location": [
+      18.06871,
+      59.32938
+    ],
+    "source": {
+      "recordId": 2673730,
+      "url": "https://sws.geonames.org/2673730/about.rdf",
+      "name": "Stockholm",
+      "feature": "P.PPLC"
+    },
+    "areaId": "baltic",
+    "entry": [
+      1587,
+      246
+    ],
+    "approach": [
+      1590,
+      250
+    ]
+  },
+  {
+    "id": "hafnarfjordur",
+    "zh": "哈夫纳峡湾",
+    "en": "Hafnarfjörður",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "northern",
+    "location": [
+      -21.93774,
+      64.0671
+    ],
+    "source": {
+      "recordId": 3416706,
+      "url": "https://sws.geonames.org/3416706/about.rdf",
+      "name": "Hafnarfjordur",
+      "feature": "P.PPL"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1263,
+      207
+    ],
+    "approach": [
+      1254,
+      204
+    ]
+  },
+  {
+    "id": "arkhangelsk",
+    "zh": "阿尔汉格尔斯克",
+    "en": "Arkhangelsk",
+    "kind": "port",
+    "water": "river",
+    "tier": "S",
+    "wave": 3,
+    "style": "northern",
+    "from": 1584,
+    "location": [
+      40.55183,
+      64.5461
+    ],
+    "source": {
+      "recordId": 581049,
+      "url": "https://sws.geonames.org/581049/about.rdf",
+      "name": "Arkhangelsk",
+      "feature": "P.PPLA"
+    },
+    "areaId": "white",
+    "entry": [
+      1761,
+      200
+    ],
+    "approach": [
+      1761,
+      200
+    ],
+    "riverEntry": {
+      "reach": 10827,
+      "edge": 9,
+      "fraction": 0.2112072
+    }
+  },
+  {
+    "id": "st-johns",
+    "zh": "圣约翰斯",
+    "en": "St. John's",
+    "kind": "anchorage",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "northern",
+    "from": 1527,
+    "location": [
+      -52.70931,
+      47.56494
+    ],
+    "source": {
+      "recordId": 6324733,
+      "url": "https://sws.geonames.org/6324733/about.rdf",
+      "name": "St. John's",
+      "feature": "P.PPLA"
+    },
+    "areaId": "labrador",
+    "entry": [
+      1019,
+      339
+    ],
+    "approach": [
+      1023,
+      339
+    ]
+  },
+  {
+    "id": "serra-leoa",
+    "zh": "塞拉利昂",
+    "en": "Serra Leoa",
+    "kind": "anchorage",
+    "water": "estuary",
+    "tier": "S",
+    "wave": 1,
+    "style": "sahel",
+    "location": [
+      -13.21666,
+      8.51897
+    ],
+    "source": {
+      "recordId": 2403844,
+      "url": "https://sws.geonames.org/2403844/about.rdf",
+      "name": "Sierra Leone River",
+      "feature": "H.ESTY"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1332,
+      651
+    ],
+    "approach": [
+      1332,
+      651
+    ],
+    "riverEntry": {
+      "reach": 3,
+      "edge": 2,
+      "fraction": 0.9736
+    }
+  },
+  {
+    "id": "elmina",
+    "zh": "埃尔米纳",
+    "en": "Elmina (São Jorge da Mina)",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "iberian",
+    "from": 1482,
+    "location": [
+      -1.35093,
+      5.0847
+    ],
+    "source": {
+      "recordId": 2301190,
+      "url": "https://sws.geonames.org/2301190/about.rdf",
+      "name": "Elmina",
+      "feature": "P.PPL"
+    },
+    "areaId": "guinea",
+    "entry": [
+      1429,
+      679
+    ],
+    "approach": [
+      1431,
+      681
+    ]
+  },
+  {
+    "id": "sao-tome",
+    "zh": "圣多美",
+    "en": "São Tomé",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "from": 1493,
+    "location": [
+      6.7299,
+      0.33756
+    ],
+    "source": {
+      "recordId": 2410763,
+      "url": "https://sws.geonames.org/2410763/about.rdf",
+      "name": "São Tomé",
+      "feature": "P.PPLC"
+    },
+    "areaId": "guinea",
+    "entry": [
+      1494,
+      717
+    ],
+    "approach": [
+      1496,
+      717
+    ]
+  },
+  {
+    "id": "mpinda",
+    "zh": "姆平达",
+    "en": "Mpinda",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "S",
+    "wave": 1,
+    "style": "sahel",
+    "location": [
+      12.36894,
+      -6.1349
+    ],
+    "source": {
+      "recordId": 2236967,
+      "url": "https://sws.geonames.org/2236967/about.rdf",
+      "name": "Soyo",
+      "feature": "P.PPL"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1537,
+      768
+    ],
+    "approach": [
+      1537,
+      768
+    ],
+    "riverEntry": {
+      "reach": 1,
+      "edge": 3,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "luanda",
+    "zh": "罗安达",
+    "en": "Luanda",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "iberian",
+    "from": 1576,
+    "location": [
+      13.23432,
+      -8.83682
+    ],
+    "source": {
+      "recordId": 2240449,
+      "url": "https://sws.geonames.org/2240449/about.rdf",
+      "name": "Luanda",
+      "feature": "P.PPLC"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1545,
+      790
+    ],
+    "approach": [
+      1543,
+      788
+    ]
+  },
+  {
+    "id": "benguela",
+    "zh": "本格拉",
+    "en": "Benguela",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "iberian",
+    "from": 1617,
+    "location": [
+      13.40268,
+      -12.57674
+    ],
+    "source": {
+      "recordId": 3351663,
+      "url": "https://sws.geonames.org/3351663/about.rdf",
+      "name": "Benguela",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1546,
+      820
+    ],
+    "approach": [
+      1544,
+      818
+    ]
+  },
+  {
+    "id": "sao-bras",
+    "zh": "圣布拉斯湾",
+    "en": "Aguada de São Brás",
+    "kind": "anchorage",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "iberian",
+    "from": 1488,
+    "location": [
+      22.14605,
+      -34.18307
+    ],
+    "source": {
+      "recordId": 973709,
+      "url": "https://sws.geonames.org/973709/about.rdf",
+      "name": "Mossel Bay",
+      "feature": "P.PPLA3"
+    },
+    "areaId": "indian",
+    "entry": [
+      1617,
+      993
+    ],
+    "approach": [
+      1619,
+      995
+    ]
+  },
+  {
+    "id": "delagoa",
+    "zh": "德拉瓜湾",
+    "en": "Delagoa Bay",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "swahili",
+    "from": 1544,
+    "location": [
+      32.58322,
+      -25.96553
+    ],
+    "source": {
+      "recordId": 1040652,
+      "url": "https://sws.geonames.org/1040652/about.rdf",
+      "name": "Maputo",
+      "feature": "P.PPLC"
+    },
+    "areaId": "maputo",
+    "entry": [
+      1701,
+      927
+    ],
+    "approach": [
+      1705,
+      926
+    ]
+  },
+  {
+    "id": "sofala",
+    "zh": "索法拉",
+    "en": "Sofala",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "swahili",
+    "location": [
+      34.73658,
+      -20.15572
+    ],
+    "source": {
+      "recordId": 1029535,
+      "url": "https://sws.geonames.org/1029535/about.rdf",
+      "name": "Sofala",
+      "feature": "P.PPL"
+    },
+    "areaId": "mozambique",
+    "entry": [
+      1717,
+      881
+    ],
+    "approach": [
+      1720,
+      881
+    ]
+  },
+  {
+    "id": "mozambique",
+    "zh": "莫桑比克岛",
+    "en": "Mozambique Island",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "swahili",
+    "location": [
+      40.73447,
+      -15.03466
+    ],
+    "source": {
+      "recordId": 1037390,
+      "url": "https://sws.geonames.org/1037390/about.rdf",
+      "name": "Mozambique",
+      "feature": "P.PPL"
+    },
+    "areaId": "mozambique",
+    "entry": [
+      1766,
+      840
+    ],
+    "approach": [
+      1768,
+      841
+    ]
+  },
+  {
+    "id": "kilwa",
+    "zh": "基尔瓦",
+    "en": "Kilwa",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "swahili",
+    "location": [
+      39.49808,
+      -8.95897
+    ],
+    "source": {
+      "recordId": 157382,
+      "url": "https://sws.geonames.org/157382/about.rdf",
+      "name": "Kilwa Kisiwani",
+      "feature": "P.PPL"
+    },
+    "areaId": "indian",
+    "entry": [
+      1756,
+      791
+    ],
+    "approach": [
+      1758,
+      789
+    ]
+  },
+  {
+    "id": "mombasa",
+    "zh": "蒙巴萨",
+    "en": "Mombasa",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "swahili",
+    "zhPeriod": "慢八撒",
+    "location": [
+      39.66359,
+      -4.05466
+    ],
+    "source": {
+      "recordId": 186301,
+      "url": "https://sws.geonames.org/186301/about.rdf",
+      "name": "Mombasa",
+      "feature": "P.PPLA"
+    },
+    "areaId": "indian",
+    "entry": [
+      1757,
+      752
+    ],
+    "approach": [
+      1759,
+      754
+    ]
+  },
+  {
+    "id": "malindi",
+    "zh": "马林迪",
+    "en": "Malindi",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 1,
+    "style": "swahili",
+    "zhPeriod": "麻林",
+    "location": [
+      40.11692,
+      -3.21799
+    ],
+    "source": {
+      "recordId": 187968,
+      "url": "https://sws.geonames.org/187968/about.rdf",
+      "name": "Malindi",
+      "feature": "P.PPL"
+    },
+    "areaId": "indian",
+    "entry": [
+      1761,
+      745
+    ],
+    "approach": [
+      1763,
+      745
+    ]
+  },
+  {
+    "id": "mogadishu",
+    "zh": "摩加迪沙",
+    "en": "Mogadishu",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "swahili",
+    "zhPeriod": "木骨都束",
+    "location": [
+      45.34375,
+      2.03711
+    ],
+    "source": {
+      "recordId": 53654,
+      "url": "https://sws.geonames.org/53654/about.rdf",
+      "name": "Mogadishu",
+      "feature": "P.PPLC"
+    },
+    "areaId": "indian",
+    "entry": [
+      1803,
+      703
+    ],
+    "approach": [
+      1805,
+      705
+    ]
+  },
+  {
+    "id": "suez",
+    "zh": "苏伊士",
+    "en": "Suez",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "ottoman",
+    "location": [
+      32.52627,
+      29.97371
+    ],
+    "source": {
+      "recordId": 359796,
+      "url": "https://sws.geonames.org/359796/about.rdf",
+      "name": "Suez",
+      "feature": "P.PPLA"
+    },
+    "areaId": "suez-gulf",
+    "entry": [
+      1700,
+      480
+    ],
+    "approach": [
+      1713,
+      500
+    ]
+  },
+  {
+    "id": "jeddah",
+    "zh": "吉达",
+    "en": "Jeddah",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "arabian",
+    "zhPeriod": "秩达",
+    "location": [
+      39.18624,
+      21.49012
+    ],
+    "source": {
+      "recordId": 105343,
+      "url": "https://sws.geonames.org/105343/about.rdf",
+      "name": "Jeddah",
+      "feature": "P.PPL"
+    },
+    "areaId": "red",
+    "entry": [
+      1752,
+      548
+    ],
+    "approach": [
+      1749,
+      548
+    ]
+  },
+  {
+    "id": "massawa",
+    "zh": "马萨瓦",
+    "en": "Massawa",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "arabian",
+    "location": [
+      39.47455,
+      15.60811
+    ],
+    "source": {
+      "recordId": 330546,
+      "url": "https://sws.geonames.org/330546/about.rdf",
+      "name": "Massawa",
+      "feature": "P.PPLA"
+    },
+    "areaId": "red",
+    "entry": [
+      1756,
+      595
+    ],
+    "approach": [
+      1757,
+      590
+    ]
+  },
+  {
+    "id": "mocha",
+    "zh": "摩卡",
+    "en": "Mocha",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      43.24991,
+      13.31814
+    ],
+    "source": {
+      "recordId": 78751,
+      "url": "https://sws.geonames.org/78751/about.rdf",
+      "name": "Mocha",
+      "feature": "P.PPL"
+    },
+    "areaId": "red",
+    "entry": [
+      1785,
+      613
+    ],
+    "approach": [
+      1782,
+      612
+    ]
+  },
+  {
+    "id": "aden",
+    "zh": "亚丁",
+    "en": "Aden",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "arabian",
+    "zhPeriod": "阿丹",
+    "location": [
+      45.03852,
+      12.77957
+    ],
+    "source": {
+      "recordId": 415189,
+      "url": "https://sws.geonames.org/415189/about.rdf",
+      "name": "Aden",
+      "feature": "P.PPLA"
+    },
+    "areaId": "aden",
+    "entry": [
+      1800,
+      617
+    ],
+    "approach": [
+      1801,
+      619
+    ]
+  },
+  {
+    "id": "muscat",
+    "zh": "马斯喀特",
+    "en": "Muscat",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      58.59381,
+      23.61468
+    ],
+    "source": {
+      "recordId": 11669735,
+      "url": "https://sws.geonames.org/11669735/about.rdf",
+      "name": "Old Muscat",
+      "feature": "P.PPL"
+    },
+    "areaId": "oman",
+    "entry": [
+      1908,
+      530
+    ],
+    "approach": [
+      1908,
+      528
+    ]
+  },
+  {
+    "id": "hormuz",
+    "zh": "霍尔木兹",
+    "en": "Hormuz",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "arabian",
+    "zhPeriod": "忽鲁谟斯",
+    "location": [
+      56.4529,
+      27.095
+    ],
+    "source": {
+      "recordId": 131231,
+      "url": "https://sws.geonames.org/131231/about.rdf",
+      "name": "Hormoz",
+      "feature": "P.PPL"
+    },
+    "areaId": "persian",
+    "entry": [
+      1892,
+      503
+    ],
+    "approach": [
+      1892,
+      506
+    ]
+  },
+  {
+    "id": "basra",
+    "zh": "巴士拉",
+    "en": "Basra",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "arabian",
+    "location": [
+      47.7804,
+      30.50852
+    ],
+    "source": {
+      "recordId": 99532,
+      "url": "https://sws.geonames.org/99532/about.rdf",
+      "name": "Basra",
+      "feature": "P.PPLA"
+    },
+    "areaId": "persian",
+    "entry": [
+      1828,
+      480
+    ],
+    "approach": [
+      1828,
+      480
+    ],
+    "riverEntry": {
+      "reach": 20480,
+      "edge": 5,
+      "fraction": 0.76515697
+    }
+  },
+  {
+    "id": "diu",
+    "zh": "第乌",
+    "en": "Diu",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "indian",
+    "location": [
+      70.98224,
+      20.71405
+    ],
+    "source": {
+      "recordId": 1272502,
+      "url": "https://sws.geonames.org/1272502/about.rdf",
+      "name": "Diu",
+      "feature": "P.PPL"
+    },
+    "areaId": "khambhat",
+    "entry": [
+      2007,
+      554
+    ],
+    "approach": [
+      2007,
+      556
+    ]
+  },
+  {
+    "id": "surat",
+    "zh": "苏拉特",
+    "en": "Surat",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "indian",
+    "location": [
+      72.83023,
+      21.19594
+    ],
+    "source": {
+      "recordId": 1255364,
+      "url": "https://sws.geonames.org/1255364/about.rdf",
+      "name": "Surat",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "khambhat",
+    "entry": [
+      2021,
+      550
+    ],
+    "approach": [
+      2021,
+      550
+    ],
+    "riverEntry": {
+      "reach": 36513,
+      "edge": 4,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "goa",
+    "zh": "果阿",
+    "en": "Goa",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "L",
+    "wave": 1,
+    "style": "iberian",
+    "location": [
+      73.91161,
+      15.50165
+    ],
+    "source": {
+      "recordId": 11903108,
+      "url": "https://sws.geonames.org/11903108/about.rdf",
+      "name": "Old Goa City",
+      "feature": "P.PPL"
+    },
+    "areaId": "arabian",
+    "entry": [
+      2030,
+      596
+    ],
+    "approach": [
+      2030,
+      596
+    ],
+    "riverEntry": {
+      "reach": 40563,
+      "edge": 0,
+      "fraction": 0.50307402
+    }
+  },
+  {
+    "id": "calicut",
+    "zh": "卡利卡特",
+    "en": "Calicut",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 1,
+    "style": "indian",
+    "zhPeriod": "古里",
+    "location": [
+      75.7804,
+      11.24802
+    ],
+    "source": {
+      "recordId": 1265873,
+      "url": "https://sws.geonames.org/1265873/about.rdf",
+      "name": "Kozhikode",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "laccadive",
+    "entry": [
+      2045,
+      630
+    ],
+    "approach": [
+      2043,
+      631
+    ]
+  },
+  {
+    "id": "cochin",
+    "zh": "柯钦",
+    "en": "Cochin",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 1,
+    "style": "indian",
+    "zhPeriod": "柯枝",
+    "location": [
+      76.24117,
+      9.9653
+    ],
+    "source": {
+      "recordId": 7288503,
+      "url": "https://sws.geonames.org/7288503/about.rdf",
+      "name": "Fort Cochin",
+      "feature": "P.PPL"
+    },
+    "areaId": "laccadive",
+    "entry": [
+      2049,
+      640
+    ],
+    "approach": [
+      2049,
+      640
+    ],
+    "riverEntry": {
+      "reach": 2,
+      "edge": 1,
+      "fraction": 0.814
+    }
+  },
+  {
+    "id": "colombo",
+    "zh": "科伦坡",
+    "en": "Colombo",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "indian",
+    "location": [
+      79.84868,
+      6.93548
+    ],
+    "source": {
+      "recordId": 1248991,
+      "url": "https://sws.geonames.org/1248991/about.rdf",
+      "name": "Colombo",
+      "feature": "P.PPLC"
+    },
+    "areaId": "laccadive",
+    "entry": [
+      2078,
+      664
+    ],
+    "approach": [
+      2075,
+      664
+    ]
+  },
+  {
+    "id": "male",
+    "zh": "马累",
+    "en": "Malé",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "indian",
+    "location": [
+      73.50916,
+      4.17521
+    ],
+    "source": {
+      "recordId": 1282027,
+      "url": "https://sws.geonames.org/1282027/about.rdf",
+      "name": "Malé",
+      "feature": "P.PPLC"
+    },
+    "areaId": "laccadive",
+    "entry": [
+      2028,
+      686
+    ],
+    "approach": [
+      2030,
+      686
+    ]
+  },
+  {
+    "id": "meliapor",
+    "zh": "圣多美-美里亚波",
+    "en": "São Tomé de Meliapor",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "indian",
+    "location": [
+      80.27083,
+      13.02917
+    ],
+    "source": {
+      "recordId": 1262327,
+      "url": "https://sws.geonames.org/1262327/about.rdf",
+      "name": "Mylapore",
+      "feature": "P.PPLX"
+    },
+    "areaId": "bengal",
+    "entry": [
+      2082,
+      615
+    ],
+    "approach": [
+      2085,
+      615
+    ]
+  },
+  {
+    "id": "masulipatnam",
+    "zh": "默苏利珀德姆",
+    "en": "Masulipatnam",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "indian",
+    "location": [
+      81.13888,
+      16.18747
+    ],
+    "source": {
+      "recordId": 1264637,
+      "url": "https://sws.geonames.org/1264637/about.rdf",
+      "name": "Machilipatnam",
+      "feature": "P.PPL"
+    },
+    "areaId": "bengal",
+    "entry": [
+      2089,
+      591
+    ],
+    "approach": [
+      2091,
+      593
+    ]
+  },
+  {
+    "id": "hooghly",
+    "zh": "胡格利",
+    "en": "Hooghly",
+    "kind": "port",
+    "water": "river",
+    "tier": "M",
+    "wave": 2,
+    "style": "indian",
+    "from": 1579,
+    "location": [
+      88.39674,
+      22.90877
+    ],
+    "source": {
+      "recordId": 1269910,
+      "url": "https://sws.geonames.org/1269910/about.rdf",
+      "name": "Hugli",
+      "feature": "P.PPL"
+    },
+    "areaId": "bengal",
+    "entry": [
+      2144,
+      545
+    ],
+    "approach": [
+      2144,
+      545
+    ],
+    "riverEntry": {
+      "reach": 35260,
+      "edge": 3,
+      "fraction": 0.68606957
+    }
+  },
+  {
+    "id": "chittagong",
+    "zh": "吉大港",
+    "en": "Chittagong",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "indian",
+    "location": [
+      91.83168,
+      22.3384
+    ],
+    "source": {
+      "recordId": 1205733,
+      "url": "https://sws.geonames.org/1205733/about.rdf",
+      "name": "Chittagong",
+      "feature": "P.PPLA"
+    },
+    "areaId": "bengal",
+    "entry": [
+      2174,
+      541
+    ],
+    "approach": [
+      2174,
+      541
+    ],
+    "riverEntry": {
+      "reach": 35345,
+      "edge": 3,
+      "fraction": 0.38072129
+    }
+  },
+  {
+    "id": "syriam",
+    "zh": "沙廉",
+    "en": "Syriam",
+    "kind": "port",
+    "water": "river",
+    "tier": "S",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      96.24678,
+      16.78195
+    ],
+    "source": {
+      "recordId": 1292443,
+      "url": "https://sws.geonames.org/1292443/about.rdf",
+      "name": "Thanhlyin",
+      "feature": "P.PPL"
+    },
+    "areaId": "martaban",
+    "entry": [
+      2211,
+      588
+    ],
+    "approach": [
+      2211,
+      588
+    ],
+    "riverEntry": {
+      "reach": 39607,
+      "edge": 8,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "aceh",
+    "zh": "亚齐",
+    "en": "Aceh",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      95.33333,
+      5.54167
+    ],
+    "source": {
+      "recordId": 1215502,
+      "url": "https://sws.geonames.org/1215502/about.rdf",
+      "name": "Banda Aceh",
+      "feature": "P.PPLA"
+    },
+    "areaId": "andaman",
+    "entry": [
+      2201,
+      675
+    ],
+    "approach": [
+      2199,
+      677
+    ]
+  },
+  {
+    "id": "malacca",
+    "zh": "马六甲",
+    "en": "Malacca",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 2,
+    "style": "malay",
+    "zhPeriod": "满剌加",
+    "location": [
+      102.2405,
+      2.196
+    ],
+    "source": {
+      "recordId": 1734759,
+      "url": "https://sws.geonames.org/1734759/about.rdf",
+      "name": "Malacca",
+      "feature": "P.PPLA"
+    },
+    "areaId": "malacca",
+    "entry": [
+      2257,
+      702
+    ],
+    "approach": [
+      2262,
+      708
+    ]
+  },
+  {
+    "id": "patani",
+    "zh": "北大年",
+    "en": "Patani",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      101.25009,
+      6.86814
+    ],
+    "source": {
+      "recordId": 1607978,
+      "url": "https://sws.geonames.org/1607978/about.rdf",
+      "name": "Pattani",
+      "feature": "P.PPLA"
+    },
+    "areaId": "thailand",
+    "entry": [
+      2249,
+      664
+    ],
+    "approach": [
+      2249,
+      661
+    ]
+  },
+  {
+    "id": "ayutthaya",
+    "zh": "阿瑜陀耶",
+    "en": "Ayutthaya",
+    "kind": "port",
+    "water": "river",
+    "tier": "L",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      100.57739,
+      14.35167
+    ],
+    "source": {
+      "recordId": 1607532,
+      "url": "https://sws.geonames.org/1607532/about.rdf",
+      "name": "Phra Nakhon Si Ayutthaya",
+      "feature": "P.PPLA"
+    },
+    "areaId": "thailand",
+    "entry": [
+      2244,
+      612
+    ],
+    "approach": [
+      2244,
+      612
+    ],
+    "riverEntry": {
+      "reach": 41333,
+      "edge": 9,
+      "fraction": 0.12910959
+    }
+  },
+  {
+    "id": "hoi-an",
+    "zh": "会安",
+    "en": "Hội An (Faifo)",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "chinese",
+    "location": [
+      108.335,
+      15.87944
+    ],
+    "source": {
+      "recordId": 1580541,
+      "url": "https://sws.geonames.org/1580541/about.rdf",
+      "name": "Hoi An",
+      "feature": "P.PPL"
+    },
+    "areaId": "south-china",
+    "entry": [
+      2307,
+      593
+    ],
+    "approach": [
+      2307,
+      593
+    ],
+    "riverEntry": {
+      "reach": 40288,
+      "edge": 0,
+      "fraction": 0.4788703
+    }
+  },
+  {
+    "id": "banten",
+    "zh": "万丹",
+    "en": "Banten",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      106.164,
+      -6.0307
+    ],
+    "source": {
+      "recordId": 1650134,
+      "url": "https://sws.geonames.org/1650134/about.rdf",
+      "name": "Banten",
+      "feature": "P.PPL"
+    },
+    "areaId": "java",
+    "entry": [
+      2289,
+      767
+    ],
+    "approach": [
+      2291,
+      765
+    ]
+  },
+  {
+    "id": "gresik",
+    "zh": "锦石",
+    "en": "Gresik",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      112.65611,
+      -7.15389
+    ],
+    "source": {
+      "recordId": 1643776,
+      "url": "https://sws.geonames.org/1643776/about.rdf",
+      "name": "Gresik",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "java",
+    "entry": [
+      2341,
+      777
+    ],
+    "approach": [
+      2341,
+      772
+    ]
+  },
+  {
+    "id": "makassar",
+    "zh": "望加锡",
+    "en": "Makassar",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      119.43194,
+      -5.14861
+    ],
+    "source": {
+      "recordId": 1622786,
+      "url": "https://sws.geonames.org/1622786/about.rdf",
+      "name": "Makassar",
+      "feature": "P.PPLA"
+    },
+    "areaId": "makassar",
+    "entry": [
+      2395,
+      760
+    ],
+    "approach": [
+      2393,
+      758
+    ]
+  },
+  {
+    "id": "brunei",
+    "zh": "文莱",
+    "en": "Brunei",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "malay",
+    "zhPeriod": "浡泥",
+    "location": [
+      114.94006,
+      4.89035
+    ],
+    "source": {
+      "recordId": 1820906,
+      "url": "https://sws.geonames.org/1820906/about.rdf",
+      "name": "Bandar Seri Begawan",
+      "feature": "P.PPLC"
+    },
+    "areaId": "south-china",
+    "entry": [
+      2360,
+      679
+    ],
+    "approach": [
+      2360,
+      679
+    ],
+    "riverEntry": {
+      "reach": 5,
+      "edge": 10,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "ternate",
+    "zh": "特尔纳特",
+    "en": "Ternate",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      127.38424,
+      0.79065
+    ],
+    "source": {
+      "recordId": 1624041,
+      "url": "https://sws.geonames.org/1624041/about.rdf",
+      "name": "Ternate",
+      "feature": "P.PPL"
+    },
+    "areaId": "molucca",
+    "entry": [
+      2459,
+      713
+    ],
+    "approach": [
+      2456,
+      710
+    ]
+  },
+  {
+    "id": "ambon",
+    "zh": "安汶",
+    "en": "Ambon",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      128.18333,
+      -3.69583
+    ],
+    "source": {
+      "recordId": 1651531,
+      "url": "https://sws.geonames.org/1651531/about.rdf",
+      "name": "Ambon City",
+      "feature": "P.PPLA"
+    },
+    "areaId": "banda",
+    "entry": [
+      2465,
+      750
+    ],
+    "approach": [
+      2465,
+      752
+    ]
+  },
+  {
+    "id": "banda",
+    "zh": "班达",
+    "en": "Banda Neira",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "malay",
+    "location": [
+      129.90346,
+      -4.5262
+    ],
+    "source": {
+      "recordId": 1650390,
+      "url": "https://sws.geonames.org/1650390/about.rdf",
+      "name": "Banda Neira",
+      "feature": "P.PPL"
+    },
+    "areaId": "banda",
+    "entry": [
+      2479,
+      756
+    ],
+    "approach": [
+      2479,
+      756
+    ]
+  },
+  {
+    "id": "manila",
+    "zh": "马尼拉",
+    "en": "Manila",
+    "kind": "port",
+    "water": "sea",
+    "tier": "L",
+    "wave": 2,
+    "style": "iberian",
+    "from": 1571,
+    "zhPeriod": "吕宋",
+    "location": [
+      120.9822,
+      14.6042
+    ],
+    "source": {
+      "recordId": 1701668,
+      "url": "https://sws.geonames.org/1701668/about.rdf",
+      "name": "Manila",
+      "feature": "P.PPLC"
+    },
+    "areaId": "south-china",
+    "entry": [
+      2407,
+      603
+    ],
+    "approach": [
+      2401,
+      606
+    ]
+  },
+  {
+    "id": "canton",
+    "zh": "广州",
+    "en": "Canton",
+    "kind": "port",
+    "water": "river",
+    "tier": "L",
+    "wave": 2,
+    "style": "chinese",
+    "location": [
+      113.25,
+      23.11667
+    ],
+    "source": {
+      "recordId": 1809858,
+      "url": "https://sws.geonames.org/1809858/about.rdf",
+      "name": "Guangzhou",
+      "feature": "P.PPLA"
+    },
+    "areaId": "south-china",
+    "entry": [
+      2349,
+      538
+    ],
+    "approach": [
+      2349,
+      538
+    ],
+    "riverEntry": {
+      "reach": 34696,
+      "edge": 1,
+      "fraction": 0.21006062
+    }
+  },
+  {
+    "id": "macau",
+    "zh": "澳门",
+    "en": "Macau",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "iberian",
+    "from": 1557,
+    "location": [
+      113.54611,
+      22.20056
+    ],
+    "source": {
+      "recordId": 1821274,
+      "url": "https://sws.geonames.org/1821274/about.rdf",
+      "name": "Macao",
+      "feature": "P.PPLC"
+    },
+    "areaId": "south-china",
+    "entry": [
+      2348,
+      542
+    ],
+    "approach": [
+      2350,
+      544
+    ]
+  },
+  {
+    "id": "yuegang",
+    "zh": "月港",
+    "en": "Yuegang",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "chinese",
+    "from": 1567,
+    "location": [
+      117.85056,
+      24.41222
+    ],
+    "source": {
+      "recordId": 1809108,
+      "url": "https://sws.geonames.org/1809108/about.rdf",
+      "name": "Haicheng",
+      "feature": "P.PPL"
+    },
+    "areaId": "taiwan",
+    "entry": [
+      2384,
+      524
+    ],
+    "approach": [
+      2384,
+      524
+    ],
+    "riverEntry": {
+      "reach": 34387,
+      "edge": 1,
+      "fraction": 0.94942788
+    }
+  },
+  {
+    "id": "ningbo",
+    "zh": "宁波",
+    "en": "Ningbo",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "M",
+    "wave": 2,
+    "style": "chinese",
+    "location": [
+      121.54945,
+      29.87819
+    ],
+    "source": {
+      "recordId": 1799397,
+      "url": "https://sws.geonames.org/1799397/about.rdf",
+      "name": "Ningbo",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "hangzhou",
+    "entry": [
+      2413,
+      479
+    ],
+    "approach": [
+      2413,
+      479
+    ],
+    "riverEntry": {
+      "reach": 33858,
+      "edge": 0,
+      "fraction": 0.21199454
+    }
+  },
+  {
+    "id": "naha",
+    "zh": "那霸",
+    "en": "Naha",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "chinese",
+    "location": [
+      127.67851,
+      26.213
+    ],
+    "source": {
+      "recordId": 1856035,
+      "url": "https://sws.geonames.org/1856035/about.rdf",
+      "name": "Naha",
+      "feature": "P.PPLA"
+    },
+    "areaId": "east-china",
+    "entry": [
+      2461,
+      509
+    ],
+    "approach": [
+      2458,
+      508
+    ]
+  },
+  {
+    "id": "busan",
+    "zh": "釜山",
+    "en": "Busan",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "chinese",
+    "location": [
+      129.03004,
+      35.10168
+    ],
+    "source": {
+      "recordId": 1838524,
+      "url": "https://sws.geonames.org/1838524/about.rdf",
+      "name": "Busan",
+      "feature": "P.PPLA"
+    },
+    "areaId": "korea",
+    "entry": [
+      2472,
+      439
+    ],
+    "approach": [
+      2477,
+      439
+    ]
+  },
+  {
+    "id": "nagasaki",
+    "zh": "长崎",
+    "en": "Nagasaki",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "japanese",
+    "from": 1571,
+    "location": [
+      129.88333,
+      32.75
+    ],
+    "source": {
+      "recordId": 1856177,
+      "url": "https://sws.geonames.org/1856177/about.rdf",
+      "name": "Nagasaki",
+      "feature": "P.PPLA"
+    },
+    "areaId": "east-china",
+    "entry": [
+      2479,
+      458
+    ],
+    "approach": [
+      2476,
+      461
+    ]
+  },
+  {
+    "id": "sakai",
+    "zh": "堺",
+    "en": "Sakai",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 3,
+    "style": "japanese",
+    "location": [
+      135.46653,
+      34.58216
+    ],
+    "source": {
+      "recordId": 1853195,
+      "url": "https://sws.geonames.org/1853195/about.rdf",
+      "name": "Sakai",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "seto",
+    "entry": [
+      2522,
+      443
+    ],
+    "approach": [
+      2519,
+      452
+    ]
+  },
+  {
+    "id": "santo-domingo",
+    "zh": "圣多明各",
+    "en": "Santo Domingo",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1496,
+    "location": [
+      -69.89232,
+      18.47186
+    ],
+    "source": {
+      "recordId": 3492908,
+      "url": "https://sws.geonames.org/3492908/about.rdf",
+      "name": "Santo Domingo",
+      "feature": "P.PPLC"
+    },
+    "areaId": "caribbean",
+    "entry": [
+      880,
+      572
+    ],
+    "approach": [
+      881,
+      575
+    ]
+  },
+  {
+    "id": "san-juan",
+    "zh": "圣胡安",
+    "en": "San Juan",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1521,
+    "location": [
+      -66.10572,
+      18.46633
+    ],
+    "source": {
+      "recordId": 4568127,
+      "url": "https://sws.geonames.org/4568127/about.rdf",
+      "name": "San Juan",
+      "feature": "P.PPLC"
+    },
+    "areaId": "caribbean",
+    "entry": [
+      911,
+      571
+    ],
+    "approach": [
+      911,
+      569
+    ]
+  },
+  {
+    "id": "havana",
+    "zh": "哈瓦那",
+    "en": "Havana",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1519,
+    "location": [
+      -82.38304,
+      23.13302
+    ],
+    "source": {
+      "recordId": 3553478,
+      "url": "https://sws.geonames.org/3553478/about.rdf",
+      "name": "Havana",
+      "feature": "P.PPLC"
+    },
+    "areaId": "florida",
+    "entry": [
+      780,
+      534
+    ],
+    "approach": [
+      780,
+      532
+    ]
+  },
+  {
+    "id": "veracruz",
+    "zh": "韦拉克鲁斯",
+    "en": "Veracruz",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1519,
+    "location": [
+      -96.1429,
+      19.18095
+    ],
+    "source": {
+      "recordId": 3514783,
+      "url": "https://sws.geonames.org/3514783/about.rdf",
+      "name": "Veracruz",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "campeche",
+    "entry": [
+      671,
+      566
+    ],
+    "approach": [
+      673,
+      564
+    ]
+  },
+  {
+    "id": "nombre-de-dios",
+    "zh": "农布雷-德迪奥斯",
+    "en": "Nombre de Dios",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1510,
+    "location": [
+      -79.46846,
+      9.58154
+    ],
+    "source": {
+      "recordId": 3703876,
+      "url": "https://sws.geonames.org/3703876/about.rdf",
+      "name": "Nombre de Dios",
+      "feature": "P.PPLA3"
+    },
+    "areaId": "caribbean",
+    "entry": [
+      804,
+      642
+    ],
+    "approach": [
+      804,
+      640
+    ]
+  },
+  {
+    "id": "cartagena-indias",
+    "zh": "卡塔赫纳（西印度）",
+    "en": "Cartagena de Indias",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1533,
+    "location": [
+      -75.49328,
+      10.39817
+    ],
+    "source": {
+      "recordId": 3687238,
+      "url": "https://sws.geonames.org/3687238/about.rdf",
+      "name": "Cartagena",
+      "feature": "P.PPLA"
+    },
+    "areaId": "caribbean",
+    "entry": [
+      835,
+      636
+    ],
+    "approach": [
+      833,
+      634
+    ]
+  },
+  {
+    "id": "st-augustine",
+    "zh": "圣奥古斯丁",
+    "en": "St. Augustine",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "newworld",
+    "from": 1565,
+    "location": [
+      -81.31452,
+      29.89469
+    ],
+    "source": {
+      "recordId": 4170894,
+      "url": "https://sws.geonames.org/4170894/about.rdf",
+      "name": "St. Augustine",
+      "feature": "P.PPLA2"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      790,
+      480
+    ],
+    "approach": [
+      793,
+      480
+    ]
+  },
+  {
+    "id": "recife",
+    "zh": "累西腓",
+    "en": "Recife (Pernambuco)",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1537,
+    "location": [
+      -34.88111,
+      -8.05389
+    ],
+    "source": {
+      "recordId": 3390760,
+      "url": "https://sws.geonames.org/3390760/about.rdf",
+      "name": "Recife",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1161,
+      784
+    ],
+    "approach": [
+      1163,
+      786
+    ]
+  },
+  {
+    "id": "salvador",
+    "zh": "萨尔瓦多",
+    "en": "Salvador da Bahia",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1549,
+    "location": [
+      -38.49096,
+      -12.97563
+    ],
+    "source": {
+      "recordId": 3450554,
+      "url": "https://sws.geonames.org/3450554/about.rdf",
+      "name": "Salvador",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1131,
+      823
+    ],
+    "approach": [
+      1131,
+      826
+    ]
+  },
+  {
+    "id": "rio-de-janeiro",
+    "zh": "里约热内卢",
+    "en": "Rio de Janeiro",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1565,
+    "location": [
+      -43.18223,
+      -22.90642
+    ],
+    "source": {
+      "recordId": 3451190,
+      "url": "https://sws.geonames.org/3451190/about.rdf",
+      "name": "Rio de Janeiro",
+      "feature": "P.PPLA"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1094,
+      904
+    ],
+    "approach": [
+      1094,
+      906
+    ]
+  },
+  {
+    "id": "sao-vicente",
+    "zh": "圣维森特",
+    "en": "São Vicente",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "newworld",
+    "from": 1532,
+    "location": [
+      -46.39194,
+      -23.96306
+    ],
+    "source": {
+      "recordId": 3448136,
+      "url": "https://sws.geonames.org/3448136/about.rdf",
+      "name": "São Vicente",
+      "feature": "P.PPL"
+    },
+    "areaId": "atlantic",
+    "entry": [
+      1068,
+      911
+    ],
+    "approach": [
+      1070,
+      914
+    ]
+  },
+  {
+    "id": "buenos-aires",
+    "zh": "布宜诺斯艾利斯",
+    "en": "Buenos Aires",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "S",
+    "wave": 3,
+    "style": "newworld",
+    "from": 1580,
+    "location": [
+      -58.37723,
+      -34.61315
+    ],
+    "source": {
+      "recordId": 3435910,
+      "url": "https://sws.geonames.org/3435910/about.rdf",
+      "name": "Buenos Aires",
+      "feature": "P.PPLC"
+    },
+    "areaId": "la-plata",
+    "entry": [
+      989,
+      1004
+    ],
+    "approach": [
+      989,
+      1004
+    ],
+    "riverEntry": {
+      "reach": 4,
+      "edge": 33,
+      "fraction": 1.0
+    }
+  },
+  {
+    "id": "acapulco",
+    "zh": "阿卡普尔科",
+    "en": "Acapulco",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1565,
+    "location": [
+      -99.90891,
+      16.84942
+    ],
+    "source": {
+      "recordId": 3533462,
+      "url": "https://sws.geonames.org/3533462/about.rdf",
+      "name": "Acapulco de Juárez",
+      "feature": "P.PPL"
+    },
+    "areaId": "pacific",
+    "entry": [
+      640,
+      585
+    ],
+    "approach": [
+      638,
+      587
+    ]
+  },
+  {
+    "id": "panama",
+    "zh": "巴拿马",
+    "en": "Panamá",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1519,
+    "location": [
+      -79.49062,
+      9.00795
+    ],
+    "source": {
+      "recordId": 13449875,
+      "url": "https://sws.geonames.org/13449875/about.rdf",
+      "name": "Panamá Viejo",
+      "feature": "P.PPLX"
+    },
+    "areaId": "panama-bay",
+    "entry": [
+      804,
+      648
+    ],
+    "approach": [
+      805,
+      650
+    ]
+  },
+  {
+    "id": "guayaquil",
+    "zh": "瓜亚基尔",
+    "en": "Guayaquil",
+    "kind": "port",
+    "water": "estuary",
+    "tier": "S",
+    "wave": 3,
+    "style": "newworld",
+    "from": 1547,
+    "location": [
+      -79.88621,
+      -2.19616
+    ],
+    "source": {
+      "recordId": 3657509,
+      "url": "https://sws.geonames.org/3657509/about.rdf",
+      "name": "Guayaquil",
+      "feature": "P.PPLA"
+    },
+    "areaId": "guayaquil",
+    "entry": [
+      801,
+      741
+    ],
+    "approach": [
+      801,
+      741
+    ],
+    "riverEntry": {
+      "reach": 101207,
+      "edge": 0,
+      "fraction": 0.87089219
+    }
+  },
+  {
+    "id": "callao",
+    "zh": "卡亚俄",
+    "en": "Callao",
+    "kind": "port",
+    "water": "sea",
+    "tier": "M",
+    "wave": 2,
+    "style": "newworld",
+    "from": 1537,
+    "location": [
+      -77.13452,
+      -12.05162
+    ],
+    "source": {
+      "recordId": 3946083,
+      "url": "https://sws.geonames.org/3946083/about.rdf",
+      "name": "Callao",
+      "feature": "P.PPLA"
+    },
+    "areaId": "pacific",
+    "entry": [
+      822,
+      816
+    ],
+    "approach": [
+      820,
+      817
+    ]
+  },
+  {
+    "id": "arica",
+    "zh": "阿里卡",
+    "en": "Arica",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "newworld",
+    "from": 1545,
+    "location": [
+      -70.30058,
+      -18.47552
+    ],
+    "source": {
+      "recordId": 3899361,
+      "url": "https://sws.geonames.org/3899361/about.rdf",
+      "name": "Arica",
+      "feature": "P.PPLA"
+    },
+    "areaId": "pacific",
+    "entry": [
+      877,
+      867
+    ],
+    "approach": [
+      873,
+      868
+    ]
+  },
+  {
+    "id": "valparaiso",
+    "zh": "瓦尔帕莱索",
+    "en": "Valparaíso",
+    "kind": "port",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "newworld",
+    "from": 1544,
+    "location": [
+      -71.62963,
+      -33.036
+    ],
+    "source": {
+      "recordId": 3868626,
+      "url": "https://sws.geonames.org/3868626/about.rdf",
+      "name": "Valparaíso",
+      "feature": "P.PPLA"
+    },
+    "areaId": "pacific",
+    "entry": [
+      866,
+      984
+    ],
+    "approach": [
+      864,
+      982
+    ]
+  },
+  {
+    "id": "guam",
+    "zh": "关岛",
+    "en": "Guam (Umatac)",
+    "kind": "anchorage",
+    "water": "sea",
+    "tier": "S",
+    "wave": 3,
+    "style": "malay",
+    "from": 1565,
+    "location": [
+      144.66314,
+      13.29843
+    ],
+    "source": {
+      "recordId": 4038733,
+      "url": "https://sws.geonames.org/4038733/about.rdf",
+      "name": "Umatac Village",
+      "feature": "P.PPLA"
+    },
+    "areaId": "philippine",
+    "entry": [
+      2596,
+      613
+    ],
+    "approach": [
+      2594,
+      614
+    ]
+  }
+]

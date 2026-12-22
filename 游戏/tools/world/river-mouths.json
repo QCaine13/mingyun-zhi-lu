@@ -1,0 +1,177 @@
+[
+  {
+    "id": "amazon",
+    "zh": "亚马逊河",
+    "en": "Amazon",
+    "sourceId": 1159119967,
+    "geometry": "marine",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "maxOffsetNm": 40,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。",
+    "upstreamId": 1159116655
+  },
+  {
+    "id": "yangtze",
+    "zh": "长江",
+    "en": "Yangtze",
+    "sourceId": 1159120729,
+    "geometry": "marine",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "maxOffsetNm": 35,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。",
+    "upstreamId": 1159113707
+  },
+  {
+    "id": "columbia",
+    "zh": "哥伦比亚河",
+    "en": "Columbia",
+    "sourceId": 1159120745,
+    "geometry": "marine",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "maxOffsetNm": 30,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。",
+    "upstreamId": 1159124377
+  },
+  {
+    "id": "saint-lawrence",
+    "zh": "圣劳伦斯河",
+    "en": "Saint Lawrence",
+    "sourceId": 1159119037,
+    "geometry": "marine",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "maxOffsetNm": 30,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。",
+    "upstreamId": 1159114637
+  },
+  {
+    "id": "parana",
+    "zh": "巴拉那河（拉普拉塔河口）",
+    "en": "Paraná (Río de la Plata)",
+    "sourceId": 1159116815,
+    "geometry": "marine",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+    "maxOffsetNm": 40,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。",
+    "upstreamId": 1159118169
+  },
+  {
+    "id": "mississippi",
+    "zh": "密西西比河",
+    "en": "Mississippi",
+    "sourceId": 1159119147,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 40,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "danube",
+    "zh": "多瑙河",
+    "en": "Danube",
+    "sourceId": 1159115307,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 45,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "tagus",
+    "zh": "塔霍河",
+    "en": "Tagus",
+    "sourceId": 2262787,
+    "geometry": "geonames",
+    "source": "https://www.geonames.org/2262787/tagus-river.html",
+    "maxOffsetNm": 18,
+    "basis": "地名库的河流记录位于塔霍河口，源中心线在河口上游结束。"
+  },
+  {
+    "id": "niger",
+    "zh": "尼日尔河",
+    "en": "Niger",
+    "sourceId": 1159123305,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 75,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "zambezi",
+    "zh": "赞比西河",
+    "en": "Zambezi",
+    "sourceId": 1159126215,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 55,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "irrawaddy",
+    "zh": "伊洛瓦底江",
+    "en": "Irrawaddy",
+    "sourceId": 1159109417,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 45,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "ganges",
+    "zh": "恒河（恒河三角洲）",
+    "en": "Ganges (Ganges Delta)",
+    "sourceId": 1159122643,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 55,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "indus",
+    "zh": "印度河",
+    "en": "Indus",
+    "sourceId": 1159122839,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 45,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "mackenzie",
+    "zh": "马更些河",
+    "en": "Mackenzie",
+    "sourceId": 1159117661,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 45,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "yukon",
+    "zh": "育空河",
+    "en": "Yukon",
+    "sourceId": 1159122327,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 45,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "murray",
+    "zh": "墨累河",
+    "en": "Murray",
+    "sourceId": 1159122485,
+    "geometry": "river",
+    "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "maxOffsetNm": 45,
+    "basis": "选入主要河口或有代表性的海河交会点。记录指向该河的下游中心线或来源给出的河口水域。"
+  },
+  {
+    "id": "nile-rosetta",
+    "zh": "尼罗河罗塞塔支口",
+    "en": "Nile (Rosetta Branch)",
+    "sourceId": 350204,
+    "geometry": "geonames",
+    "source": "https://www.geonames.org/350204/rosetta-branch.html",
+    "maxOffsetNm": 18,
+    "basis": "采用尼罗河三角洲罗塞塔分支位于河口的地名库记录，表示该支口。"
+  }
+]

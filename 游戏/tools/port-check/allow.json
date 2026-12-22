@@ -1,0 +1,85 @@
+{
+  "lisbon-v1": {
+    "archived": true,
+    "allow": [
+      "coverage",
+      "window-coverage",
+      "hidden-yaw0",
+      "door-hidden",
+      "door-forecourt",
+      "door-corridor",
+      "precise-unreachable-cells",
+      "stairs-entry"
+    ],
+    "reason": "archived first Lisbon (the over-dense version the owner rejected); kept for comparison, never edited"
+  },
+  "lisbon-v2": {
+    "archived": true,
+    "allow": [
+      "precise-unreachable-cells"
+    ],
+    "reason": "archived second Lisbon; kept for comparison, never edited"
+  },
+  "style-test-arabian": {
+    "allow": [
+      "coverage",
+      "window-coverage",
+      "hidden-yaw0",
+      "door-hidden",
+      "door-forecourt",
+      "door-corridor",
+      "spawn-hidden",
+      "door-blocked"
+    ],
+    "reason": "kit style-test scene (a dense catalogue of building pieces), not a playable town"
+  },
+  "style-test-iberian": {
+    "allow": [
+      "coverage",
+      "window-coverage",
+      "hidden-yaw0",
+      "door-hidden",
+      "door-forecourt",
+      "door-corridor",
+      "spawn-hidden",
+      "door-blocked"
+    ],
+    "reason": "kit style-test scene (a dense catalogue of building pieces), not a playable town"
+  },
+  "style-test-kit2-arabian": {
+    "allow": [
+      "coverage",
+      "window-coverage",
+      "hidden-yaw0",
+      "door-hidden",
+      "door-forecourt",
+      "door-corridor",
+      "spawn-hidden",
+      "door-blocked"
+    ],
+    "reason": "kit style-test scene (ships, balustrades, gates, paving on top of the building catalogue), not a playable town"
+  },
+  "style-test-kit2-iberian": {
+    "allow": [
+      "coverage",
+      "window-coverage",
+      "hidden-yaw0",
+      "door-hidden",
+      "door-forecourt",
+      "door-corridor",
+      "spawn-hidden",
+      "door-blocked"
+    ],
+    "reason": "kit style-test scene (ships, balustrades, gates, paving on top of the building catalogue), not a playable town"
+  },
+  "style-test-large": {
+    "allow": [
+      "hidden-yaw0",
+      "door-hidden",
+      "door-forecourt",
+      "door-corridor",
+      "door-blocked"
+    ],
+    "reason": "kit style-test scene at town scale, built to look at pieces, not to play"
+  }
+}

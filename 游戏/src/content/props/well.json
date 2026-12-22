@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "well",
+  "label": "水井",
+  "category": "civic",
+  "builder": "code:well",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": ";",
+  "notes": "水井：井栏与井架（风格包 well）。外形按风格。"
+}

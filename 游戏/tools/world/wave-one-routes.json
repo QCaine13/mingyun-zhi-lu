@@ -1,0 +1,146 @@
+[
+  {
+    "from": "lisbon",
+    "to": "lagos",
+    "referenceNm": 205.6,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "lagos",
+    "to": "cadiz",
+    "referenceNm": 122.3,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "cadiz",
+    "to": "ceuta",
+    "referenceNm": 97.2,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "ceuta",
+    "to": "valencia",
+    "referenceNm": 385,
+    "source": "NGA Pub. 151 · Valencia → Ceuta, p. 117"
+  },
+  {
+    "from": "valencia",
+    "to": "barcelona",
+    "referenceNm": 165,
+    "source": "NGA Pub. 151 · Valencia → Barcelona, p. 117"
+  },
+  {
+    "from": "barcelona",
+    "to": "genoa",
+    "referenceNm": 356,
+    "source": "NGA Pub. 151 · Genova → Barcelona, p. 37"
+  },
+  {
+    "from": "genoa",
+    "to": "tunis",
+    "referenceNm": 472,
+    "source": "NGA Pub. 151 · Tunis → Genova, p. 116"
+  },
+  {
+    "from": "cadiz",
+    "to": "seville",
+    "referenceNm": 83.7,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network + 塞维利亚港务局 90 km 潮汐航道"
+  },
+  {
+    "from": "lisbon",
+    "to": "funchal",
+    "referenceNm": 532,
+    "source": "NGA Pub. 151 · Lisboa → Funchal, p. 57"
+  },
+  {
+    "from": "funchal",
+    "to": "las-palmas",
+    "referenceNm": 282,
+    "source": "NGA Pub. 151 · Funchal → Las Palmas, p. 35"
+  },
+  {
+    "from": "las-palmas",
+    "to": "ribeira-grande",
+    "referenceNm": 937.1,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "ribeira-grande",
+    "to": "serra-leoa",
+    "referenceNm": 737.3,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "serra-leoa",
+    "to": "elmina",
+    "referenceNm": 996.9,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "elmina",
+    "to": "sao-tome",
+    "referenceNm": 676.7,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "sao-tome",
+    "to": "mpinda",
+    "referenceNm": 659.8,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "mpinda",
+    "to": "sao-bras",
+    "referenceNm": 2080.1,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "sao-bras",
+    "to": "mozambique",
+    "referenceNm": 1664.2,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "mozambique",
+    "to": "mombasa",
+    "referenceNm": 689.9,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "mombasa",
+    "to": "malindi",
+    "referenceNm": 60,
+    "source": "Kenya Ports Authority · Tide Tables and Port Information 2026，港间距离表"
+  },
+  {
+    "from": "malindi",
+    "to": "calicut",
+    "referenceNm": 2469.7,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "calicut",
+    "to": "cochin",
+    "referenceNm": 79,
+    "source": "NGA Pub. 151 · 同岸经 Bombay 航段的里程差 585−506，估算"
+  },
+  {
+    "from": "lisbon",
+    "to": "safi",
+    "referenceNm": 458,
+    "source": "NGA Pub. 151 · Lisboa → Casablanca 324 与 Casablanca → Safi 134 合计"
+  },
+  {
+    "from": "lisbon",
+    "to": "angra",
+    "referenceNm": 912.0,
+    "source": "SeaRoute 1.6.0 · ORNL/Eurostat maritime network"
+  },
+  {
+    "from": "calicut",
+    "to": "goa",
+    "referenceNm": 271,
+    "source": "NGA Pub. 151 · Calicut → Bombay 506 减 Marmagao → Bombay 235，果阿外港代理约值"
+  }
+]

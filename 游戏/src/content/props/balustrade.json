@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "balustrade",
+  "label": "栏杆",
+  "category": "structure",
+  "builder": "code:balustrade",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": 0.9 },
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": "-",
+  "notes": "栏杆：约 0.9 高的石栏，沿台地边缘或与相邻栏杆 / 城墙连成一线（风格包 balustrade）。栏柱 / 镂空板按风格。"
+}

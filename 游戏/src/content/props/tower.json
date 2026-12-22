@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "tower",
+  "label": "城塔",
+  "category": "structure",
+  "builder": "code:tower",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": 5.05 },
+  "styles": {
+    "iberian": {},
+    "arabian": { "occluderHeight": 5.45 },
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": "]",
+  "notes": "城塔：比本格略大的方塔，箭孔 + 雉堞，顶上旗帜飘动（风格包 tower + props.ts towerFlag）。阿拉伯风格更高。"
+}

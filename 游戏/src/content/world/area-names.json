@@ -1,0 +1,3064 @@
+[
+  {
+    "id": "atlantic",
+    "zh": "大西洋",
+    "en": "Atlantic Ocean",
+    "kind": "ocean",
+    "path": [
+      "atlantic"
+    ],
+    "sourceIds": [
+      1159115057,
+      1159115149
+    ]
+  },
+  {
+    "id": "pacific",
+    "zh": "太平洋",
+    "en": "Pacific Ocean",
+    "kind": "ocean",
+    "path": [
+      "pacific"
+    ],
+    "sourceIds": [
+      1159115079,
+      1159115099
+    ]
+  },
+  {
+    "id": "indian",
+    "zh": "印度洋",
+    "en": "Indian Ocean",
+    "kind": "ocean",
+    "path": [
+      "indian"
+    ],
+    "sourceIds": [
+      1159115123
+    ]
+  },
+  {
+    "id": "arctic",
+    "zh": "北冰洋",
+    "en": "Arctic Ocean",
+    "kind": "ocean",
+    "path": [
+      "arctic"
+    ],
+    "sourceIds": [
+      1159115017
+    ]
+  },
+  {
+    "id": "southern",
+    "zh": "南大洋",
+    "en": "Southern Ocean",
+    "kind": "ocean",
+    "path": [
+      "southern"
+    ],
+    "sourceIds": [
+      1159115037
+    ]
+  },
+  {
+    "id": "mediterranean",
+    "zh": "地中海",
+    "en": "Mediterranean Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean"
+    ],
+    "sourceIds": [
+      1159115321
+    ]
+  },
+  {
+    "id": "caribbean",
+    "zh": "加勒比海",
+    "en": "Caribbean Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "caribbean"
+    ],
+    "sourceIds": [
+      1159115379
+    ]
+  },
+  {
+    "id": "gulf-mexico",
+    "zh": "墨西哥湾",
+    "en": "Gulf of Mexico",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "gulf-mexico"
+    ],
+    "sourceIds": [
+      1159115399
+    ]
+  },
+  {
+    "id": "labrador",
+    "zh": "拉布拉多海",
+    "en": "Labrador Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "labrador"
+    ],
+    "sourceIds": [
+      1159115419
+    ]
+  },
+  {
+    "id": "hudson",
+    "zh": "哈得孙湾",
+    "en": "Hudson Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "hudson"
+    ],
+    "sourceIds": [
+      1159115441
+    ]
+  },
+  {
+    "id": "baffin",
+    "zh": "巴芬湾",
+    "en": "Baffin Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "baffin"
+    ],
+    "sourceIds": [
+      1159115483
+    ]
+  },
+  {
+    "id": "norwegian",
+    "zh": "挪威海",
+    "en": "Norwegian Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "norwegian"
+    ],
+    "sourceIds": [
+      1159115675
+    ]
+  },
+  {
+    "id": "greenland",
+    "zh": "格陵兰海",
+    "en": "Greenland Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "greenland"
+    ],
+    "sourceIds": [
+      1159115695
+    ]
+  },
+  {
+    "id": "biscay",
+    "zh": "比斯开湾",
+    "en": "Bay of Biscay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "biscay"
+    ],
+    "sourceIds": [
+      1159115749
+    ]
+  },
+  {
+    "id": "guinea",
+    "zh": "几内亚湾",
+    "en": "Gulf of Guinea",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "guinea"
+    ],
+    "sourceIds": [
+      1159115791
+    ]
+  },
+  {
+    "id": "scotia",
+    "zh": "斯科舍海",
+    "en": "Scotia Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "scotia"
+    ],
+    "sourceIds": [
+      1159115811
+    ]
+  },
+  {
+    "id": "baltic",
+    "zh": "波罗的海",
+    "en": "Baltic Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "baltic"
+    ],
+    "sourceIds": [
+      1159115831
+    ]
+  },
+  {
+    "id": "north-sea",
+    "zh": "北海",
+    "en": "North Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "north-sea"
+    ],
+    "sourceIds": [
+      1159115879
+    ]
+  },
+  {
+    "id": "irish",
+    "zh": "爱尔兰海",
+    "en": "Irish Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "irish"
+    ],
+    "sourceIds": [
+      1159115935
+    ]
+  },
+  {
+    "id": "english-channel",
+    "zh": "英吉利海峡",
+    "en": "English Channel",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "english-channel"
+    ],
+    "sourceIds": [
+      1159116535
+    ]
+  },
+  {
+    "id": "maine",
+    "zh": "缅因湾",
+    "en": "Gulf of Maine",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "maine"
+    ],
+    "sourceIds": [
+      1159117021
+    ]
+  },
+  {
+    "id": "chesapeake",
+    "zh": "切萨皮克湾",
+    "en": "Chesapeake Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "chesapeake"
+    ],
+    "sourceIds": [
+      1159117043
+    ]
+  },
+  {
+    "id": "san-jorge",
+    "zh": "圣豪尔赫湾",
+    "en": "San Jorge Gulf",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "san-jorge"
+    ],
+    "sourceIds": [
+      1159117077
+    ]
+  },
+  {
+    "id": "san-matias",
+    "zh": "圣马蒂亚斯湾",
+    "en": "San Matías Gulf",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "san-matias"
+    ],
+    "sourceIds": [
+      1159117475
+    ]
+  },
+  {
+    "id": "hamilton",
+    "zh": "哈密尔顿湾",
+    "en": "Hamilton Inlet",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "hamilton"
+    ],
+    "sourceIds": [
+      1159117665
+    ]
+  },
+  {
+    "id": "vestfjorden",
+    "zh": "费斯特峡湾",
+    "en": "Vestfjorden",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "norwegian",
+      "vestfjorden"
+    ],
+    "sourceIds": [
+      1159117697
+    ]
+  },
+  {
+    "id": "marajo",
+    "zh": "马拉若湾",
+    "en": "Marajó Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "marajo"
+    ],
+    "sourceIds": [
+      1159117463
+    ]
+  },
+  {
+    "id": "sao-marcos",
+    "zh": "圣马科斯湾",
+    "en": "Baía de São Marcos",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "sao-marcos"
+    ],
+    "sourceIds": [
+      1159117597
+    ]
+  },
+  {
+    "id": "bahia-blanca",
+    "zh": "布兰卡湾",
+    "en": "Bahía Blanca",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "bahia-blanca"
+    ],
+    "sourceIds": [
+      1159118573
+    ]
+  },
+  {
+    "id": "bahia-grande",
+    "zh": "格兰德湾",
+    "en": "Bahía Grande",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "bahia-grande"
+    ],
+    "sourceIds": [
+      1159118629
+    ]
+  },
+  {
+    "id": "amazon-estuary",
+    "zh": "亚马逊河口",
+    "en": "Amazon",
+    "kind": "estuary",
+    "path": [
+      "atlantic",
+      "amazon-estuary"
+    ],
+    "sourceIds": [
+      1159119967
+    ]
+  },
+  {
+    "id": "sargasso",
+    "zh": "马尾藻海",
+    "en": "Sargasso Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "sargasso"
+    ],
+    "sourceIds": [
+      1159120667
+    ]
+  },
+  {
+    "id": "la-plata",
+    "zh": "拉普拉塔河口",
+    "en": "Río de la Plata",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "la-plata"
+    ],
+    "sourceIds": [
+      1159116815
+    ]
+  },
+  {
+    "id": "denmark-strait",
+    "zh": "丹麦海峡",
+    "en": "Denmark Strait",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "denmark-strait"
+    ],
+    "sourceIds": [
+      1159119235
+    ]
+  },
+  {
+    "id": "saint-lawrence-gulf",
+    "zh": "圣劳伦斯湾",
+    "en": "Gulf of Saint Lawrence",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "saint-lawrence-gulf"
+    ],
+    "sourceIds": [
+      1159116715
+    ]
+  },
+  {
+    "id": "delaware",
+    "zh": "特拉华湾",
+    "en": "Delaware Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "delaware"
+    ],
+    "sourceIds": [
+      1159119271
+    ]
+  },
+  {
+    "id": "long-island",
+    "zh": "长岛湾",
+    "en": "Long Island Sound",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "long-island"
+    ],
+    "sourceIds": [
+      1159119293
+    ]
+  },
+  {
+    "id": "albemarle",
+    "zh": "阿尔伯马尔湾",
+    "en": "Albemarle Sound",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "albemarle"
+    ],
+    "sourceIds": [
+      1159119313
+    ]
+  },
+  {
+    "id": "pamlico",
+    "zh": "帕姆利科湾",
+    "en": "Pamlico Sound",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "pamlico"
+    ],
+    "sourceIds": [
+      1159119327
+    ]
+  },
+  {
+    "id": "philippine",
+    "zh": "菲律宾海",
+    "en": "Philippine Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "philippine"
+    ],
+    "sourceIds": [
+      1159115197
+    ]
+  },
+  {
+    "id": "coral",
+    "zh": "珊瑚海",
+    "en": "Coral Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "coral"
+    ],
+    "sourceIds": [
+      1159115219
+    ]
+  },
+  {
+    "id": "tasman",
+    "zh": "塔斯曼海",
+    "en": "Tasman Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "tasman"
+    ],
+    "sourceIds": [
+      1159115233
+    ]
+  },
+  {
+    "id": "south-china",
+    "zh": "南海",
+    "en": "South China Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "south-china"
+    ],
+    "sourceIds": [
+      1159115273
+    ]
+  },
+  {
+    "id": "japan",
+    "zh": "日本海",
+    "en": "Sea of Japan",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "japan"
+    ],
+    "sourceIds": [
+      1159115305
+    ]
+  },
+  {
+    "id": "alaska",
+    "zh": "阿拉斯加湾",
+    "en": "Gulf of Alaska",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "alaska"
+    ],
+    "sourceIds": [
+      1159115503
+    ]
+  },
+  {
+    "id": "okhotsk",
+    "zh": "鄂霍次克海",
+    "en": "Sea of Okhotsk",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "okhotsk"
+    ],
+    "sourceIds": [
+      1159115541
+    ]
+  },
+  {
+    "id": "celebes",
+    "zh": "苏拉威西海",
+    "en": "Celebes Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "celebes"
+    ],
+    "sourceIds": [
+      1159115635
+    ]
+  },
+  {
+    "id": "sulu",
+    "zh": "苏禄海",
+    "en": "Sulu Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "sulu"
+    ],
+    "sourceIds": [
+      1159115655
+    ]
+  },
+  {
+    "id": "banda",
+    "zh": "班达海",
+    "en": "Banda Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "banda"
+    ],
+    "sourceIds": [
+      1159115717
+    ]
+  },
+  {
+    "id": "java",
+    "zh": "爪哇海",
+    "en": "Java Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "java"
+    ],
+    "sourceIds": [
+      1159115959
+    ]
+  },
+  {
+    "id": "yellow",
+    "zh": "黄海",
+    "en": "Yellow Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "yellow"
+    ],
+    "sourceIds": [
+      1159115999
+    ]
+  },
+  {
+    "id": "east-china",
+    "zh": "东海",
+    "en": "East China Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "east-china"
+    ],
+    "sourceIds": [
+      1159116027
+    ]
+  },
+  {
+    "id": "arafura",
+    "zh": "阿拉弗拉海",
+    "en": "Arafura Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "arafura"
+    ],
+    "sourceIds": [
+      1159116081
+    ]
+  },
+  {
+    "id": "carpentaria",
+    "zh": "卡奔塔利亚湾",
+    "en": "Gulf of Carpentaria",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "arafura",
+      "carpentaria"
+    ],
+    "sourceIds": [
+      1159116451
+    ]
+  },
+  {
+    "id": "california",
+    "zh": "加利福尼亚湾",
+    "en": "Gulf of California",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "california"
+    ],
+    "sourceIds": [
+      1159116479
+    ]
+  },
+  {
+    "id": "bering",
+    "zh": "白令海",
+    "en": "Bering Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "bering"
+    ],
+    "sourceIds": [
+      1159117319
+    ]
+  },
+  {
+    "id": "bay-of-plenty",
+    "zh": "丰盛湾",
+    "en": "Bay of Plenty",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "bay-of-plenty"
+    ],
+    "sourceIds": [
+      1159116643
+    ]
+  },
+  {
+    "id": "queen-charlotte-sound",
+    "zh": "夏洛特皇后湾",
+    "en": "Queen Charlotte Sound",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "queen-charlotte-sound"
+    ],
+    "sourceIds": [
+      1159116679
+    ]
+  },
+  {
+    "id": "molucca",
+    "zh": "马鲁古海",
+    "en": "Molucca Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "molucca"
+    ],
+    "sourceIds": [
+      1159116731
+    ]
+  },
+  {
+    "id": "bismarck",
+    "zh": "俾斯麦海",
+    "en": "Bismarck Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "bismarck"
+    ],
+    "sourceIds": [
+      1159116735
+    ]
+  },
+  {
+    "id": "solomon",
+    "zh": "所罗门海",
+    "en": "Solomon Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "solomon"
+    ],
+    "sourceIds": [
+      1159116767
+    ]
+  },
+  {
+    "id": "makassar",
+    "zh": "望加锡海峡",
+    "en": "Makassar Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "celebes",
+      "makassar"
+    ],
+    "sourceIds": [
+      1159116881
+    ]
+  },
+  {
+    "id": "ceram",
+    "zh": "塞兰海",
+    "en": "Ceram Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "ceram"
+    ],
+    "sourceIds": [
+      1159116897
+    ]
+  },
+  {
+    "id": "seto",
+    "zh": "濑户内海",
+    "en": "Seto Inland Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "seto"
+    ],
+    "sourceIds": [
+      1159116927
+    ]
+  },
+  {
+    "id": "taiwan",
+    "zh": "台湾海峡",
+    "en": "Taiwan Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "east-china",
+      "taiwan"
+    ],
+    "sourceIds": [
+      1159116947
+    ]
+  },
+  {
+    "id": "cook-inlet",
+    "zh": "库克湾",
+    "en": "Tikahtnu Inlet",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "alaska",
+      "cook-inlet"
+    ],
+    "sourceIds": [
+      1159116967
+    ]
+  },
+  {
+    "id": "bristol-bay",
+    "zh": "布里斯托尔湾",
+    "en": "Bristol Bay",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "bering",
+      "bristol-bay"
+    ],
+    "sourceIds": [
+      1159116991
+    ]
+  },
+  {
+    "id": "shelikhov",
+    "zh": "舍利霍夫湾",
+    "en": "Shelikhov Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "okhotsk",
+      "shelikhov"
+    ],
+    "sourceIds": [
+      1159117159
+    ]
+  },
+  {
+    "id": "bohai",
+    "zh": "渤海",
+    "en": "Bohai Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "yellow",
+      "bohai"
+    ],
+    "sourceIds": [
+      1159117171
+    ]
+  },
+  {
+    "id": "panama-bay",
+    "zh": "巴拿马湾",
+    "en": "Gulf of Panama",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "panama-bay"
+    ],
+    "sourceIds": [
+      1159117203
+    ]
+  },
+  {
+    "id": "barrier-reef",
+    "zh": "大堡礁",
+    "en": "Great Barrier Reef",
+    "kind": "reef",
+    "path": [
+      "pacific",
+      "coral",
+      "barrier-reef"
+    ],
+    "sourceIds": [
+      1159117285
+    ]
+  },
+  {
+    "id": "dixon",
+    "zh": "迪克森海峡",
+    "en": "Dixon Entrance",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "dixon"
+    ],
+    "sourceIds": [
+      1159117409
+    ]
+  },
+  {
+    "id": "corcovado",
+    "zh": "科尔科瓦多湾",
+    "en": "Gulf of Corcovado",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "corcovado"
+    ],
+    "sourceIds": [
+      1159117489
+    ]
+  },
+  {
+    "id": "kronotsky",
+    "zh": "克罗诺茨基湾",
+    "en": "Kronotsky Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "kronotsky"
+    ],
+    "sourceIds": [
+      1159117867
+    ]
+  },
+  {
+    "id": "uda",
+    "zh": "乌达湾",
+    "en": "Uda Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "okhotsk",
+      "uda"
+    ],
+    "sourceIds": [
+      1159117883
+    ]
+  },
+  {
+    "id": "uchiura",
+    "zh": "内浦湾",
+    "en": "Uchiura Bay",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "uchiura"
+    ],
+    "sourceIds": [
+      1159117901
+    ]
+  },
+  {
+    "id": "tsugaru",
+    "zh": "津轻海峡",
+    "en": "Tsugaru Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "japan",
+      "tsugaru"
+    ],
+    "sourceIds": [
+      1159117919
+    ]
+  },
+  {
+    "id": "tatar",
+    "zh": "鞑靼海峡",
+    "en": "Strait of Tartary",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "japan",
+      "tatar"
+    ],
+    "sourceIds": [
+      1159117937
+    ]
+  },
+  {
+    "id": "norton",
+    "zh": "诺顿湾",
+    "en": "Norton Sound",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "bering",
+      "norton"
+    ],
+    "sourceIds": [
+      1159118005
+    ]
+  },
+  {
+    "id": "tehuantepec",
+    "zh": "特万特佩克湾",
+    "en": "Gulf of Tehuantepec",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "tehuantepec"
+    ],
+    "sourceIds": [
+      1159118133
+    ]
+  },
+  {
+    "id": "guayaquil",
+    "zh": "瓜亚基尔湾",
+    "en": "Gulf of Guayaquil",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "guayaquil"
+    ],
+    "sourceIds": [
+      1159118151
+    ]
+  },
+  {
+    "id": "la-perouse",
+    "zh": "宗谷海峡",
+    "en": "La Pérouse Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "japan",
+      "la-perouse"
+    ],
+    "sourceIds": [
+      1159118231
+    ]
+  },
+  {
+    "id": "east-korea",
+    "zh": "东朝鲜湾",
+    "en": "East Korea Bay",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "japan",
+      "east-korea"
+    ],
+    "sourceIds": [
+      1159118247
+    ]
+  },
+  {
+    "id": "cook-strait",
+    "zh": "库克海峡",
+    "en": "Cook Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "tasman",
+      "cook-strait"
+    ],
+    "sourceIds": [
+      1159118281
+    ]
+  },
+  {
+    "id": "torres",
+    "zh": "托雷斯海峡",
+    "en": "Torres Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "coral",
+      "torres"
+    ],
+    "sourceIds": [
+      1159118303
+    ]
+  },
+  {
+    "id": "papua",
+    "zh": "巴布亚湾",
+    "en": "Gulf of Papua",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "coral",
+      "papua"
+    ],
+    "sourceIds": [
+      1159118329
+    ]
+  },
+  {
+    "id": "prince-william",
+    "zh": "威廉王子湾",
+    "en": "Prince William Sound",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "alaska",
+      "prince-william"
+    ],
+    "sourceIds": [
+      1159118537
+    ]
+  },
+  {
+    "id": "magellan",
+    "zh": "麦哲伦海峡",
+    "en": "Strait of Magellan",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "magellan"
+    ],
+    "sourceIds": [
+      1159118553
+    ]
+  },
+  {
+    "id": "penas",
+    "zh": "佩纳斯湾",
+    "en": "Gulf of Penas",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "penas"
+    ],
+    "sourceIds": [
+      1159118589
+    ]
+  },
+  {
+    "id": "hangzhou",
+    "zh": "杭州湾",
+    "en": "Hangzhouwan",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "east-china",
+      "hangzhou"
+    ],
+    "sourceIds": [
+      1159118783
+    ]
+  },
+  {
+    "id": "karaginsky",
+    "zh": "卡拉金湾",
+    "en": "Karaginsky Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "bering",
+      "karaginsky"
+    ],
+    "sourceIds": [
+      1159118803
+    ]
+  },
+  {
+    "id": "kamchatka",
+    "zh": "堪察加湾",
+    "en": "Kamchatka Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "bering",
+      "kamchatka"
+    ],
+    "sourceIds": [
+      1159118817
+    ]
+  },
+  {
+    "id": "sakhalin",
+    "zh": "萨哈林湾",
+    "en": "Sakhalin Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "okhotsk",
+      "sakhalin"
+    ],
+    "sourceIds": [
+      1159118989
+    ]
+  },
+  {
+    "id": "bali",
+    "zh": "巴厘海",
+    "en": "Bali Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "java",
+      "bali"
+    ],
+    "sourceIds": [
+      1159120073
+    ]
+  },
+  {
+    "id": "davao",
+    "zh": "达沃湾",
+    "en": "Davao Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "celebes",
+      "davao"
+    ],
+    "sourceIds": [
+      1159120091
+    ]
+  },
+  {
+    "id": "halmahera",
+    "zh": "哈马黑拉海",
+    "en": "Halmahera Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "halmahera"
+    ],
+    "sourceIds": [
+      1159120109
+    ]
+  },
+  {
+    "id": "bali-strait",
+    "zh": "巴厘海峡",
+    "en": "Bali Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "java",
+      "bali",
+      "bali-strait"
+    ],
+    "sourceIds": [
+      1159120135
+    ]
+  },
+  {
+    "id": "tomini",
+    "zh": "托米尼湾",
+    "en": "Gulf of Tomini",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "molucca",
+      "tomini"
+    ],
+    "sourceIds": [
+      1159120147
+    ]
+  },
+  {
+    "id": "flores",
+    "zh": "弗洛勒斯海",
+    "en": "Flores Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "flores"
+    ],
+    "sourceIds": [
+      1159120167
+    ]
+  },
+  {
+    "id": "sibuyan",
+    "zh": "锡布延海",
+    "en": "Sibuyan Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "sibuyan"
+    ],
+    "sourceIds": [
+      1159120183
+    ]
+  },
+  {
+    "id": "bohol",
+    "zh": "保和海",
+    "en": "Bohol Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "bohol"
+    ],
+    "sourceIds": [
+      1159120253
+    ]
+  },
+  {
+    "id": "surigao",
+    "zh": "苏里高海峡",
+    "en": "Surigao Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "bohol",
+      "surigao"
+    ],
+    "sourceIds": [
+      1159120289
+    ]
+  },
+  {
+    "id": "leyte",
+    "zh": "莱特湾",
+    "en": "Leyte Gulf",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "philippine",
+      "leyte"
+    ],
+    "sourceIds": [
+      1159120375
+    ]
+  },
+  {
+    "id": "visayan",
+    "zh": "米沙鄢海",
+    "en": "Visayan Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "visayan"
+    ],
+    "sourceIds": [
+      1159120401
+    ]
+  },
+  {
+    "id": "hecate",
+    "zh": "赫卡特海峡",
+    "en": "Hecate Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "hecate"
+    ],
+    "sourceIds": [
+      1159120441
+    ]
+  },
+  {
+    "id": "san-francisco",
+    "zh": "旧金山湾",
+    "en": "San Francisco Bay",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "san-francisco"
+    ],
+    "sourceIds": [
+      1159120685
+    ]
+  },
+  {
+    "id": "monterey",
+    "zh": "蒙特雷湾",
+    "en": "Monterey Bay",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "monterey"
+    ],
+    "sourceIds": [
+      1159120705
+    ]
+  },
+  {
+    "id": "yangtze-estuary",
+    "zh": "长江口",
+    "en": "Yangtze",
+    "kind": "estuary",
+    "path": [
+      "pacific",
+      "east-china",
+      "yangtze-estuary"
+    ],
+    "sourceIds": [
+      1159120729
+    ]
+  },
+  {
+    "id": "columbia-estuary",
+    "zh": "哥伦比亚河口",
+    "en": "Columbia River",
+    "kind": "estuary",
+    "path": [
+      "pacific",
+      "columbia-estuary"
+    ],
+    "sourceIds": [
+      1159120745
+    ]
+  },
+  {
+    "id": "salish",
+    "zh": "萨利希海",
+    "en": "Salish Sea",
+    "kind": "sea",
+    "path": [
+      "pacific",
+      "salish"
+    ],
+    "sourceIds": [
+      1159120759
+    ]
+  },
+  {
+    "id": "anadyr",
+    "zh": "阿纳德尔湾",
+    "en": "Gulf of Anadyr",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "bering",
+      "anadyr"
+    ],
+    "sourceIds": [
+      1159120779
+    ]
+  },
+  {
+    "id": "korea",
+    "zh": "朝鲜海峡",
+    "en": "Korea Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "japan",
+      "korea"
+    ],
+    "sourceIds": [
+      1159116907
+    ]
+  },
+  {
+    "id": "bengal",
+    "zh": "孟加拉湾",
+    "en": "Bay of Bengal",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "bengal"
+    ],
+    "sourceIds": [
+      1159115253
+    ]
+  },
+  {
+    "id": "arabian",
+    "zh": "阿拉伯海",
+    "en": "Arabian Sea",
+    "kind": "sea",
+    "path": [
+      "indian",
+      "arabian"
+    ],
+    "sourceIds": [
+      1159115343
+    ]
+  },
+  {
+    "id": "red",
+    "zh": "红海",
+    "en": "Red Sea",
+    "kind": "sea",
+    "path": [
+      "indian",
+      "red"
+    ],
+    "sourceIds": [
+      1159115521
+    ]
+  },
+  {
+    "id": "persian",
+    "zh": "波斯湾",
+    "en": "Persian Gulf",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "arabian",
+      "persian"
+    ],
+    "sourceIds": [
+      1159115597
+    ]
+  },
+  {
+    "id": "mozambique",
+    "zh": "莫桑比克海峡",
+    "en": "Mozambique Channel",
+    "kind": "strait",
+    "path": [
+      "indian",
+      "mozambique"
+    ],
+    "sourceIds": [
+      1159115771
+    ]
+  },
+  {
+    "id": "andaman",
+    "zh": "安达曼海",
+    "en": "Andaman Sea",
+    "kind": "sea",
+    "path": [
+      "indian",
+      "bengal",
+      "andaman"
+    ],
+    "sourceIds": [
+      1159115987
+    ]
+  },
+  {
+    "id": "timor",
+    "zh": "帝汶海",
+    "en": "Timor Sea",
+    "kind": "sea",
+    "path": [
+      "indian",
+      "timor"
+    ],
+    "sourceIds": [
+      1159116101
+    ]
+  },
+  {
+    "id": "laccadive",
+    "zh": "拉克代夫海",
+    "en": "Laccadive Sea",
+    "kind": "sea",
+    "path": [
+      "indian",
+      "laccadive"
+    ],
+    "sourceIds": [
+      1159116143
+    ]
+  },
+  {
+    "id": "australian-bight",
+    "zh": "大澳大利亚湾",
+    "en": "Great Australian Bight",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "australian-bight"
+    ],
+    "sourceIds": [
+      1159116315
+    ]
+  },
+  {
+    "id": "aden",
+    "zh": "亚丁湾",
+    "en": "Gulf of Aden",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "arabian",
+      "aden"
+    ],
+    "sourceIds": [
+      1159116333
+    ]
+  },
+  {
+    "id": "oman",
+    "zh": "阿曼湾",
+    "en": "Gulf of Oman",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "arabian",
+      "oman"
+    ],
+    "sourceIds": [
+      1159116359
+    ]
+  },
+  {
+    "id": "malacca",
+    "zh": "马六甲海峡",
+    "en": "Strait of Malacca",
+    "kind": "strait",
+    "path": [
+      "indian",
+      "bengal",
+      "andaman",
+      "malacca"
+    ],
+    "sourceIds": [
+      1159116835
+    ]
+  },
+  {
+    "id": "singapore",
+    "zh": "新加坡海峡",
+    "en": "Singapore Strait",
+    "kind": "strait",
+    "path": [
+      "indian",
+      "bengal",
+      "andaman",
+      "malacca",
+      "singapore"
+    ],
+    "sourceIds": [
+      1159116861
+    ]
+  },
+  {
+    "id": "mannar",
+    "zh": "马纳尔湾",
+    "en": "Gulf of Mannar",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "laccadive",
+      "mannar"
+    ],
+    "sourceIds": [
+      1159117135
+    ]
+  },
+  {
+    "id": "kutch",
+    "zh": "卡奇湾",
+    "en": "Gulf of Kutch",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "arabian",
+      "kutch"
+    ],
+    "sourceIds": [
+      1159117185
+    ]
+  },
+  {
+    "id": "khambhat",
+    "zh": "坎贝湾",
+    "en": "Gulf of Khambhat",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "arabian",
+      "khambhat"
+    ],
+    "sourceIds": [
+      1159117827
+    ]
+  },
+  {
+    "id": "palk",
+    "zh": "保克海峡",
+    "en": "Palk Strait",
+    "kind": "strait",
+    "path": [
+      "indian",
+      "laccadive",
+      "palk"
+    ],
+    "sourceIds": [
+      1159117845
+    ]
+  },
+  {
+    "id": "shark",
+    "zh": "鲨鱼湾",
+    "en": "Shark Bay",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "shark"
+    ],
+    "sourceIds": [
+      1159117955
+    ]
+  },
+  {
+    "id": "masirah",
+    "zh": "马西拉湾",
+    "en": "Gulf of Masirah",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "arabian",
+      "masirah"
+    ],
+    "sourceIds": [
+      1159118175
+    ]
+  },
+  {
+    "id": "geographe",
+    "zh": "乔格拉菲湾",
+    "en": "Geographe Bay",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "geographe"
+    ],
+    "sourceIds": [
+      1159118321
+    ]
+  },
+  {
+    "id": "antongil",
+    "zh": "安通吉尔湾",
+    "en": "Antongil Bay",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "antongil"
+    ],
+    "sourceIds": [
+      1159118761
+    ]
+  },
+  {
+    "id": "mandeb",
+    "zh": "曼德海峡",
+    "en": "Bab-el-Mandeb",
+    "kind": "strait",
+    "path": [
+      "indian",
+      "red",
+      "mandeb"
+    ],
+    "sourceIds": [
+      1159118853
+    ]
+  },
+  {
+    "id": "st-vincent",
+    "zh": "圣文森特湾",
+    "en": "Gulf St Vincent",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "australian-bight",
+      "st-vincent"
+    ],
+    "sourceIds": [
+      1159118871
+    ]
+  },
+  {
+    "id": "maputo",
+    "zh": "马普托湾",
+    "en": "Maputo Bay",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "mozambique",
+      "maputo"
+    ],
+    "sourceIds": [
+      1159118905
+    ]
+  },
+  {
+    "id": "bonaparte",
+    "zh": "约瑟夫·波拿巴湾",
+    "en": "Joseph Bonaparte Gulf",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "timor",
+      "bonaparte"
+    ],
+    "sourceIds": [
+      1159118959
+    ]
+  },
+  {
+    "id": "martaban",
+    "zh": "马达班湾",
+    "en": "Gulf of Martaban",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "bengal",
+      "andaman",
+      "martaban"
+    ],
+    "sourceIds": [
+      1159118975
+    ]
+  },
+  {
+    "id": "savu",
+    "zh": "萨武海",
+    "en": "Savu Sea",
+    "kind": "sea",
+    "path": [
+      "indian",
+      "timor",
+      "savu"
+    ],
+    "sourceIds": [
+      1159120417
+    ]
+  },
+  {
+    "id": "beaufort",
+    "zh": "波弗特海",
+    "en": "Beaufort Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "beaufort"
+    ],
+    "sourceIds": [
+      1159115359
+    ]
+  },
+  {
+    "id": "barents",
+    "zh": "巴伦支海",
+    "en": "Barents Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "barents"
+    ],
+    "sourceIds": [
+      1159115861
+    ]
+  },
+  {
+    "id": "chukchi",
+    "zh": "楚科奇海",
+    "en": "Chukchi Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "chukchi"
+    ],
+    "sourceIds": [
+      1159116037
+    ]
+  },
+  {
+    "id": "kara",
+    "zh": "喀拉海",
+    "en": "Kara Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "kara"
+    ],
+    "sourceIds": [
+      1159116231
+    ]
+  },
+  {
+    "id": "laptev",
+    "zh": "拉普捷夫海",
+    "en": "Laptev Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "laptev"
+    ],
+    "sourceIds": [
+      1159116253
+    ]
+  },
+  {
+    "id": "northwest",
+    "zh": "西北水道",
+    "en": "Northwest Passage",
+    "kind": "strait",
+    "path": [
+      "arctic",
+      "northwest"
+    ],
+    "sourceIds": [
+      1159116661
+    ]
+  },
+  {
+    "id": "east-siberian",
+    "zh": "东西伯利亚海",
+    "en": "East Siberian Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "east-siberian"
+    ],
+    "sourceIds": [
+      1159117337
+    ]
+  },
+  {
+    "id": "lincoln",
+    "zh": "林肯海",
+    "en": "Lincoln Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "lincoln"
+    ],
+    "sourceIds": [
+      1159117355
+    ]
+  },
+  {
+    "id": "amundsen-gulf",
+    "zh": "阿蒙森湾",
+    "en": "Amundsen Gulf",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "beaufort",
+      "amundsen-gulf"
+    ],
+    "sourceIds": [
+      1159117223
+    ]
+  },
+  {
+    "id": "white",
+    "zh": "白海",
+    "en": "White Sea",
+    "kind": "sea",
+    "path": [
+      "arctic",
+      "barents",
+      "white"
+    ],
+    "sourceIds": [
+      1159116395
+    ]
+  },
+  {
+    "id": "vilkitsky",
+    "zh": "维利基茨基海峡",
+    "en": "Vilkitsky Strait",
+    "kind": "strait",
+    "path": [
+      "arctic",
+      "kara",
+      "vilkitsky"
+    ],
+    "sourceIds": [
+      1159117771
+    ]
+  },
+  {
+    "id": "mackenzie",
+    "zh": "麦肯齐湾",
+    "en": "Mackenzie Bay",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "beaufort",
+      "mackenzie"
+    ],
+    "sourceIds": [
+      1159117989
+    ]
+  },
+  {
+    "id": "kotzebue",
+    "zh": "科策布湾",
+    "en": "Kotzebue Sound",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "chukchi",
+      "kotzebue"
+    ],
+    "sourceIds": [
+      1159118029
+    ]
+  },
+  {
+    "id": "boothia",
+    "zh": "布西亚湾",
+    "en": "Gulf of Boothia",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "northwest",
+      "boothia"
+    ],
+    "sourceIds": [
+      1159118085
+    ]
+  },
+  {
+    "id": "yana",
+    "zh": "亚纳湾",
+    "en": "Yana Bay",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "laptev",
+      "yana"
+    ],
+    "sourceIds": [
+      1159118193
+    ]
+  },
+  {
+    "id": "dmitry-laptev",
+    "zh": "德米特里·拉普捷夫海峡",
+    "en": "Dmitry Laptev Strait",
+    "kind": "strait",
+    "path": [
+      "arctic",
+      "east-siberian",
+      "dmitry-laptev"
+    ],
+    "sourceIds": [
+      1159118213
+    ]
+  },
+  {
+    "id": "olenek",
+    "zh": "奥列尼奥克湾",
+    "en": "Olenyok Gulf",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "laptev",
+      "olenek"
+    ],
+    "sourceIds": [
+      1159118351
+    ]
+  },
+  {
+    "id": "chaun",
+    "zh": "恰翁湾",
+    "en": "Chaunskaya Bay",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "east-siberian",
+      "chaun"
+    ],
+    "sourceIds": [
+      1159119047
+    ]
+  },
+  {
+    "id": "khatanga",
+    "zh": "哈坦加湾",
+    "en": "Khatanga Gulf",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "laptev",
+      "khatanga"
+    ],
+    "sourceIds": [
+      1159119075
+    ]
+  },
+  {
+    "id": "ob",
+    "zh": "鄂毕湾",
+    "en": "Gulf of Ob",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "kara",
+      "ob"
+    ],
+    "sourceIds": [
+      1159119119
+    ]
+  },
+  {
+    "id": "yenisei",
+    "zh": "叶尼塞湾",
+    "en": "Yenisei Gulf",
+    "kind": "bay",
+    "path": [
+      "arctic",
+      "kara",
+      "yenisei"
+    ],
+    "sourceIds": [
+      1159119141
+    ]
+  },
+  {
+    "id": "weddell",
+    "zh": "威德尔海",
+    "en": "Weddell Sea",
+    "kind": "sea",
+    "path": [
+      "southern",
+      "weddell"
+    ],
+    "sourceIds": [
+      1159115579
+    ]
+  },
+  {
+    "id": "ross",
+    "zh": "罗斯海",
+    "en": "Ross Sea",
+    "kind": "sea",
+    "path": [
+      "southern",
+      "ross"
+    ],
+    "sourceIds": [
+      1159115615
+    ]
+  },
+  {
+    "id": "bellingshausen",
+    "zh": "别林斯高晋海",
+    "en": "Bellingshausen Sea",
+    "kind": "sea",
+    "path": [
+      "southern",
+      "bellingshausen"
+    ],
+    "sourceIds": [
+      1159116169
+    ]
+  },
+  {
+    "id": "amundsen",
+    "zh": "阿蒙森海",
+    "en": "Amundsen Sea",
+    "kind": "sea",
+    "path": [
+      "southern",
+      "amundsen"
+    ],
+    "sourceIds": [
+      1159116181
+    ]
+  },
+  {
+    "id": "drake",
+    "zh": "德雷克海峡",
+    "en": "Drake Passage",
+    "kind": "strait",
+    "path": [
+      "southern",
+      "drake"
+    ],
+    "sourceIds": [
+      1159116269
+    ]
+  },
+  {
+    "id": "sulzberger",
+    "zh": "苏兹贝格湾",
+    "en": "Sulzberger Bay",
+    "kind": "bay",
+    "path": [
+      "southern",
+      "ross",
+      "sulzberger"
+    ],
+    "sourceIds": [
+      1159117531
+    ]
+  },
+  {
+    "id": "ronne",
+    "zh": "龙尼湾",
+    "en": "Ronne Entrance",
+    "kind": "strait",
+    "path": [
+      "southern",
+      "bellingshausen",
+      "ronne"
+    ],
+    "sourceIds": [
+      1159117543
+    ]
+  },
+  {
+    "id": "bransfield",
+    "zh": "布兰斯菲尔德海峡",
+    "en": "Bransfield Strait",
+    "kind": "strait",
+    "path": [
+      "southern",
+      "bransfield"
+    ],
+    "sourceIds": [
+      1159117561
+    ]
+  },
+  {
+    "id": "mcmurdo",
+    "zh": "麦克默多湾",
+    "en": "McMurdo Sound",
+    "kind": "bay",
+    "path": [
+      "southern",
+      "ross",
+      "mcmurdo"
+    ],
+    "sourceIds": [
+      1159117579
+    ]
+  },
+  {
+    "id": "marguerite",
+    "zh": "玛格丽特湾",
+    "en": "Marguerite Bay",
+    "kind": "bay",
+    "path": [
+      "southern",
+      "bellingshausen",
+      "marguerite"
+    ],
+    "sourceIds": [
+      1159118651
+    ]
+  },
+  {
+    "id": "prydz",
+    "zh": "普里兹湾",
+    "en": "Prydz Bay",
+    "kind": "bay",
+    "path": [
+      "southern",
+      "prydz"
+    ],
+    "sourceIds": [
+      1159118669
+    ]
+  },
+  {
+    "id": "vincennes",
+    "zh": "文森湾",
+    "en": "Vincennes Bay",
+    "kind": "bay",
+    "path": [
+      "southern",
+      "davis-sea",
+      "vincennes"
+    ],
+    "sourceIds": [
+      1159118683
+    ]
+  },
+  {
+    "id": "davis-sea",
+    "zh": "戴维斯海",
+    "en": "Davis Sea",
+    "kind": "sea",
+    "path": [
+      "southern",
+      "davis-sea"
+    ],
+    "sourceIds": [
+      1159118715
+    ]
+  },
+  {
+    "id": "lutzow",
+    "zh": "吕措-霍尔姆湾",
+    "en": "Lützow-Holm Bay",
+    "kind": "bay",
+    "path": [
+      "southern",
+      "lutzow"
+    ],
+    "sourceIds": [
+      1159118743
+    ]
+  },
+  {
+    "id": "black",
+    "zh": "黑海",
+    "en": "Black Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "black"
+    ],
+    "sourceIds": [
+      1159115171
+    ]
+  },
+  {
+    "id": "tyrrhenian",
+    "zh": "第勒尼安海",
+    "en": "Tyrrhenian Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "tyrrhenian"
+    ],
+    "sourceIds": [
+      1159116377
+    ]
+  },
+  {
+    "id": "lion",
+    "zh": "利翁湾",
+    "en": "Gulf of Lion",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "lion"
+    ],
+    "sourceIds": [
+      1159116571
+    ]
+  },
+  {
+    "id": "adriatic",
+    "zh": "亚得里亚海",
+    "en": "Adriatic Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "adriatic"
+    ],
+    "sourceIds": [
+      1159116607
+    ]
+  },
+  {
+    "id": "ionian",
+    "zh": "爱奥尼亚海",
+    "en": "Ionian Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "ionian"
+    ],
+    "sourceIds": [
+      1159116697
+    ]
+  },
+  {
+    "id": "gibraltar",
+    "zh": "直布罗陀海峡",
+    "en": "Strait of Gibraltar",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "gibraltar"
+    ],
+    "sourceIds": [
+      1159117067
+    ]
+  },
+  {
+    "id": "balearic",
+    "zh": "巴利阿里海",
+    "en": "Balearic Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "balearic"
+    ],
+    "sourceIds": [
+      1159117105
+    ]
+  },
+  {
+    "id": "aegean",
+    "zh": "爱琴海",
+    "en": "Aegean Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "aegean"
+    ],
+    "sourceIds": [
+      1159117123
+    ]
+  },
+  {
+    "id": "gabes",
+    "zh": "加贝斯湾",
+    "en": "Gulf of Gabès",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "gabes"
+    ],
+    "sourceIds": [
+      1159117973
+    ]
+  },
+  {
+    "id": "sidra",
+    "zh": "锡德拉湾",
+    "en": "Gulf of Sidra",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "sidra"
+    ],
+    "sourceIds": [
+      1159118407
+    ]
+  },
+  {
+    "id": "crete",
+    "zh": "克里特海",
+    "en": "Sea of Crete",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "aegean",
+      "crete"
+    ],
+    "sourceIds": [
+      1159118425
+    ]
+  },
+  {
+    "id": "ligurian",
+    "zh": "利古里亚海",
+    "en": "Ligurian Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "ligurian"
+    ],
+    "sourceIds": [
+      1159118439
+    ]
+  },
+  {
+    "id": "alboran",
+    "zh": "阿尔沃兰海",
+    "en": "Alboran Sea",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "alboran"
+    ],
+    "sourceIds": [
+      1159118457
+    ]
+  },
+  {
+    "id": "bosphorus",
+    "zh": "博斯普鲁斯海峡",
+    "en": "Bosporus",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "marmara",
+      "bosphorus"
+    ],
+    "sourceIds": [
+      1159118835
+    ]
+  },
+  {
+    "id": "dardanelles",
+    "zh": "达达尼尔海峡",
+    "en": "Dardanelles",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "marmara",
+      "dardanelles"
+    ],
+    "sourceIds": [
+      1159119155
+    ]
+  },
+  {
+    "id": "marmara",
+    "zh": "马尔马拉海",
+    "en": "Sea of Marmara",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "marmara"
+    ],
+    "sourceIds": [
+      1159119181
+    ]
+  },
+  {
+    "id": "azov",
+    "zh": "亚速海",
+    "en": "Sea of Azov",
+    "kind": "sea",
+    "path": [
+      "atlantic",
+      "mediterranean",
+      "black",
+      "azov"
+    ],
+    "sourceIds": [
+      1159116409
+    ]
+  },
+  {
+    "id": "finland",
+    "zh": "芬兰湾",
+    "en": "Gulf of Finland",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "baltic",
+      "finland"
+    ],
+    "sourceIds": [
+      1159116517
+    ]
+  },
+  {
+    "id": "bothnia",
+    "zh": "波的尼亚湾",
+    "en": "Gulf of Bothnia",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "baltic",
+      "bothnia"
+    ],
+    "sourceIds": [
+      1159116589
+    ]
+  },
+  {
+    "id": "kattegat",
+    "zh": "卡特加特海峡",
+    "en": "Kattegat",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "baltic",
+      "kattegat"
+    ],
+    "sourceIds": [
+      1159117819
+    ]
+  },
+  {
+    "id": "riga",
+    "zh": "里加湾",
+    "en": "Gulf of Riga",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "baltic",
+      "riga"
+    ],
+    "sourceIds": [
+      1159118365
+    ]
+  },
+  {
+    "id": "oresund",
+    "zh": "厄勒海峡",
+    "en": "Øresund",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "baltic",
+      "oresund"
+    ],
+    "sourceIds": [
+      1159120609
+    ]
+  },
+  {
+    "id": "mecklenburg",
+    "zh": "梅克伦堡湾",
+    "en": "Bay of Mecklenburg",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "baltic",
+      "mecklenburg"
+    ],
+    "sourceIds": [
+      1159120643
+    ]
+  },
+  {
+    "id": "skagerrak",
+    "zh": "斯卡格拉克海峡",
+    "en": "Skagerrak",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "north-sea",
+      "skagerrak"
+    ],
+    "sourceIds": [
+      1159117723
+    ]
+  },
+  {
+    "id": "wadden",
+    "zh": "瓦登海",
+    "en": "Wadden Sea",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "north-sea",
+      "wadden"
+    ],
+    "sourceIds": [
+      1159118385
+    ]
+  },
+  {
+    "id": "bristol-channel",
+    "zh": "布里斯托尔湾",
+    "en": "Bristol Channel",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "bristol-channel"
+    ],
+    "sourceIds": [
+      1159115891
+    ]
+  },
+  {
+    "id": "sogne",
+    "zh": "松恩峡湾",
+    "en": "Sognefjord",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "norwegian",
+      "sogne"
+    ],
+    "sourceIds": [
+      1159117781
+    ]
+  },
+  {
+    "id": "trondheim",
+    "zh": "特隆赫姆峡湾",
+    "en": "Trondheimsfjord",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "norwegian",
+      "trondheim"
+    ],
+    "sourceIds": [
+      1159117797
+    ]
+  },
+  {
+    "id": "bokna",
+    "zh": "博肯峡湾",
+    "en": "Boknafjord",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "norwegian",
+      "bokna"
+    ],
+    "sourceIds": [
+      1159118943
+    ]
+  },
+  {
+    "id": "honduras",
+    "zh": "洪都拉斯湾",
+    "en": "Gulf of Honduras",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "caribbean",
+      "honduras"
+    ],
+    "sourceIds": [
+      1159116553
+    ]
+  },
+  {
+    "id": "uraba",
+    "zh": "乌拉巴湾",
+    "en": "Gulf of Urabá",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "caribbean",
+      "uraba"
+    ],
+    "sourceIds": [
+      1159118877
+    ]
+  },
+  {
+    "id": "campeche",
+    "zh": "坎佩切湾",
+    "en": "Bay of Campeche",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "gulf-mexico",
+      "campeche"
+    ],
+    "sourceIds": [
+      1159116059
+    ]
+  },
+  {
+    "id": "florida",
+    "zh": "佛罗里达海峡",
+    "en": "Florida Strait",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "gulf-mexico",
+      "florida"
+    ],
+    "sourceIds": [
+      1159116625
+    ]
+  },
+  {
+    "id": "yucatan",
+    "zh": "尤卡坦海峡",
+    "en": "Yucatán Channel",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "gulf-mexico",
+      "yucatan"
+    ],
+    "sourceIds": [
+      1159117301
+    ]
+  },
+  {
+    "id": "james",
+    "zh": "詹姆斯湾",
+    "en": "James Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "hudson",
+      "james"
+    ],
+    "sourceIds": [
+      1159116431
+    ]
+  },
+  {
+    "id": "hudson-strait",
+    "zh": "哈得孙海峡",
+    "en": "Hudson Strait",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "hudson",
+      "hudson-strait"
+    ],
+    "sourceIds": [
+      1159116501
+    ]
+  },
+  {
+    "id": "ungava",
+    "zh": "昂加瓦湾",
+    "en": "Ungava Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "hudson",
+      "ungava"
+    ],
+    "sourceIds": [
+      1159117265
+    ]
+  },
+  {
+    "id": "foxe",
+    "zh": "福克斯湾",
+    "en": "Foxe Basin",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "hudson",
+      "foxe"
+    ],
+    "sourceIds": [
+      1159118111
+    ]
+  },
+  {
+    "id": "davis-strait",
+    "zh": "戴维斯海峡",
+    "en": "Davis Strait",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "baffin",
+      "davis-strait"
+    ],
+    "sourceIds": [
+      1159116205
+    ]
+  },
+  {
+    "id": "disko",
+    "zh": "迪斯科湾",
+    "en": "Disko Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "baffin",
+      "disko"
+    ],
+    "sourceIds": [
+      1159117651
+    ]
+  },
+  {
+    "id": "suez-gulf",
+    "zh": "苏伊士湾",
+    "en": "Gulf of Suez",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "red",
+      "suez-gulf"
+    ],
+    "sourceIds": [
+      1159119103
+    ]
+  },
+  {
+    "id": "aqaba",
+    "zh": "亚喀巴湾",
+    "en": "Gulf of Aqaba",
+    "kind": "bay",
+    "path": [
+      "indian",
+      "red",
+      "aqaba"
+    ],
+    "sourceIds": [
+      1159119199
+    ]
+  },
+  {
+    "id": "luzon",
+    "zh": "吕宋海峡",
+    "en": "Luzon Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "south-china",
+      "luzon"
+    ],
+    "sourceIds": [
+      1159115729
+    ]
+  },
+  {
+    "id": "thailand",
+    "zh": "泰国湾",
+    "en": "Gulf of Thailand",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "south-china",
+      "thailand"
+    ],
+    "sourceIds": [
+      1159116123
+    ]
+  },
+  {
+    "id": "tonkin",
+    "zh": "北部湾",
+    "en": "Gulf of Tonkin",
+    "kind": "bay",
+    "path": [
+      "pacific",
+      "south-china",
+      "tonkin"
+    ],
+    "sourceIds": [
+      1159116787
+    ]
+  },
+  {
+    "id": "qiongzhou",
+    "zh": "琼州海峡",
+    "en": "Qiongzhou Strait",
+    "kind": "strait",
+    "path": [
+      "pacific",
+      "south-china",
+      "qiongzhou"
+    ],
+    "sourceIds": [
+      1159118261
+    ]
+  },
+  {
+    "id": "benin",
+    "zh": "贝宁湾",
+    "en": "Bight of Benin",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "guinea",
+      "benin"
+    ],
+    "sourceIds": [
+      1159118475
+    ]
+  },
+  {
+    "id": "bonny",
+    "zh": "邦尼湾",
+    "en": "Bight of Biafra",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "guinea",
+      "bonny"
+    ],
+    "sourceIds": [
+      1159118493
+    ]
+  },
+  {
+    "id": "belle-isle",
+    "zh": "贝尔岛海峡",
+    "en": "Strait of Belle Isle",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "saint-lawrence-gulf",
+      "belle-isle"
+    ],
+    "sourceIds": [
+      1159118511
+    ]
+  },
+  {
+    "id": "saint-lawrence-estuary",
+    "zh": "圣劳伦斯河口",
+    "en": "Saint Lawrence River",
+    "kind": "strait",
+    "path": [
+      "atlantic",
+      "saint-lawrence-gulf",
+      "saint-lawrence-estuary"
+    ],
+    "sourceIds": [
+      1159119037
+    ]
+  },
+  {
+    "id": "fundy",
+    "zh": "芬迪湾",
+    "en": "Bay of Fundy",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "maine",
+      "fundy"
+    ],
+    "sourceIds": [
+      1159116797
+    ]
+  },
+  {
+    "id": "massachusetts",
+    "zh": "马萨诸塞湾",
+    "en": "Massachusetts Bay",
+    "kind": "bay",
+    "path": [
+      "atlantic",
+      "maine",
+      "massachusetts"
+    ],
+    "sourceIds": [
+      1159119247
+    ]
+  }
+]

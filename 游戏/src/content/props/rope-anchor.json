@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "rope-anchor",
+  "label": "缆绳与锚",
+  "category": "harbor",
+  "placement": { "kind": "cell", "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "coil", "shape": "cylinder", "material": "timber", "at": [-0.18, 0, 0.12], "tint": "#8e774f", "radius": 0.3, "height": 0.16, "segments": 10 },
+    { "id": "coil-top", "shape": "cylinder", "material": "timber", "at": [-0.18, 0.16, 0.12], "tint": "#7a6544", "radius": 0.22, "height": 0.12, "segments": 10 },
+    { "id": "anchor", "shape": "card", "atlas": "anchor", "at": [0.2, 0, -0.22], "size": [0.875, 1.125] }
+  ],
+  "styles": "any",
+  "budget": { "triangles": 100 },
+  "notes": "码头上一盘缆绳和一只靠着放的铁锚。"
+}

@@ -1,0 +1,2340 @@
+{
+ "lisbon-v1": {
+  "rev": "80c0bf4c62fb",
+  "warnings": [
+   "footprint coverage 36% of land (target <= 25%): 2224 of 6182 land cells are footprints, densest 16x16 window at 16,21 — fewer/larger buildings, wider streets, plazas",
+   "footprint coverage 71% in the 16x16 window at 16,21 (target <= 40%) — the densest block; open a plaza or a cross lane there",
+   "47% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: chiado-11 at 8,22 (3F flat, hides 52); torreao at 20,53 (5F hip, hides 52); alfandega at 48,50 (2F hip, hides 48); paco-da-ribeira at 13,40 (3F hip, hides 47); convento-do-carmo at 1,8 (3F gable, hides 45)",
+   "3 functional doors are hidden at yaw 0 (target: none): estalagem-corpo-santo at 9,45 behind ribeira-das-naus; confraria-mercadores at 46,35 behind terreiro-02; alfama-28 at 70,58 behind tower",
+   "building taberna-do-rossio (tavern): door cell 27,11 has a forecourt of 1 cell(s) (target >= 4) — keep the ground in front of the door open",
+   "building alfama-28 (shop): door cell 70,58 has a forecourt of 1 cell(s) (target >= 4) — keep the ground in front of the door open",
+   "building alfama-28 (shop): door cell 70,58 is in a corridor 1 cell(s) wide (target >= 4) — face the door onto a street or plaza"
+  ],
+  "stats": {
+   "width": 96,
+   "depth": 72,
+   "cells": 6912,
+   "ground": {
+    "water": 730,
+    "quay": 298,
+    "cobble": 2955,
+    "grass": 468,
+    "sand": 352,
+    "earth": 1803,
+    "flagstone": 306,
+    "calcada": 0,
+    "brickpave": 0
+   },
+   "buildings": 88,
+   "buildingKinds": {
+    "palace": 1,
+    "landmark": 9,
+    "market": 2,
+    "harbor": 1,
+    "warehouse": 2,
+    "temple": 3,
+    "shipyard": 1,
+    "inn": 1,
+    "bank": 1,
+    "shop": 3,
+    "guild": 1,
+    "house": 60,
+    "tavern": 3
+   },
+   "props": {
+    "tower": 26,
+    "wall": 104,
+    "lantern": 81,
+    "bollard": 10,
+    "crate": 10,
+    "barrel": 8,
+    "jars": 4,
+    "tree": 19,
+    "fountain": 3,
+    "well": 4,
+    "stall": 11,
+    "boat": 10
+   },
+   "lanterns": 81,
+   "npcs": 13,
+   "stairs": 39,
+   "levelMin": 1,
+   "levelMax": 26,
+   "walkableCells": 3678,
+   "reachableCells": 3678,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 6182,
+    "footprintCells": 2224,
+    "coverage": 0.35975412487868,
+    "worstWindow": {
+     "x": 16,
+     "z": 21,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.7109375,
+     "footprint": 182,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 16,
+      "z": 21,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.7109375,
+      "footprint": 182,
+      "land": 256,
+      "buildings": [
+       "rua-nova-01",
+       "rua-nova-02",
+       "baixa-01",
+       "baixa-02",
+       "chiado-01",
+       "chiado-02",
+       "chiado-03",
+       "chiado-04",
+       "chiado-05",
+       "chiado-06"
+      ]
+     },
+     {
+      "x": 68,
+      "z": 34,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.65625,
+      "footprint": 168,
+      "land": 256,
+      "buildings": [
+       "alfama-16",
+       "alfama-17",
+       "alfama-18",
+       "alfama-19",
+       "alfama-22",
+       "alfama-23",
+       "alfama-24",
+       "alfama-25"
+      ]
+     },
+     {
+      "x": 44,
+      "z": 19,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.609375,
+      "footprint": 156,
+      "land": 256,
+      "buildings": [
+       "confraria-mercadores",
+       "loja-especiarias",
+       "rua-nova-03",
+       "baixa-05",
+       "baixa-06",
+       "mouraria-02",
+       "alfama-07",
+       "se-torre-norte"
+      ]
+     },
+     {
+      "x": 1,
+      "z": 39,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.578125,
+      "footprint": 148,
+      "land": 256,
+      "buildings": [
+       "paco-da-ribeira",
+       "ribeira-das-naus",
+       "tercenas",
+       "estalagem-corpo-santo"
+      ]
+     },
+     {
+      "x": 46,
+      "z": 40,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.5546875,
+      "footprint": 142,
+      "land": 256,
+      "buildings": [
+       "alfandega",
+       "ribeira-velha",
+       "casa-dos-pesos",
+       "taberna-do-terreiro",
+       "terreiro-02",
+       "terreiro-03"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.4738988580750408,
+     "90": 0.35617183251767265,
+     "180": 0.6163675910821098,
+     "270": 0.34883088635127785
+    },
+    "heroHiddenYaw0": 0.4274061990212072,
+    "tallest": {
+     "id": "se-torre-norte",
+     "height": 17.81
+    },
+    "doors": [
+     {
+      "id": "paco-da-ribeira",
+      "kind": "palace",
+      "x": 18,
+      "z": 48,
+      "hiddenYaw0": false,
+      "forecourt": 16,
+      "corridor": 16
+     },
+     {
+      "id": "casa-da-india",
+      "kind": "market",
+      "x": 29,
+      "z": 46,
+      "hiddenYaw0": false,
+      "forecourt": 18,
+      "corridor": 18
+     },
+     {
+      "id": "alfandega",
+      "kind": "harbor",
+      "x": 51,
+      "z": 57,
+      "hiddenYaw0": false,
+      "forecourt": 11,
+      "corridor": 11
+     },
+     {
+      "id": "ribeira-velha",
+      "kind": "market",
+      "x": 60,
+      "z": 56,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "se",
+      "kind": "temple",
+      "x": 62,
+      "z": 34,
+      "hiddenYaw0": false,
+      "forecourt": 7,
+      "corridor": 17
+     },
+     {
+      "id": "sao-domingos",
+      "kind": "temple",
+      "x": 56,
+      "z": 7,
+      "hiddenYaw0": false,
+      "forecourt": 7,
+      "corridor": 11
+     },
+     {
+      "id": "convento-do-carmo",
+      "kind": "temple",
+      "x": 3,
+      "z": 16,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 10
+     },
+     {
+      "id": "ribeira-das-naus",
+      "kind": "shipyard",
+      "x": 6,
+      "z": 55,
+      "hiddenYaw0": false,
+      "forecourt": 9,
+      "corridor": 9
+     },
+     {
+      "id": "estalagem-corpo-santo",
+      "kind": "inn",
+      "x": 9,
+      "z": 45,
+      "hiddenYaw0": true,
+      "forecourt": 4,
+      "corridor": 4,
+      "hiddenBy": "ribeira-das-naus"
+     },
+     {
+      "id": "cambistas",
+      "kind": "bank",
+      "x": 35,
+      "z": 35,
+      "hiddenYaw0": false,
+      "forecourt": 6,
+      "corridor": 6
+     },
+     {
+      "id": "loja-ourives",
+      "kind": "shop",
+      "x": 39,
+      "z": 35,
+      "hiddenYaw0": false,
+      "forecourt": 6,
+      "corridor": 6
+     },
+     {
+      "id": "confraria-mercadores",
+      "kind": "guild",
+      "x": 46,
+      "z": 35,
+      "hiddenYaw0": true,
+      "forecourt": 5,
+      "corridor": 5,
+      "hiddenBy": "terreiro-02"
+     },
+     {
+      "id": "loja-especiarias",
+      "kind": "shop",
+      "x": 51,
+      "z": 35,
+      "hiddenYaw0": false,
+      "forecourt": 5,
+      "corridor": 5
+     },
+     {
+      "id": "taberna-do-rossio",
+      "kind": "tavern",
+      "x": 27,
+      "z": 11,
+      "hiddenYaw0": false,
+      "forecourt": 1,
+      "corridor": 10
+     },
+     {
+      "id": "taberna-do-cais",
+      "kind": "tavern",
+      "x": 67,
+      "z": 58,
+      "hiddenYaw0": false,
+      "forecourt": 6,
+      "corridor": 6
+     },
+     {
+      "id": "terreiro-02",
+      "kind": "tavern",
+      "x": 45,
+      "z": 46,
+      "hiddenYaw0": false,
+      "forecourt": 16,
+      "corridor": 18
+     },
+     {
+      "id": "alfama-28",
+      "kind": "shop",
+      "x": 70,
+      "z": 58,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 1,
+      "hiddenBy": "tower"
+     }
+    ],
+    "spawn": {
+     "x": 36,
+     "z": 61,
+     "hiddenYaw0": false,
+     "corridor": 23
+    }
+   }
+  }
+ },
+ "lisbon-v2": {
+  "rev": "052acba2633b",
+  "warnings": [],
+  "stats": {
+   "width": 128,
+   "depth": 96,
+   "cells": 12288,
+   "ground": {
+    "water": 1242,
+    "quay": 434,
+    "cobble": 4820,
+    "grass": 522,
+    "sand": 600,
+    "earth": 3796,
+    "flagstone": 874,
+    "calcada": 0,
+    "brickpave": 0
+   },
+   "buildings": 60,
+   "buildingKinds": {
+    "shipyard": 1,
+    "warehouse": 2,
+    "palace": 1,
+    "landmark": 9,
+    "market": 2,
+    "harbor": 1,
+    "inn": 1,
+    "house": 33,
+    "temple": 3,
+    "tavern": 2,
+    "bank": 1,
+    "guild": 1,
+    "shop": 3
+   },
+   "props": {
+    "tower": 21,
+    "wall": 80,
+    "lantern": 88,
+    "bollard": 9,
+    "crate": 17,
+    "barrel": 11,
+    "jars": 5,
+    "tree": 13,
+    "fountain": 4,
+    "well": 4,
+    "stall": 16,
+    "boat": 11
+   },
+   "lanterns": 88,
+   "npcs": 19,
+   "stairs": 84,
+   "levelMin": 1,
+   "levelMax": 35,
+   "walkableCells": 8687,
+   "reachableCells": 8687,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 11046,
+    "footprintCells": 2091,
+    "coverage": 0.1892992938620315,
+    "worstWindow": {
+     "x": 106,
+     "z": 55,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.3671875,
+     "footprint": 94,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 106,
+      "z": 55,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.3671875,
+      "footprint": 94,
+      "land": 256,
+      "buildings": [
+       "alfama-a1-02",
+       "loja-alfama",
+       "alfama-a1-03",
+       "alfama-a2-04",
+       "alfama-a2-05",
+       "beco-03",
+       "beco-04"
+      ]
+     },
+     {
+      "x": 2,
+      "z": 57,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.3671875,
+      "footprint": 94,
+      "land": 256,
+      "buildings": [
+       "ribeira-das-naus",
+       "tercenas"
+      ]
+     },
+     {
+      "x": 64,
+      "z": 51,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.36328125,
+      "footprint": 93,
+      "land": 256,
+      "buildings": [
+       "alfandega",
+       "casa-dos-pesos",
+       "ribeira-velha"
+      ]
+     },
+     {
+      "x": 66,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.359375,
+      "footprint": 92,
+      "land": 256,
+      "buildings": [
+       "sao-domingos",
+       "mouraria-01"
+      ]
+     },
+     {
+      "x": 87,
+      "z": 41,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.359375,
+      "footprint": 92,
+      "land": 256,
+      "buildings": [
+       "alfama-a2-01",
+       "alfama-a2-02",
+       "alfama-a2-03",
+       "alfama-a3-01",
+       "alfama-a3-02",
+       "alfama-a3-03"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.1290433981811903,
+     "90": 0.20536433751582825,
+     "180": 0.350293542074364,
+     "270": 0.22481869460112813
+    },
+    "heroHiddenYaw0": 0.09462415103027512,
+    "tallest": {
+     "id": "convento-do-carmo",
+     "height": 15.5
+    },
+    "doors": [
+     {
+      "id": "ribeira-das-naus",
+      "kind": "shipyard",
+      "x": 7,
+      "z": 73,
+      "hiddenYaw0": false,
+      "forecourt": 13,
+      "corridor": 13
+     },
+     {
+      "id": "paco-da-ribeira",
+      "kind": "palace",
+      "x": 28,
+      "z": 73,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 13
+     },
+     {
+      "id": "casa-da-india",
+      "kind": "market",
+      "x": 43,
+      "z": 67,
+      "hiddenYaw0": false,
+      "forecourt": 19,
+      "corridor": 19
+     },
+     {
+      "id": "alfandega",
+      "kind": "harbor",
+      "x": 68,
+      "z": 67,
+      "hiddenYaw0": false,
+      "forecourt": 14,
+      "corridor": 19
+     },
+     {
+      "id": "ribeira-velha",
+      "kind": "market",
+      "x": 80,
+      "z": 65,
+      "hiddenYaw0": false,
+      "forecourt": 17,
+      "corridor": 21
+     },
+     {
+      "id": "estalagem-corpo-santo",
+      "kind": "inn",
+      "x": 29,
+      "z": 57,
+      "hiddenYaw0": false,
+      "forecourt": 9,
+      "corridor": 9
+     },
+     {
+      "id": "convento-do-carmo",
+      "kind": "temple",
+      "x": 8,
+      "z": 9,
+      "hiddenYaw0": false,
+      "forecourt": 28,
+      "corridor": 41
+     },
+     {
+      "id": "taberna-do-rossio",
+      "kind": "tavern",
+      "x": 23,
+      "z": 8,
+      "hiddenYaw0": false,
+      "forecourt": 23,
+      "corridor": 65
+     },
+     {
+      "id": "sao-domingos",
+      "kind": "temple",
+      "x": 69,
+      "z": 8,
+      "hiddenYaw0": false,
+      "forecourt": 16,
+      "corridor": 16
+     },
+     {
+      "id": "cambistas",
+      "kind": "bank",
+      "x": 41,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 10
+     },
+     {
+      "id": "confraria-mercadores",
+      "kind": "guild",
+      "x": 50,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 32,
+      "corridor": 41
+     },
+     {
+      "id": "loja-especiarias",
+      "kind": "shop",
+      "x": 60,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 13,
+      "corridor": 36
+     },
+     {
+      "id": "loja-ourives",
+      "kind": "shop",
+      "x": 67,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 10
+     },
+     {
+      "id": "se",
+      "kind": "temple",
+      "x": 72,
+      "z": 32,
+      "hiddenYaw0": false,
+      "forecourt": 28,
+      "corridor": 28
+     },
+     {
+      "id": "taberna-do-cais",
+      "kind": "tavern",
+      "x": 90,
+      "z": 72,
+      "hiddenYaw0": false,
+      "forecourt": 14,
+      "corridor": 14
+     },
+     {
+      "id": "loja-alfama",
+      "kind": "shop",
+      "x": 117,
+      "z": 71,
+      "hiddenYaw0": false,
+      "forecourt": 15,
+      "corridor": 10
+     }
+    ],
+    "spawn": {
+     "x": 51,
+     "z": 83,
+     "hiddenYaw0": false,
+     "corridor": 41
+    }
+   }
+  }
+ },
+ "lisbon": {
+  "rev": "84434b0ded9d",
+  "warnings": [],
+  "stats": {
+   "width": 128,
+   "depth": 96,
+   "cells": 12288,
+   "ground": {
+    "water": 1242,
+    "quay": 434,
+    "cobble": 4820,
+    "grass": 522,
+    "sand": 600,
+    "earth": 3796,
+    "flagstone": 874,
+    "calcada": 0,
+    "brickpave": 0
+   },
+   "buildings": 103,
+   "buildingKinds": {
+    "shipyard": 1,
+    "warehouse": 6,
+    "palace": 1,
+    "landmark": 9,
+    "market": 2,
+    "harbor": 1,
+    "inn": 1,
+    "house": 72,
+    "temple": 3,
+    "tavern": 2,
+    "bank": 1,
+    "guild": 1,
+    "shop": 3
+   },
+   "props": {
+    "tower": 23,
+    "wall": 95,
+    "lantern": 89,
+    "bollard": 9,
+    "crate": 17,
+    "barrel": 11,
+    "jars": 5,
+    "tree": 16,
+    "fountain": 4,
+    "well": 4,
+    "stall": 20,
+    "boat": 11
+   },
+   "lanterns": 89,
+   "npcs": 19,
+   "stairs": 84,
+   "levelMin": 1,
+   "levelMax": 35,
+   "walkableCells": 8137,
+   "reachableCells": 8137,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 11046,
+    "footprintCells": 2616,
+    "coverage": 0.23682781097229766,
+    "worstWindow": {
+     "x": 48,
+     "z": 34,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.3984375,
+     "footprint": 102,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 48,
+      "z": 34,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.3984375,
+      "footprint": 102,
+      "land": 256,
+      "buildings": [
+       "confraria-mercadores",
+       "loja-especiarias",
+       "baixa-s2",
+       "baixa-s3"
+      ]
+     },
+     {
+      "x": 96,
+      "z": 52,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.3984375,
+      "footprint": 102,
+      "land": 256,
+      "buildings": [
+       "alfama-a1-01",
+       "alfama-a1-02",
+       "alfama-a2-02",
+       "alfama-a2-03",
+       "alfama-a2-04",
+       "beco-03",
+       "alfama-f04",
+       "alfama-f05"
+      ]
+     },
+     {
+      "x": 30,
+      "z": 24,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.39453125,
+      "footprint": 101,
+      "land": 256,
+      "buildings": [
+       "chiado-03",
+       "baixa-01",
+       "baixa-01b",
+       "baixa-02",
+       "baixa-s1"
+      ]
+     },
+     {
+      "x": 66,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.390625,
+      "footprint": 100,
+      "land": 256,
+      "buildings": [
+       "sao-domingos",
+       "mouraria-01"
+      ]
+     },
+     {
+      "x": 60,
+      "z": 16,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.390625,
+      "footprint": 100,
+      "land": 256,
+      "buildings": [
+       "baixa-03b",
+       "se",
+       "se-torre-norte",
+       "casa-02",
+       "casa-03"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.2049895538896399,
+     "90": 0.24677399532997418,
+     "180": 0.4043259186432346,
+     "270": 0.25783458277006266
+    },
+    "heroHiddenYaw0": 0.15140715251321127,
+    "tallest": {
+     "id": "se-torre-norte",
+     "height": 14.01
+    },
+    "doors": [
+     {
+      "id": "ribeira-das-naus",
+      "kind": "shipyard",
+      "x": 7,
+      "z": 73,
+      "hiddenYaw0": false,
+      "forecourt": 13,
+      "corridor": 13
+     },
+     {
+      "id": "paco-da-ribeira",
+      "kind": "palace",
+      "x": 28,
+      "z": 73,
+      "hiddenYaw0": false,
+      "forecourt": 9,
+      "corridor": 9
+     },
+     {
+      "id": "casa-da-india",
+      "kind": "market",
+      "x": 43,
+      "z": 67,
+      "hiddenYaw0": false,
+      "forecourt": 19,
+      "corridor": 19
+     },
+     {
+      "id": "alfandega",
+      "kind": "harbor",
+      "x": 68,
+      "z": 67,
+      "hiddenYaw0": false,
+      "forecourt": 14,
+      "corridor": 19
+     },
+     {
+      "id": "ribeira-velha",
+      "kind": "market",
+      "x": 80,
+      "z": 66,
+      "hiddenYaw0": false,
+      "forecourt": 15,
+      "corridor": 15
+     },
+     {
+      "id": "estalagem-corpo-santo",
+      "kind": "inn",
+      "x": 29,
+      "z": 57,
+      "hiddenYaw0": false,
+      "forecourt": 9,
+      "corridor": 9
+     },
+     {
+      "id": "convento-do-carmo",
+      "kind": "temple",
+      "x": 8,
+      "z": 9,
+      "hiddenYaw0": false,
+      "forecourt": 13,
+      "corridor": 13
+     },
+     {
+      "id": "taberna-do-rossio",
+      "kind": "tavern",
+      "x": 23,
+      "z": 8,
+      "hiddenYaw0": false,
+      "forecourt": 6,
+      "corridor": 6
+     },
+     {
+      "id": "sao-domingos",
+      "kind": "temple",
+      "x": 69,
+      "z": 9,
+      "hiddenYaw0": false,
+      "forecourt": 15,
+      "corridor": 15
+     },
+     {
+      "id": "cambistas",
+      "kind": "bank",
+      "x": 41,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 10
+     },
+     {
+      "id": "confraria-mercadores",
+      "kind": "guild",
+      "x": 50,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 32,
+      "corridor": 41
+     },
+     {
+      "id": "loja-especiarias",
+      "kind": "shop",
+      "x": 60,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 10
+     },
+     {
+      "id": "loja-ourives",
+      "kind": "shop",
+      "x": 67,
+      "z": 50,
+      "hiddenYaw0": false,
+      "forecourt": 10,
+      "corridor": 10
+     },
+     {
+      "id": "se",
+      "kind": "temple",
+      "x": 72,
+      "z": 32,
+      "hiddenYaw0": false,
+      "forecourt": 28,
+      "corridor": 28
+     },
+     {
+      "id": "taberna-do-cais",
+      "kind": "tavern",
+      "x": 90,
+      "z": 71,
+      "hiddenYaw0": false,
+      "forecourt": 15,
+      "corridor": 15
+     },
+     {
+      "id": "loja-alfama",
+      "kind": "shop",
+      "x": 117,
+      "z": 71,
+      "hiddenYaw0": false,
+      "forecourt": 6,
+      "corridor": 6
+     }
+    ],
+    "spawn": {
+     "x": 51,
+     "z": 83,
+     "hiddenYaw0": false,
+     "corridor": 27
+    }
+   }
+  }
+ },
+ "sample-dock": {
+  "rev": "8cc9e28e847f",
+  "warnings": [],
+  "stats": {
+   "width": 28,
+   "depth": 20,
+   "cells": 560,
+   "ground": {
+    "water": 109,
+    "quay": 72,
+    "cobble": 225,
+    "grass": 127,
+    "sand": 27,
+    "earth": 0,
+    "flagstone": 0,
+    "calcada": 0,
+    "brickpave": 0
+   },
+   "buildings": 6,
+   "buildingKinds": {
+    "warehouse": 1,
+    "house": 3,
+    "tavern": 1,
+    "harbor": 1
+   },
+   "props": {
+    "lantern": 10,
+    "stall": 2,
+    "crate": 4,
+    "barrel": 4,
+    "bollard": 8,
+    "tree": 6,
+    "boat": 1
+   },
+   "lanterns": 10,
+   "npcs": 4,
+   "stairs": 1,
+   "levelMin": 1,
+   "levelMax": 4,
+   "walkableCells": 318,
+   "reachableCells": 318,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 451,
+    "footprintCells": 99,
+    "coverage": 0.21951219512195122,
+    "worstWindow": {
+     "x": 10,
+     "z": 0,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.25390625,
+     "footprint": 65,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 10,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.25390625,
+      "footprint": 65,
+      "land": 256,
+      "buildings": [
+       "warehouse",
+       "narrow-house",
+       "tavern",
+       "hill-house",
+       "harbour-office"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.09119496855345911,
+     "90": 0.19811320754716982,
+     "180": 0.389937106918239,
+     "270": 0.14465408805031446
+    },
+    "heroHiddenYaw0": 0.0660377358490566,
+    "tallest": {
+     "id": "hill-house",
+     "height": 8.12
+    },
+    "doors": [
+     {
+      "id": "tavern",
+      "kind": "tavern",
+      "x": 16,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 9,
+      "corridor": 11
+     },
+     {
+      "id": "harbour-office",
+      "kind": "harbor",
+      "x": 24,
+      "z": 12,
+      "hiddenYaw0": false,
+      "forecourt": 4,
+      "corridor": 4
+     }
+    ],
+    "spawn": {
+     "x": 12,
+     "z": 12,
+     "hiddenYaw0": false,
+     "corridor": 14
+    }
+   }
+  }
+ },
+ "style-test-arabian": {
+  "rev": "6c109850c184",
+  "warnings": [
+   "footprint coverage 26% of land (target <= 25%): 374 of 1440 land cells are footprints, densest 16x16 window at 5,0 — fewer/larger buildings, wider streets, plazas",
+   "footprint coverage 47% in the 16x16 window at 5,0 (target <= 40%) — the densest block; open a plaza or a cross lane there",
+   "48% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: market at 4,12 (2F flat, hides 41); shipyard at 33,22 (1F gable, hides 38); warehouse at 19,12 (2F flat, hides 34); m-adobe at 41,13 (2F dome, hides 27); m-brick at 37,13 (2F shed, hides 25)",
+   "6 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; harbor at 30,5 behind m-whitewash; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
+   "5 functional doors have a forecourt shallower than 4 cells: palace at 14,5 (3); guild at 20,5 (1); inn at 35,5 (1); market at 6,16 (1); shipyard at 36,27 (3)",
+   "building shipyard (shipyard): door cell 36,27 is in a corridor 3 cell(s) wide (target >= 4) — face the door onto a street or plaza",
+   "spawn cell 24,20 is hidden at yaw 0 behind v5 — the player starts out of sight"
+  ],
+  "stats": {
+   "width": 48,
+   "depth": 36,
+   "cells": 1728,
+   "ground": {
+    "water": 288,
+    "quay": 144,
+    "cobble": 0,
+    "grass": 0,
+    "sand": 234,
+    "earth": 922,
+    "flagstone": 140,
+    "calcada": 0,
+    "brickpave": 0
+   },
+   "buildings": 26,
+   "buildingKinds": {
+    "temple": 1,
+    "palace": 1,
+    "guild": 1,
+    "bank": 1,
+    "harbor": 1,
+    "inn": 1,
+    "landmark": 1,
+    "house": 14,
+    "market": 1,
+    "tavern": 1,
+    "shop": 1,
+    "warehouse": 1,
+    "shipyard": 1
+   },
+   "props": {
+    "wall": 21,
+    "tower": 3,
+    "fountain": 2,
+    "well": 2,
+    "jars": 3,
+    "tree": 10,
+    "lantern": 11,
+    "bollard": 5,
+    "stall": 4,
+    "crate": 1,
+    "barrel": 1,
+    "boat": 1
+   },
+   "lanterns": 11,
+   "npcs": 3,
+   "stairs": 0,
+   "levelMin": 3,
+   "levelMax": 4,
+   "walkableCells": 1003,
+   "reachableCells": 1003,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 1440,
+    "footprintCells": 374,
+    "coverage": 0.25972222222222224,
+    "worstWindow": {
+     "x": 5,
+     "z": 0,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.46875,
+     "footprint": 120,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 5,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.46875,
+      "footprint": 120,
+      "land": 256,
+      "buildings": [
+       "temple",
+       "palace",
+       "guild",
+       "market",
+       "tavern",
+       "shop",
+       "warehouse"
+      ]
+     },
+     {
+      "x": 21,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.35546875,
+      "footprint": 91,
+      "land": 256,
+      "buildings": [
+       "guild",
+       "bank",
+       "harbor",
+       "inn",
+       "warehouse",
+       "m-plaster",
+       "m-whitewash",
+       "m-stone"
+      ]
+     },
+     {
+      "x": 25,
+      "z": 20,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.34375,
+      "footprint": 55,
+      "land": 160,
+      "buildings": [
+       "v5",
+       "v6",
+       "shipyard"
+      ]
+     },
+     {
+      "x": 3,
+      "z": 20,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.225,
+      "footprint": 36,
+      "land": 160,
+      "buildings": [
+       "v0",
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.48454636091724823,
+     "90": 0.1585244267198405,
+     "180": 0.6261216350947159,
+     "270": 0.22432701894317048
+    },
+    "heroHiddenYaw0": 0.4307078763708873,
+    "tallest": {
+     "id": "temple",
+     "height": 17.75
+    },
+    "doors": [
+     {
+      "id": "temple",
+      "kind": "temple",
+      "x": 7,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "market"
+     },
+     {
+      "id": "palace",
+      "kind": "palace",
+      "x": 14,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 18
+     },
+     {
+      "id": "guild",
+      "kind": "guild",
+      "x": 20,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 7,
+      "hiddenBy": "warehouse"
+     },
+     {
+      "id": "bank",
+      "kind": "bank",
+      "x": 25,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "harbor",
+      "kind": "harbor",
+      "x": 30,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 8,
+      "corridor": 8,
+      "hiddenBy": "m-whitewash"
+     },
+     {
+      "id": "inn",
+      "kind": "inn",
+      "x": 35,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 1,
+      "corridor": 8
+     },
+     {
+      "id": "market",
+      "kind": "market",
+      "x": 6,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 7,
+      "hiddenBy": "v0"
+     },
+     {
+      "id": "tavern",
+      "kind": "tavern",
+      "x": 12,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "v2"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "x": 16,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 5,
+      "corridor": 7,
+      "hiddenBy": "v3"
+     },
+     {
+      "id": "shipyard",
+      "kind": "shipyard",
+      "x": 36,
+      "z": 27,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 3
+     }
+    ],
+    "spawn": {
+     "x": 24,
+     "z": 20,
+     "hiddenYaw0": true,
+     "corridor": 18
+    }
+   }
+  }
+ },
+ "style-test-iberian": {
+  "rev": "0ffbae4824cf",
+  "warnings": [
+   "footprint coverage 26% of land (target <= 25%): 374 of 1440 land cells are footprints, densest 16x16 window at 5,0 — fewer/larger buildings, wider streets, plazas",
+   "footprint coverage 47% in the 16x16 window at 5,0 (target <= 40%) — the densest block; open a plaza or a cross lane there",
+   "47% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: market at 4,12 (2F hip, hides 41); shipyard at 33,22 (1F gable, hides 38); warehouse at 19,12 (2F gable, hides 34); m-adobe at 41,13 (2F dome, hides 25); m-brick at 37,13 (2F shed, hides 24)",
+   "5 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
+   "5 functional doors have a forecourt shallower than 4 cells: palace at 14,5 (3); guild at 20,5 (1); inn at 35,5 (1); market at 6,16 (1); shipyard at 36,27 (3)",
+   "building shipyard (shipyard): door cell 36,27 is in a corridor 3 cell(s) wide (target >= 4) — face the door onto a street or plaza",
+   "spawn cell 24,20 is hidden at yaw 0 behind v5 — the player starts out of sight"
+  ],
+  "stats": {
+   "width": 48,
+   "depth": 36,
+   "cells": 1728,
+   "ground": {
+    "water": 288,
+    "quay": 144,
+    "cobble": 754,
+    "grass": 234,
+    "sand": 0,
+    "earth": 168,
+    "flagstone": 140,
+    "calcada": 0,
+    "brickpave": 0
+   },
+   "buildings": 26,
+   "buildingKinds": {
+    "temple": 1,
+    "palace": 1,
+    "guild": 1,
+    "bank": 1,
+    "harbor": 1,
+    "inn": 1,
+    "landmark": 1,
+    "house": 14,
+    "market": 1,
+    "tavern": 1,
+    "shop": 1,
+    "warehouse": 1,
+    "shipyard": 1
+   },
+   "props": {
+    "wall": 21,
+    "tower": 3,
+    "fountain": 2,
+    "well": 2,
+    "jars": 3,
+    "tree": 10,
+    "lantern": 11,
+    "bollard": 5,
+    "stall": 4,
+    "crate": 1,
+    "barrel": 1,
+    "boat": 1
+   },
+   "lanterns": 11,
+   "npcs": 3,
+   "stairs": 0,
+   "levelMin": 3,
+   "levelMax": 4,
+   "walkableCells": 1003,
+   "reachableCells": 1003,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 1440,
+    "footprintCells": 374,
+    "coverage": 0.25972222222222224,
+    "worstWindow": {
+     "x": 5,
+     "z": 0,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.46875,
+     "footprint": 120,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 5,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.46875,
+      "footprint": 120,
+      "land": 256,
+      "buildings": [
+       "temple",
+       "palace",
+       "guild",
+       "market",
+       "tavern",
+       "shop",
+       "warehouse"
+      ]
+     },
+     {
+      "x": 21,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.35546875,
+      "footprint": 91,
+      "land": 256,
+      "buildings": [
+       "guild",
+       "bank",
+       "harbor",
+       "inn",
+       "warehouse",
+       "m-plaster",
+       "m-whitewash",
+       "m-stone"
+      ]
+     },
+     {
+      "x": 25,
+      "z": 20,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.34375,
+      "footprint": 55,
+      "land": 160,
+      "buildings": [
+       "v5",
+       "v6",
+       "shipyard"
+      ]
+     },
+     {
+      "x": 3,
+      "z": 20,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.225,
+      "footprint": 36,
+      "land": 160,
+      "buildings": [
+       "v0",
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.4695912263210369,
+     "90": 0.1585244267198405,
+     "180": 0.6221335992023929,
+     "270": 0.2213359920239282
+    },
+    "heroHiddenYaw0": 0.3918245264207378,
+    "tallest": {
+     "id": "temple",
+     "height": 12.18
+    },
+    "doors": [
+     {
+      "id": "temple",
+      "kind": "temple",
+      "x": 7,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "market"
+     },
+     {
+      "id": "palace",
+      "kind": "palace",
+      "x": 14,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 18
+     },
+     {
+      "id": "guild",
+      "kind": "guild",
+      "x": 20,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 7,
+      "hiddenBy": "warehouse"
+     },
+     {
+      "id": "bank",
+      "kind": "bank",
+      "x": 25,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "harbor",
+      "kind": "harbor",
+      "x": 30,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "inn",
+      "kind": "inn",
+      "x": 35,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 1,
+      "corridor": 8
+     },
+     {
+      "id": "market",
+      "kind": "market",
+      "x": 6,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 7,
+      "hiddenBy": "v0"
+     },
+     {
+      "id": "tavern",
+      "kind": "tavern",
+      "x": 12,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "v2"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "x": 16,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 5,
+      "corridor": 7,
+      "hiddenBy": "v3"
+     },
+     {
+      "id": "shipyard",
+      "kind": "shipyard",
+      "x": 36,
+      "z": 27,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 3
+     }
+    ],
+    "spawn": {
+     "x": 24,
+     "z": 20,
+     "hiddenYaw0": true,
+     "corridor": 18
+    }
+   }
+  }
+ },
+ "style-test-large": {
+  "rev": "9f5c228ebc82",
+  "warnings": [
+   "26% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: b28 at 68,13 (3F flat, hides 40); b44 at 84,24 (2F dome, hides 40); b59 at 78,35 (3F flat, hides 40); b52 at 41,35 (3F gable, hides 39); b29 at 74,13 (2F flat, hides 38)",
+   "building b7 (bank): door cell 44,5 is hidden at yaw 0 behind b23 — move the door to open ground or lower/move the building south of it",
+   "building b11 (temple): door cell 65,6 is hidden at yaw 0 behind b27 — move the door to open ground or lower/move the building south of it"
+  ],
+  "stats": {
+   "width": 96,
+   "depth": 72,
+   "cells": 6912,
+   "ground": {
+    "water": 960,
+    "quay": 384,
+    "cobble": 3004,
+    "grass": 348,
+    "sand": 0,
+    "earth": 2088,
+    "flagstone": 128
+   },
+   "buildings": 60,
+   "buildingKinds": {
+    "house": 48,
+    "warehouse": 1,
+    "market": 1,
+    "tavern": 1,
+    "shipyard": 1,
+    "harbor": 1,
+    "inn": 1,
+    "bank": 1,
+    "shop": 1,
+    "guild": 1,
+    "palace": 1,
+    "temple": 1,
+    "landmark": 1
+   },
+   "props": {
+    "lantern": 14,
+    "fountain": 1,
+    "well": 1,
+    "tree": 28,
+    "tower": 6,
+    "wall": 44,
+    "bollard": 10,
+    "boat": 1
+   },
+   "lanterns": 14,
+   "npcs": 0,
+   "stairs": 0,
+   "levelMin": 4,
+   "levelMax": 4,
+   "walkableCells": 4987,
+   "reachableCells": 4987,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 5952,
+    "footprintCells": 861,
+    "coverage": 0.14465725806451613,
+    "worstWindow": {
+     "x": 67,
+     "z": 23,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.3828125,
+     "footprint": 98,
+     "land": 256
+    },
+    "hidden": {
+     "0": 0.25666733507118505,
+     "90": 0.11931020653699619,
+     "180": 0.318427912572689,
+     "270": 0.13094044515740927
+    },
+    "heroHiddenYaw0": 0.21696410667736113,
+    "tallest": {
+     "id": "b11",
+     "height": 14.82
+    },
+    "doors": [
+     {
+      "id": "b2",
+      "kind": "market",
+      "x": 20,
+      "z": 6,
+      "hiddenYaw0": false,
+      "forecourt": 5,
+      "corridor": 18
+     },
+     {
+      "id": "b3",
+      "kind": "tavern",
+      "x": 26,
+      "z": 6,
+      "hiddenYaw0": false,
+      "forecourt": 7,
+      "corridor": 7
+     },
+     {
+      "id": "b4",
+      "kind": "shipyard",
+      "x": 30,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "b5",
+      "kind": "harbor",
+      "x": 34,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "b6",
+      "kind": "inn",
+      "x": 39,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "b7",
+      "kind": "bank",
+      "x": 44,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 8,
+      "corridor": 8,
+      "hiddenBy": "b23"
+     },
+     {
+      "id": "b8",
+      "kind": "shop",
+      "x": 51,
+      "z": 6,
+      "hiddenYaw0": false,
+      "forecourt": 18,
+      "corridor": 18
+     },
+     {
+      "id": "b9",
+      "kind": "guild",
+      "x": 56,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 19,
+      "corridor": 9
+     },
+     {
+      "id": "b10",
+      "kind": "palace",
+      "x": 60,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "b11",
+      "kind": "temple",
+      "x": 65,
+      "z": 6,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "b27"
+     }
+    ],
+    "spawn": {
+     "x": 41,
+     "z": 58,
+     "hiddenYaw0": false,
+     "corridor": 23
+    }
+   }
+  }
+ },
+ "style-test-kit2-arabian": {
+  "rev": "f197923a77b0",
+  "warnings": [
+   "footprint coverage 26% of land (target <= 25%): 374 of 1440 land cells are footprints, densest 16x16 window at 5,0 — fewer/larger buildings, wider streets, plazas",
+   "footprint coverage 47% in the 16x16 window at 5,0 (target <= 40%) — the densest block; open a plaza or a cross lane there",
+   "51% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: market at 4,12 (2F flat, hides 41); shipyard at 33,22 (1F gable, hides 38); warehouse at 19,12 (2F flat, hides 34); m-adobe at 41,13 (2F dome, hides 27); m-brick at 37,13 (2F shed, hides 25)",
+   "6 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; harbor at 30,5 behind m-whitewash; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
+   "5 functional doors have a forecourt shallower than 4 cells: palace at 14,5 (3); guild at 20,5 (1); inn at 35,5 (1); market at 6,16 (1); shipyard at 36,27 (3)",
+   "building shipyard (shipyard): door cell 36,27 is in a corridor 3 cell(s) wide (target >= 4) — face the door onto a street or plaza",
+   "spawn cell 24,20 is hidden at yaw 0 behind v5 — the player starts out of sight"
+  ],
+  "stats": {
+   "width": 48,
+   "depth": 52,
+   "cells": 2496,
+   "ground": {
+    "water": 1056,
+    "quay": 120,
+    "cobble": 0,
+    "grass": 0,
+    "sand": 234,
+    "earth": 922,
+    "flagstone": 104,
+    "calcada": 30,
+    "brickpave": 30
+   },
+   "buildings": 26,
+   "buildingKinds": {
+    "temple": 1,
+    "palace": 1,
+    "guild": 1,
+    "bank": 1,
+    "harbor": 1,
+    "inn": 1,
+    "landmark": 1,
+    "house": 14,
+    "market": 1,
+    "tavern": 1,
+    "shop": 1,
+    "warehouse": 1,
+    "shipyard": 1
+   },
+   "props": {
+    "wall": 20,
+    "tower": 3,
+    "fountain": 2,
+    "well": 2,
+    "jars": 3,
+    "tree": 10,
+    "lantern": 11,
+    "bollard": 3,
+    "stall": 4,
+    "boat": 8,
+    "balustrade": 19,
+    "gate": 3
+   },
+   "lanterns": 11,
+   "npcs": 3,
+   "stairs": 1,
+   "levelMin": 3,
+   "levelMax": 8,
+   "walkableCells": 989,
+   "reachableCells": 989,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 1440,
+    "footprintCells": 374,
+    "coverage": 0.25972222222222224,
+    "worstWindow": {
+     "x": 5,
+     "z": 0,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.46875,
+     "footprint": 120,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 5,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.46875,
+      "footprint": 120,
+      "land": 256,
+      "buildings": [
+       "temple",
+       "palace",
+       "guild",
+       "market",
+       "tavern",
+       "shop",
+       "warehouse"
+      ]
+     },
+     {
+      "x": 25,
+      "z": 22,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.4296875,
+      "footprint": 55,
+      "land": 128,
+      "buildings": [
+       "v5",
+       "v6",
+       "shipyard"
+      ]
+     },
+     {
+      "x": 21,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.35546875,
+      "footprint": 91,
+      "land": 256,
+      "buildings": [
+       "guild",
+       "bank",
+       "harbor",
+       "inn",
+       "warehouse",
+       "m-plaster",
+       "m-whitewash",
+       "m-stone"
+      ]
+     },
+     {
+      "x": 3,
+      "z": 22,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.28125,
+      "footprint": 36,
+      "land": 128,
+      "buildings": [
+       "v0",
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.5106167846309403,
+     "90": 0.1698685540950455,
+     "180": 0.6380182002022244,
+     "270": 0.23862487360970677
+    },
+    "heroHiddenYaw0": 0.4408493427704752,
+    "tallest": {
+     "id": "temple",
+     "height": 17.75
+    },
+    "doors": [
+     {
+      "id": "temple",
+      "kind": "temple",
+      "x": 7,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "market"
+     },
+     {
+      "id": "palace",
+      "kind": "palace",
+      "x": 14,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 18
+     },
+     {
+      "id": "guild",
+      "kind": "guild",
+      "x": 20,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 7,
+      "hiddenBy": "warehouse"
+     },
+     {
+      "id": "bank",
+      "kind": "bank",
+      "x": 25,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "harbor",
+      "kind": "harbor",
+      "x": 30,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 8,
+      "corridor": 8,
+      "hiddenBy": "m-whitewash"
+     },
+     {
+      "id": "inn",
+      "kind": "inn",
+      "x": 35,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 1,
+      "corridor": 8
+     },
+     {
+      "id": "market",
+      "kind": "market",
+      "x": 6,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 6,
+      "hiddenBy": "v0"
+     },
+     {
+      "id": "tavern",
+      "kind": "tavern",
+      "x": 12,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "v2"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "x": 16,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 5,
+      "corridor": 7,
+      "hiddenBy": "v3"
+     },
+     {
+      "id": "shipyard",
+      "kind": "shipyard",
+      "x": 36,
+      "z": 27,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 3
+     }
+    ],
+    "spawn": {
+     "x": 24,
+     "z": 20,
+     "hiddenYaw0": true,
+     "corridor": 18
+    }
+   }
+  }
+ },
+ "style-test-kit2-iberian": {
+  "rev": "5fc298faf4b3",
+  "warnings": [
+   "footprint coverage 26% of land (target <= 25%): 374 of 1440 land cells are footprints, densest 16x16 window at 5,0 — fewer/larger buildings, wider streets, plazas",
+   "footprint coverage 47% in the 16x16 window at 5,0 (target <= 40%) — the densest block; open a plaza or a cross lane there",
+   "50% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: market at 4,12 (2F hip, hides 41); shipyard at 33,22 (1F gable, hides 38); warehouse at 19,12 (2F gable, hides 34); m-adobe at 41,13 (2F dome, hides 25); m-brick at 37,13 (2F shed, hides 24)",
+   "5 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
+   "5 functional doors have a forecourt shallower than 4 cells: palace at 14,5 (3); guild at 20,5 (1); inn at 35,5 (1); market at 6,16 (1); shipyard at 36,27 (3)",
+   "building shipyard (shipyard): door cell 36,27 is in a corridor 3 cell(s) wide (target >= 4) — face the door onto a street or plaza",
+   "spawn cell 24,20 is hidden at yaw 0 behind v5 — the player starts out of sight"
+  ],
+  "stats": {
+   "width": 48,
+   "depth": 52,
+   "cells": 2496,
+   "ground": {
+    "water": 1056,
+    "quay": 120,
+    "cobble": 754,
+    "grass": 234,
+    "sand": 0,
+    "earth": 168,
+    "flagstone": 104,
+    "calcada": 30,
+    "brickpave": 30
+   },
+   "buildings": 26,
+   "buildingKinds": {
+    "temple": 1,
+    "palace": 1,
+    "guild": 1,
+    "bank": 1,
+    "harbor": 1,
+    "inn": 1,
+    "landmark": 1,
+    "house": 14,
+    "market": 1,
+    "tavern": 1,
+    "shop": 1,
+    "warehouse": 1,
+    "shipyard": 1
+   },
+   "props": {
+    "wall": 20,
+    "tower": 3,
+    "fountain": 2,
+    "well": 2,
+    "jars": 3,
+    "tree": 10,
+    "lantern": 11,
+    "bollard": 3,
+    "stall": 4,
+    "boat": 8,
+    "balustrade": 19,
+    "gate": 3
+   },
+   "lanterns": 11,
+   "npcs": 3,
+   "stairs": 1,
+   "levelMin": 3,
+   "levelMax": 8,
+   "walkableCells": 989,
+   "reachableCells": 989,
+   "unreachableCells": 0,
+   "reachableFraction": 1,
+   "unreachableRegions": [],
+   "density": {
+    "landCells": 1440,
+    "footprintCells": 374,
+    "coverage": 0.25972222222222224,
+    "worstWindow": {
+     "x": 5,
+     "z": 0,
+     "w": 16,
+     "d": 16,
+     "coverage": 0.46875,
+     "footprint": 120,
+     "land": 256
+    },
+    "denseWindows": [
+     {
+      "x": 5,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.46875,
+      "footprint": 120,
+      "land": 256,
+      "buildings": [
+       "temple",
+       "palace",
+       "guild",
+       "market",
+       "tavern",
+       "shop",
+       "warehouse"
+      ]
+     },
+     {
+      "x": 25,
+      "z": 22,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.4296875,
+      "footprint": 55,
+      "land": 128,
+      "buildings": [
+       "v5",
+       "v6",
+       "shipyard"
+      ]
+     },
+     {
+      "x": 21,
+      "z": 0,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.35546875,
+      "footprint": 91,
+      "land": 256,
+      "buildings": [
+       "guild",
+       "bank",
+       "harbor",
+       "inn",
+       "warehouse",
+       "m-plaster",
+       "m-whitewash",
+       "m-stone"
+      ]
+     },
+     {
+      "x": 3,
+      "z": 22,
+      "w": 16,
+      "d": 16,
+      "coverage": 0.28125,
+      "footprint": 36,
+      "land": 128,
+      "buildings": [
+       "v0",
+       "v1",
+       "v2",
+       "v3"
+      ]
+     }
+    ],
+    "hidden": {
+     "0": 0.4954499494438827,
+     "90": 0.1698685540950455,
+     "180": 0.6339737108190091,
+     "270": 0.23559150657229525
+    },
+    "heroHiddenYaw0": 0.40141557128412536,
+    "tallest": {
+     "id": "temple",
+     "height": 12.18
+    },
+    "doors": [
+     {
+      "id": "temple",
+      "kind": "temple",
+      "x": 7,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "market"
+     },
+     {
+      "id": "palace",
+      "kind": "palace",
+      "x": 14,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 18
+     },
+     {
+      "id": "guild",
+      "kind": "guild",
+      "x": 20,
+      "z": 5,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 7,
+      "hiddenBy": "warehouse"
+     },
+     {
+      "id": "bank",
+      "kind": "bank",
+      "x": 25,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "harbor",
+      "kind": "harbor",
+      "x": 30,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 8,
+      "corridor": 8
+     },
+     {
+      "id": "inn",
+      "kind": "inn",
+      "x": 35,
+      "z": 5,
+      "hiddenYaw0": false,
+      "forecourt": 1,
+      "corridor": 8
+     },
+     {
+      "id": "market",
+      "kind": "market",
+      "x": 6,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 1,
+      "corridor": 6,
+      "hiddenBy": "v0"
+     },
+     {
+      "id": "tavern",
+      "kind": "tavern",
+      "x": 12,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 7,
+      "corridor": 7,
+      "hiddenBy": "v2"
+     },
+     {
+      "id": "shop",
+      "kind": "shop",
+      "x": 16,
+      "z": 16,
+      "hiddenYaw0": true,
+      "forecourt": 5,
+      "corridor": 7,
+      "hiddenBy": "v3"
+     },
+     {
+      "id": "shipyard",
+      "kind": "shipyard",
+      "x": 36,
+      "z": 27,
+      "hiddenYaw0": false,
+      "forecourt": 3,
+      "corridor": 3
+     }
+    ],
+    "spawn": {
+     "x": 24,
+     "z": 20,
+     "hiddenYaw0": true,
+     "corridor": 18
+    }
+   }
+  }
+ }
+}

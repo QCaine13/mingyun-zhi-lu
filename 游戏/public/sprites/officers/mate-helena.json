@@ -1,0 +1,87 @@
+{
+  "name": "mate-helena",
+  "variant": "grid",
+  "image": "mate-helena.png",
+  "frameWidth": 64,
+  "frameHeight": 76,
+  "columns": 9,
+  "rows": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "walk": {
+    "down": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "left": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "idle": {
+    "down": 0,
+    "left": 0,
+    "right": 0,
+    "up": 0
+  },
+  "fps": {
+    "down": 10.0,
+    "left": 10.0,
+    "right": 10.0,
+    "up": 10.0
+  },
+  "stride": null,
+  "texelsPerUnit": 32.5,
+  "baseline": 4,
+  "anchorX": 32.0,
+  "figureHeight": 65,
+  "paletteSize": 46,
+  "source": {
+    "file": "mate-helena-pixel-sheet.png",
+    "sha1": "4d33f2b9fd7c52f39a796ebc382b7d919b7982bd"
+  },
+  "qa": {
+    "lightFringeInSource": 366,
+    "lightFringeRemaining": 366,
+    "defringe": "off",
+    "semiTransparent": 0,
+    "transparentTexelsWithColourInSource": 0
+  },
+  "generator": "tools/sprites/convert_sheet.py --cell"
+}

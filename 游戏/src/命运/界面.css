@@ -1,0 +1,78 @@
+/* 牌子用纸和木头，挂在世界里；常驻的东西尽量少。 */
+.层 { position: fixed; inset: 0; pointer-events: none; overflow: hidden; color: #2a1a10; font: 600 17px/1.2 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; user-select: none; -webkit-user-select: none; }
+.层 img { image-rendering: pixelated; width: 48px; height: 48px; display: block; }
+.层 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; }
+.涨, .跌 { font: 700 13px/1 system-ui, sans-serif; letter-spacing: -1px; font-style: normal; }
+.涨 { color: #b3301c; }
+.跌 { color: #2c6e4a; }
+
+.层 .牌, .信, .渡 { position: absolute; left: 0; top: 0; visibility: hidden; opacity: 0; transition: opacity .25s; will-change: transform; }
+.层 .牌, .信 { background: #f3e6c6; border: 2px solid #4a2c18; box-shadow: 0 2px 0 #4a2c18, 0 0 0 1px #d9c08a inset; }
+.牌.见, .信.见, .渡.见 { visibility: visible; opacity: .86; }
+.层 .牌 { display: flex; align-items: center; gap: 5px; padding: 2px 9px 2px 5px; font-size: 18px; }
+.牌 img { width: 24px; height: 24px; }
+.牌.近 { opacity: 1; pointer-events: auto; font-size: 25px; padding: 4px 13px 4px 7px; z-index: 3; }
+.牌.近 img { width: 48px; height: 48px; }
+.牌.小, .牌.小.近 { padding: 3px; }
+.牌.选, .牌.近:hover, .牌:focus-visible { background: #fff6dc; box-shadow: 0 3px 0 #4a2c18, 0 0 0 2px #e0a93a inset; outline: none; }
+.牌.近:active { translate: 0 2px; }
+
+.信 { display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 0 6px; padding: 4px 10px; border-radius: 9px; background: #fffaf0; font-size: 14px; }
+.信 img { width: 24px; height: 24px; }
+.信 p { display: none; margin: 0; grid-column: 1 / -1; font-size: 16px; line-height: 1.5; width: max-content; max-width: 14em; padding: 2px 0 3px; }
+.信.近 { opacity: 1; z-index: 2; }
+.信.近 p { display: block; }
+
+.渡 { display: grid; gap: 4px; }
+.渡.近 { opacity: 1; z-index: 4; gap: 7px; pointer-events: auto; }
+.渡:not(.近) button { font-size: 14px; padding: 2px 16px 2px 6px; gap: 4px; }
+.渡:not(.近) img { width: 24px; height: 24px; }
+.渡:not(.近) small { display: none; }
+.渡 button { display: flex; align-items: center; gap: 9px; padding: 4px 24px 4px 9px; background: #a06f40; color: #fff4dc; font-size: 20px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); text-shadow: 0 1px 0 #4a2c18; }
+.渡 small { color: #ffd37a; font-size: 12px; letter-spacing: 2px; }
+.渡 button:hover:not(:disabled), .渡 button:focus-visible { background: #c08a50; outline: none; }
+.渡 .断 { background: #6d625a; cursor: default; }
+.渡 .断 b { text-decoration: line-through; }
+
+/* 海上：只剩城的名牌、舱里的货 */
+.海上 .牌, .海上 .信, .海上 .渡 { display: none; }
+.层.海上 .格 { pointer-events: none; }
+.城名 { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; padding: 3px 12px; background: #a06f40; color: #fff4dc; border: 2px solid #4a2c18; font-size: 17px; text-shadow: 0 1px 0 #4a2c18; opacity: 0; transition: opacity .4s; will-change: transform; }
+.城名.见 { opacity: 1; }
+.城名.去 { background: #b3482c; }
+.城名.远 { opacity: .8; font-size: 15px; }
+.城名:not(.去).远 { opacity: 0; }
+.城名 i { display: none; font: 700 12px/1 system-ui, sans-serif; color: #ffd37a; }
+.城名.远 i { display: block; }
+.层 .催 { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 50%; background: #6b4526; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; color: #ffe2a0; font: 700 20px/1 system-ui, sans-serif; pointer-events: auto; touch-action: none; }
+.催:active { background: #96683c; }
+
+.时地 { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); text-align: right; color: #fff6e2; text-shadow: 0 1px 0 #1b120c, 0 0 8px #1b120ccc; }
+.时地 b { display: block; font-size: 27px; letter-spacing: .1em; margin-right: -.1em; }
+.时地 span { font-size: 15px; }
+
+.船舱 { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: flex-end; gap: 5px; }
+.银 { display: flex; align-items: center; gap: 4px; margin-right: 12px; font-size: 23px; color: #fff6e2; text-shadow: 0 1px 0 #1b120c, 0 0 8px #1b120c; }
+.银 img { width: 36px; height: 36px; }
+.船舱 .格 { position: relative; width: 54px; height: 54px; display: grid; place-items: center; background: #6b4526; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; pointer-events: auto; }
+.船舱 .空 { background: #2c1a0e80; box-shadow: none; border-color: #2c1a0eaa; cursor: default; pointer-events: none; }
+.格 em { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); padding: 1px 8px; background: #f3e6c6; border: 2px solid #4a2c18; font-style: normal; font-size: 16px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.格:hover em, .格:focus-visible em { opacity: 1; }
+.格.赚 { box-shadow: 0 0 0 3px #f0bd4c inset; }
+.层 .格:focus-visible { outline: 2px solid #fff6dc; }
+
+.话 { position: absolute; left: 50%; top: 15%; transform: translateX(-50%); max-width: min(30em, 84vw); padding: 9px 22px; background: #1b120cd0; color: #fff1d6; font-size: 20px; line-height: 1.5; text-align: center; opacity: 0; transition: opacity .5s; }
+.话.亮 { opacity: 1; }
+.幕 { position: fixed; inset: 0; z-index: 10; background: #0d0a09; color: #f0deb8; display: grid; place-items: center; transition: opacity .85s; font: 500 28px/1.6 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .16em; }
+.幕.开 { opacity: 0; pointer-events: none; }
+
+@media (max-width: 560px), (max-height: 460px) {
+  .船舱 .格 { width: 44px; height: 44px; }
+  .层 .催 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); }
+  .格 img { width: 36px; height: 36px; }
+  .银 { font-size: 19px; margin-right: 5px; }
+  .银 img { width: 24px; height: 24px; }
+  .牌.近 { font-size: 22px; }
+  .时地 b { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .层 *, .幕 { transition: none; } }

@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "handcart",
+  "label": "手推车",
+  "category": "clutter",
+  "placement": { "kind": "cell", "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "bed", "shape": "box", "material": "deck", "at": [0, 0.42, 0.05], "size": [0.62, 0.08, 1] },
+    { "id": "rail-w", "shape": "box", "material": "timber", "at": [-0.3, 0.5, 0.05], "size": [0.04, 0.16, 1] },
+    { "id": "rail-e", "shape": "box", "material": "timber", "at": [0.3, 0.5, 0.05], "size": [0.04, 0.16, 1] },
+    { "id": "shaft-w", "shape": "box", "material": "timber", "at": [-0.2, 0.42, -0.55], "size": [0.05, 0.05, 0.4] },
+    { "id": "shaft-e", "shape": "box", "material": "timber", "at": [0.2, 0.42, -0.55], "size": [0.05, 0.05, 0.4] },
+    { "id": "wheel-w", "shape": "card", "atlas": "wheel", "at": [-0.36, 0, 0.12], "yaw": 90, "size": [0.75, 0.75] },
+    { "id": "wheel-e", "shape": "card", "atlas": "wheel", "at": [0.36, 0, 0.12], "yaw": 90, "size": [0.75, 0.75] },
+    { "id": "load", "shape": "box", "material": "clapboard", "at": [0.02, 0.5, 0.15], "size": [0.42, 0.3, 0.5] }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": { "absent": true },
+    "indian": { "absent": true },
+    "sahel": { "absent": true },
+    "chinese": {},
+    "english": {}
+  },
+  "budget": { "triangles": 100 },
+  "notes": "两轮手推车，车斗里装着一只木箱；可转向（rot）。"
+}

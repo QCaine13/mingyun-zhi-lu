@@ -1,0 +1,81 @@
+// 海上怎么走：全球坐标、离岸有余地的水、两港之间的航线。纯计算，不碰画面。
+import { routeBetween } from '../../world/route.ts';
+import { SEA, type World } from '../../world/world.ts';
+import type { LonLat } from '../../world/grid.ts';
+
+export type 点 = { x: number; z: number }; // 全球坐标，一单位八分之一度
+export const 点到 = ([lon, lat]: LonLat): 点 => ({ x: (lon + 180) * 8, z: (90 - lat) * 8 });
+export const 到点 = (p: 点): LonLat => [((p.x / 8) % 360 + 360) % 360 - 180, 90 - p.z / 8];
+export const 距 = (a: 点, b: 点) => Math.hypot(a.x - b.x, a.z - b.z);
+
+export const 是海 = (w: World, x: number, z: number) => w.mask[Math.max(0, Math.min(w.grid.height - 1, Math.floor(z))) * w.grid.width + ((Math.floor(x) % w.grid.width) + w.grid.width) % w.grid.width] === SEA;
+/** 两点之间直着走，一路是不是都离岸有余地 */
+export function 通(w: World, a: 点, b: 点): boolean {
+  const n = Math.ceil(距(a, b) / 0.35), dx = (b.x - a.x) / n, dz = (b.z - a.z) / n;
+  for (let i = 0; i <= n; i++) { const x = a.x + dx * i, z = a.z + dz * i; if (!是海(w, x, z) || !是海(w, x + 0.8, z) || !是海(w, x - 0.8, z) || !是海(w, x, z + 0.8) || !是海(w, x, z - 0.8)) return false; }
+  return true;
+}
+/** 离这儿最近、能走船的水 */
+export function 近水(w: World, ll: LonLat, 宽 = 1): 点 {
+  const p = 点到(ll);
+  for (let r = 0; r < 24; r++) for (let a = 0; a < Math.max(1, r * 8); a++) {
+    const t = (a / Math.max(1, r * 8)) * Math.PI * 2, x = Math.floor(p.x + Math.cos(t) * r) + 0.5, z = Math.floor(p.z + Math.sin(t) * r) + 0.5;
+    let 好 = true; for (let i = -宽; i <= 宽 && 好; i++) for (let j = -宽; j <= 宽 && 好; j++) 好 = 是海(w, x + i, z + j);
+    if (好) return { x, z };
+  }
+  return p;
+}
+/** 极地的冰海不走船：北纬 66 度以北、南纬 58 度以南不通（不然伦敦去泉州会抄北极近路） */
+const 北界 = (90 - 66) * 8, 南界 = (90 + 58) * 8;
+/** 亚当桥：印度和锡兰之间一串浅滩，大船过不去，得从锡兰南边绕 */
+const 浅滩 = ([x, z]: readonly [number, number]) => x > (180 + 78.8) * 8 && x < (180 + 80.2) * 8 && z > (90 - 9.6) * 8 && z < (90 - 8.8) * 8;
+export function 找路(w: World, 从: 点, 到: 点): 点[] | null {
+  const r = routeBetween(w, 到点(从), 到点(到), { blocked: (e) => e.kind === 'sea' && (e.to[1] < 北界 || e.to[1] > 南界 || 浅滩(e.to)) }); if (!r) return null;
+  const 格 = [从, ...r.cells.map((c) => ({ x: c[0] + 0.5, z: c[1] + 0.5 })), 到], 出 = [从];
+  for (let i = 0; i < 格.length - 1;) { let j = Math.min(格.length - 1, i + 90); while (j > i + 1 && !通(w, 格[i], 格[j])) j--; 出.push(格[j]); i = j; }
+  return 出;
+}
+export const 长 = (路: 点[]) => 路.reduce((s, p, i) => s + (i ? 距(p, 路[i - 1]) : 0), 0);
+
+/** 前头有小岛就偏一偏：航线按八分之一度算，太小的岛它看不见 */
+export function 躲(处: 点, 向: number, 水: (p: 点) => boolean, 远 = 3.2): number {
+  // 先往远处看；四面都不通（钻进小湾里了）就看近一点，连身后也看
+  for (const 看远 of [远, Math.min(远, 1.6), Math.min(远, 0.8)]) for (const 偏 of [0, 0.3, -0.3, 0.6, -0.6, 0.95, -0.95, 1.4, -1.4, ...(看远 < 远 ? [1.9, -1.9, 2.4, -2.4, 3.1] : [])]) {
+    const a = 向 + 偏, dx = Math.sin(a), dz = -Math.cos(a); let 好 = true;
+    for (let d = 0.4; d <= 看远 && 好; d += 0.4) 好 = 水({ x: 处.x + dx * d, z: 处.z + dz * d }) && 水({ x: 处.x + dx * d - dz * 0.35, z: 处.z + dz * d + dx * 0.35 }) && 水({ x: 处.x + dx * d + dz * 0.35, z: 处.z + dz * d - dx * 0.35 });
+    if (好) return a;
+  }
+  return 向;
+}
+/** 走一小步：前头是岸就贴着岸滑，实在走不动返回 null */
+export function 挪(处: 点, 航: number, l: number, 水: (p: 点) => boolean): 点 | null {
+  for (const 偏 of [0, 0.9, -0.9, 1.7, -1.7]) {
+    const a = 航 + 偏, p = { x: 处.x + Math.sin(a) * l, z: 处.z - Math.cos(a) * l };
+    if (p.z > 60 && p.z < 1340 && [0, 0.2, 0.4].every((d) => 水({ x: p.x + Math.sin(a) * d, z: p.z - Math.cos(a) * d }))) return p;
+  }
+  return null;
+}
+/** 出港时船头朝哪：看航线上稍远一点的那个转角，别看脚下 */
+export function 起航向(路: 点[]): number {
+  const p = 路[0], q = 路.find((r) => 距(p, r) > 1) ?? 路.at(-1)!;
+  return Math.atan2(q.x - p.x, p.z - q.z);
+}
+/** 走到航线的第几段了：近了、或者能直接看见再下一个转角，就往前翻 */
+export function 翻段(w: World, 路: 点[], 段: number, 处: 点): number {
+  while (段 < 路.length - 2 && (距(处, 路[段 + 1]) < 1.6 || (距(处, 路[段 + 1]) < 5 && 通(w, 处, 路[段 + 2])))) 段++;
+  return 段;
+}
+
+/** 松手后先试着接回原来的航线：往后看几个转角，能直着过去就接上（重新找一条远路要零点几秒，会顿一下） */
+export function 接回(w: World, 路: 点[], 段: number, 处: 点): 点[] | null {
+  for (let i = Math.min(路.length - 1, 段 + 10); i > 段; i--) if (距(处, 路[i]) < 240 && 通(w, 处, 路[i])) return [处, ...路.slice(i)];
+  return null;
+}
+/** 这儿有多开阔：0 贴着岸，1 四周十六个单位都是海 */
+export function 敞(w: World, p: 点): number {
+  let r = 16;
+  for (let a = 0; a < 16; a++) { const x = Math.sin(a * 0.3927), z = Math.cos(a * 0.3927); for (let d = 2; d < r; d += 1.5) if (!是海(w, p.x + x * d, p.z + z * d)) { r = d; break; } }
+  return Math.max(0, (r - 4) / 12);
+}
+/** 外海该开多快：路越远开得越快，好让每一季在海上过得差不多久（泉州到马德拉斯是八） */
+export const 外海速 = (全长: number, 几季: number) => Math.min(20, Math.max(8, (全长 / 几季 / 226) * 8));

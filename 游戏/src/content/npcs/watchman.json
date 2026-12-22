@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "watchman",
+  "label": "守夜人",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [1, 3],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "patrol", "zone": "$zone" }
+  ],
+  "notes": "守夜人：默认在区域里巡逻（patrol）。"
+}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "dog",
+  "label": "狗",
+  "kind": "animal",
+  "speed": 2,
+  "pause": [1, 6],
+  "carries": [],
+  "height": [0.45, 0.85],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "狗：哪里都能出现，跑得快。"
+}

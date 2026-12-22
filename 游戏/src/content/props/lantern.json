@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "lantern",
+  "label": "路灯",
+  "category": "light",
+  "builder": "code:lantern",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": "*",
+  "notes": "路灯：铁杆 + 玻璃灯头，入夜点亮并进入灯池（src/port/build/styles 的 lantern）。外形由风格包画：伊比利亚铁灯 / 阿拉伯镂空铜灯。"
+}

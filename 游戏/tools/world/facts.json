@@ -1,0 +1,2566 @@
+{
+  "purpose": "独立验收参照，所有坐标均为 [经度, 纬度]。这些参照点不登记为游戏港口。选点在首次生成掩码前固定。",
+  "localPassages": [
+    {
+      "id": "gibraltar",
+      "label": "直布罗陀海峡",
+      "source": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
+      "reference": [
+        -5.5,
+        35.95
+      ],
+      "from": [
+        -6.1,
+        36.0
+      ],
+      "to": [
+        -4.8,
+        36.0
+      ],
+      "bounds": [
+        -6.35,
+        35.55,
+        -4.6,
+        36.4
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "bosphorus",
+      "label": "博斯普鲁斯海峡",
+      "source": "https://en.wikipedia.org/wiki/Bosporus",
+      "reference": [
+        29.07528,
+        41.11944
+      ],
+      "from": [
+        29,
+        40.88
+      ],
+      "to": [
+        29.24,
+        41.32
+      ],
+      "bounds": [
+        28.75,
+        40.72,
+        29.45,
+        41.55
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "dardanelles",
+      "label": "达达尼尔海峡",
+      "source": "https://en.wikipedia.org/wiki/Dardanelles",
+      "reference": [
+        26.4,
+        40.2
+      ],
+      "from": [
+        26.05,
+        39.96
+      ],
+      "to": [
+        27.05,
+        40.51
+      ],
+      "bounds": [
+        25.85,
+        39.74,
+        27.2,
+        40.64
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "great-belt",
+      "label": "大贝尔特海峡",
+      "source": "https://en.wikipedia.org/wiki/Great_Belt",
+      "reference": [
+        11,
+        55.333
+      ],
+      "from": [
+        10.86,
+        55.12
+      ],
+      "to": [
+        10.82,
+        55.71
+      ],
+      "bounds": [
+        10.55,
+        54.98,
+        11.23,
+        55.84
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "english-channel",
+      "label": "英吉利海峡（含多佛尔海峡）",
+      "source": "https://en.wikipedia.org/wiki/English_Channel",
+      "reference": [
+        -2,
+        50.2
+      ],
+      "from": [
+        -2,
+        50.2
+      ],
+      "to": [
+        2.4,
+        51.3
+      ],
+      "bounds": [
+        -2.75,
+        49.1,
+        2.9,
+        51.6
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "bab-el-mandeb",
+      "label": "曼德海峡",
+      "source": "https://en.wikipedia.org/wiki/Bab_al-Mandab_Strait",
+      "reference": [
+        43.333,
+        12.583
+      ],
+      "from": [
+        42.55,
+        13.65
+      ],
+      "to": [
+        44.3,
+        12.15
+      ],
+      "bounds": [
+        42.25,
+        11.7,
+        44.7,
+        14.1
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "hormuz",
+      "label": "霍尔木兹海峡",
+      "source": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+      "reference": [
+        56.5,
+        26.6
+      ],
+      "from": [
+        55.2,
+        26.3
+      ],
+      "to": [
+        57.3,
+        25.55
+      ],
+      "bounds": [
+        54.8,
+        25,
+        57.8,
+        27.2
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "malacca",
+      "label": "马六甲海峡与新加坡海峡",
+      "source": "https://en.wikipedia.org/wiki/Strait_of_Malacca",
+      "reference": [
+        95.433,
+        5.667
+      ],
+      "from": [
+        95.433,
+        5.667
+      ],
+      "to": [
+        105.7,
+        1.8
+      ],
+      "bounds": [
+        95.1,
+        0.75,
+        106.2,
+        6.4
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。 北口复查后改用条目明示的海峡北端坐标，原测试点实际位于苏门答腊。"
+    },
+    {
+      "id": "sunda",
+      "label": "巽他海峡",
+      "source": "https://en.wikipedia.org/wiki/Sunda_Strait",
+      "reference": [
+        105.88,
+        -5.92
+      ],
+      "from": [
+        105.35,
+        -6.55
+      ],
+      "to": [
+        106.4,
+        -5.65
+      ],
+      "bounds": [
+        104.9,
+        -6.9,
+        106.75,
+        -5.35
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "torres",
+      "label": "托雷斯海峡",
+      "source": "https://en.wikipedia.org/wiki/Torres_Strait",
+      "reference": [
+        142.5,
+        -9.833
+      ],
+      "from": [
+        141.5,
+        -10
+      ],
+      "to": [
+        144,
+        -10.1
+      ],
+      "bounds": [
+        141.2,
+        -10.65,
+        144.4,
+        -9.15
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "magellan",
+      "label": "麦哲伦海峡",
+      "source": "https://en.wikipedia.org/wiki/Strait_of_Magellan",
+      "reference": [
+        -71,
+        -54
+      ],
+      "from": [
+        -75.08,
+        -52.65
+      ],
+      "to": [
+        -68,
+        -52.55
+      ],
+      "bounds": [
+        -75.6,
+        -54.65,
+        -67.6,
+        -51.8
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "drake",
+      "label": "德雷克海峡",
+      "source": "https://en.wikipedia.org/wiki/Drake_Passage",
+      "reference": [
+        -65.9,
+        -58.583
+      ],
+      "from": [
+        -72,
+        -58.5
+      ],
+      "to": [
+        -58,
+        -58.5
+      ],
+      "bounds": [
+        -73,
+        -60.25,
+        -57,
+        -57
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "mozambique",
+      "label": "莫桑比克海峡",
+      "source": "https://en.wikipedia.org/wiki/Mozambique_Channel",
+      "reference": [
+        41,
+        -18
+      ],
+      "from": [
+        43,
+        -15
+      ],
+      "to": [
+        41,
+        -23
+      ],
+      "bounds": [
+        39,
+        -24,
+        46,
+        -14
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "tsushima",
+      "label": "对马海峡（朝鲜海峡东水道）",
+      "source": "https://en.wikipedia.org/wiki/Korea_Strait",
+      "reference": [
+        129.79667,
+        34.59944
+      ],
+      "from": [
+        129,
+        33.48
+      ],
+      "to": [
+        130.2,
+        35.2
+      ],
+      "bounds": [
+        128.7,
+        33.25,
+        130.5,
+        35.45
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "taiwan",
+      "label": "台湾海峡",
+      "source": "https://en.wikipedia.org/wiki/Taiwan_Strait",
+      "reference": [
+        119.92833,
+        24.81111
+      ],
+      "from": [
+        118.2,
+        22.6
+      ],
+      "to": [
+        121.25,
+        25.65
+      ],
+      "bounds": [
+        117.75,
+        22.1,
+        121.7,
+        26
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "luzon",
+      "label": "吕宋海峡",
+      "source": "https://en.wikipedia.org/wiki/Luzon_Strait",
+      "reference": [
+        121,
+        21
+      ],
+      "from": [
+        119.4,
+        20.6
+      ],
+      "to": [
+        123.2,
+        20.6
+      ],
+      "bounds": [
+        118.9,
+        19.5,
+        123.7,
+        21.7
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "bering",
+      "label": "白令海峡",
+      "source": "https://en.wikipedia.org/wiki/Bering_Strait",
+      "reference": [
+        -168.97694,
+        65.75
+      ],
+      "from": [
+        -168.9,
+        65
+      ],
+      "to": [
+        -169,
+        66.5
+      ],
+      "bounds": [
+        -170.4,
+        64.75,
+        -167.65,
+        66.75
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "florida",
+      "label": "佛罗里达海峡",
+      "source": "https://en.wikipedia.org/wiki/Straits_of_Florida",
+      "reference": [
+        -80.83333,
+        24
+      ],
+      "from": [
+        -82.7,
+        23.8
+      ],
+      "to": [
+        -79.65,
+        25.35
+      ],
+      "bounds": [
+        -83,
+        23.2,
+        -79.25,
+        25.8
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "yucatan",
+      "label": "尤卡坦海峡",
+      "source": "https://en.wikipedia.org/wiki/Yucatán_Channel",
+      "reference": [
+        -85.9075,
+        21.57833
+      ],
+      "from": [
+        -85.75,
+        20.75
+      ],
+      "to": [
+        -86.1,
+        22.5
+      ],
+      "bounds": [
+        -86.7,
+        20.5,
+        -85,
+        22.85
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "windward",
+      "label": "向风海峡",
+      "source": "https://en.wikipedia.org/wiki/Windward_Passage",
+      "reference": [
+        -74,
+        20
+      ],
+      "from": [
+        -75,
+        19.6
+      ],
+      "to": [
+        -73.35,
+        20.55
+      ],
+      "bounds": [
+        -75.3,
+        19.25,
+        -72.9,
+        20.95
+      ],
+      "open": true,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "suez",
+      "label": "苏伊士地峡",
+      "source": "https://en.wikipedia.org/wiki/Suez_Canal",
+      "reference": [
+        32.34417,
+        30.705
+      ],
+      "from": [
+        32.25,
+        31.5
+      ],
+      "to": [
+        32.55,
+        29.55
+      ],
+      "bounds": [
+        31.7,
+        29.25,
+        33.25,
+        31.7
+      ],
+      "open": false,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "panama",
+      "label": "巴拿马地峡",
+      "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "reference": [
+        -79.92266,
+        9.27215
+      ],
+      "from": [
+        -79.96,
+        9.55
+      ],
+      "to": [
+        -79.42,
+        8.7
+      ],
+      "bounds": [
+        -80.65,
+        8.4,
+        -78.9,
+        9.8
+      ],
+      "open": false,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "kiel",
+      "label": "基尔地峡",
+      "source": "https://en.wikipedia.org/wiki/Kiel_Canal",
+      "reference": [
+        9.133,
+        53.883
+      ],
+      "from": [
+        8.25,
+        53.97
+      ],
+      "to": [
+        10.38,
+        54.56
+      ],
+      "bounds": [
+        7.9,
+        53.6,
+        10.75,
+        54.9
+      ],
+      "open": false,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。"
+    },
+    {
+      "id": "corinth",
+      "label": "科林斯地峡",
+      "source": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "reference": [
+        22.98389,
+        37.93472
+      ],
+      "from": [
+        22.65,
+        38.05
+      ],
+      "to": [
+        23.6,
+        37.7
+      ],
+      "bounds": [
+        22.4,
+        37.55,
+        23.9,
+        38.25
+      ],
+      "open": false,
+      "evidence": "条目坐标定位地形。两端取两侧水面，限制搜索于覆盖该通道的宽松范围，由代理独立选点。 东侧改用萨罗尼科斯湾条目坐标，原测试点位于伯罗奔尼撒半岛。https://en.wikipedia.org/wiki/Saronic_Gulf"
+    }
+  ],
+  "points": [
+    {
+      "id": "madrid",
+      "label": "马德里",
+      "at": [
+        -3.7033,
+        40.4169
+      ],
+      "expect": "land",
+      "source": "https://en.wikipedia.org/wiki/Madrid",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "chengdu",
+      "label": "成都",
+      "at": [
+        104.06667,
+        30.66667
+      ],
+      "expect": "land",
+      "source": "https://www.geonames.org/1815286",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "denver",
+      "label": "丹佛",
+      "at": [
+        -104.9847,
+        39.7392
+      ],
+      "expect": "land",
+      "source": "https://en.wikipedia.org/wiki/Denver",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "point-nemo",
+      "label": "尼莫点",
+      "at": [
+        -123.393,
+        -48.877
+      ],
+      "expect": "deep",
+      "source": "https://oceanservice.noaa.gov/facts/nemo.html",
+      "evidence": "NOAA 指认远离陆地的南太平洋点，坐标取条目所述海洋难抵极位置。"
+    },
+    {
+      "id": "indian-deep",
+      "label": "印度洋中部",
+      "at": [
+        80,
+        -20
+      ],
+      "expect": "deep",
+      "source": "https://www.britannica.com/place/Indian-Ocean",
+      "evidence": "代理选点，位于远离大陆架的印度洋中部。"
+    },
+    {
+      "id": "atlantic-deep",
+      "label": "北大西洋中部",
+      "at": [
+        -47,
+        27
+      ],
+      "expect": "deep",
+      "source": "https://www.britannica.com/place/Atlantic-Ocean",
+      "evidence": "代理选点，位于远离大陆架的北大西洋中部。"
+    },
+    {
+      "id": "caspian",
+      "label": "里海",
+      "at": [
+        50.5,
+        42
+      ],
+      "expect": "lake",
+      "source": "https://en.wikipedia.org/wiki/Caspian_Sea",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "superior",
+      "label": "苏必利尔湖",
+      "at": [
+        -87.5,
+        47.7
+      ],
+      "expect": "lake",
+      "source": "https://en.wikipedia.org/wiki/Lake_Superior",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "suez-land",
+      "label": "苏伊士运河地峡",
+      "at": [
+        32.34417,
+        30.705
+      ],
+      "expect": "land",
+      "source": "https://en.wikipedia.org/wiki/Suez_Canal",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "panama-land",
+      "label": "加通船闸地峡",
+      "at": [
+        -79.92266,
+        9.27215
+      ],
+      "expect": "land",
+      "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "kiel-land",
+      "label": "基尔运河地峡",
+      "at": [
+        9.133,
+        53.883
+      ],
+      "expect": "land",
+      "source": "https://en.wikipedia.org/wiki/Kiel_Canal",
+      "evidence": "条目公布的坐标"
+    },
+    {
+      "id": "corinth-land",
+      "label": "科林斯运河地峡",
+      "at": [
+        22.98389,
+        37.93472
+      ],
+      "expect": "land",
+      "source": "https://en.wikipedia.org/wiki/Corinth_Canal",
+      "evidence": "条目公布的坐标"
+    }
+  ],
+  "isolatedLakes": [
+    {
+      "id": "caspian-isolated",
+      "lake": "caspian",
+      "ocean": "indian-deep",
+      "source": "https://www.britannica.com/place/Caspian-Sea",
+      "evidence": "最大内流湖，无通向外海的天然水道。"
+    },
+    {
+      "id": "great-lakes-isolated",
+      "lake": "superior",
+      "ocean": "atlantic-deep",
+      "source": "https://www.britannica.com/place/Great-Lakes",
+      "evidence": "内湖不作海上通行。大西洋航运经圣劳伦斯航道船闸，超出 1550 年设定。"
+    }
+  ],
+  "exclusiveGates": [
+    {
+      "id": "black-sea",
+      "label": "黑海仅经博斯普鲁斯海峡通向外海",
+      "inside": [
+        33,
+        43.3
+      ],
+      "outside": [
+        25,
+        38.5
+      ],
+      "cuts": [
+        [
+          28.65,
+          40.96,
+          29.48,
+          41.26
+        ]
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Black_Sea",
+        "https://en.wikipedia.org/wiki/Bosporus"
+      ],
+      "evidence": "代理在盆地内外的开阔水面选点。屏蔽各天然出口邻域后，两点应断开。范围由海峡位置定。"
+    },
+    {
+      "id": "marmara",
+      "label": "马尔马拉海通往爱琴海需经达达尼尔海峡",
+      "inside": [
+        28,
+        40.6
+      ],
+      "outside": [
+        25,
+        38.5
+      ],
+      "cuts": [
+        [
+          25.9,
+          39.99,
+          26.7,
+          40.43
+        ],
+        [
+          28.65,
+          40.96,
+          29.48,
+          41.26
+        ]
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sea_of_Marmara",
+        "https://en.wikipedia.org/wiki/Dardanelles",
+        "https://en.wikipedia.org/wiki/Bosporus"
+      ],
+      "evidence": "代理在盆地内外的开阔水面选点。屏蔽各天然出口邻域后，两点应断开。范围由海峡位置定。"
+    },
+    {
+      "id": "baltic",
+      "label": "波罗的海仅经丹麦海峡通向外海",
+      "inside": [
+        19.5,
+        57.9
+      ],
+      "outside": [
+        4.5,
+        57.5
+      ],
+      "cuts": [
+        [
+          9.35,
+          55.05,
+          11.57,
+          55.7
+        ],
+        [
+          12.39,
+          55.47,
+          13.05,
+          55.99
+        ]
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Baltic_Sea",
+        "https://en.wikipedia.org/wiki/Danish_Straits"
+      ],
+      "evidence": "代理在盆地内外的开阔水面选点。屏蔽各天然出口邻域后，两点应断开。范围由海峡位置定。"
+    },
+    {
+      "id": "red-sea",
+      "label": "红海仅经曼德海峡通向外海",
+      "inside": [
+        38.6,
+        20.4
+      ],
+      "outside": [
+        48,
+        13
+      ],
+      "cuts": [
+        [
+          42.7,
+          12.45,
+          43.85,
+          13.15
+        ]
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Red_Sea",
+        "https://en.wikipedia.org/wiki/Bab_al-Mandab_Strait"
+      ],
+      "evidence": "代理在盆地内外的开阔水面选点。屏蔽各天然出口邻域后，两点应断开。范围由海峡位置定。"
+    },
+    {
+      "id": "persian-gulf",
+      "label": "波斯湾仅经霍尔木兹海峡通向外海",
+      "inside": [
+        51.4,
+        27.2
+      ],
+      "outside": [
+        59,
+        24
+      ],
+      "cuts": [
+        [
+          55.9,
+          25.95,
+          57,
+          27.1
+        ]
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Persian_Gulf",
+        "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+      ],
+      "evidence": "代理在盆地内外的开阔水面选点。屏蔽各天然出口邻域后，两点应断开。范围由海峡位置定。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "suez-detour",
+      "label": "地中海东部 → 红海北部",
+      "from": [
+        29,
+        33.8
+      ],
+      "to": [
+        34.75,
+        27.85
+      ],
+      "minRatio": 8,
+      "minNm": 9500,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Suez_Canal",
+        "https://en.wikipedia.org/wiki/Cape_of_Good_Hope"
+      ],
+      "evidence": "代理选取资料所述水域的开阔海面。下限预留栅格误差，检验是否绕过大陆。"
+    },
+    {
+      "id": "panama-detour",
+      "label": "加勒比海西南部 → 巴拿马湾",
+      "from": [
+        -80,
+        10.4
+      ],
+      "to": [
+        -79.5,
+        7.8
+      ],
+      "minRatio": 35,
+      "minNm": 8000,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Panama_Canal",
+        "https://en.wikipedia.org/wiki/Strait_of_Magellan"
+      ],
+      "evidence": "代理选取资料所述水域的开阔海面。下限预留栅格误差，检验是否绕过大陆。"
+    },
+    {
+      "id": "transatlantic",
+      "label": "比斯开湾 → 马尾藻海",
+      "from": [
+        -6,
+        46
+      ],
+      "to": [
+        -66,
+        28
+      ],
+      "minRatio": 1,
+      "minNm": 2400,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bay_of_Biscay",
+        "https://en.wikipedia.org/wiki/Sargasso_Sea"
+      ],
+      "evidence": "代理选取资料所述水域的开阔海面。下限预留栅格误差，检验是否绕过大陆。"
+    },
+    {
+      "id": "atlantic-mediterranean",
+      "label": "凯尔特海 → 利翁湾",
+      "from": [
+        -9,
+        49
+      ],
+      "to": [
+        4.5,
+        42.5
+      ],
+      "minRatio": 1.25,
+      "minNm": 950,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Celtic_Sea",
+        "https://en.wikipedia.org/wiki/Gulf_of_Lion",
+        "https://en.wikipedia.org/wiki/Strait_of_Gibraltar"
+      ],
+      "evidence": "代理选取资料所述水域的开阔海面。下限预留栅格误差，检验是否绕过大陆。"
+    },
+    {
+      "id": "indian-pacific",
+      "label": "孟加拉湾 → 南海西部",
+      "from": [
+        90,
+        12
+      ],
+      "to": [
+        110,
+        11
+      ],
+      "minRatio": 1.05,
+      "minNm": 1200,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bay_of_Bengal",
+        "https://en.wikipedia.org/wiki/South_China_Sea",
+        "https://en.wikipedia.org/wiki/Strait_of_Malacca"
+      ],
+      "evidence": "代理选取资料所述水域的开阔海面。下限预留栅格误差，检验是否绕过大陆。"
+    },
+    {
+      "id": "pacific-seam",
+      "label": "北太平洋跨 180° 经线",
+      "from": [
+        179,
+        35
+      ],
+      "to": [
+        -179,
+        35
+      ],
+      "minRatio": 1,
+      "minNm": 75,
+      "sources": [
+        "https://en.wikipedia.org/wiki/180th_meridian",
+        "https://www.britannica.com/place/Pacific-Ocean"
+      ],
+      "evidence": "代理选取资料所述水域的开阔海面。下限预留栅格误差，检验是否绕过大陆。"
+    }
+  ],
+  "climate": [
+    {
+      "id": "monsoon",
+      "kind": "wind",
+      "label": "阿拉伯海季风反转",
+      "box": [
+        58,
+        10,
+        68,
+        17
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "directions": [
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "minComponent": 0.3,
+      "minOpposition": 0.25,
+      "source": "https://www.weather.gov/twc/MonsoonInfo",
+      "evidence": "1 月吹向西南，7 月吹向东北。代理选框偏开阔洋面，分量门槛单位 m/s。"
+    },
+    {
+      "id": "trade-winds",
+      "kind": "wind",
+      "label": "北大西洋东北信风",
+      "box": [
+        -55,
+        10,
+        -26,
+        19
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "directions": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "minComponent": 0.25,
+      "source": "https://oceanservice.noaa.gov/facts/tradewinds.html",
+      "evidence": "热带北大西洋盛行东北信风，箱内分量均值保留季节变动余量。"
+    },
+    {
+      "id": "westerlies",
+      "kind": "wind",
+      "label": "南印度洋中纬西风",
+      "box": [
+        45,
+        -52,
+        100,
+        -43
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "directions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "minComponent": 0.5,
+      "source": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents2.html",
+      "evidence": "开阔南印度洋中纬风应有稳定向东分量。"
+    },
+    {
+      "id": "doldrums",
+      "kind": "doldrums",
+      "label": "赤道无风带向夏半球移动",
+      "longitude": [
+        -45,
+        -25
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "minShift": 1,
+      "source": "https://www.noaa.gov/jetstream/tropical/convergence-zone",
+      "evidence": "选北大西洋热带带状海段，7 月的平均核心纬度至少北移 1°。"
+    },
+    {
+      "id": "gulf-stream",
+      "kind": "current",
+      "label": "湾流",
+      "box": [
+        -76,
+        33,
+        -69,
+        38
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "directions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "minComponent": 0.035,
+      "source": "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html",
+      "evidence": "美国东岸外海北向、东向流，区域均值 m/s。"
+    },
+    {
+      "id": "kuroshio",
+      "kind": "current",
+      "label": "黑潮",
+      "box": [
+        137,
+        31,
+        145,
+        36
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "directions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "minComponent": 0.04,
+      "source": "https://www.britannica.com/place/Kuroshio",
+      "evidence": "日本南部及其以东的大致东向流，区域均值 m/s。"
+    },
+    {
+      "id": "benguela",
+      "kind": "current",
+      "label": "本格拉寒流",
+      "box": [
+        10,
+        -33,
+        16,
+        -25
+      ],
+      "months": [
+        1,
+        7
+      ],
+      "directions": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "minComponent": 0.015,
+      "source": "https://www.britannica.com/place/Benguela-Current",
+      "evidence": "南部非洲西岸外海北向分量，区域均值 m/s。"
+    },
+    {
+      "id": "humboldt",
+      "kind": "current",
+      "label": "秘鲁寒流",
+      "box": [
+        -82,
+        -19,
+        -69,
+        -8
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "directions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "minComponent": 0.015,
+      "source": "https://doi.org/10.1002/jgrc.20328",
+      "evidence": "实测研究区分近岸赤道向支流与外海流场。改查秘鲁和北智利近岸约 150 km 内的海面，避开旧宽矩形混入的外海反流。分量门槛沿用原值。 此处的独立事实是多年平均近岸支向赤道。按十二个月合计检验，保留漂流浮标气候态记录的季节差异。",
+      "shoreMaxNm": 85,
+      "aggregate": "annual"
+    },
+    {
+      "id": "gibraltar-east-surface-current",
+      "kind": "current",
+      "label": "直布罗陀海峡东口表层入流",
+      "at": [-5.3, 35.95],
+      "months": [7],
+      "day": 15,
+      "directions": [[1, 0]],
+      "minComponent": 0.2,
+      "source": "https://doi.org/10.1029/2020JC016173",
+      "evidence": "复现点由任务书指定，位于岸基高频雷达观测的大西洋水入流区。7 月气候态应有明显向东分量。0.2 m/s 是为粗网格稀释留余量的验收下限。"
+    },
+    {
+      "id": "florida-strait-current",
+      "kind": "current",
+      "label": "佛罗里达海峡北行流",
+      "at": [-79.75, 27],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "aggregate": "annual",
+      "directions": [[0, 1]],
+      "minComponent": 0.15,
+      "source": "https://www.aoml.noaa.gov/general/lib/TM/DR_OAR_AOML_57.pdf",
+      "evidence": "NOAA 在 27°N 的实测断面显示表层流穿过海峡向北。参照点选在该断面海峡内。0.15 m/s 为粗网格下限。"
+    },
+    {
+      "id": "taiwan-east-current",
+      "kind": "current",
+      "label": "台湾东侧黑潮",
+      "at": [122, 23],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "aggregate": "annual",
+      "directions": [[0, 1]],
+      "minComponent": 0.15,
+      "source": "https://doi.org/10.1029/2021JC017194",
+      "evidence": "取文中的 23°N、122°E 系泊点。黑潮沿台湾东侧向北。0.15 m/s 为粗网格下限。"
+    },
+    {
+      "id": "agulhas-current",
+      "kind": "current",
+      "label": "南非东南岸厄加勒斯流",
+      "at": [28.5, -34],
+      "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "aggregate": "annual",
+      "directions": [[-1, -1]],
+      "minComponent": 0.15,
+      "source": "https://doi.org/10.1029/2019JC015229",
+      "evidence": "在 ACT 系泊观测的约 34°S、28.5°E 岸坡断面选点。表层主流沿岸坡向西南。两个分量的粗网格下限均为 0.15 m/s。"
+    },
+    {
+      "id": "polar-ice",
+      "kind": "ice",
+      "label": "两极海冰的季节反相",
+      "months": [
+        3,
+        9
+      ],
+      "minRatio": 1.12,
+      "source": "https://sos.noaa.gov/catalog/datasets/sea-ice-extent-september-only/",
+      "evidence": "比较面积加权后的海冰覆盖范围。北极 3 月大于 9 月，南极相反。"
+    }
+  ],
+  "phase2": {
+    "purpose": "由公开地理与只读史实名单独立订立。river 与 estuary 均要求经过真实河道或历史河口水路，最大等级是 3。海域接受指定海及其子区。以大洋为预期的短名单接受其下的区，但不接受另开列的、地理上不可能的跨岸入口。",
+    "sources": {
+      "seaLimits": "https://iho.int/uploads/user/pubs/standards/s-23/S-23_Ed3_1953_EN.pdf",
+      "portHistory": "../../docs/8-world/port-roster.md"
+    },
+    "riverGrades": {
+      "policy": "按下游最弱段限制上溯。全年平均流量是淡水来水量，仅作宽深代理。低平的近海河段允许较低淡水量，避免把天然潮汐进水当成河流变窄。ETOPO 粗格地形允许海岸测高误差。",
+      "freshWater": [
+        {
+          "grade": 3,
+          "minDischargeCms": 75,
+          "maxElevationM": 35
+        },
+        {
+          "grade": 2,
+          "minDischargeCms": 20,
+          "maxElevationM": 100
+        },
+        {
+          "grade": 1,
+          "minDischargeCms": 5,
+          "maxElevationM": 250
+        }
+      ],
+      "tidal": [
+        {
+          "grade": 3,
+          "minDischargeCms": 8,
+          "maxElevationM": 8,
+          "maxDistanceKm": 80
+        },
+        {
+          "grade": 2,
+          "minDischargeCms": 3,
+          "maxElevationM": 12,
+          "maxDistanceKm": 100
+        },
+        {
+          "grade": 1,
+          "minDischargeCms": 1,
+          "maxElevationM": 20,
+          "maxDistanceKm": 100
+        }
+      ],
+      "evidence": [
+        {
+          "source": "https://content.tfl.gov.uk/b-abpmer-impact-appraisal.pdf",
+          "note": "伦敦交通局委托河口评估报告 §3 的淡水与潮流量级相差逾两个数量级。75 m³/s 取泰晤士淡水多年量级，潮汐补足独立建模。"
+        },
+        {
+          "source": "https://www.puertodesevilla.com/en/navigable-channel/navigation",
+          "note": "港务局公布 87–90 km 潮汐通航段，支持低平潮汐河仍可停海船。"
+        },
+        {
+          "source": "https://produccioncientifica.uhu.es/documentos/603e19bb441e3004763468a4?lang=en",
+          "note": "瓜达尔基维尔河潮段科研测得平均流量约 185 m³/s，显著高于门槛。"
+        },
+        {
+          "source": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202305/t20230519_2202980.shtml",
+          "note": "南京以上仍有海轮航道。档位是历史船舶相对大小与现代地理的近似指标，小艇与中档为保守的工程分级。"
+        }
+      ]
+    },
+    "portAreas": [
+      {
+        "port": "lisbon",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "lagos",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "porto",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "seville",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "cadiz",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "malaga",
+        "areas": [
+          "alboran"
+        ]
+      },
+      {
+        "port": "valencia",
+        "areas": [
+          "balearic"
+        ]
+      },
+      {
+        "port": "barcelona",
+        "areas": [
+          "balearic"
+        ]
+      },
+      {
+        "port": "bilbao",
+        "areas": [
+          "biscay"
+        ]
+      },
+      {
+        "port": "funchal",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "las-palmas",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "angra",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "ribeira-grande",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "st-helena",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "ceuta",
+        "areas": [
+          "gibraltar"
+        ]
+      },
+      {
+        "port": "safi",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "algiers",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "tunis",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "tripoli",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "marseille",
+        "areas": [
+          "lion"
+        ]
+      },
+      {
+        "port": "genoa",
+        "areas": [
+          "ligurian"
+        ]
+      },
+      {
+        "port": "naples",
+        "areas": [
+          "tyrrhenian"
+        ]
+      },
+      {
+        "port": "palermo",
+        "areas": [
+          "tyrrhenian"
+        ]
+      },
+      {
+        "port": "messina",
+        "areas": [
+          "tyrrhenian"
+        ]
+      },
+      {
+        "port": "malta",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "venice",
+        "areas": [
+          "adriatic"
+        ]
+      },
+      {
+        "port": "ragusa",
+        "areas": [
+          "adriatic"
+        ]
+      },
+      {
+        "port": "corfu",
+        "areas": [
+          "ionian"
+        ]
+      },
+      {
+        "port": "candia",
+        "areas": [
+          "crete"
+        ]
+      },
+      {
+        "port": "chios",
+        "areas": [
+          "aegean"
+        ]
+      },
+      {
+        "port": "rhodes",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "constantinople",
+        "areas": [
+          "marmara"
+        ]
+      },
+      {
+        "port": "famagusta",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "tripoli-syria",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "alexandria",
+        "areas": [
+          "mediterranean"
+        ]
+      },
+      {
+        "port": "caffa",
+        "areas": [
+          "black"
+        ]
+      },
+      {
+        "port": "rouen",
+        "areas": [
+          "english-channel"
+        ]
+      },
+      {
+        "port": "saint-malo",
+        "areas": [
+          "english-channel"
+        ]
+      },
+      {
+        "port": "la-rochelle",
+        "areas": [
+          "biscay"
+        ]
+      },
+      {
+        "port": "bordeaux",
+        "areas": [
+          "biscay"
+        ]
+      },
+      {
+        "port": "antwerp",
+        "areas": [
+          "north-sea"
+        ]
+      },
+      {
+        "port": "amsterdam",
+        "areas": [
+          "north-sea"
+        ]
+      },
+      {
+        "port": "london",
+        "areas": [
+          "north-sea"
+        ]
+      },
+      {
+        "port": "bristol",
+        "areas": [
+          "bristol-channel"
+        ]
+      },
+      {
+        "port": "plymouth",
+        "areas": [
+          "english-channel"
+        ]
+      },
+      {
+        "port": "leith",
+        "areas": [
+          "north-sea"
+        ]
+      },
+      {
+        "port": "galway",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "bergen",
+        "areas": [
+          "north-sea"
+        ]
+      },
+      {
+        "port": "hamburg",
+        "areas": [
+          "north-sea"
+        ]
+      },
+      {
+        "port": "lubeck",
+        "areas": [
+          "baltic"
+        ]
+      },
+      {
+        "port": "copenhagen",
+        "areas": [
+          "oresund"
+        ]
+      },
+      {
+        "port": "danzig",
+        "areas": [
+          "baltic"
+        ]
+      },
+      {
+        "port": "riga",
+        "areas": [
+          "riga"
+        ]
+      },
+      {
+        "port": "stockholm",
+        "areas": [
+          "baltic"
+        ]
+      },
+      {
+        "port": "hafnarfjordur",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "arkhangelsk",
+        "areas": [
+          "white"
+        ]
+      },
+      {
+        "port": "st-johns",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "serra-leoa",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "elmina",
+        "areas": [
+          "guinea"
+        ]
+      },
+      {
+        "port": "sao-tome",
+        "areas": [
+          "guinea"
+        ]
+      },
+      {
+        "port": "mpinda",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "luanda",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "benguela",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "sao-bras",
+        "areas": [
+          "indian"
+        ]
+      },
+      {
+        "port": "delagoa",
+        "areas": [
+          "maputo"
+        ]
+      },
+      {
+        "port": "sofala",
+        "areas": [
+          "mozambique"
+        ]
+      },
+      {
+        "port": "mozambique",
+        "areas": [
+          "mozambique"
+        ]
+      },
+      {
+        "port": "kilwa",
+        "areas": [
+          "indian"
+        ],
+        "erratum": {
+          "preregistered": "mozambique",
+          "evidence": "IHO S-23 §45A 从鲁伍马河口划定海峡北界，基尔瓦位于界线以北。",
+          "source": "https://iho.int/uploads/user/pubs/standards/s-23/S-23_Ed3_1953_EN.pdf"
+        }
+      },
+      {
+        "port": "mombasa",
+        "areas": [
+          "indian",
+          "mozambique"
+        ]
+      },
+      {
+        "port": "malindi",
+        "areas": [
+          "indian",
+          "mozambique"
+        ]
+      },
+      {
+        "port": "mogadishu",
+        "areas": [
+          "indian",
+          "mozambique"
+        ]
+      },
+      {
+        "port": "suez",
+        "areas": [
+          "suez-gulf"
+        ]
+      },
+      {
+        "port": "jeddah",
+        "areas": [
+          "red"
+        ]
+      },
+      {
+        "port": "massawa",
+        "areas": [
+          "red"
+        ]
+      },
+      {
+        "port": "mocha",
+        "areas": [
+          "red"
+        ]
+      },
+      {
+        "port": "aden",
+        "areas": [
+          "aden"
+        ]
+      },
+      {
+        "port": "muscat",
+        "areas": [
+          "oman"
+        ]
+      },
+      {
+        "port": "hormuz",
+        "areas": [
+          "persian",
+          "oman",
+          "hormuz-strait"
+        ]
+      },
+      {
+        "port": "basra",
+        "areas": [
+          "persian"
+        ]
+      },
+      {
+        "port": "diu",
+        "areas": [
+          "arabian"
+        ]
+      },
+      {
+        "port": "surat",
+        "areas": [
+          "khambhat"
+        ]
+      },
+      {
+        "port": "goa",
+        "areas": [
+          "arabian"
+        ]
+      },
+      {
+        "port": "calicut",
+        "areas": [
+          "laccadive"
+        ],
+        "erratum": {
+          "preregistered": "arabian",
+          "evidence": "IHO S-23 §42，拉克代夫海西界北端为印度西岸 Sadashivgad。",
+          "source": "https://iho.int/uploads/user/pubs/standards/s-23/S-23_Ed3_1953_EN.pdf"
+        }
+      },
+      {
+        "port": "cochin",
+        "areas": [
+          "laccadive"
+        ],
+        "erratum": {
+          "preregistered": "arabian",
+          "evidence": "IHO S-23 §42，拉克代夫海东界沿印度西南岸穿过科钦。",
+          "source": "https://iho.int/uploads/user/pubs/standards/s-23/S-23_Ed3_1953_EN.pdf"
+        }
+      },
+      {
+        "port": "colombo",
+        "areas": [
+          "laccadive"
+        ]
+      },
+      {
+        "port": "male",
+        "areas": [
+          "laccadive"
+        ]
+      },
+      {
+        "port": "meliapor",
+        "areas": [
+          "bengal"
+        ]
+      },
+      {
+        "port": "masulipatnam",
+        "areas": [
+          "bengal"
+        ]
+      },
+      {
+        "port": "hooghly",
+        "areas": [
+          "bengal"
+        ]
+      },
+      {
+        "port": "chittagong",
+        "areas": [
+          "bengal"
+        ]
+      },
+      {
+        "port": "syriam",
+        "areas": [
+          "andaman"
+        ]
+      },
+      {
+        "port": "aceh",
+        "areas": [
+          "andaman",
+          "malacca"
+        ],
+        "erratum": {
+          "preregistered": "malacca",
+          "evidence": "亚齐政府的海洋资料指出省北岸处于安达曼海和马六甲海峡过渡区。西北接近水域可归安达曼海。",
+          "source": "https://dkp.acehprov.go.id/media/2024.03/profil_dkp_2024_new_merged1.pdf"
+        }
+      },
+      {
+        "port": "malacca",
+        "areas": [
+          "malacca"
+        ]
+      },
+      {
+        "port": "patani",
+        "areas": [
+          "thailand"
+        ]
+      },
+      {
+        "port": "ayutthaya",
+        "areas": [
+          "thailand"
+        ]
+      },
+      {
+        "port": "hoi-an",
+        "areas": [
+          "south-china"
+        ]
+      },
+      {
+        "port": "banten",
+        "areas": [
+          "java"
+        ]
+      },
+      {
+        "port": "gresik",
+        "areas": [
+          "java"
+        ]
+      },
+      {
+        "port": "makassar",
+        "areas": [
+          "makassar"
+        ]
+      },
+      {
+        "port": "brunei",
+        "areas": [
+          "south-china"
+        ]
+      },
+      {
+        "port": "ternate",
+        "areas": [
+          "molucca"
+        ]
+      },
+      {
+        "port": "ambon",
+        "areas": [
+          "banda"
+        ]
+      },
+      {
+        "port": "banda",
+        "areas": [
+          "banda"
+        ]
+      },
+      {
+        "port": "manila",
+        "areas": [
+          "south-china"
+        ]
+      },
+      {
+        "port": "canton",
+        "areas": [
+          "south-china"
+        ]
+      },
+      {
+        "port": "macau",
+        "areas": [
+          "south-china"
+        ]
+      },
+      {
+        "port": "yuegang",
+        "areas": [
+          "taiwan"
+        ]
+      },
+      {
+        "port": "ningbo",
+        "areas": [
+          "hangzhou"
+        ]
+      },
+      {
+        "port": "naha",
+        "areas": [
+          "east-china"
+        ]
+      },
+      {
+        "port": "busan",
+        "areas": [
+          "korea"
+        ]
+      },
+      {
+        "port": "nagasaki",
+        "areas": [
+          "east-china"
+        ]
+      },
+      {
+        "port": "sakai",
+        "areas": [
+          "seto"
+        ]
+      },
+      {
+        "port": "santo-domingo",
+        "areas": [
+          "caribbean"
+        ]
+      },
+      {
+        "port": "san-juan",
+        "areas": [
+          "atlantic",
+          "caribbean"
+        ]
+      },
+      {
+        "port": "havana",
+        "areas": [
+          "florida"
+        ]
+      },
+      {
+        "port": "veracruz",
+        "areas": [
+          "campeche"
+        ]
+      },
+      {
+        "port": "nombre-de-dios",
+        "areas": [
+          "caribbean"
+        ]
+      },
+      {
+        "port": "cartagena-indias",
+        "areas": [
+          "caribbean"
+        ]
+      },
+      {
+        "port": "st-augustine",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "recife",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "salvador",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "rio-de-janeiro",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "sao-vicente",
+        "areas": [
+          "atlantic"
+        ]
+      },
+      {
+        "port": "buenos-aires",
+        "areas": [
+          "la-plata"
+        ]
+      },
+      {
+        "port": "acapulco",
+        "areas": [
+          "pacific"
+        ]
+      },
+      {
+        "port": "panama",
+        "areas": [
+          "panama-bay"
+        ]
+      },
+      {
+        "port": "guayaquil",
+        "areas": [
+          "guayaquil"
+        ]
+      },
+      {
+        "port": "callao",
+        "areas": [
+          "pacific"
+        ]
+      },
+      {
+        "port": "arica",
+        "areas": [
+          "pacific"
+        ]
+      },
+      {
+        "port": "valparaiso",
+        "areas": [
+          "pacific"
+        ]
+      },
+      {
+        "port": "guam",
+        "areas": [
+          "philippine"
+        ]
+      }
+    ],
+    "riverPorts": [
+      {
+        "port": "lisbon",
+        "river": "塔霍河",
+        "minGrade": 3
+      },
+      {
+        "port": "porto",
+        "river": "杜罗河",
+        "minGrade": 3
+      },
+      {
+        "port": "seville",
+        "river": "瓜达尔基维尔河",
+        "minGrade": 3
+      },
+      {
+        "port": "bilbao",
+        "river": "内尔维翁河",
+        "minGrade": 3
+      },
+      {
+        "port": "rouen",
+        "river": "塞纳河",
+        "minGrade": 3
+      },
+      {
+        "port": "bordeaux",
+        "river": "加龙河（吉伦特河口）",
+        "minGrade": 3
+      },
+      {
+        "port": "antwerp",
+        "river": "斯海尔德河",
+        "minGrade": 3
+      },
+      {
+        "port": "amsterdam",
+        "river": "艾河（须德海）",
+        "minGrade": 3
+      },
+      {
+        "port": "london",
+        "river": "泰晤士河",
+        "minGrade": 3
+      },
+      {
+        "port": "bristol",
+        "river": "埃文河",
+        "minGrade": 3
+      },
+      {
+        "port": "leith",
+        "river": "福斯河（福斯湾）",
+        "minGrade": 2
+      },
+      {
+        "port": "hamburg",
+        "river": "易北河",
+        "minGrade": 3
+      },
+      {
+        "port": "lubeck",
+        "river": "特拉沃河",
+        "minGrade": 3
+      },
+      {
+        "port": "danzig",
+        "river": "维斯瓦河",
+        "minGrade": 3
+      },
+      {
+        "port": "riga",
+        "river": "道加瓦河",
+        "minGrade": 3
+      },
+      {
+        "port": "arkhangelsk",
+        "river": "北德维纳河",
+        "minGrade": 2
+      },
+      {
+        "port": "serra-leoa",
+        "river": "塞拉利昂河",
+        "minGrade": 2
+      },
+      {
+        "port": "mpinda",
+        "river": "刚果河",
+        "minGrade": 2
+      },
+      {
+        "port": "basra",
+        "river": "阿拉伯河",
+        "minGrade": 3
+      },
+      {
+        "port": "surat",
+        "river": "达布蒂河",
+        "minGrade": 3
+      },
+      {
+        "port": "goa",
+        "river": "曼多维河",
+        "minGrade": 3
+      },
+      {
+        "port": "cochin",
+        "river": "科钦潟湖",
+        "minGrade": 3
+      },
+      {
+        "port": "hooghly",
+        "river": "胡格利河",
+        "minGrade": 3
+      },
+      {
+        "port": "chittagong",
+        "river": "格尔纳普里河",
+        "minGrade": 3
+      },
+      {
+        "port": "syriam",
+        "river": "勃固河/仰光河",
+        "minGrade": 2
+      },
+      {
+        "port": "ayutthaya",
+        "river": "湄南河",
+        "minGrade": 3
+      },
+      {
+        "port": "hoi-an",
+        "river": "秋盆河",
+        "minGrade": 3
+      },
+      {
+        "port": "brunei",
+        "river": "文莱河",
+        "minGrade": 3
+      },
+      {
+        "port": "canton",
+        "river": "珠江",
+        "minGrade": 3
+      },
+      {
+        "port": "yuegang",
+        "river": "九龙江",
+        "minGrade": 3
+      },
+      {
+        "port": "ningbo",
+        "river": "甬江",
+        "minGrade": 3
+      },
+      {
+        "port": "buenos-aires",
+        "river": "拉普拉塔河",
+        "minGrade": 2
+      },
+      {
+        "port": "guayaquil",
+        "river": "瓜亚斯河",
+        "minGrade": 2
+      }
+    ],
+    "mouths": [
+      {
+        "port": "hamburg",
+        "river": "易北河",
+        "near": [
+          8.6,
+          53.88
+        ],
+        "maxKm": 28,
+        "source": "https://www.hamburg-port-authority.de/en/waterways/",
+        "evidence": "代理选点，库克斯港西北易北河入北海处。"
+      },
+      {
+        "port": "bordeaux",
+        "river": "吉伦特河口",
+        "near": [
+          -1.13,
+          45.58
+        ],
+        "maxKm": 26,
+        "source": "https://www.bordeaux-port.fr/en/port/estuary",
+        "evidence": "代理选点，鲁瓦扬附近吉伦特入海处。"
+      },
+      {
+        "port": "rouen",
+        "river": "塞纳河口",
+        "near": [
+          0.1,
+          49.45
+        ],
+        "maxKm": 30,
+        "source": "https://www.haropaport.com/en/rouen",
+        "evidence": "代理选点，勒阿弗尔与翁弗勒尔外塞纳河口。"
+      },
+      {
+        "port": "seville",
+        "river": "瓜达尔基维尔河",
+        "near": [
+          -6.43,
+          36.8
+        ],
+        "maxKm": 23,
+        "source": "https://www.puertodesevilla.com/en/navigable-channel/navigation",
+        "evidence": "代理选点，桑卢卡尔外大西洋河口。"
+      },
+      {
+        "port": "antwerp",
+        "river": "斯海尔德河",
+        "near": [
+          3.55,
+          51.44
+        ],
+        "maxKm": 39,
+        "source": "https://www.portofantwerpbruges.com/en/shipping/nautical",
+        "evidence": "代理选点，弗利辛恩与布雷斯肯斯间的西斯海尔德入海口。"
+      },
+      {
+        "port": "london",
+        "river": "泰晤士河",
+        "near": [
+          0.93,
+          51.51
+        ],
+        "maxKm": 38,
+        "source": "https://pla.co.uk/port-london",
+        "evidence": "代理选点，舒伯里内斯以东的泰晤士潮汐河道。"
+      }
+    ],
+    "riverReachability": [
+      {
+        "id": "manaus",
+        "label": "玛瑙斯附近",
+        "near": [
+          -60.02,
+          -3.14
+        ],
+        "maxKm": 22,
+        "minGrade": 3,
+        "minRiverNm": 400,
+        "reachable": true,
+        "source": "https://www.cma-cgm.com/news/5559/navigability-on-the-amazon-river-implementation-of-a-low-water-surcharge?cat=shipping",
+        "evidence": "代理选点，玛瑙斯与索利蒙伊斯河汇合附近。现代班轮抵港，枯水限吃水。"
+      },
+      {
+        "id": "maanshan",
+        "label": "长江南京上游马鞍山",
+        "near": [
+          118.43,
+          31.73
+        ],
+        "maxKm": 16,
+        "minGrade": 3,
+        "minRiverNm": 140,
+        "reachable": true,
+        "source": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202305/t20230519_2202980.shtml",
+        "evidence": "代理选点，南京上游马鞍山港干线。交通局公布海轮直达南京和万吨级船到武汉。"
+      },
+      {
+        "id": "nile-above-first-cataract",
+        "label": "尼罗河第一瀑布上游",
+        "near": [
+          32.87,
+          23.92
+        ],
+        "maxKm": 14,
+        "minGrade": 1,
+        "reachable": false,
+        "source": "https://assets.cambridge.org/97805218/59073/excerpt/9780521859073_excerpt.pdf",
+        "evidence": "代理选点，阿斯旺古瀑布上方，花岗岩造成连续急流。"
+      },
+      {
+        "id": "caspian",
+        "label": "里海阿斯特拉罕一带",
+        "near": [
+          48.02,
+          46.35
+        ],
+        "maxKm": 18,
+        "minGrade": 1,
+        "reachable": false,
+        "source": "https://ely2025.nckms.org/resources/global-water-09-00798-1.pdf",
+        "evidence": "代理选点，伏尔加下游三角洲，里海内流区。"
+      },
+      {
+        "id": "ili",
+        "label": "巴尔喀什湖伊犁河下游",
+        "near": [
+          74.78,
+          45.53
+        ],
+        "maxKm": 30,
+        "minGrade": 1,
+        "reachable": false,
+        "source": "https://www.mdpi.com/2073-4441/10/11/1650",
+        "evidence": "代理选点，伊犁河口附近，巴尔喀什湖无通海出口。"
+      },
+      {
+        "id": "syr-darya",
+        "label": "锡尔河入咸海",
+        "near": [
+          61.16,
+          46.03
+        ],
+        "maxKm": 22,
+        "minGrade": 1,
+        "reachable": false,
+        "source": "https://www.mdpi.com/2073-4441/10/11/1650",
+        "evidence": "代理选点，锡尔河进入咸海盆地。"
+      },
+      {
+        "id": "tarim",
+        "label": "塔里木河下游",
+        "near": [
+          87.72,
+          40.6
+        ],
+        "maxKm": 33,
+        "minGrade": 1,
+        "reachable": false,
+        "source": "https://feow.org/ecoregions/details/625",
+        "evidence": "代理选点，塔里木盆地的干流下游。"
+      }
+    ],
+    "coastalAreas": [
+      {
+        "id": "gibraltar-middle",
+        "near": [
+          -5.6,
+          35.95
+        ],
+        "area": "gibraltar",
+        "source": "https://iho.int/uploads/user/pubs/standards/s-23/S-23_Ed3_1953_EN.pdf",
+        "evidence": "任务书给出的海峡中段。"
+      },
+      {
+        "id": "luzon-middle",
+        "near": [
+          121.5,
+          20.25
+        ],
+        "area": "luzon",
+        "source": "https://en.wikipedia.org/wiki/Luzon_Strait",
+        "evidence": "代理选点，台湾以南、吕宋岛以北的海峡中部。"
+      },
+      {
+        "id": "amazon-mouth",
+        "near": [
+          -49.7,
+          0.65
+        ],
+        "area": "amazon-estuary",
+        "source": "https://en.wikipedia.org/wiki/Amazon_River",
+        "evidence": "代理选点，马拉若岛西北的亚马逊主口。"
+      }
+    ],
+    "historicalWaters": [
+      {
+        "id": "tagus-estuary",
+        "near": [
+          -9.09,
+          38.73
+        ],
+        "source": "https://www.portodelisboa.pt/en/acessibilidades"
+      },
+      {
+        "id": "zuiderzee",
+        "near": [
+          5.27,
+          52.63
+        ],
+        "source": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-afsluitdijk"
+      }
+    ],
+    "relief": {
+      "id": "madrid",
+      "near": [
+        -3.7038,
+        40.4168
+      ],
+      "maxClass": 1,
+      "source": "https://www.britannica.com/place/Madrid",
+      "evidence": "城市位于梅塞塔高原，海拔约 650 米，平缓城市高原仍归平原或丘陵。"
+    }
+  }
+}

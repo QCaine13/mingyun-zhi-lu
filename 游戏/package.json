@@ -1,0 +1,42 @@
+{
+  "name": "mingyun-zhi-lu",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "命运之路",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "node --test 'tests/**/*.test.ts'",
+    "mcp:ports": "node tools/port-mcp/server.ts",
+    "mcp:board": "node tools/board/server.ts",
+    "board": "node tools/board/web/server.ts",
+    "port:check": "node tools/port-check/cli.ts",
+    "port:check:all": "node tools/port-check/cli.ts --all",
+    "prop:check": "node tools/prop-check/cli.ts",
+    "prop:atlases": "node tools/prop-check/atlases.ts",
+    "world:fetch": "tools/world/.venv/bin/python -B tools/world/fetch.py",
+    "world:build": "tools/world/.venv/bin/python -B tools/world/build.py",
+    "world:check": "node tools/world/check.ts",
+    "world:preview": "tools/world/.venv/bin/python -B tools/world/preview.py",
+    "npc:check": "node tools/npc-check/cli.ts",
+    "npc:check:all": "node tools/npc-check/cli.ts --all",
+    "voyage:check": "node tools/voyage-check/cli.ts",
+    "sprites:check": "node tools/sprites/check.ts",
+    "sprites:check:ci": "node tools/sprites/check.ts --ci",
+    "ports:migrate-v3": "node tools/migrate/ports-v3.ts",
+    "verify": "npm run typecheck && npm test && npm run sprites:check:ci && npm run port:check:all && npm run prop:check -- --all && npm run npc:check:all && npm run world:check && npm run voyage:check && npm run build"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "pigeon",
+  "label": "鸽子",
+  "kind": "animal",
+  "speed": 0.7,
+  "pause": [0.5, 3],
+  "carries": [],
+  "height": [0.2, 0.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "鸽子：广场上踱步。"
+}

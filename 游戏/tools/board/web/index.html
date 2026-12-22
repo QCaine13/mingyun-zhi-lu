@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>启明星看板</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>启明星 · 协调看板</h1>
+  <p class="live" id="live" role="status"><span class="dot" aria-hidden="true"></span><span id="live-text">连接中…</span></p>
+</header>
+<p class="notice">在这里写的回答和留言，各工具<strong>下次查看看板时</strong>才会读到，不会通知任何人。提交、推送、合并、派工具干活，仍然在和总监的对话里决定，不在这里。</p>
+<p class="banner" id="banner" hidden></p>
+<main class="layout">
+  <section class="lanes" id="lanes" aria-label="各工具手上的工作"></section>
+  <aside class="side">
+    <section class="panel wait" aria-labelledby="h-wait">
+      <h2 id="h-wait">等你回答</h2>
+      <div id="wait"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-review">
+      <h2 id="h-review">已交回，等总监验收</h2>
+      <div id="review"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-req">
+      <h2 id="h-req">给总监留话</h2>
+      <form id="req-form" class="write">
+        <textarea id="req-text" data-draft="request" rows="2" placeholder="想让总监做什么、先做什么……" required></textarea>
+        <div class="row"><select id="req-task" data-draft="request-task" aria-label="关于哪个任务（可不选）"><option value="">不针对具体任务</option></select><button type="submit">留话</button></div>
+      </form>
+      <div id="requests"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-done">
+      <h2 id="h-done">最近完成</h2>
+      <div id="done"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-act">
+      <h2 id="h-act">最近动态</h2>
+      <ol id="activity" class="activity"></ol>
+    </section>
+  </aside>
+</main>
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-head">
+    <h2 id="d-title"></h2>
+    <button type="button" class="close" id="d-close" aria-label="关闭">×</button>
+  </div>
+  <div id="d-body"></div>
+</dialog>
+</body>
+</html>

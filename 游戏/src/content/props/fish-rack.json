@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "fish-rack",
+  "label": "晒鱼架",
+  "category": "harbor",
+  "placement": { "kind": "rect", "w": 2, "d": 1, "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "post-w", "shape": "box", "material": "deck", "at": [-0.85, 0, 0], "tint": "#e0c8a8", "size": [0.1, 1.75, 0.1] },
+    { "id": "post-e", "shape": "box", "material": "deck", "at": [0.85, 0, 0], "tint": "#e0c8a8", "size": [0.1, 1.75, 0.1] },
+    { "id": "bar", "shape": "box", "material": "deck", "at": [0, 1.62, 0], "tint": "#e0c8a8", "size": [1.9, 0.07, 0.07] },
+    { "id": "fish-1", "shape": "card", "atlas": "dried-fish", "at": [-0.6, 0.74, 0.02] },
+    { "id": "fish-2", "shape": "card", "atlas": "dried-fish", "at": [-0.2, 0.74, 0.02] },
+    { "id": "fish-3", "shape": "card", "atlas": "dried-fish", "at": [0.2, 0.74, 0.02] },
+    { "id": "fish-4", "shape": "card", "atlas": "dried-fish", "at": [0.6, 0.74, 0.02] },
+    { "id": "fire", "shape": "emitter", "at": [0, 0.2, 0.25], "emitter": "smoke", "rate": 1 }
+  ],
+  "animation": [
+    { "part": "fish-2", "motion": "sway", "amplitude": 0.04, "frequency": 0.5, "pivot": "top", "followsWind": true },
+    { "part": "fish-4", "motion": "sway", "amplitude": 0.04, "frequency": 0.45, "pivot": "top", "followsWind": true }
+  ],
+  "styles": "any",
+  "budget": { "triangles": 80 },
+  "notes": "晒鱼 / 熏鱼架：两根木柱一根横杆，挂着几串剖开熏干的鱼，下面一缕烟。海滩、河口、渔村。2×1 格，挡路，不挡视线。"
+}

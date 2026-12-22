@@ -1,0 +1,71 @@
+{
+  "name": "qsir",
+  "variant": "hi",
+  "image": "qsir-hi.png",
+  "frameWidth": 54,
+  "frameHeight": 67,
+  "columns": 9,
+  "rows": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "walk": {
+    "down": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "left": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "idle": 0,
+  "fps": {
+    "down": 8.0,
+    "left": 8.0,
+    "right": 8.0,
+    "up": 8.0
+  },
+  "stride": null,
+  "texelsPerUnit": 32.0,
+  "baseline": 1,
+  "anchorX": 27.0,
+  "figureHeight": 64,
+  "paletteSize": 42,
+  "generator": "tools/sprites/convert_sheet.py"
+}

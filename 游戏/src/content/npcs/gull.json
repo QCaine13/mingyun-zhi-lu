@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "gull",
+  "label": "海鸥",
+  "kind": "animal",
+  "speed": 1,
+  "pause": [1, 5],
+  "carries": [],
+  "height": [0.28, 0.55],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "海鸥：码头上踱步。"
+}

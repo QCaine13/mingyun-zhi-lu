@@ -1,0 +1,3649 @@
+{
+  "version": 1,
+  "tileDegrees": 10,
+  "side": 1200,
+  "subdivisions": 15,
+  "encoding": "gzip:bitpack-lsb-first+u32le-delta",
+  "metrics": {
+    "sourceFineLandNavSeaPct": 0.18189266992307723,
+    "sourceFineWaterNavNonSeaPct": 0.5576479374948128,
+    "fineLandNavSeaPct": 0.18189266992307723,
+    "fineWaterNavNonSeaPct": 0.5576479374948128,
+    "syntheticWaterPixels": 0,
+    "maxNavigationCenterShiftKm": 5.631267052342479
+  },
+  "tiles": {
+    "0-0": {
+      "fill": "water"
+    },
+    "1-0": {
+      "fill": "water"
+    },
+    "2-0": {
+      "fill": "water"
+    },
+    "3-0": {
+      "fill": "water"
+    },
+    "4-0": {
+      "fill": "water"
+    },
+    "5-0": {
+      "fill": "water"
+    },
+    "6-0": {
+      "fill": "water"
+    },
+    "7-0": {
+      "fill": "mixed",
+      "file": "7-0.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 258,
+      "sha256": "21e9b94b8b620dd59120505fa79ad8453ccde9a42bd5980cc473d5815caf87c4"
+    },
+    "8-0": {
+      "fill": "mixed",
+      "file": "8-0.bin.gz",
+      "bytes": 180033,
+      "storedBytes": 1709,
+      "sha256": "b17c6bae7112fefd824b58629477352beeeddb00d376210587b70af72f4d37a4"
+    },
+    "9-0": {
+      "fill": "mixed",
+      "file": "9-0.bin.gz",
+      "bytes": 180073,
+      "storedBytes": 3116,
+      "sha256": "95fc67a48932060333fd3920db28a15c0e1697a2973299ce9e9f0da34ed06172"
+    },
+    "10-0": {
+      "fill": "mixed",
+      "file": "10-0.bin.gz",
+      "bytes": 180093,
+      "storedBytes": 2103,
+      "sha256": "cfe77ba422cf5bd357265b034d9424de8b4ec5d9e33acf0f062f3052f2b7df09"
+    },
+    "11-0": {
+      "fill": "mixed",
+      "file": "11-0.bin.gz",
+      "bytes": 180073,
+      "storedBytes": 2813,
+      "sha256": "98cf8a477377e7287166f930afa495886981d251b995b35a3562e61354b6c55f"
+    },
+    "12-0": {
+      "fill": "mixed",
+      "file": "12-0.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 1491,
+      "sha256": "21136f41a1abe49634563f9e8f3356e6cd3162760ce5b53ce44a8b23561b58de"
+    },
+    "13-0": {
+      "fill": "mixed",
+      "file": "13-0.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 2062,
+      "sha256": "37a61f93f866970ccf22bea3c1b50a4685f58eaf00477b086832d37e36232cae"
+    },
+    "14-0": {
+      "fill": "mixed",
+      "file": "14-0.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 1617,
+      "sha256": "2cfd2c18fabe1294a775e22bbbb533663a5e99172ccac250ab1022abb3b74f41"
+    },
+    "15-0": {
+      "fill": "mixed",
+      "file": "15-0.bin.gz",
+      "bytes": 180045,
+      "storedBytes": 2162,
+      "sha256": "a6ca458c386698998622cd82220f2c2304f3afd22adecf608b87e92cf3665892"
+    },
+    "16-0": {
+      "fill": "mixed",
+      "file": "16-0.bin.gz",
+      "bytes": 180037,
+      "storedBytes": 1839,
+      "sha256": "c25fb009c7a1eb15cbde47a1391bb64f1ef6e586de0692b069450a1c554110cb"
+    },
+    "17-0": {
+      "fill": "water"
+    },
+    "18-0": {
+      "fill": "water"
+    },
+    "19-0": {
+      "fill": "mixed",
+      "file": "19-0.bin.gz",
+      "bytes": 180025,
+      "storedBytes": 712,
+      "sha256": "d982cd7c0199a67bc624612010cb34000cea06e76ba60be835a6a624f09c0029"
+    },
+    "20-0": {
+      "fill": "mixed",
+      "file": "20-0.bin.gz",
+      "bytes": 180041,
+      "storedBytes": 1175,
+      "sha256": "dd94428d6913773c47ce21352a164b53153cb9bca82fe314a3387fcd5d18f2a0"
+    },
+    "21-0": {
+      "fill": "mixed",
+      "file": "21-0.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 341,
+      "sha256": "bbbdcac1b106cfd58180ef1690212d26b8bf314bcc1f045ce6cb720837c9c3d8"
+    },
+    "22-0": {
+      "fill": "mixed",
+      "file": "22-0.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 1212,
+      "sha256": "0f1845ed83e1eacb513fb1f5aa47a1d5f55e1c7aacd2fd93baa747300b179160"
+    },
+    "23-0": {
+      "fill": "mixed",
+      "file": "23-0.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 2604,
+      "sha256": "3c3ba2b17a88e692dd340075e8ad0406c735e3fd64e8208c2d9def82fdb69d0e"
+    },
+    "24-0": {
+      "fill": "mixed",
+      "file": "24-0.bin.gz",
+      "bytes": 180037,
+      "storedBytes": 1019,
+      "sha256": "262d5be7196771450a6bdd9409d144b0afc91e043afcc448d188e14394db95ee"
+    },
+    "25-0": {
+      "fill": "mixed",
+      "file": "25-0.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 310,
+      "sha256": "be365e5d403df6b9b346e860b24cf85fe068a81edb7608a6d7feb2be6febe5a2"
+    },
+    "26-0": {
+      "fill": "mixed",
+      "file": "26-0.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 301,
+      "sha256": "c713520e8b9984cfb86443ff2dce9b1e1b9b512c6351956c3534c677bc9318b3"
+    },
+    "27-0": {
+      "fill": "mixed",
+      "file": "27-0.bin.gz",
+      "bytes": 180073,
+      "storedBytes": 1302,
+      "sha256": "9d2555465b9a1112305d1f7a54f0ed00259faa922b07b515b09ec31e2757c283"
+    },
+    "28-0": {
+      "fill": "water"
+    },
+    "29-0": {
+      "fill": "water"
+    },
+    "30-0": {
+      "fill": "water"
+    },
+    "31-0": {
+      "fill": "water"
+    },
+    "32-0": {
+      "fill": "water"
+    },
+    "33-0": {
+      "fill": "water"
+    },
+    "34-0": {
+      "fill": "water"
+    },
+    "35-0": {
+      "fill": "water"
+    },
+    "0-1": {
+      "fill": "mixed",
+      "file": "0-1.bin.gz",
+      "bytes": 180041,
+      "storedBytes": 618,
+      "sha256": "203a2d57eb5f8af150216d6bf9c4a77ff8b62008de638d62781071bafa5561ee"
+    },
+    "1-1": {
+      "fill": "mixed",
+      "file": "1-1.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 727,
+      "sha256": "0f1d9df542ffe83dcceaed2a26b3afa5f1ce8822ce4ad83e4b24efb1a230846e"
+    },
+    "2-1": {
+      "fill": "mixed",
+      "file": "2-1.bin.gz",
+      "bytes": 180181,
+      "storedBytes": 1621,
+      "sha256": "fe4e6d49d948065a1c41823887e40d091d2c67fc49cfc73cc411f62267780878"
+    },
+    "3-1": {
+      "fill": "mixed",
+      "file": "3-1.bin.gz",
+      "bytes": 180065,
+      "storedBytes": 708,
+      "sha256": "fd63a978c9772e00347b233f71511164bb810574cbc34d6ce1c3aca21ce2e84e"
+    },
+    "4-1": {
+      "fill": "mixed",
+      "file": "4-1.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 373,
+      "sha256": "f62fad8b070c27db0174461c0104b0a92a7cef1110119f20437e803d1b54b1ae"
+    },
+    "5-1": {
+      "fill": "mixed",
+      "file": "5-1.bin.gz",
+      "bytes": 180225,
+      "storedBytes": 3101,
+      "sha256": "8fa2fac5ae39a2ac199184bfc641d3779f0edbd6e2a827473620f6e80eb9ae86"
+    },
+    "6-1": {
+      "fill": "mixed",
+      "file": "6-1.bin.gz",
+      "bytes": 180385,
+      "storedBytes": 7669,
+      "sha256": "4b883137caf6f04cae79e8f712b90dae33f311d099f605c9991ce7df09612a40"
+    },
+    "7-1": {
+      "fill": "mixed",
+      "file": "7-1.bin.gz",
+      "bytes": 180249,
+      "storedBytes": 8424,
+      "sha256": "b1912967d3906320c32bc28485b407147bf0520c4bc456e8422d120e6fbd8f9f"
+    },
+    "8-1": {
+      "fill": "mixed",
+      "file": "8-1.bin.gz",
+      "bytes": 180465,
+      "storedBytes": 10250,
+      "sha256": "96dea84ba82d10a69db622c10996a33799cb0b4a22f9e998df17b0b109755b24"
+    },
+    "9-1": {
+      "fill": "mixed",
+      "file": "9-1.bin.gz",
+      "bytes": 180709,
+      "storedBytes": 11584,
+      "sha256": "3b4ba863fbad5cdc0f9c7411992862819c730a1f65f2c60608bded7e18de59e2"
+    },
+    "10-1": {
+      "fill": "mixed",
+      "file": "10-1.bin.gz",
+      "bytes": 180297,
+      "storedBytes": 7927,
+      "sha256": "d35be58ac004320efd29317812f6a11a854d4d142f8e08dbf25e1bcf5b2dd5d2"
+    },
+    "11-1": {
+      "fill": "mixed",
+      "file": "11-1.bin.gz",
+      "bytes": 180133,
+      "storedBytes": 3007,
+      "sha256": "24622e09c3232bd57807b5213a6c56a29a828e22655ae9642bdaaa6ba56c8a3e"
+    },
+    "12-1": {
+      "fill": "mixed",
+      "file": "12-1.bin.gz",
+      "bytes": 180205,
+      "storedBytes": 5284,
+      "sha256": "1a25428cbeec68994bc3fd7121ab84b4530a49b4ae4aa0d5fdf8276ad8c62684"
+    },
+    "13-1": {
+      "fill": "land"
+    },
+    "14-1": {
+      "fill": "land"
+    },
+    "15-1": {
+      "fill": "mixed",
+      "file": "15-1.bin.gz",
+      "bytes": 180517,
+      "storedBytes": 8451,
+      "sha256": "9a3e254c8030799eb9736e7f5303cea5111a59ea64080253405f77e4f0e56a23"
+    },
+    "16-1": {
+      "fill": "mixed",
+      "file": "16-1.bin.gz",
+      "bytes": 180045,
+      "storedBytes": 3250,
+      "sha256": "edd42361ecabb67fa8d55197458aa3f488a1a2fc74d0f4d954219e38fa853695"
+    },
+    "17-1": {
+      "fill": "mixed",
+      "file": "17-1.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 414,
+      "sha256": "325a2dd84c2e5a1e1b564b3b670096a7e3e658bcefb0e6d1577c812a9d13e2b8"
+    },
+    "18-1": {
+      "fill": "water"
+    },
+    "19-1": {
+      "fill": "mixed",
+      "file": "19-1.bin.gz",
+      "bytes": 180817,
+      "storedBytes": 4796,
+      "sha256": "b619fc102d9c2530cbf2180ab1241db551e9373bd90c99726e6da6f355db6168"
+    },
+    "20-1": {
+      "fill": "mixed",
+      "file": "20-1.bin.gz",
+      "bytes": 180285,
+      "storedBytes": 5443,
+      "sha256": "46ac44c8f98abcaf45131aa8614efc8f7e67866cab364166644a3d723965bff9"
+    },
+    "21-1": {
+      "fill": "mixed",
+      "file": "21-1.bin.gz",
+      "bytes": 180033,
+      "storedBytes": 522,
+      "sha256": "31f132a25ad9e565675e6bf2a5bfe72500c8414254beae0911e53d0f482bc66a"
+    },
+    "22-1": {
+      "fill": "water"
+    },
+    "23-1": {
+      "fill": "mixed",
+      "file": "23-1.bin.gz",
+      "bytes": 180461,
+      "storedBytes": 5158,
+      "sha256": "5ebfe29b4bf66de8c90b75a18cc81b0448a02428d2cbd76e709c59396af5d5d0"
+    },
+    "24-1": {
+      "fill": "mixed",
+      "file": "24-1.bin.gz",
+      "bytes": 180629,
+      "storedBytes": 2901,
+      "sha256": "1d8f52d3d8a51842773a916449d7d8f5386a336ff5a1e871f96e35f72fce8d32"
+    },
+    "25-1": {
+      "fill": "mixed",
+      "file": "25-1.bin.gz",
+      "bytes": 181469,
+      "storedBytes": 4157,
+      "sha256": "bb740bc4576e1403917fe5f59efb03f468eae06eb69c0cf25c65e16a755cfeae"
+    },
+    "26-1": {
+      "fill": "mixed",
+      "file": "26-1.bin.gz",
+      "bytes": 181209,
+      "storedBytes": 4713,
+      "sha256": "d039f0a6eb4aaabfe05a2c10942750fa2dcaa39e01130f13a546d276d774463e"
+    },
+    "27-1": {
+      "fill": "mixed",
+      "file": "27-1.bin.gz",
+      "bytes": 180985,
+      "storedBytes": 4066,
+      "sha256": "18d0d7bfa2f6cc6f7ca6b0441e4f91c3ff3def2adec1bf16c2728701ac774268"
+    },
+    "28-1": {
+      "fill": "mixed",
+      "file": "28-1.bin.gz",
+      "bytes": 180885,
+      "storedBytes": 4866,
+      "sha256": "146e83295c35a262e3c58d69b90db8cb0419e2012e8b00a0fb51aebe70854b9e"
+    },
+    "29-1": {
+      "fill": "mixed",
+      "file": "29-1.bin.gz",
+      "bytes": 180321,
+      "storedBytes": 3146,
+      "sha256": "8e61fcbf7e9bd95838610dbf73ee5f823c5c22144aa06ae31300d87e75133dcb"
+    },
+    "30-1": {
+      "fill": "mixed",
+      "file": "30-1.bin.gz",
+      "bytes": 180853,
+      "storedBytes": 2691,
+      "sha256": "0b580b56034faa29b3e4df45e9e5e556800b6da3d60e60ba55e77c4f67d7891b"
+    },
+    "31-1": {
+      "fill": "mixed",
+      "file": "31-1.bin.gz",
+      "bytes": 180461,
+      "storedBytes": 3159,
+      "sha256": "7e67d062e2d3c0f3eb739f6ad3f37f119827655d30cc0602e4c4b5a1261d6c61"
+    },
+    "32-1": {
+      "fill": "mixed",
+      "file": "32-1.bin.gz",
+      "bytes": 180725,
+      "storedBytes": 4118,
+      "sha256": "e65ae022e84552cdbfbe15c9271d12cf35fd335d28e41623f101d2a3e8619a81"
+    },
+    "33-1": {
+      "fill": "mixed",
+      "file": "33-1.bin.gz",
+      "bytes": 180245,
+      "storedBytes": 1550,
+      "sha256": "5280932182453e5b4b98895f1d4cd65d7258dafe2944181c853486c2b95d9a8d"
+    },
+    "34-1": {
+      "fill": "mixed",
+      "file": "34-1.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 447,
+      "sha256": "f9764d6885b9dd565e84c34219b9dc0d6dd400e401d6cbd5696fec30bffbe76c"
+    },
+    "35-1": {
+      "fill": "mixed",
+      "file": "35-1.bin.gz",
+      "bytes": 180021,
+      "storedBytes": 599,
+      "sha256": "8344379d415cb94372bff4d784be925d237318e04626580ab73740102f905227"
+    },
+    "0-2": {
+      "fill": "mixed",
+      "file": "0-2.bin.gz",
+      "bytes": 181257,
+      "storedBytes": 5015,
+      "sha256": "1c8e652ee30ffd8a0faf112bade783cda27953d0e50568a0a3a996a70eab9892"
+    },
+    "1-2": {
+      "fill": "mixed",
+      "file": "1-2.bin.gz",
+      "bytes": 183525,
+      "storedBytes": 8250,
+      "sha256": "9300f8f7ed404badcd144649dffd5e8e4681ce7c270f0c5643590b7714e8d77f"
+    },
+    "2-2": {
+      "fill": "mixed",
+      "file": "2-2.bin.gz",
+      "bytes": 182721,
+      "storedBytes": 1869,
+      "sha256": "05b65106b9ecdfd4244a9052ef16e2c60283f33d30e99b56ae3549d807f6cdda"
+    },
+    "3-2": {
+      "fill": "mixed",
+      "file": "3-2.bin.gz",
+      "bytes": 181717,
+      "storedBytes": 3715,
+      "sha256": "6bb80f325a21b5a4e933f93ea6509f62ac6f12324f4b175987728f82d11d4b97"
+    },
+    "4-2": {
+      "fill": "mixed",
+      "file": "4-2.bin.gz",
+      "bytes": 180393,
+      "storedBytes": 3921,
+      "sha256": "2569fa8e943a1142c659fa164064558c3667be720e4856869e73f4e2f32ff23e"
+    },
+    "5-2": {
+      "fill": "mixed",
+      "file": "5-2.bin.gz",
+      "bytes": 180845,
+      "storedBytes": 4589,
+      "sha256": "83e0d0bc9008810515b7233d0f0bd560d4a847856ed28535a0a7bb89d85b0be3"
+    },
+    "6-2": {
+      "fill": "mixed",
+      "file": "6-2.bin.gz",
+      "bytes": 180617,
+      "storedBytes": 9919,
+      "sha256": "30268b1c581965a90afb3034f134227322536adc3d8c6f9ac9567b235ed8b9ec"
+    },
+    "7-2": {
+      "fill": "mixed",
+      "file": "7-2.bin.gz",
+      "bytes": 180381,
+      "storedBytes": 12401,
+      "sha256": "3088905dd138834df04b30f82dda724a72894dc8181c41bb6be6b5edd356e04b"
+    },
+    "8-2": {
+      "fill": "mixed",
+      "file": "8-2.bin.gz",
+      "bytes": 181181,
+      "storedBytes": 13357,
+      "sha256": "ba5e7aaf0ea8e2666752603b3cf4196af991d1ecbb3dc691ab4ad28c7fd7a1d1"
+    },
+    "9-2": {
+      "fill": "mixed",
+      "file": "9-2.bin.gz",
+      "bytes": 181065,
+      "storedBytes": 9165,
+      "sha256": "8b9f534e24df7d2fe63e7ca88757c609b9dd8cbb271d3fc8821e9ac9f0d0f776"
+    },
+    "10-2": {
+      "fill": "mixed",
+      "file": "10-2.bin.gz",
+      "bytes": 181257,
+      "storedBytes": 10749,
+      "sha256": "92a3c01438a7b5128f95f79d4ebe62b7358a9b86091eea9ccfe58cf924ebb649"
+    },
+    "11-2": {
+      "fill": "mixed",
+      "file": "11-2.bin.gz",
+      "bytes": 180465,
+      "storedBytes": 11931,
+      "sha256": "c88b8c0cbc0b993976a5ff142747a8c8bd35cb394911d0a56e8b795095200101"
+    },
+    "12-2": {
+      "fill": "mixed",
+      "file": "12-2.bin.gz",
+      "bytes": 180149,
+      "storedBytes": 8270,
+      "sha256": "2a6fd50c7096c5eb9a0635702152d6f44a241c29c1c24486cab460105eb8f72b"
+    },
+    "13-2": {
+      "fill": "mixed",
+      "file": "13-2.bin.gz",
+      "bytes": 180433,
+      "storedBytes": 6899,
+      "sha256": "001dad76a0ce6192ccc09fe4c33d0a937662eb5ee9656458d33a4df03f060c7e"
+    },
+    "14-2": {
+      "fill": "mixed",
+      "file": "14-2.bin.gz",
+      "bytes": 180301,
+      "storedBytes": 3277,
+      "sha256": "ef9329858c99e96650c2082accf59a0b491907e0ddba3abfd0b5f1f29096d3ba"
+    },
+    "15-2": {
+      "fill": "mixed",
+      "file": "15-2.bin.gz",
+      "bytes": 181145,
+      "storedBytes": 4677,
+      "sha256": "15a167aef15a41a26c34de3b7ceab3e9d62249ec24bde193f4b92ff33c7e1d1f"
+    },
+    "16-2": {
+      "fill": "mixed",
+      "file": "16-2.bin.gz",
+      "bytes": 181237,
+      "storedBytes": 2790,
+      "sha256": "1590d8c0ec8510c90b6fa6a4e7b0007f3ee4638ea924da0329dad092d504309e"
+    },
+    "17-2": {
+      "fill": "mixed",
+      "file": "17-2.bin.gz",
+      "bytes": 180025,
+      "storedBytes": 1533,
+      "sha256": "7dd281cd83b3102ce6d93d3fe6b361971a3a11603116d00f1768b9b8b6c0df9c"
+    },
+    "18-2": {
+      "fill": "mixed",
+      "file": "18-2.bin.gz",
+      "bytes": 180373,
+      "storedBytes": 5568,
+      "sha256": "de6270d5e7de3ae2fbe2cfe88c4bbe97e6c7720cbb98b8ba49f1f3a318e0e6a4"
+    },
+    "19-2": {
+      "fill": "mixed",
+      "file": "19-2.bin.gz",
+      "bytes": 181101,
+      "storedBytes": 14859,
+      "sha256": "6416ccaf1263c510bcd8890eb608a22d870d2160695b33bec39f80893e08f570"
+    },
+    "20-2": {
+      "fill": "mixed",
+      "file": "20-2.bin.gz",
+      "bytes": 182401,
+      "storedBytes": 17219,
+      "sha256": "da86a674fed7fc331c41dcabd49f925a861492e9a730cab0eb120c17300d3cfb"
+    },
+    "21-2": {
+      "fill": "mixed",
+      "file": "21-2.bin.gz",
+      "bytes": 182049,
+      "storedBytes": 12885,
+      "sha256": "3221a1690730bfc7815c3297d620e711bbb074679dd34deea600ab223e9712fd"
+    },
+    "22-2": {
+      "fill": "mixed",
+      "file": "22-2.bin.gz",
+      "bytes": 183097,
+      "storedBytes": 3562,
+      "sha256": "4e9a42ed8ae5d19f27c27ff0379e5a4572c9a6f1c2546888725e12f200e5eda1"
+    },
+    "23-2": {
+      "fill": "mixed",
+      "file": "23-2.bin.gz",
+      "bytes": 181201,
+      "storedBytes": 2239,
+      "sha256": "2e8bf6390cd9635bdf3d93ed0074f3a8731f75867366cc58757c1c527b584447"
+    },
+    "24-2": {
+      "fill": "mixed",
+      "file": "24-2.bin.gz",
+      "bytes": 183613,
+      "storedBytes": 3178,
+      "sha256": "8061642eea3d684923d8a57628b7a10ca7c18fdced0594028a4e175056f8ed48"
+    },
+    "25-2": {
+      "fill": "mixed",
+      "file": "25-2.bin.gz",
+      "bytes": 182981,
+      "storedBytes": 3544,
+      "sha256": "62b89ffbc51b05aa4d91aeb4673be63535a496585bc5ff1b82261d291748c076"
+    },
+    "26-2": {
+      "fill": "mixed",
+      "file": "26-2.bin.gz",
+      "bytes": 180705,
+      "storedBytes": 1607,
+      "sha256": "c9c18fae31590e77ab81d6be8d64946a468b66b8a7ba16b759e204e878e6f0b7"
+    },
+    "27-2": {
+      "fill": "mixed",
+      "file": "27-2.bin.gz",
+      "bytes": 180085,
+      "storedBytes": 2041,
+      "sha256": "a4bd3b6d06213732a334c5016ca2931cd15f80127e56f3f43f75b0594d2539e3"
+    },
+    "28-2": {
+      "fill": "mixed",
+      "file": "28-2.bin.gz",
+      "bytes": 180137,
+      "storedBytes": 516,
+      "sha256": "b7adea02e0ec3c7f6952c8b773f4dfb0ba48682c1fd53730c8a50432148c0538"
+    },
+    "29-2": {
+      "fill": "mixed",
+      "file": "29-2.bin.gz",
+      "bytes": 180669,
+      "storedBytes": 2110,
+      "sha256": "1032e84ecc9f25651ce10605814bafd99dabdb853e1b6ef0c5e83a23904f6678"
+    },
+    "30-2": {
+      "fill": "land",
+      "file": "30-2.bin.gz",
+      "bytes": 929,
+      "storedBytes": 69,
+      "sha256": "c3fca83bf2be4b3532d80f6141dc9267c02641a9f6b9ab307074ae9ac358099a"
+    },
+    "31-2": {
+      "fill": "land",
+      "file": "31-2.bin.gz",
+      "bytes": 533,
+      "storedBytes": 62,
+      "sha256": "9ea1fac8256fea21ae42d9718bee5c793862966c0f6dc25f71f0000dd54ad07b"
+    },
+    "32-2": {
+      "fill": "mixed",
+      "file": "32-2.bin.gz",
+      "bytes": 180681,
+      "storedBytes": 371,
+      "sha256": "a3e60775c52242e44dccc5feae578166866dac6394ac6e777902ef1017ded45e"
+    },
+    "33-2": {
+      "fill": "mixed",
+      "file": "33-2.bin.gz",
+      "bytes": 181305,
+      "storedBytes": 1666,
+      "sha256": "6245c507df9b0cecea36b4a659e5bbb90b79c8911c33acea69d8a081aaac160a"
+    },
+    "34-2": {
+      "fill": "mixed",
+      "file": "34-2.bin.gz",
+      "bytes": 181281,
+      "storedBytes": 4332,
+      "sha256": "cc8aa9e966ad699ca80f9117a72847b612337cd21d1fe5b22ad53b9218830ec5"
+    },
+    "35-2": {
+      "fill": "mixed",
+      "file": "35-2.bin.gz",
+      "bytes": 181881,
+      "storedBytes": 4411,
+      "sha256": "3347fc31d8f51df1a8edff00fd2fda8ee37042eccd2ef0a2cca47a100d46b24d"
+    },
+    "0-3": {
+      "fill": "mixed",
+      "file": "0-3.bin.gz",
+      "bytes": 180077,
+      "storedBytes": 1723,
+      "sha256": "8738bd8c88a69e67a6c8db5f97228da66ba98881efd59436c50984a134d2870b"
+    },
+    "1-3": {
+      "fill": "mixed",
+      "file": "1-3.bin.gz",
+      "bytes": 181205,
+      "storedBytes": 4983,
+      "sha256": "7c5232e67af923059428ada2e5dd719b3c08859bcba455c82d54258a5b4d4bc6"
+    },
+    "2-3": {
+      "fill": "mixed",
+      "file": "2-3.bin.gz",
+      "bytes": 182561,
+      "storedBytes": 7918,
+      "sha256": "b409f4c81c02a776df8b9de4f994bb1e49ea2087aec6fbbe322f87f16f65d228"
+    },
+    "3-3": {
+      "fill": "mixed",
+      "file": "3-3.bin.gz",
+      "bytes": 180457,
+      "storedBytes": 944,
+      "sha256": "344b1de21c8ba392248fea863a142bb993ac877fd5acef15fccd3ddd04d64ede"
+    },
+    "4-3": {
+      "fill": "mixed",
+      "file": "4-3.bin.gz",
+      "bytes": 182613,
+      "storedBytes": 12902,
+      "sha256": "7f9b7c9baf191e9f599b6e8401429f78aae7f5e8cc3b6e19ef9b5b97a3565289"
+    },
+    "5-3": {
+      "fill": "mixed",
+      "file": "5-3.bin.gz",
+      "bytes": 180933,
+      "storedBytes": 7483,
+      "sha256": "c9ce350a9ea16bedc781cfa6dcc5077f18199be6378059f18e50f2b6891d2bfb"
+    },
+    "6-3": {
+      "fill": "mixed",
+      "file": "6-3.bin.gz",
+      "bytes": 180117,
+      "storedBytes": 1970,
+      "sha256": "8ddec925bf012e3147512bbe9f4f511c43b2b4137956f048ce77620707178f72"
+    },
+    "7-3": {
+      "fill": "mixed",
+      "file": "7-3.bin.gz",
+      "bytes": 180053,
+      "storedBytes": 8658,
+      "sha256": "99247407e4b5a39a8b0a4d7a10fb45c91760a8bd6a7b4fbc2c52b6607b362149"
+    },
+    "8-3": {
+      "fill": "mixed",
+      "file": "8-3.bin.gz",
+      "bytes": 181597,
+      "storedBytes": 9341,
+      "sha256": "eb6879cf9f92853798db0c932707c1475a4323416aa663c3d9ccc58ad4f32407"
+    },
+    "9-3": {
+      "fill": "mixed",
+      "file": "9-3.bin.gz",
+      "bytes": 182581,
+      "storedBytes": 3880,
+      "sha256": "a8afcc1f7c7101284e548fe32a0363392ac3c02f3d982d194c651ff81d4d9bca"
+    },
+    "10-3": {
+      "fill": "mixed",
+      "file": "10-3.bin.gz",
+      "bytes": 182293,
+      "storedBytes": 12368,
+      "sha256": "ffd4795cdbe31df25e9be628c3fea5db4f0e9d933bf39d02160acecc1f49ac4d"
+    },
+    "11-3": {
+      "fill": "mixed",
+      "file": "11-3.bin.gz",
+      "bytes": 181557,
+      "storedBytes": 12946,
+      "sha256": "dd16a1e6a2afbaae9f7b83bd8c0c74027f03b9fe0049420bc52801f811734a18"
+    },
+    "12-3": {
+      "fill": "mixed",
+      "file": "12-3.bin.gz",
+      "bytes": 181177,
+      "storedBytes": 4878,
+      "sha256": "f9ad278a89fbaea79af19473ab486331bd1d2f11be7731ba8245f048e988126d"
+    },
+    "13-3": {
+      "fill": "mixed",
+      "file": "13-3.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 537,
+      "sha256": "0ec9b60203af95aeffad6bdf40bb9aaec3ecac6467aebc8eb6242a08cb52c5a6"
+    },
+    "14-3": {
+      "fill": "water"
+    },
+    "15-3": {
+      "fill": "water"
+    },
+    "16-3": {
+      "fill": "mixed",
+      "file": "16-3.bin.gz",
+      "bytes": 180065,
+      "storedBytes": 710,
+      "sha256": "2194b5073bd5586047014e6be25625c5de14eade45a3189414c244de369ef261"
+    },
+    "17-3": {
+      "fill": "mixed",
+      "file": "17-3.bin.gz",
+      "bytes": 184573,
+      "storedBytes": 12430,
+      "sha256": "ac4a6b3afedd4fff93bf945356a3f7c91caf46b1dccba8f86d01845e66f98082"
+    },
+    "18-3": {
+      "fill": "mixed",
+      "file": "18-3.bin.gz",
+      "bytes": 183705,
+      "storedBytes": 7717,
+      "sha256": "75f2f94733cfa04f53551962bf6a962b37c2fba968b6d6d3814d1a6fb7779be3"
+    },
+    "19-3": {
+      "fill": "mixed",
+      "file": "19-3.bin.gz",
+      "bytes": 183153,
+      "storedBytes": 12503,
+      "sha256": "37cf9ed0f817f9896723dcd3a857b24eaeba6c0c798019eb932401e16307f4e2"
+    },
+    "20-3": {
+      "fill": "mixed",
+      "file": "20-3.bin.gz",
+      "bytes": 182829,
+      "storedBytes": 4997,
+      "sha256": "902b8ad404e85bad7c856bfd3142bdeb33bf5645c95600ac0ba3e4dadf2f05bb"
+    },
+    "21-3": {
+      "fill": "mixed",
+      "file": "21-3.bin.gz",
+      "bytes": 181273,
+      "storedBytes": 2552,
+      "sha256": "999b8a1d079cd63d9c6e2cf2a8a38867eebab9d45293dbd020cf54174e195f76"
+    },
+    "22-3": {
+      "fill": "mixed",
+      "file": "22-3.bin.gz",
+      "bytes": 180377,
+      "storedBytes": 3840,
+      "sha256": "67ae4c705b9827125040d2d130f297c6f5915b53ee2b225139081156b0afdf0b"
+    },
+    "23-3": {
+      "fill": "mixed",
+      "file": "23-3.bin.gz",
+      "bytes": 180069,
+      "storedBytes": 2833,
+      "sha256": "ad1cfb279ed208efa508b09b9220762dd9a7dca02c5b2bb132d26c7a7f4b18f0"
+    },
+    "24-3": {
+      "fill": "mixed",
+      "file": "24-3.bin.gz",
+      "bytes": 180545,
+      "storedBytes": 2034,
+      "sha256": "086284e0d2c72e80f6c3750c91cf896149d929bea8b75e9d92223379c8ec09fe"
+    },
+    "25-3": {
+      "fill": "mixed",
+      "file": "25-3.bin.gz",
+      "bytes": 180605,
+      "storedBytes": 2026,
+      "sha256": "7354a5f705a34663a8b1c965ba949d610eea3b582f840e2a1baf365f83cf0a33"
+    },
+    "26-3": {
+      "fill": "mixed",
+      "file": "26-3.bin.gz",
+      "bytes": 181273,
+      "storedBytes": 1076,
+      "sha256": "58e20fdfa534f4eb22508a5a7132cb593c2323e6e7be05c1b7fdcc91b2fd4132"
+    },
+    "27-3": {
+      "fill": "mixed",
+      "file": "27-3.bin.gz",
+      "bytes": 180073,
+      "storedBytes": 1401,
+      "sha256": "9d9ca93cf1d03bb665a9916ae3c7ed7d08b13b3ea3371b9166060bcc1152e9b3"
+    },
+    "28-3": {
+      "fill": "mixed",
+      "file": "28-3.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 5401,
+      "sha256": "29d0e071e4893a297724e4296366f1886903abf40822d50cfb7396a28eef034f"
+    },
+    "29-3": {
+      "fill": "mixed",
+      "file": "29-3.bin.gz",
+      "bytes": 180205,
+      "storedBytes": 654,
+      "sha256": "20900856996477278bd84fd9960885b554a44bce5dae822fe704e9502c8d7bcc"
+    },
+    "30-3": {
+      "fill": "mixed",
+      "file": "30-3.bin.gz",
+      "bytes": 180145,
+      "storedBytes": 1304,
+      "sha256": "088b0b9da006f053dde1fd78b0a0e61693b545a6a3bd4f4825cb893efc56ae6f"
+    },
+    "31-3": {
+      "fill": "mixed",
+      "file": "31-3.bin.gz",
+      "bytes": 180917,
+      "storedBytes": 3414,
+      "sha256": "47ce4066bf1e361d49d05debb07d0e00e8ec172119a48d7ef7ffd581aabc638e"
+    },
+    "32-3": {
+      "fill": "mixed",
+      "file": "32-3.bin.gz",
+      "bytes": 181293,
+      "storedBytes": 4470,
+      "sha256": "ea570a610c8cf8ac2340ae202345c201ba85f0ac8c37abe62e3156047bab8a46"
+    },
+    "33-3": {
+      "fill": "mixed",
+      "file": "33-3.bin.gz",
+      "bytes": 182937,
+      "storedBytes": 4186,
+      "sha256": "de6d811fab65dca155da71b602ae391f9752e1bd0aa009d00d167db269a807f6"
+    },
+    "34-3": {
+      "fill": "mixed",
+      "file": "34-3.bin.gz",
+      "bytes": 181649,
+      "storedBytes": 3751,
+      "sha256": "e1e879b6108e5fc7f8bf7ceaa2b130d06da8c35afb2e5e14324a492536721358"
+    },
+    "35-3": {
+      "fill": "mixed",
+      "file": "35-3.bin.gz",
+      "bytes": 180029,
+      "storedBytes": 986,
+      "sha256": "f3d99e1b9db89660b7e30e5907f00d921b7c12817ed3b766a2814ff062611cb8"
+    },
+    "0-4": {
+      "fill": "water"
+    },
+    "1-4": {
+      "fill": "water"
+    },
+    "2-4": {
+      "fill": "water"
+    },
+    "3-4": {
+      "fill": "water"
+    },
+    "4-4": {
+      "fill": "water"
+    },
+    "5-4": {
+      "fill": "mixed",
+      "file": "5-4.bin.gz",
+      "bytes": 183045,
+      "storedBytes": 6936,
+      "sha256": "51a22fb45a66fd1b261dab145677db124c5f207eb86cf3d36cd72dc2eb05685f"
+    },
+    "6-4": {
+      "fill": "mixed",
+      "file": "6-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2345,
+      "sha256": "306a2ef70fc2866557359c53cd8326f83b41d6ae9c58a528d149809e33c55061"
+    },
+    "7-4": {
+      "fill": "mixed",
+      "file": "7-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2625,
+      "sha256": "fb0f7ff56f07a59dcba8a6a3383d90d7253ba16cc19f26f00bec6ffe72fae28e"
+    },
+    "8-4": {
+      "fill": "mixed",
+      "file": "8-4.bin.gz",
+      "bytes": 180529,
+      "storedBytes": 3536,
+      "sha256": "23ed093d62fa9f17761635fe8d4323fe2dab9898e1fc9068847975573ce7f1c4"
+    },
+    "9-4": {
+      "fill": "mixed",
+      "file": "9-4.bin.gz",
+      "bytes": 180741,
+      "storedBytes": 9759,
+      "sha256": "c5fffe79c90ce37957e82437d3b69c1b3ca96b2b39016e1669eb33d19caf0f7f"
+    },
+    "10-4": {
+      "fill": "mixed",
+      "file": "10-4.bin.gz",
+      "bytes": 182629,
+      "storedBytes": 10432,
+      "sha256": "9fe0cea1b3fa79a90e8a55935c51144b292f470a80d1a2d0add4ed1ddc8b6e91"
+    },
+    "11-4": {
+      "fill": "mixed",
+      "file": "11-4.bin.gz",
+      "bytes": 184105,
+      "storedBytes": 9971,
+      "sha256": "672134b166adae2de3cf7fcf76095a8a785d27a77aaeb76af9832229e2575352"
+    },
+    "12-4": {
+      "fill": "mixed",
+      "file": "12-4.bin.gz",
+      "bytes": 181141,
+      "storedBytes": 6301,
+      "sha256": "ce45a9d8937db2a51e14c7d971e6f8a03f912f4836f8e7a582c42a7895d50bb4"
+    },
+    "13-4": {
+      "fill": "water"
+    },
+    "14-4": {
+      "fill": "water"
+    },
+    "15-4": {
+      "fill": "water"
+    },
+    "16-4": {
+      "fill": "water"
+    },
+    "17-4": {
+      "fill": "mixed",
+      "file": "17-4.bin.gz",
+      "bytes": 183081,
+      "storedBytes": 4907,
+      "sha256": "1ef4ec2ca55a47bd0a21c710aa84c0619d38e110b4413285afdcfb2296b0bbcf"
+    },
+    "18-4": {
+      "fill": "mixed",
+      "file": "18-4.bin.gz",
+      "bytes": 183229,
+      "storedBytes": 4327,
+      "sha256": "7c83bdd0f2bf67105f07d8e4ae161424f509da7ba439274022f3679f00a0ffa1"
+    },
+    "19-4": {
+      "fill": "mixed",
+      "file": "19-4.bin.gz",
+      "bytes": 183305,
+      "storedBytes": 6810,
+      "sha256": "e9c11b4dec57187666c2c8d1d9ccb12f6824befbcb4ea610a72bc9268885d61d"
+    },
+    "20-4": {
+      "fill": "mixed",
+      "file": "20-4.bin.gz",
+      "bytes": 182061,
+      "storedBytes": 4034,
+      "sha256": "2efee72999c7af90d640f5719d7b3c868075df8a8c97bda62d48fecd91044546"
+    },
+    "21-4": {
+      "fill": "mixed",
+      "file": "21-4.bin.gz",
+      "bytes": 181909,
+      "storedBytes": 7084,
+      "sha256": "eb76fbf994ea312a73da4f6912ce8594ccca55cea0b6d149e6cc8f007cc262e9"
+    },
+    "22-4": {
+      "fill": "mixed",
+      "file": "22-4.bin.gz",
+      "bytes": 180993,
+      "storedBytes": 4479,
+      "sha256": "effcba731ab52813f59e970a4eae85f393accc27ea968124dc1f180381fc0aa8"
+    },
+    "23-4": {
+      "fill": "mixed",
+      "file": "23-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 4478,
+      "sha256": "3fcea3a777ae5c191a687621ad83458ac83fa0233d21500a1ac2a1422c30bfe0"
+    },
+    "24-4": {
+      "fill": "mixed",
+      "file": "24-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1388,
+      "sha256": "51dd2dede4abc1428d1c7c9a21fb2b69c0d8e9b97434acd2b6aaa0ae5215a83a"
+    },
+    "25-4": {
+      "fill": "mixed",
+      "file": "25-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2696,
+      "sha256": "b22c6e522abaae936eb61464b41d5d4c994ef00addbf3dd069e2e9a2b1661a6a"
+    },
+    "26-4": {
+      "fill": "mixed",
+      "file": "26-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1944,
+      "sha256": "b227af44e715fe2a2b7c2031fdd401f2505dc2b98775aa48dca9ac903cde9ba3"
+    },
+    "27-4": {
+      "fill": "mixed",
+      "file": "27-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1310,
+      "sha256": "44908acef605bade21d63ddcc5b02ebbc86b9c1098375f17789aee445f093ed7"
+    },
+    "28-4": {
+      "fill": "mixed",
+      "file": "28-4.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 324,
+      "sha256": "8be7e25398977a99996dca5c2747f1929556abb022690d336f990434262fd4d8"
+    },
+    "29-4": {
+      "fill": "mixed",
+      "file": "29-4.bin.gz",
+      "bytes": 180053,
+      "storedBytes": 1116,
+      "sha256": "0f36ea5f7b204db1f6534fe210f05b1160db95e360d4f48466713be771653b62"
+    },
+    "30-4": {
+      "fill": "mixed",
+      "file": "30-4.bin.gz",
+      "bytes": 180889,
+      "storedBytes": 1737,
+      "sha256": "585f7d8767c9b887aebb9f8ea99301326850889ee0d3240d58df6ebeb3461fcc"
+    },
+    "31-4": {
+      "fill": "mixed",
+      "file": "31-4.bin.gz",
+      "bytes": 180669,
+      "storedBytes": 3566,
+      "sha256": "058b0cedd09401a47acca8d39894fe61431d4f3efba55f135c935472fc9a4350"
+    },
+    "32-4": {
+      "fill": "mixed",
+      "file": "32-4.bin.gz",
+      "bytes": 183037,
+      "storedBytes": 6728,
+      "sha256": "745bdfbb4b2254e3c7c2a36d34f9d9cedb6652ff649df527690db4dd97f7e137"
+    },
+    "33-4": {
+      "fill": "mixed",
+      "file": "33-4.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 959,
+      "sha256": "65afc41ea1337097072b306f8a3dc2565892664de8b671df25477ba0e8dab23f"
+    },
+    "34-4": {
+      "fill": "water"
+    },
+    "35-4": {
+      "fill": "water"
+    },
+    "0-5": {
+      "fill": "water"
+    },
+    "1-5": {
+      "fill": "water"
+    },
+    "2-5": {
+      "fill": "water"
+    },
+    "3-5": {
+      "fill": "water"
+    },
+    "4-5": {
+      "fill": "water"
+    },
+    "5-5": {
+      "fill": "mixed",
+      "file": "5-5.bin.gz",
+      "bytes": 180757,
+      "storedBytes": 2298,
+      "sha256": "3576c86adc9ee6ce0e7a779a48c89efe520e22262378f64a9de21c9597e181c2"
+    },
+    "6-5": {
+      "fill": "mixed",
+      "file": "6-5.bin.gz",
+      "bytes": 180221,
+      "storedBytes": 3637,
+      "sha256": "76241c4e3d9200851718c1b79b532fbcb9b0019c074e96590c1a61c2e823b7fd"
+    },
+    "7-5": {
+      "fill": "mixed",
+      "file": "7-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 610,
+      "sha256": "319fe94f112be1d9e4b95b659d89f047ac10092c94fdd09f13cf233c5e635a3a"
+    },
+    "8-5": {
+      "fill": "mixed",
+      "file": "8-5.bin.gz",
+      "bytes": 184473,
+      "storedBytes": 1049,
+      "sha256": "66ea77551618b87bdb09aa90740699261bce5f4b9976457ef0386eca7fc52510"
+    },
+    "9-5": {
+      "fill": "mixed",
+      "file": "9-5.bin.gz",
+      "bytes": 187325,
+      "storedBytes": 4017,
+      "sha256": "07757de5d9e885b5ad6ca0e29283a460ec0fcf9c46c9b031299a6023f5a8859e"
+    },
+    "10-5": {
+      "fill": "mixed",
+      "file": "10-5.bin.gz",
+      "bytes": 181661,
+      "storedBytes": 6808,
+      "sha256": "4e0d5241cb127de63b0604c61f6680347a17dee8760c593d7c2d62e2d30b4b1b"
+    },
+    "11-5": {
+      "fill": "mixed",
+      "file": "11-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 292,
+      "sha256": "e4e102d229610f0b907e8fdd29f3ca9583f9044285b917bedef0595c834f836b"
+    },
+    "12-5": {
+      "fill": "water"
+    },
+    "13-5": {
+      "fill": "water"
+    },
+    "14-5": {
+      "fill": "mixed",
+      "file": "14-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 295,
+      "sha256": "09908d09e312a0638cedae99b5245679fcc7dced5e3ff68cbae80919c1cb9af1"
+    },
+    "15-5": {
+      "fill": "mixed",
+      "file": "15-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 722,
+      "sha256": "1e5762f67d3e91a1bf458da9e83cefe37cd7a4ea15199d4717433135a279a531"
+    },
+    "16-5": {
+      "fill": "mixed",
+      "file": "16-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 415,
+      "sha256": "df4761605d674a572a873290ee5ff3499a44f55d22f279bfb4346b0ccb504ed1"
+    },
+    "17-5": {
+      "fill": "mixed",
+      "file": "17-5.bin.gz",
+      "bytes": 181301,
+      "storedBytes": 4528,
+      "sha256": "ba5f08d9eacca0b9b6f9af877fa751b80cebda4e47932ec55fc2f9b3fb782bff"
+    },
+    "18-5": {
+      "fill": "mixed",
+      "file": "18-5.bin.gz",
+      "bytes": 180461,
+      "storedBytes": 2582,
+      "sha256": "458c6c8093f896f167d7d8e42db81460732b882fac39bc6a2b3a8851d16f3e87"
+    },
+    "19-5": {
+      "fill": "mixed",
+      "file": "19-5.bin.gz",
+      "bytes": 180521,
+      "storedBytes": 4939,
+      "sha256": "4c4b40d6748d6c1b8d7af7768b1d073f4ff8657435e4e4a598b6e344a5b9a0d7"
+    },
+    "20-5": {
+      "fill": "mixed",
+      "file": "20-5.bin.gz",
+      "bytes": 181025,
+      "storedBytes": 10071,
+      "sha256": "e41d6e68e0376c43970aa9ad3e40ee14dc66a9b8b66218b23cecbe6589fb6f62"
+    },
+    "21-5": {
+      "fill": "mixed",
+      "file": "21-5.bin.gz",
+      "bytes": 180785,
+      "storedBytes": 5277,
+      "sha256": "a9ca814fcaf251d10546d5663fc0032de562218cb2436f2330883db1ae57648f"
+    },
+    "22-5": {
+      "fill": "mixed",
+      "file": "22-5.bin.gz",
+      "bytes": 180413,
+      "storedBytes": 2798,
+      "sha256": "87f0f3f128a9460728049fba0a08383bc6dee3211b6bd07131a951ebf453fd60"
+    },
+    "23-5": {
+      "fill": "mixed",
+      "file": "23-5.bin.gz",
+      "bytes": 180025,
+      "storedBytes": 1612,
+      "sha256": "d27037824c941c550cb5478d56cde9fa49201d2cf9b244175243d53ee44c7ca8"
+    },
+    "24-5": {
+      "fill": "land"
+    },
+    "25-5": {
+      "fill": "mixed",
+      "file": "25-5.bin.gz",
+      "bytes": 180157,
+      "storedBytes": 1049,
+      "sha256": "f03bf42cc7a764cf3a76d78c041d291e6da38d024d5c6b2d9c9dbd3e2dc2ac4b"
+    },
+    "26-5": {
+      "fill": "mixed",
+      "file": "26-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2908,
+      "sha256": "4ad2720f5f05335a7780dccbcd3caccb70802265a21067e9b60e15c00c113f41"
+    },
+    "27-5": {
+      "fill": "mixed",
+      "file": "27-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1956,
+      "sha256": "d534d1951db31006a6f116f6118ba324eaefdd3067f60173c9b45aa1182fff73"
+    },
+    "28-5": {
+      "fill": "mixed",
+      "file": "28-5.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 462,
+      "sha256": "f5900ed444881ac868d6ad4376fc1874c3d0695ee234f15297205dae23caeef1"
+    },
+    "29-5": {
+      "fill": "mixed",
+      "file": "29-5.bin.gz",
+      "bytes": 183713,
+      "storedBytes": 5010,
+      "sha256": "7a280044b634442f1db275690bdfb5eead2a64c8963e8ce09063e387113f61ef"
+    },
+    "30-5": {
+      "fill": "mixed",
+      "file": "30-5.bin.gz",
+      "bytes": 183061,
+      "storedBytes": 11230,
+      "sha256": "1ebc6efba309f8e9804adbea2328a9448600115a5c62190063f138a8fd49af0e"
+    },
+    "31-5": {
+      "fill": "mixed",
+      "file": "31-5.bin.gz",
+      "bytes": 185201,
+      "storedBytes": 8731,
+      "sha256": "c8bc1a5f56953625b68009f0def50f323fcf149bf3b9a4b6bc951313b587c9f2"
+    },
+    "32-5": {
+      "fill": "mixed",
+      "file": "32-5.bin.gz",
+      "bytes": 181397,
+      "storedBytes": 1655,
+      "sha256": "d4f077be4dfaafbb510c1d25365c6ed462a9365c4a0bee6a3d063fc9a50dace9"
+    },
+    "33-5": {
+      "fill": "water"
+    },
+    "34-5": {
+      "fill": "water"
+    },
+    "35-5": {
+      "fill": "water"
+    },
+    "0-6": {
+      "fill": "mixed",
+      "file": "0-6.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 245,
+      "sha256": "ba5ee8edcd5ac3117dee190d5481310f9d89cdd9e54e0bd6575247539d68bb9d"
+    },
+    "1-6": {
+      "fill": "mixed",
+      "file": "1-6.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 313,
+      "sha256": "8e1cd62571add4736a6025b1a4375ea3de5d74219ee6702a203666d02ca5517d"
+    },
+    "2-6": {
+      "fill": "mixed",
+      "file": "2-6.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1093,
+      "sha256": "1d614c28fa83d60aec7b3de50d7001430d5d4b50114dfad9045d0a18be15fd21"
+    },
+    "3-6": {
+      "fill": "water"
+    },
+    "4-6": {
+      "fill": "water"
+    },
+    "5-6": {
+      "fill": "water"
+    },
+    "6-6": {
+      "fill": "mixed",
+      "file": "6-6.bin.gz",
+      "bytes": 180113,
+      "storedBytes": 5275,
+      "sha256": "d86797f29775dd51b95038d759ebd749bff04dbad945165735628a1d0f4579ee"
+    },
+    "7-6": {
+      "fill": "mixed",
+      "file": "7-6.bin.gz",
+      "bytes": 180733,
+      "storedBytes": 3577,
+      "sha256": "ecf27c51440e25b763767ab3ecee80d56ceecdd96bd7b71e8fa927f9a3196b0f"
+    },
+    "8-6": {
+      "fill": "mixed",
+      "file": "8-6.bin.gz",
+      "bytes": 182465,
+      "storedBytes": 5423,
+      "sha256": "c81b110182d18ebc954ceb3a2423234d57b0850343336451e05cda415d966bad"
+    },
+    "9-6": {
+      "fill": "mixed",
+      "file": "9-6.bin.gz",
+      "bytes": 182505,
+      "storedBytes": 7241,
+      "sha256": "8b485022ef8bb008a09b85a07629054490f57eeb7405239913a66e5d36100c55"
+    },
+    "10-6": {
+      "fill": "mixed",
+      "file": "10-6.bin.gz",
+      "bytes": 181165,
+      "storedBytes": 6272,
+      "sha256": "5b8269f1610eb23a4423c08c62ea3cb7909b6d0ca9b3ad2fd42a1cd939b83772"
+    },
+    "11-6": {
+      "fill": "water"
+    },
+    "12-6": {
+      "fill": "water"
+    },
+    "13-6": {
+      "fill": "water"
+    },
+    "14-6": {
+      "fill": "water"
+    },
+    "15-6": {
+      "fill": "water"
+    },
+    "16-6": {
+      "fill": "mixed",
+      "file": "16-6.bin.gz",
+      "bytes": 180069,
+      "storedBytes": 3483,
+      "sha256": "9d1dc7ca296fa238ee01bc2266586b9451590d08147f01db351543489916f90a"
+    },
+    "17-6": {
+      "fill": "mixed",
+      "file": "17-6.bin.gz",
+      "bytes": 180037,
+      "storedBytes": 343,
+      "sha256": "a7b45df59521a73b216e37d17dabab1100bafc69e4ac81bb4cdb569d733ab12d"
+    },
+    "18-6": {
+      "fill": "land"
+    },
+    "19-6": {
+      "fill": "land"
+    },
+    "20-6": {
+      "fill": "land"
+    },
+    "21-6": {
+      "fill": "mixed",
+      "file": "21-6.bin.gz",
+      "bytes": 180061,
+      "storedBytes": 5649,
+      "sha256": "cee84640b33944d5965992d651b87b244a32b37a7829c0877d516ea1a97ed059"
+    },
+    "22-6": {
+      "fill": "mixed",
+      "file": "22-6.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 1487,
+      "sha256": "84bc73872128bf577f05e688e5e92e2fc2bec51fc0e89b83358284f7dda84648"
+    },
+    "23-6": {
+      "fill": "mixed",
+      "file": "23-6.bin.gz",
+      "bytes": 180381,
+      "storedBytes": 5900,
+      "sha256": "27c5c88dc9525db26221703ae3f69eac976197c0f5352975fbeab81711d7df92"
+    },
+    "24-6": {
+      "fill": "mixed",
+      "file": "24-6.bin.gz",
+      "bytes": 180373,
+      "storedBytes": 2567,
+      "sha256": "2f4bd317301abeb74c6e8b2736c3170b9cfa5fabdc834099f1ce2c9251fc5213"
+    },
+    "25-6": {
+      "fill": "mixed",
+      "file": "25-6.bin.gz",
+      "bytes": 181389,
+      "storedBytes": 2072,
+      "sha256": "1df3c42649ea69b8213da59f9e603654366d448b15a79af5065b5fd06b00fbb0"
+    },
+    "26-6": {
+      "fill": "mixed",
+      "file": "26-6.bin.gz",
+      "bytes": 182777,
+      "storedBytes": 2493,
+      "sha256": "2a532887b4ce5799563a3da9357b4d22d781ea35e2d22ef4a88425276d6e15a9"
+    },
+    "27-6": {
+      "fill": "mixed",
+      "file": "27-6.bin.gz",
+      "bytes": 183873,
+      "storedBytes": 3652,
+      "sha256": "5559e242fed3d52d642fbbd118182423e4f9f369c8ea529757f761fbea906d57"
+    },
+    "28-6": {
+      "fill": "mixed",
+      "file": "28-6.bin.gz",
+      "bytes": 182101,
+      "storedBytes": 2360,
+      "sha256": "ce3581d133d50b03e215ed7316ccd3dc612f1e8b1eedff3a3d3e70417ce43288"
+    },
+    "29-6": {
+      "fill": "mixed",
+      "file": "29-6.bin.gz",
+      "bytes": 188357,
+      "storedBytes": 7314,
+      "sha256": "caac29fe63cc4c2225e5e2e4130a9fac78ad251a13f24dc892d3f13419ddd446"
+    },
+    "30-6": {
+      "fill": "mixed",
+      "file": "30-6.bin.gz",
+      "bytes": 181789,
+      "storedBytes": 4605,
+      "sha256": "348a5a3396705b2d792858098370f4ca1c0bfff1118bb5cdf72230f32042d03c"
+    },
+    "31-6": {
+      "fill": "mixed",
+      "file": "31-6.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 276,
+      "sha256": "c6dae1009033823c6bf9cea32e470f18ca0572168e81ebdec9313097f9c9f591"
+    },
+    "32-6": {
+      "fill": "mixed",
+      "file": "32-6.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 395,
+      "sha256": "7803900f7a7ee6c1a2107424e82d771d913e391392d516b22f9bfb77fec731d1"
+    },
+    "33-6": {
+      "fill": "mixed",
+      "file": "33-6.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 236,
+      "sha256": "bb9db69751fc51b0cb985e722455ad7ed099ad9499a14832561ab3eb4fc1ea6d"
+    },
+    "34-6": {
+      "fill": "water"
+    },
+    "35-6": {
+      "fill": "water"
+    },
+    "0-7": {
+      "fill": "water"
+    },
+    "1-7": {
+      "fill": "mixed",
+      "file": "1-7.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 226,
+      "sha256": "b3ff1dd7133ce4b814da87c98dc5358d17fc98a3309ee3d2cdfc6329fbf23f42"
+    },
+    "2-7": {
+      "fill": "mixed",
+      "file": "2-7.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 674,
+      "sha256": "757d645ed33941cc9860c4f8a8aad4cdb6ac8b2b9884315a3aee3ed0ceb06bef"
+    },
+    "3-7": {
+      "fill": "water"
+    },
+    "4-7": {
+      "fill": "water"
+    },
+    "5-7": {
+      "fill": "water"
+    },
+    "6-7": {
+      "fill": "mixed",
+      "file": "6-7.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 327,
+      "sha256": "c39cacd341694c0dcb2da07c81da9627c4587d1973b70dd8cdd1564c162b3495"
+    },
+    "7-7": {
+      "fill": "mixed",
+      "file": "7-7.bin.gz",
+      "bytes": 180373,
+      "storedBytes": 1731,
+      "sha256": "7cb73c292450e6b14f516be7164ec901e0ec87462106708c8334d2d4b7726c05"
+    },
+    "8-7": {
+      "fill": "mixed",
+      "file": "8-7.bin.gz",
+      "bytes": 186757,
+      "storedBytes": 4083,
+      "sha256": "896d22adf4e9ff2af2465c0e83b95471c04c1a398839f7f646059e1240712892"
+    },
+    "9-7": {
+      "fill": "mixed",
+      "file": "9-7.bin.gz",
+      "bytes": 188693,
+      "storedBytes": 6308,
+      "sha256": "530f0ae285bb7f167a2876df484387f662aea7e753467c1a1fbf780e933731ae"
+    },
+    "10-7": {
+      "fill": "mixed",
+      "file": "10-7.bin.gz",
+      "bytes": 181541,
+      "storedBytes": 4665,
+      "sha256": "b89d07f288e43128223e53c05957048e4cc42d20b83fe6f82dc8b8d31d9b880e"
+    },
+    "11-7": {
+      "fill": "mixed",
+      "file": "11-7.bin.gz",
+      "bytes": 181073,
+      "storedBytes": 5425,
+      "sha256": "39b3d4baf1d57d497616534da7fc8e5f9c186069668da103aa0ffd5013252432"
+    },
+    "12-7": {
+      "fill": "mixed",
+      "file": "12-7.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 336,
+      "sha256": "682d53ba4e6687f5535a9360fa307fb7595983993027afaa234211b0d768bbf9"
+    },
+    "13-7": {
+      "fill": "water"
+    },
+    "14-7": {
+      "fill": "water"
+    },
+    "15-7": {
+      "fill": "mixed",
+      "file": "15-7.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1040,
+      "sha256": "ded5214223bb22259bb159dc3aa122d86c866133a4362fe62a07baf439f57d19"
+    },
+    "16-7": {
+      "fill": "mixed",
+      "file": "16-7.bin.gz",
+      "bytes": 181481,
+      "storedBytes": 4153,
+      "sha256": "fb6612b965edfd44a4ffaab19f1fbcc5514e945f305173c0d2e40e16d460f231"
+    },
+    "17-7": {
+      "fill": "mixed",
+      "file": "17-7.bin.gz",
+      "bytes": 180157,
+      "storedBytes": 395,
+      "sha256": "376d65c878ad267cc99fe5f310683088cacaa6a27071ab26e2bec5dc77181d20"
+    },
+    "18-7": {
+      "fill": "mixed",
+      "file": "18-7.bin.gz",
+      "bytes": 180505,
+      "storedBytes": 556,
+      "sha256": "9f9683b7f8dcd14d355c78f83b0e6d32359ea337103973737d40b422638bd3ce"
+    },
+    "19-7": {
+      "fill": "mixed",
+      "file": "19-7.bin.gz",
+      "bytes": 180037,
+      "storedBytes": 445,
+      "sha256": "a2b2048e5412608327900eb6bba4794c9f34490e2ee8fcad1a9d88b33f623280"
+    },
+    "20-7": {
+      "fill": "land"
+    },
+    "21-7": {
+      "fill": "mixed",
+      "file": "21-7.bin.gz",
+      "bytes": 180085,
+      "storedBytes": 1855,
+      "sha256": "10b337f2dcc21104b076f5a72c7e528fb0926ba7f0876aa919dfda5699652903"
+    },
+    "22-7": {
+      "fill": "mixed",
+      "file": "22-7.bin.gz",
+      "bytes": 180313,
+      "storedBytes": 4766,
+      "sha256": "e0534f8695866ea4e0fc7925abae99b1b707786881e342cfd2a5c5eedbbc0d6f"
+    },
+    "23-7": {
+      "fill": "mixed",
+      "file": "23-7.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 2400,
+      "sha256": "d94afea1d9f48eb2c443f07f5472a39f9514d8a9cbe8a8111ede7cf5ba9df770"
+    },
+    "24-7": {
+      "fill": "water"
+    },
+    "25-7": {
+      "fill": "mixed",
+      "file": "25-7.bin.gz",
+      "bytes": 185821,
+      "storedBytes": 3655,
+      "sha256": "0867e06d1f5790ace2436cc62039b3dbec50de81b113efbdef9b775bcba744ac"
+    },
+    "26-7": {
+      "fill": "mixed",
+      "file": "26-7.bin.gz",
+      "bytes": 182001,
+      "storedBytes": 2739,
+      "sha256": "e36dbdd4fffc9dee63e39ecbe20148e7b14633a15623f9506270e7071fc82da2"
+    },
+    "27-7": {
+      "fill": "mixed",
+      "file": "27-7.bin.gz",
+      "bytes": 187193,
+      "storedBytes": 7254,
+      "sha256": "2cae0bf7656c565eddd2604c243e0cc1e12742d90d17b0d87cf6802ad2dd9847"
+    },
+    "28-7": {
+      "fill": "mixed",
+      "file": "28-7.bin.gz",
+      "bytes": 192845,
+      "storedBytes": 6605,
+      "sha256": "a0e1d26af453201ad72b86edf90db3351762c209d11b6b395c2ad78aa4986df8"
+    },
+    "29-7": {
+      "fill": "mixed",
+      "file": "29-7.bin.gz",
+      "bytes": 180933,
+      "storedBytes": 2156,
+      "sha256": "33f636f37d49a5756646e6361f6192e4dac4e9930ed788bbdced4cc575037b9c"
+    },
+    "30-7": {
+      "fill": "mixed",
+      "file": "30-7.bin.gz",
+      "bytes": 188209,
+      "storedBytes": 9500,
+      "sha256": "da0e17fc3e9816806a60931a803c62c90bfa0cbb406f5ff873b999dc44378e97"
+    },
+    "31-7": {
+      "fill": "water"
+    },
+    "32-7": {
+      "fill": "mixed",
+      "file": "32-7.bin.gz",
+      "bytes": 180033,
+      "storedBytes": 662,
+      "sha256": "de3802ed5fcea0e45b852827538552caa1ae0ca8dc89f16b6b0d2a920f8b600a"
+    },
+    "33-7": {
+      "fill": "water"
+    },
+    "34-7": {
+      "fill": "mixed",
+      "file": "34-7.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 295,
+      "sha256": "626870c810113625b608568e72ffff1eba601ce2d3c9566132fe8695ae5cf0d3"
+    },
+    "35-7": {
+      "fill": "water"
+    },
+    "0-8": {
+      "fill": "mixed",
+      "file": "0-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 228,
+      "sha256": "03b9b647939e3138a300c1bac7c6bc790261afeec0787a213f88c35959f7eb1f"
+    },
+    "1-8": {
+      "fill": "mixed",
+      "file": "1-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 243,
+      "sha256": "efbef404178682c5c27d3b1d8ccdbc02f0ba9bd88ed5ebe144b6d3d30c8a9882"
+    },
+    "2-8": {
+      "fill": "mixed",
+      "file": "2-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 466,
+      "sha256": "28ced5de35fc237440378005ce35da1be7812172db3f473b1f365f27ea117c2c"
+    },
+    "3-8": {
+      "fill": "water"
+    },
+    "4-8": {
+      "fill": "water"
+    },
+    "5-8": {
+      "fill": "water"
+    },
+    "6-8": {
+      "fill": "water"
+    },
+    "7-8": {
+      "fill": "water"
+    },
+    "8-8": {
+      "fill": "mixed",
+      "file": "8-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 373,
+      "sha256": "755cc2f3ad9d2ab13f3b78a580949667249f710975784bd9087bd70e0665613f"
+    },
+    "9-8": {
+      "fill": "mixed",
+      "file": "9-8.bin.gz",
+      "bytes": 182357,
+      "storedBytes": 2920,
+      "sha256": "dce742fac2bb73a3cd9a8b5e4f9e0b052d69a3cbd3b37e98f8ce367b2fcbabe7"
+    },
+    "10-8": {
+      "fill": "mixed",
+      "file": "10-8.bin.gz",
+      "bytes": 196089,
+      "storedBytes": 4855,
+      "sha256": "3b0d75528189902fe61170737f9e2e248c47c8a4d6320b0facb6bbae78403f9f"
+    },
+    "11-8": {
+      "fill": "mixed",
+      "file": "11-8.bin.gz",
+      "bytes": 187833,
+      "storedBytes": 2214,
+      "sha256": "93bd9df4cc3c828d5e8a21228dfc90decb1ea946d7c16d6a9da8b5c106b09749"
+    },
+    "12-8": {
+      "fill": "mixed",
+      "file": "12-8.bin.gz",
+      "bytes": 190705,
+      "storedBytes": 4142,
+      "sha256": "befe5e71b25615257c575fe35fad0b419c7a76df27aa452b65a3e74391a58cf5"
+    },
+    "13-8": {
+      "fill": "mixed",
+      "file": "13-8.bin.gz",
+      "bytes": 180141,
+      "storedBytes": 596,
+      "sha256": "bd24f879d0c64eba299989b9b2dbdc9e2b4a768fe1766ac8a57fc6619dd9c4f5"
+    },
+    "14-8": {
+      "fill": "water"
+    },
+    "15-8": {
+      "fill": "mixed",
+      "file": "15-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 241,
+      "sha256": "9bac9e51a0062f19330b722f9d734743580fffd8c7a476b452a8b4a0cd06d6b0"
+    },
+    "16-8": {
+      "fill": "mixed",
+      "file": "16-8.bin.gz",
+      "bytes": 183809,
+      "storedBytes": 1872,
+      "sha256": "2ca36eb15275dc98b756d613f10ba632449a054d61bfa31a4857334e0e5fffbd"
+    },
+    "17-8": {
+      "fill": "mixed",
+      "file": "17-8.bin.gz",
+      "bytes": 183925,
+      "storedBytes": 4057,
+      "sha256": "f2242846fa90aefb86b37a3cc51b761d0121fe9b0d5c059d3d35d67ae97f5b17"
+    },
+    "18-8": {
+      "fill": "mixed",
+      "file": "18-8.bin.gz",
+      "bytes": 187833,
+      "storedBytes": 4940,
+      "sha256": "dd476210e317fa2659d36fdb048b63cc67b1f38a501cbe5e76b448078b7b7aaa"
+    },
+    "19-8": {
+      "fill": "mixed",
+      "file": "19-8.bin.gz",
+      "bytes": 181265,
+      "storedBytes": 479,
+      "sha256": "a80b36d66ffdf27a4bc9f2c729dfc10730ec7c458373ed3e8ba689a4fda8cff5"
+    },
+    "20-8": {
+      "fill": "land"
+    },
+    "21-8": {
+      "fill": "mixed",
+      "file": "21-8.bin.gz",
+      "bytes": 180029,
+      "storedBytes": 2995,
+      "sha256": "5d3bc4e158c0084b9847b2672187d58e634456f3b702381dc01d3351f3167471"
+    },
+    "22-8": {
+      "fill": "mixed",
+      "file": "22-8.bin.gz",
+      "bytes": 180193,
+      "storedBytes": 2359,
+      "sha256": "882a479d8d61fcf4548e5847200b779eda2b8c274e4c0b51d4933c20b719613e"
+    },
+    "23-8": {
+      "fill": "mixed",
+      "file": "23-8.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 594,
+      "sha256": "4efb90bccb0067f7732469efaaafa22b1ac6f21f2ceaeae9757a9db3a2375210"
+    },
+    "24-8": {
+      "fill": "water"
+    },
+    "25-8": {
+      "fill": "mixed",
+      "file": "25-8.bin.gz",
+      "bytes": 180973,
+      "storedBytes": 2243,
+      "sha256": "847d94a8ae804b300aa0af9e3d3638da1ad3bf250fde4111edc1ef92e6014fbe"
+    },
+    "26-8": {
+      "fill": "mixed",
+      "file": "26-8.bin.gz",
+      "bytes": 181325,
+      "storedBytes": 1958,
+      "sha256": "fc8df92e8c5831255ca0c50d078197335b5a959f1d49a0ecee5482e5fd1c9e5b"
+    },
+    "27-8": {
+      "fill": "mixed",
+      "file": "27-8.bin.gz",
+      "bytes": 185837,
+      "storedBytes": 5916,
+      "sha256": "2244009df69c4b827b5e62b839dd69d656fa0331262df179f06b3512c1f47df3"
+    },
+    "28-8": {
+      "fill": "mixed",
+      "file": "28-8.bin.gz",
+      "bytes": 191277,
+      "storedBytes": 7998,
+      "sha256": "a70df32fefb44121673e3c4a8c435c805c9599ceaa4c606f701ee2ff6ec9cb51"
+    },
+    "29-8": {
+      "fill": "mixed",
+      "file": "29-8.bin.gz",
+      "bytes": 190389,
+      "storedBytes": 6151,
+      "sha256": "9535a334ec59bbbc7fe618109d26ddd4bbde8ef6f07960bdcc2c13902899b438"
+    },
+    "30-8": {
+      "fill": "mixed",
+      "file": "30-8.bin.gz",
+      "bytes": 184625,
+      "storedBytes": 8351,
+      "sha256": "477f3d244b4a509e82ace931475aea7f26677dbbec474fd0c10bc4bfc8b0efc3"
+    },
+    "31-8": {
+      "fill": "mixed",
+      "file": "31-8.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 580,
+      "sha256": "b1f6e2323073868e1af12b9f7d4478e2170d13540f179b6071f37c6ed732d32f"
+    },
+    "32-8": {
+      "fill": "mixed",
+      "file": "32-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 262,
+      "sha256": "019dde4b1426e252e99fb1e7223d4c0969268347377c66fd8ce9838e7e8daf06"
+    },
+    "33-8": {
+      "fill": "mixed",
+      "file": "33-8.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 437,
+      "sha256": "6a189322a7df74137e377800a5aa399bb6a0eca09e963336a56cf6bb6b616900"
+    },
+    "34-8": {
+      "fill": "mixed",
+      "file": "34-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 433,
+      "sha256": "4b0606eb7df5fffbc1e9ae1b0ef7c3ce58444f428db816db3402d518207910fb"
+    },
+    "35-8": {
+      "fill": "mixed",
+      "file": "35-8.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 636,
+      "sha256": "117b17e9f266ec0040b6096037e4bec8d21773fbc3d90ef1d347f3fe3f77bfdf"
+    },
+    "0-9": {
+      "fill": "mixed",
+      "file": "0-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 326,
+      "sha256": "8e6ca6b715f42a0ed289eee10e066099e49c058c7c839898b6dd059bc46a3032"
+    },
+    "1-9": {
+      "fill": "mixed",
+      "file": "1-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 222,
+      "sha256": "660cb0ac151bdd7f0d9bd9bb3b139eed7e9db869e3296b70d6141b4e8fa6d6d7"
+    },
+    "2-9": {
+      "fill": "mixed",
+      "file": "2-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 300,
+      "sha256": "6f5ad74475da2e82ac222d1ea6a58d3187f86eaae5c42e83850371c69faf8d18"
+    },
+    "3-9": {
+      "fill": "mixed",
+      "file": "3-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 383,
+      "sha256": "cecf7af6237c2178e74e1c0ad95450380ef6a9a46ea9b2afb914bac45941bc6e"
+    },
+    "4-9": {
+      "fill": "mixed",
+      "file": "4-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 380,
+      "sha256": "9ac7ed81b21ffe85bb505168035c8e50af9ec1e678deea52d22c2b63c949ff73"
+    },
+    "5-9": {
+      "fill": "water"
+    },
+    "6-9": {
+      "fill": "water"
+    },
+    "7-9": {
+      "fill": "water"
+    },
+    "8-9": {
+      "fill": "mixed",
+      "file": "8-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 871,
+      "sha256": "022c8dc1c4ff8ebc89e2d848ace8226c427b3d7ade0e639017a96a5efb8af40e"
+    },
+    "9-9": {
+      "fill": "mixed",
+      "file": "9-9.bin.gz",
+      "bytes": 180489,
+      "storedBytes": 2218,
+      "sha256": "6b5e1a1a1040585de69022714c07a97795a037df0c6fe39a96205d0212e896e3"
+    },
+    "10-9": {
+      "fill": "mixed",
+      "file": "10-9.bin.gz",
+      "bytes": 199837,
+      "storedBytes": 1639,
+      "sha256": "614eea0dace2488fd3ac2b4d2247e7150ca15de1a9e20d177d6a29f76024fc2c"
+    },
+    "11-9": {
+      "fill": "land",
+      "file": "11-9.bin.gz",
+      "bytes": 22917,
+      "storedBytes": 379,
+      "sha256": "d9dcd9d5ed32be48e1d3c361431d54d569d75b563ec97ea77c28c06dfb94bf41"
+    },
+    "12-9": {
+      "fill": "mixed",
+      "file": "12-9.bin.gz",
+      "bytes": 193821,
+      "storedBytes": 2689,
+      "sha256": "e572fe67ac8b3f213fe28e3b9ec1bc1dd36edd47e64972ab70a4f0d0fe14b2fa"
+    },
+    "13-9": {
+      "fill": "mixed",
+      "file": "13-9.bin.gz",
+      "bytes": 187893,
+      "storedBytes": 5897,
+      "sha256": "cc50263dd0a206c424f3208173898b32f6a9344e70957ccd322a8d660bc5c870"
+    },
+    "14-9": {
+      "fill": "mixed",
+      "file": "14-9.bin.gz",
+      "bytes": 181353,
+      "storedBytes": 2071,
+      "sha256": "40343b327853b5ea7e1fc8b6856147f2afc7a890d7b1b99d2cced76be3536fbc"
+    },
+    "15-9": {
+      "fill": "water"
+    },
+    "16-9": {
+      "fill": "mixed",
+      "file": "16-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 263,
+      "sha256": "68a0217f08be943315ae7f0f4c8828dff7ab1e1a7618c7cff7975893ead15f5d"
+    },
+    "17-9": {
+      "fill": "mixed",
+      "file": "17-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 221,
+      "sha256": "fd78dd17ce81f1d30d3ca9bf23f67e0ab1541d7325c2248269f41e360ffc43d8"
+    },
+    "18-9": {
+      "fill": "mixed",
+      "file": "18-9.bin.gz",
+      "bytes": 181189,
+      "storedBytes": 1389,
+      "sha256": "cf1c0f2c45e7908da846c1a5917db735627e8409c3cea7ba3d2a4102ca5f6fd0"
+    },
+    "19-9": {
+      "fill": "mixed",
+      "file": "19-9.bin.gz",
+      "bytes": 182705,
+      "storedBytes": 2875,
+      "sha256": "59ca259d632987fba2be8adc7428d1b198d1dd19e32cc4e228b54a53be27d970"
+    },
+    "20-9": {
+      "fill": "mixed",
+      "file": "20-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2615,
+      "sha256": "b857753007a1f110babb432984eda79ccad89be5e7ae4978471bd17e16f2ac67"
+    },
+    "21-9": {
+      "fill": "mixed",
+      "file": "21-9.bin.gz",
+      "bytes": 180841,
+      "storedBytes": 6174,
+      "sha256": "c9f6bd233c0de43269b0a23a3c2797e3af41e39b63e9b081a8e4dce9c5a41321"
+    },
+    "22-9": {
+      "fill": "mixed",
+      "file": "22-9.bin.gz",
+      "bytes": 180165,
+      "storedBytes": 1398,
+      "sha256": "3b373dde5642b0d364bfc8bf8d166f4f87ba1eeae8d92d282451f2d83fc0f84b"
+    },
+    "23-9": {
+      "fill": "mixed",
+      "file": "23-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 416,
+      "sha256": "555f903fbc87225e605f84be769a2624e61c75a7b9d02efcc77c543ff5d6e5dc"
+    },
+    "24-9": {
+      "fill": "water"
+    },
+    "25-9": {
+      "fill": "mixed",
+      "file": "25-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 353,
+      "sha256": "574e3ae7131fc9dca35ff3943a506d327fdc085afee4a4583a55efdcac428d6a"
+    },
+    "26-9": {
+      "fill": "water"
+    },
+    "27-9": {
+      "fill": "mixed",
+      "file": "27-9.bin.gz",
+      "bytes": 180557,
+      "storedBytes": 1287,
+      "sha256": "e7f8ec7a2823805628e9155946e8f26370f8143d01759643e67d9504a5cb8519"
+    },
+    "28-9": {
+      "fill": "mixed",
+      "file": "28-9.bin.gz",
+      "bytes": 194333,
+      "storedBytes": 7404,
+      "sha256": "c054c4d97610bcc88e5b5f479b165607d926451da06a36b76bb1a678be75c940"
+    },
+    "29-9": {
+      "fill": "mixed",
+      "file": "29-9.bin.gz",
+      "bytes": 194181,
+      "storedBytes": 8638,
+      "sha256": "d93ef5143dcf6e116c92b184c4bdac0ac95ff42e013d54cb422813edfadb117c"
+    },
+    "30-9": {
+      "fill": "mixed",
+      "file": "30-9.bin.gz",
+      "bytes": 183793,
+      "storedBytes": 11285,
+      "sha256": "1d1c45da8d9d1f59153b28d384496da7a9921199bbb5b1d026173adbba6bd191"
+    },
+    "31-9": {
+      "fill": "mixed",
+      "file": "31-9.bin.gz",
+      "bytes": 192113,
+      "storedBytes": 10266,
+      "sha256": "a8c190acb301123f1bc3cf94daf6c2784908ea54d0b859192ea503d9315e94c4"
+    },
+    "32-9": {
+      "fill": "mixed",
+      "file": "32-9.bin.gz",
+      "bytes": 189473,
+      "storedBytes": 6484,
+      "sha256": "b52f04087077b110df5fce046935b5bf4743e863d13f78fb8e712b687cfcf86d"
+    },
+    "33-9": {
+      "fill": "mixed",
+      "file": "33-9.bin.gz",
+      "bytes": 183689,
+      "storedBytes": 6974,
+      "sha256": "151705f835bf600f126a2b6cf491fb9921fbaec39b26e10a4168426977e2b0e5"
+    },
+    "34-9": {
+      "fill": "mixed",
+      "file": "34-9.bin.gz",
+      "bytes": 180329,
+      "storedBytes": 1373,
+      "sha256": "aed1367a262285f5e9ed58f84d1b3fa28ac3dfc6d04d6e53f20fc2e239d33dbe"
+    },
+    "35-9": {
+      "fill": "mixed",
+      "file": "35-9.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 492,
+      "sha256": "c4cd31924fe283fc01330ac08fbdc6de064f7632a1dd43100ad5d325c9498ac9"
+    },
+    "0-10": {
+      "fill": "mixed",
+      "file": "0-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1276,
+      "sha256": "f777daeb6dd848e346e812d6813508c5c70a87218cccbf668c396e4dc3a66a8c"
+    },
+    "1-10": {
+      "fill": "mixed",
+      "file": "1-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 352,
+      "sha256": "18e218033129a54bc3db2ad7f5de40bb5b87be8837abeff3744ac32f3c005e14"
+    },
+    "2-10": {
+      "fill": "mixed",
+      "file": "2-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 478,
+      "sha256": "afc2c1c3c02c03c294f3ec633f08190b2a6c2799bb3ebd7bc90f494b3db5498c"
+    },
+    "3-10": {
+      "fill": "mixed",
+      "file": "3-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1116,
+      "sha256": "36c2811b09efbc6940dea1a297d44a4ded7b9b304d1d82260e2a1825a3c8cc2d"
+    },
+    "4-10": {
+      "fill": "mixed",
+      "file": "4-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 365,
+      "sha256": "fd7d2ee21c5dfacf823b026296ec606fce0c94530fc1fcce3667ab5d694d612b"
+    },
+    "5-10": {
+      "fill": "water"
+    },
+    "6-10": {
+      "fill": "water"
+    },
+    "7-10": {
+      "fill": "water"
+    },
+    "8-10": {
+      "fill": "water"
+    },
+    "9-10": {
+      "fill": "water"
+    },
+    "10-10": {
+      "fill": "mixed",
+      "file": "10-10.bin.gz",
+      "bytes": 180777,
+      "storedBytes": 2540,
+      "sha256": "213f805ea4eb728760ca178439c92905d0ce867d1c459da2f68d75c9caf740ac"
+    },
+    "11-10": {
+      "fill": "mixed",
+      "file": "11-10.bin.gz",
+      "bytes": 186241,
+      "storedBytes": 1671,
+      "sha256": "26b8c029938abc6b161eac69fc72161eb5b05cf841b6dffc351f34e7d25b2782"
+    },
+    "12-10": {
+      "fill": "mixed",
+      "file": "12-10.bin.gz",
+      "bytes": 180669,
+      "storedBytes": 931,
+      "sha256": "358808c2637d795f8883a196339c78259eccfe39bc1d8ef893204b4e26932c6b"
+    },
+    "13-10": {
+      "fill": "mixed",
+      "file": "13-10.bin.gz",
+      "bytes": 180425,
+      "storedBytes": 2705,
+      "sha256": "986d955a194a33dd2b024a1d1c852a4a0cba3837c066cd97ff02506ea789dbc0"
+    },
+    "14-10": {
+      "fill": "mixed",
+      "file": "14-10.bin.gz",
+      "bytes": 181561,
+      "storedBytes": 2543,
+      "sha256": "307afca5f5c1462b5fe3097dad3f0d1559bf4680fcc9a1f107a1d0fba0ebe285"
+    },
+    "15-10": {
+      "fill": "water"
+    },
+    "16-10": {
+      "fill": "water"
+    },
+    "17-10": {
+      "fill": "mixed",
+      "file": "17-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 273,
+      "sha256": "24d0ba9e1e9a00045bf26ca01d62ec9ad554257a2565a1c85a3acf86f64e1989"
+    },
+    "18-10": {
+      "fill": "water"
+    },
+    "19-10": {
+      "fill": "mixed",
+      "file": "19-10.bin.gz",
+      "bytes": 180305,
+      "storedBytes": 1949,
+      "sha256": "20273e6852ea2cbb28ba733d232ce72bfbfaf613aab46ccdcc786cea78e10d43"
+    },
+    "20-10": {
+      "fill": "mixed",
+      "file": "20-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1467,
+      "sha256": "32441d82d3d8e429344dce088c8e70c39448daa65464123be5280696167bdbae"
+    },
+    "21-10": {
+      "fill": "mixed",
+      "file": "21-10.bin.gz",
+      "bytes": 182121,
+      "storedBytes": 3348,
+      "sha256": "5e992fb277bd0f47c12a419172498eb18fd6da74e1004c0b0505a85162a76996"
+    },
+    "22-10": {
+      "fill": "mixed",
+      "file": "22-10.bin.gz",
+      "bytes": 184057,
+      "storedBytes": 5301,
+      "sha256": "9859a1c4739e18d8b589759600c136524e1265af7c3757c6c8efe9286b562ff2"
+    },
+    "23-10": {
+      "fill": "mixed",
+      "file": "23-10.bin.gz",
+      "bytes": 180461,
+      "storedBytes": 838,
+      "sha256": "34b0cf53ded31f65aa7e13446363e17ce046c4c8ec58299267b8aff7e98cf0f5"
+    },
+    "24-10": {
+      "fill": "mixed",
+      "file": "24-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 269,
+      "sha256": "76509a9225b65a94c8759c7859b8d133cfa5758eaf40eb5e11f4c1c61d13dc0e"
+    },
+    "25-10": {
+      "fill": "water"
+    },
+    "26-10": {
+      "fill": "water"
+    },
+    "27-10": {
+      "fill": "mixed",
+      "file": "27-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 241,
+      "sha256": "946ed7a00d3493fd2b04ff42d05e2a2c6341102ad4de5990cd49e80570c7272c"
+    },
+    "28-10": {
+      "fill": "mixed",
+      "file": "28-10.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 268,
+      "sha256": "cfa147c1f529d3f22a188037def30b565d0fa063b4d766a1e7e7d6054d80bb20"
+    },
+    "29-10": {
+      "fill": "mixed",
+      "file": "29-10.bin.gz",
+      "bytes": 180017,
+      "storedBytes": 287,
+      "sha256": "8a1651d79bca3d2933044dfa3bfc89149054c4011e821f085fb5a278c141c610"
+    },
+    "30-10": {
+      "fill": "mixed",
+      "file": "30-10.bin.gz",
+      "bytes": 180933,
+      "storedBytes": 5975,
+      "sha256": "347c4f51835b0a243c7682a3ba3b9a9ab7726eeb557c309ef039464a6e40b364"
+    },
+    "31-10": {
+      "fill": "mixed",
+      "file": "31-10.bin.gz",
+      "bytes": 184361,
+      "storedBytes": 6344,
+      "sha256": "420605ee95048ea68a2c990861b221854c109ea2bc22b268603dc7e50e747b16"
+    },
+    "32-10": {
+      "fill": "mixed",
+      "file": "32-10.bin.gz",
+      "bytes": 184725,
+      "storedBytes": 4274,
+      "sha256": "4591e59a73d10f2f7eed57a6ed341847669a2e55736f4967e91f968c301e702d"
+    },
+    "33-10": {
+      "fill": "mixed",
+      "file": "33-10.bin.gz",
+      "bytes": 180241,
+      "storedBytes": 1277,
+      "sha256": "b21372cb3244cd7862b5aae0d158d348ff3b7c5d11d0c897cecb092cfe84f442"
+    },
+    "34-10": {
+      "fill": "mixed",
+      "file": "34-10.bin.gz",
+      "bytes": 180345,
+      "storedBytes": 3010,
+      "sha256": "9d600a7b5039f3f21b12a86cc6476389a2b284344817506dd85a083d9dbb0a92"
+    },
+    "35-10": {
+      "fill": "mixed",
+      "file": "35-10.bin.gz",
+      "bytes": 180617,
+      "storedBytes": 2127,
+      "sha256": "b80a83458a600a601ae9ac4993859fa3522a0130be2a46b7362475bc8ebc3df1"
+    },
+    "0-11": {
+      "fill": "mixed",
+      "file": "0-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 435,
+      "sha256": "f41822571c6fcf34bcc3a1703107547e76f282e90ce2b2624dc26eac39acded9"
+    },
+    "1-11": {
+      "fill": "water"
+    },
+    "2-11": {
+      "fill": "mixed",
+      "file": "2-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 329,
+      "sha256": "aa126becf4377d9c41f2be514696abe93be721f98d70b8cdc8ac6152c69e8a9a"
+    },
+    "3-11": {
+      "fill": "mixed",
+      "file": "3-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 306,
+      "sha256": "0f7533adf4db52a2de57619f1d6ff11afe85b752b857245378325e5874714f6c"
+    },
+    "4-11": {
+      "fill": "mixed",
+      "file": "4-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 324,
+      "sha256": "a3cb6b75985e8e0194e9538df971cb5c81fa3c8f194ebb0687bd74631ac13a4b"
+    },
+    "5-11": {
+      "fill": "mixed",
+      "file": "5-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 251,
+      "sha256": "bef1fd882a02ddc60fd86f9c4a862dabd1cac571b1563cfa87829ff4378bde71"
+    },
+    "6-11": {
+      "fill": "water"
+    },
+    "7-11": {
+      "fill": "mixed",
+      "file": "7-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 302,
+      "sha256": "ce1da80372834040413167f3c6726fb943a33317e7f53b72e491eec4da1610e5"
+    },
+    "8-11": {
+      "fill": "water"
+    },
+    "9-11": {
+      "fill": "mixed",
+      "file": "9-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 222,
+      "sha256": "f562b62c547bfe9c79a9211e52860a919f5a448dbead7405b8605a5cc72f709d"
+    },
+    "10-11": {
+      "fill": "mixed",
+      "file": "10-11.bin.gz",
+      "bytes": 180045,
+      "storedBytes": 1690,
+      "sha256": "33bbf27171bdd6386aaf5a2a66a2309bb8577bdd56b02e898e5c5bfe29a10b78"
+    },
+    "11-11": {
+      "fill": "land"
+    },
+    "12-11": {
+      "fill": "mixed",
+      "file": "12-11.bin.gz",
+      "bytes": 180093,
+      "storedBytes": 2649,
+      "sha256": "4fa48b1a6a693b39f8aed1e2b9c5693eb3524e384510f32690e9fda23b66a1e4"
+    },
+    "13-11": {
+      "fill": "mixed",
+      "file": "13-11.bin.gz",
+      "bytes": 182641,
+      "storedBytes": 5713,
+      "sha256": "0562bcfc06e03b6ade21f9a760ac1597863eed256ca176b1a454f798fde94b60"
+    },
+    "14-11": {
+      "fill": "water"
+    },
+    "15-11": {
+      "fill": "mixed",
+      "file": "15-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 236,
+      "sha256": "2d0a36f3bfe95154867a799a0fca5aa81a7f7ef57b3f1b74ab823f4cdeba25fe"
+    },
+    "16-11": {
+      "fill": "water"
+    },
+    "17-11": {
+      "fill": "water"
+    },
+    "18-11": {
+      "fill": "water"
+    },
+    "19-11": {
+      "fill": "mixed",
+      "file": "19-11.bin.gz",
+      "bytes": 180101,
+      "storedBytes": 2006,
+      "sha256": "79a02e736a086bbac53abd553d339032a954b8c764bb5736931ac8d691b9f020"
+    },
+    "20-11": {
+      "fill": "mixed",
+      "file": "20-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 655,
+      "sha256": "a0ad7fa3f431c160f1e6d719737d9abf7841b184cf91082c24284d7701c984dc"
+    },
+    "21-11": {
+      "fill": "mixed",
+      "file": "21-11.bin.gz",
+      "bytes": 180993,
+      "storedBytes": 2484,
+      "sha256": "5dded073f50012292b6ac1f58de865d6069a3110a8d8cee727a505edea422611"
+    },
+    "22-11": {
+      "fill": "mixed",
+      "file": "22-11.bin.gz",
+      "bytes": 181621,
+      "storedBytes": 2099,
+      "sha256": "dcb3811b20e429fd66ee459a0946e76a3212d129efdb3f0bec2b2792664d472a"
+    },
+    "23-11": {
+      "fill": "mixed",
+      "file": "23-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 595,
+      "sha256": "14cb21f1e29cc82ea3f11c1bbbe72b0ed256ff576aa99bb300c7d2fe06cac597"
+    },
+    "24-11": {
+      "fill": "water"
+    },
+    "25-11": {
+      "fill": "water"
+    },
+    "26-11": {
+      "fill": "water"
+    },
+    "27-11": {
+      "fill": "water"
+    },
+    "28-11": {
+      "fill": "water"
+    },
+    "29-11": {
+      "fill": "mixed",
+      "file": "29-11.bin.gz",
+      "bytes": 180349,
+      "storedBytes": 4146,
+      "sha256": "a99e6f3accec5284ee40bbaee704ec5881899ff18f6136b3cb7db6b0a70cf328"
+    },
+    "30-11": {
+      "fill": "mixed",
+      "file": "30-11.bin.gz",
+      "bytes": 180033,
+      "storedBytes": 1869,
+      "sha256": "bc639b9ed9068eddd07f8687e931866a5902139a034578e55a3bd0d6efe0082b"
+    },
+    "31-11": {
+      "fill": "mixed",
+      "file": "31-11.bin.gz",
+      "bytes": 180013,
+      "storedBytes": 1609,
+      "sha256": "cf5e141692bafe65eb4ebacd60ad21fef9cfab327aa6c0a6b259b7130aa58232"
+    },
+    "32-11": {
+      "fill": "mixed",
+      "file": "32-11.bin.gz",
+      "bytes": 180517,
+      "storedBytes": 1434,
+      "sha256": "bfb1f940d41b54e3ad96d34dca1d5a1f558bc8190a465da87288406cc7c55b41"
+    },
+    "33-11": {
+      "fill": "mixed",
+      "file": "33-11.bin.gz",
+      "bytes": 180729,
+      "storedBytes": 2555,
+      "sha256": "b6b6846ab4a19f7855ea72c1fd6f80faff0dfdfffedc9ca0fafa20a876441961"
+    },
+    "34-11": {
+      "fill": "mixed",
+      "file": "34-11.bin.gz",
+      "bytes": 180325,
+      "storedBytes": 2099,
+      "sha256": "1faa8a71d82563f61aa67012563d8048c32cf3972de0fb8444218dc39da5391a"
+    },
+    "35-11": {
+      "fill": "mixed",
+      "file": "35-11.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 236,
+      "sha256": "f4ba274dd952a8da6ced629172db38ae874473b428af7987de30bba517c366b5"
+    },
+    "0-12": {
+      "fill": "water"
+    },
+    "1-12": {
+      "fill": "water"
+    },
+    "2-12": {
+      "fill": "water"
+    },
+    "3-12": {
+      "fill": "water"
+    },
+    "4-12": {
+      "fill": "water"
+    },
+    "5-12": {
+      "fill": "water"
+    },
+    "6-12": {
+      "fill": "water"
+    },
+    "7-12": {
+      "fill": "water"
+    },
+    "8-12": {
+      "fill": "water"
+    },
+    "9-12": {
+      "fill": "mixed",
+      "file": "9-12.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 258,
+      "sha256": "717d6da0e689099edae4fe61a99d8d20ef97a53d16003a5807fb944daab3d415"
+    },
+    "10-12": {
+      "fill": "mixed",
+      "file": "10-12.bin.gz",
+      "bytes": 181749,
+      "storedBytes": 2189,
+      "sha256": "60d6fa93ccf74456884d9ab038d7ff04d710c699e7b733d6e61f8f430f37d11c"
+    },
+    "11-12": {
+      "fill": "mixed",
+      "file": "11-12.bin.gz",
+      "bytes": 180293,
+      "storedBytes": 1328,
+      "sha256": "2bd278aa8297664387b8e1f4de24c646ee0b9499ebcb41ac826553297aaa40aa"
+    },
+    "12-12": {
+      "fill": "mixed",
+      "file": "12-12.bin.gz",
+      "bytes": 183649,
+      "storedBytes": 5302,
+      "sha256": "85da97af39ee429519e55b7508852c803784133af4e92ef59add9c022222b67e"
+    },
+    "13-12": {
+      "fill": "water"
+    },
+    "14-12": {
+      "fill": "water"
+    },
+    "15-12": {
+      "fill": "water"
+    },
+    "16-12": {
+      "fill": "mixed",
+      "file": "16-12.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 269,
+      "sha256": "eedaf1f276fa33cf9fd739a05b43283f5ce9fedade67a3915895457710767495"
+    },
+    "17-12": {
+      "fill": "water"
+    },
+    "18-12": {
+      "fill": "water"
+    },
+    "19-12": {
+      "fill": "mixed",
+      "file": "19-12.bin.gz",
+      "bytes": 180145,
+      "storedBytes": 1519,
+      "sha256": "5aa7e59081e4ab6bdb67663f321f982770a6793a8ac3cb0d8f557ce1fcdc41b4"
+    },
+    "20-12": {
+      "fill": "mixed",
+      "file": "20-12.bin.gz",
+      "bytes": 180253,
+      "storedBytes": 1898,
+      "sha256": "3dbb80532ff1ade5a76dc84e925126db0e9d368a796c3a25df7e0bbee084b7cd"
+    },
+    "21-12": {
+      "fill": "mixed",
+      "file": "21-12.bin.gz",
+      "bytes": 180097,
+      "storedBytes": 559,
+      "sha256": "9b8bcdee4cdfa93a91745764b0f696da2632f593912c0e7b7350ad8460469d58"
+    },
+    "22-12": {
+      "fill": "water"
+    },
+    "23-12": {
+      "fill": "water"
+    },
+    "24-12": {
+      "fill": "water"
+    },
+    "25-12": {
+      "fill": "mixed",
+      "file": "25-12.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 277,
+      "sha256": "89b7e2ce39daed9c278c37745f350fb06450d2954a433673d2aba3fafa66e38b"
+    },
+    "26-12": {
+      "fill": "water"
+    },
+    "27-12": {
+      "fill": "water"
+    },
+    "28-12": {
+      "fill": "water"
+    },
+    "29-12": {
+      "fill": "mixed",
+      "file": "29-12.bin.gz",
+      "bytes": 180713,
+      "storedBytes": 1937,
+      "sha256": "61e7d67986a6105d1f4ce07688b29c5bc277ddfbc14d8c10fbd2edc7c820f68b"
+    },
+    "30-12": {
+      "fill": "mixed",
+      "file": "30-12.bin.gz",
+      "bytes": 180029,
+      "storedBytes": 1571,
+      "sha256": "abe3fe4870d53a3202c873d7ef4b998dda1eba4ad7e870220fd7f504b60505bf"
+    },
+    "31-12": {
+      "fill": "mixed",
+      "file": "31-12.bin.gz",
+      "bytes": 180117,
+      "storedBytes": 5641,
+      "sha256": "6bced54721dd65c0edf9a72cbc85c282e6056905b99d528dd12528a4c16daa13"
+    },
+    "32-12": {
+      "fill": "mixed",
+      "file": "32-12.bin.gz",
+      "bytes": 180957,
+      "storedBytes": 2942,
+      "sha256": "668bb1c20a867b5c657c6bd2f713d34b95157e88cf9ec5188914687cf5c1dcb0"
+    },
+    "33-12": {
+      "fill": "mixed",
+      "file": "33-12.bin.gz",
+      "bytes": 180681,
+      "storedBytes": 1772,
+      "sha256": "406576b4aee3f79a965bc26ab52c5c8d694d6421263777e0182deccc2368645b"
+    },
+    "34-12": {
+      "fill": "water"
+    },
+    "35-12": {
+      "fill": "mixed",
+      "file": "35-12.bin.gz",
+      "bytes": 182029,
+      "storedBytes": 4432,
+      "sha256": "bbc3ada6e531cb63a74284d72b3cf32157063dff19c2d1e49dc06b5c6b2d927e"
+    },
+    "0-13": {
+      "fill": "mixed",
+      "file": "0-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 518,
+      "sha256": "3ac5d31b811b7e6be1daa8966566c52ccd0739ad3e536638f7b43efa0598d65f"
+    },
+    "1-13": {
+      "fill": "water"
+    },
+    "2-13": {
+      "fill": "water"
+    },
+    "3-13": {
+      "fill": "water"
+    },
+    "4-13": {
+      "fill": "water"
+    },
+    "5-13": {
+      "fill": "water"
+    },
+    "6-13": {
+      "fill": "water"
+    },
+    "7-13": {
+      "fill": "water"
+    },
+    "8-13": {
+      "fill": "water"
+    },
+    "9-13": {
+      "fill": "water"
+    },
+    "10-13": {
+      "fill": "mixed",
+      "file": "10-13.bin.gz",
+      "bytes": 181937,
+      "storedBytes": 11995,
+      "sha256": "d1826944c4b5bdcdf7b0e93229d8c79e37049e7fae69d23e26e033d16e51d83a"
+    },
+    "11-13": {
+      "fill": "mixed",
+      "file": "11-13.bin.gz",
+      "bytes": 180057,
+      "storedBytes": 3624,
+      "sha256": "68a80d920fc841ca27e3c6de00e91f9633c28a178aaecd293309f678e930c8e6"
+    },
+    "12-13": {
+      "fill": "water"
+    },
+    "13-13": {
+      "fill": "water"
+    },
+    "14-13": {
+      "fill": "water"
+    },
+    "15-13": {
+      "fill": "water"
+    },
+    "16-13": {
+      "fill": "mixed",
+      "file": "16-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 238,
+      "sha256": "9077ce83439b8d00a6f788666408ec9df06c115b9b39bb5c969cf1e2ff3cfedc"
+    },
+    "17-13": {
+      "fill": "mixed",
+      "file": "17-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 260,
+      "sha256": "a662c10dbcdc161caecad764dae48d1ee04fea180e8dd502b1e5e1f3bdf0e121"
+    },
+    "18-13": {
+      "fill": "water"
+    },
+    "19-13": {
+      "fill": "water"
+    },
+    "20-13": {
+      "fill": "water"
+    },
+    "21-13": {
+      "fill": "mixed",
+      "file": "21-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 320,
+      "sha256": "8ec09dc10f2b7f8f7fc09a86f1e1ccf2507a92f77aa5f3989d3e3e53a4876487"
+    },
+    "22-13": {
+      "fill": "water"
+    },
+    "23-13": {
+      "fill": "mixed",
+      "file": "23-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 321,
+      "sha256": "52fcd587b4b6e7e466d303862942049e37528aec95ba13ac0f9fd792bbeb69a5"
+    },
+    "24-13": {
+      "fill": "mixed",
+      "file": "24-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1221,
+      "sha256": "625eac727536af3a3aacd744f72656d74fea1994e247ac35566864065f1e8525"
+    },
+    "25-13": {
+      "fill": "mixed",
+      "file": "25-13.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 508,
+      "sha256": "daa8179b07bf46c3acb39d7651e28a843bf230501b47924976367557ebb565ef"
+    },
+    "26-13": {
+      "fill": "water"
+    },
+    "27-13": {
+      "fill": "water"
+    },
+    "28-13": {
+      "fill": "water"
+    },
+    "29-13": {
+      "fill": "water"
+    },
+    "30-13": {
+      "fill": "water"
+    },
+    "31-13": {
+      "fill": "water"
+    },
+    "32-13": {
+      "fill": "mixed",
+      "file": "32-13.bin.gz",
+      "bytes": 180633,
+      "storedBytes": 3445,
+      "sha256": "bf6b4111c9b985bf7a7d296faf9e7361cd8f222aad0c1bbe80949f622190779b"
+    },
+    "33-13": {
+      "fill": "water"
+    },
+    "34-13": {
+      "fill": "mixed",
+      "file": "34-13.bin.gz",
+      "bytes": 181245,
+      "storedBytes": 3183,
+      "sha256": "4407a9a3318d2fa1be7d847bb0413aa6eb3baba26d8553da6c52c7ccf9642a6a"
+    },
+    "35-13": {
+      "fill": "mixed",
+      "file": "35-13.bin.gz",
+      "bytes": 181813,
+      "storedBytes": 3876,
+      "sha256": "0d3338febe4f307948620ac34c8d1dafb1aebc4c88ab3813b82ec89b08092bb6"
+    },
+    "0-14": {
+      "fill": "water"
+    },
+    "1-14": {
+      "fill": "water"
+    },
+    "2-14": {
+      "fill": "water"
+    },
+    "3-14": {
+      "fill": "water"
+    },
+    "4-14": {
+      "fill": "water"
+    },
+    "5-14": {
+      "fill": "water"
+    },
+    "6-14": {
+      "fill": "water"
+    },
+    "7-14": {
+      "fill": "water"
+    },
+    "8-14": {
+      "fill": "water"
+    },
+    "9-14": {
+      "fill": "water"
+    },
+    "10-14": {
+      "fill": "mixed",
+      "file": "10-14.bin.gz",
+      "bytes": 180881,
+      "storedBytes": 10492,
+      "sha256": "390d1b8ec939f6f9024f560b037558a0e5d36e5b345a52c3732ac267ea9a5c62"
+    },
+    "11-14": {
+      "fill": "mixed",
+      "file": "11-14.bin.gz",
+      "bytes": 180293,
+      "storedBytes": 5053,
+      "sha256": "ab0948a13579008f2ad002a074a2c10007d3225d438e4e799901966661cdb264"
+    },
+    "12-14": {
+      "fill": "mixed",
+      "file": "12-14.bin.gz",
+      "bytes": 180077,
+      "storedBytes": 1656,
+      "sha256": "f30c58a2e7efbe1d508f93fb01567d43f74f0bb30c417c18205889268a207fa1"
+    },
+    "13-14": {
+      "fill": "mixed",
+      "file": "13-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 238,
+      "sha256": "ceba7f8cead28edd82c01dc41046c7d3c839bcb2d5fe69c8f9c1a5ad15f01120"
+    },
+    "14-14": {
+      "fill": "mixed",
+      "file": "14-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 874,
+      "sha256": "387503d6b555579aaed451eb44dc01cb2c908b7169df98cde86f317a4476572f"
+    },
+    "15-14": {
+      "fill": "mixed",
+      "file": "15-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 431,
+      "sha256": "eb68d868cbb22025b787e59b90bf9571ca81834a1f361f27c32d1275b13cd68e"
+    },
+    "16-14": {
+      "fill": "water"
+    },
+    "17-14": {
+      "fill": "water"
+    },
+    "18-14": {
+      "fill": "mixed",
+      "file": "18-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 256,
+      "sha256": "5117e0edc79c5976455ecbd2e600ec440da463e7c4d790e97e52ebfdaa592a8b"
+    },
+    "19-14": {
+      "fill": "water"
+    },
+    "20-14": {
+      "fill": "water"
+    },
+    "21-14": {
+      "fill": "water"
+    },
+    "22-14": {
+      "fill": "water"
+    },
+    "23-14": {
+      "fill": "water"
+    },
+    "24-14": {
+      "fill": "water"
+    },
+    "25-14": {
+      "fill": "mixed",
+      "file": "25-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 354,
+      "sha256": "ec04f16cb6327dff55b7c7edd85074dbc97379383d421bd5d83da068547ddc1f"
+    },
+    "26-14": {
+      "fill": "water"
+    },
+    "27-14": {
+      "fill": "water"
+    },
+    "28-14": {
+      "fill": "water"
+    },
+    "29-14": {
+      "fill": "water"
+    },
+    "30-14": {
+      "fill": "water"
+    },
+    "31-14": {
+      "fill": "water"
+    },
+    "32-14": {
+      "fill": "water"
+    },
+    "33-14": {
+      "fill": "mixed",
+      "file": "33-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 305,
+      "sha256": "26b1acad7216d0791e4fe621810ad06e2993064187dd6c4d6e0725125c720d54"
+    },
+    "34-14": {
+      "fill": "mixed",
+      "file": "34-14.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 498,
+      "sha256": "054efe3c46cf3f510636a1537fb81ce1a6a09f43697ed3509de109bcaa863470"
+    },
+    "35-14": {
+      "fill": "water"
+    },
+    "0-15": {
+      "fill": "water"
+    },
+    "1-15": {
+      "fill": "water"
+    },
+    "2-15": {
+      "fill": "water"
+    },
+    "3-15": {
+      "fill": "water"
+    },
+    "4-15": {
+      "fill": "water"
+    },
+    "5-15": {
+      "fill": "water"
+    },
+    "6-15": {
+      "fill": "water"
+    },
+    "7-15": {
+      "fill": "water"
+    },
+    "8-15": {
+      "fill": "mixed",
+      "file": "8-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 259,
+      "sha256": "19e64e9a29be60f3ce790cdb1b82406a68af9dc676144345b27ecd0250eef503"
+    },
+    "9-15": {
+      "fill": "water"
+    },
+    "10-15": {
+      "fill": "mixed",
+      "file": "10-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 996,
+      "sha256": "d6ee4770bc1b1c15f2fb85926950236d0126cf1221457a00f5ca38ba92240308"
+    },
+    "11-15": {
+      "fill": "mixed",
+      "file": "11-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 7758,
+      "sha256": "7d0e5aa1cc5d91c97c969336427df268035682db9060c8b60389d3afda222e79"
+    },
+    "12-15": {
+      "fill": "mixed",
+      "file": "12-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2854,
+      "sha256": "99be8b89f23e6754fe5ef9c9e7946d2928ae953ffa3db66198a76ec4c45a3013"
+    },
+    "13-15": {
+      "fill": "mixed",
+      "file": "13-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 444,
+      "sha256": "e19f32ff1847e0bc896f61d09dd9f63f64ba9e78daad9ca2615bdfe024491738"
+    },
+    "14-15": {
+      "fill": "water"
+    },
+    "15-15": {
+      "fill": "water"
+    },
+    "16-15": {
+      "fill": "water"
+    },
+    "17-15": {
+      "fill": "water"
+    },
+    "18-15": {
+      "fill": "water"
+    },
+    "19-15": {
+      "fill": "mixed",
+      "file": "19-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 371,
+      "sha256": "206a0af945b3e23f59e2826238766db6925bd3698643d566792822f74f41bcd9"
+    },
+    "20-15": {
+      "fill": "water"
+    },
+    "21-15": {
+      "fill": "mixed",
+      "file": "21-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1387,
+      "sha256": "f5a569c443f0392edda6af2aa905158fcb0d86f606794d0ef53abe6ac30e9026"
+    },
+    "22-15": {
+      "fill": "mixed",
+      "file": "22-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1724,
+      "sha256": "9afa76300a90dd0fb50749e676398f6ae0b2c1db7bfe9b778ab75e21b88f0916"
+    },
+    "23-15": {
+      "fill": "mixed",
+      "file": "23-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1634,
+      "sha256": "ba5c2067db82c3e43fff9ccf48a735208ebacf3d6271edf511aaedb16d839fcf"
+    },
+    "24-15": {
+      "fill": "mixed",
+      "file": "24-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1399,
+      "sha256": "0dfb0c8c974176155269ba06493117eabee761aa884d3ef8f2b569be96b24c33"
+    },
+    "25-15": {
+      "fill": "mixed",
+      "file": "25-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1154,
+      "sha256": "ce13ed1ebfc08fbfd271d8f9a587f547791935d7910a7799d8987ddc87168f07"
+    },
+    "26-15": {
+      "fill": "mixed",
+      "file": "26-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1191,
+      "sha256": "df1ffb136eb8456c02d0407a5956cafed404702e3d811223e925091470b7fe03"
+    },
+    "27-15": {
+      "fill": "mixed",
+      "file": "27-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1302,
+      "sha256": "9a320c1a913f0c871a0c709ec5912dc517e0df2401ad3f804f4b78f43c903bdc"
+    },
+    "28-15": {
+      "fill": "mixed",
+      "file": "28-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1424,
+      "sha256": "94d72d1bbbdf8a284ded282c9538ba9bea41b7b8474f06d8b65ca041bbd1e45f"
+    },
+    "29-15": {
+      "fill": "mixed",
+      "file": "29-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1570,
+      "sha256": "942e6decdefec830997805f30d9b3f26f452595c252d07a9a0ef8340b1fdc7cd"
+    },
+    "30-15": {
+      "fill": "mixed",
+      "file": "30-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1392,
+      "sha256": "d2d6ed0f35ee6441044813b646f2a3db6b79c84a61416a54aa9ebb5d4ec4be12"
+    },
+    "31-15": {
+      "fill": "mixed",
+      "file": "31-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1037,
+      "sha256": "f9c65fda41928e319bb2c2c11ff6ace10b900ae0d61f2baef2985fd5d7f62105"
+    },
+    "32-15": {
+      "fill": "mixed",
+      "file": "32-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1684,
+      "sha256": "d4de232c97d5db27de6dcc08c883dbefcb7d434c5196b70c531184d9484dc0e6"
+    },
+    "33-15": {
+      "fill": "mixed",
+      "file": "33-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1501,
+      "sha256": "dd0e452bbbd501c5147b9ca4553bfef1694ba3bf1096b0a2e2f2e2987e317641"
+    },
+    "34-15": {
+      "fill": "mixed",
+      "file": "34-15.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 625,
+      "sha256": "9bfb8aec1bf32c7fc021b6b8a3d487551984e631bf534d19f3e180d81b25f564"
+    },
+    "35-15": {
+      "fill": "water"
+    },
+    "0-16": {
+      "fill": "water"
+    },
+    "1-16": {
+      "fill": "mixed",
+      "file": "1-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 858,
+      "sha256": "ae179cd91fb7d0eaee48d0aa929c87a54d708a2907ac62a642b2b563a30da56d"
+    },
+    "2-16": {
+      "fill": "mixed",
+      "file": "2-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2358,
+      "sha256": "09f21b8e8a421b90f10956e2fd37ab09597965f731922199e2b257a58f77d302"
+    },
+    "3-16": {
+      "fill": "mixed",
+      "file": "3-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2949,
+      "sha256": "9eaba1c384653ee9f06700a41695188836ac30ac1125a89000debf44342b938b"
+    },
+    "4-16": {
+      "fill": "mixed",
+      "file": "4-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 998,
+      "sha256": "e4137be0c2c4562c07a8e54bb76aca37300b214d40218a4507adef2c24d38f83"
+    },
+    "5-16": {
+      "fill": "mixed",
+      "file": "5-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1673,
+      "sha256": "dfd9cae0f7f9ad159cbc7e21fe28da8293af06b0fed601274d8a6bd92ca81838"
+    },
+    "6-16": {
+      "fill": "mixed",
+      "file": "6-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1883,
+      "sha256": "7d5479e442e4f8fa8c4703dfef6094f0792775d16e182ed476b8269763c53bef"
+    },
+    "7-16": {
+      "fill": "mixed",
+      "file": "7-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1834,
+      "sha256": "ef1d357eef856bfae6118f3fc3243441bd4205f49e8abd79dfc08167ce47b5bc"
+    },
+    "8-16": {
+      "fill": "mixed",
+      "file": "8-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2489,
+      "sha256": "06ab7bbb829cc3b5eb7c74c11b5271bc49dda8594cc7447b11f1c1a042e3d41c"
+    },
+    "9-16": {
+      "fill": "mixed",
+      "file": "9-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2254,
+      "sha256": "9f82f79340e7ff59830ecee04372ab88497b90b7641ed095e305331ce8a1950f"
+    },
+    "10-16": {
+      "fill": "mixed",
+      "file": "10-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 5535,
+      "sha256": "c546b1eb85f4482e4ff7a7a9fdc07035c119580baf5b3bb7c1d10e7be9e7e8bf"
+    },
+    "11-16": {
+      "fill": "mixed",
+      "file": "11-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 5857,
+      "sha256": "9bfbd785df069c799601034870fb47be278d2ff6ce0f6e6b17e94f359f5791d4"
+    },
+    "12-16": {
+      "fill": "mixed",
+      "file": "12-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 805,
+      "sha256": "fd8450ca3609817c54e82ac8833510f05f423b3522d2ba053632fcc358b24352"
+    },
+    "13-16": {
+      "fill": "mixed",
+      "file": "13-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1117,
+      "sha256": "879f0bc612a44591468b33f56749d4be1f252121d0869117b2488fa900b5334f"
+    },
+    "14-16": {
+      "fill": "mixed",
+      "file": "14-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1846,
+      "sha256": "815b4bb2e5dac2ad4e74a0cc908199466176d28e00c25d42680dfe078397de42"
+    },
+    "15-16": {
+      "fill": "mixed",
+      "file": "15-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1474,
+      "sha256": "2d389601e1b2f17f4746088beeb5381a26c649516fe6df424945ff7b23df6f6d"
+    },
+    "16-16": {
+      "fill": "mixed",
+      "file": "16-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2387,
+      "sha256": "5b8e7d91ceb5b39e90c79fa19f906e26d5c191a5deb6e0ee05e4a287f19d5f96"
+    },
+    "17-16": {
+      "fill": "mixed",
+      "file": "17-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1957,
+      "sha256": "d853ef7f96049f1c12f08553e1b33bdfc0c454a99ad6a012188a604dd2673403"
+    },
+    "18-16": {
+      "fill": "mixed",
+      "file": "18-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1538,
+      "sha256": "8e76e5c52e685494abf570611815e78b5982d89c4b659e554ac581a29c005af0"
+    },
+    "19-16": {
+      "fill": "mixed",
+      "file": "19-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1198,
+      "sha256": "1cff205b23628b309a8490be3276134a1081444c773c13b807f1090d965c1a6f"
+    },
+    "20-16": {
+      "fill": "mixed",
+      "file": "20-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1295,
+      "sha256": "264b9aae3a3bbec8f977ea75c967ba6815a8c18b22faf84d17b08ca11406b5b0"
+    },
+    "21-16": {
+      "fill": "mixed",
+      "file": "21-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 479,
+      "sha256": "f6552ae40d5d8c7b791705e1e268cecde0a37210ac2cb1f342565780ecceb7d1"
+    },
+    "22-16": {
+      "fill": "land"
+    },
+    "23-16": {
+      "fill": "land"
+    },
+    "24-16": {
+      "fill": "mixed",
+      "file": "24-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1673,
+      "sha256": "8d636ab9da77bb0bbbc0e41c611bbb7cce9257904bb9773521d8e09a71c1da6c"
+    },
+    "25-16": {
+      "fill": "mixed",
+      "file": "25-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1143,
+      "sha256": "040d1c7d8b09bf7b1ffc4f67141233ff041acc21142839c143cfc26e7ecd5129"
+    },
+    "26-16": {
+      "fill": "land"
+    },
+    "27-16": {
+      "fill": "land"
+    },
+    "28-16": {
+      "fill": "land"
+    },
+    "29-16": {
+      "fill": "land"
+    },
+    "30-16": {
+      "fill": "land"
+    },
+    "31-16": {
+      "fill": "land"
+    },
+    "32-16": {
+      "fill": "land"
+    },
+    "33-16": {
+      "fill": "mixed",
+      "file": "33-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 335,
+      "sha256": "347d7165083b3b0575d58798fb62261bda7996fa2f76189b23fd3b8495c023b9"
+    },
+    "34-16": {
+      "fill": "mixed",
+      "file": "34-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 6457,
+      "sha256": "7774c58c616a99e52b51bed86f4d9b04ebf46204190faecd4c766e36b54565b9"
+    },
+    "35-16": {
+      "fill": "mixed",
+      "file": "35-16.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 731,
+      "sha256": "c141ca46f9c70b0caaefb7401eb8c9768d90bad2a1aa76de07eab5ba6f99ef97"
+    },
+    "0-17": {
+      "fill": "mixed",
+      "file": "0-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 962,
+      "sha256": "c35d1417256f53bc61d82fde62f45ac639bf4a6bddf55d2c9c71706e9dfca2fd"
+    },
+    "1-17": {
+      "fill": "mixed",
+      "file": "1-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1673,
+      "sha256": "4278e5743780d0b6fdb9b191dd5dace01f6328e8231f12155153220004a7da34"
+    },
+    "2-17": {
+      "fill": "mixed",
+      "file": "2-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1895,
+      "sha256": "21fbfcd9ff53c4999d7bc82b2a62065153ebbf124e6540d6ce99173d5ff0f90f"
+    },
+    "3-17": {
+      "fill": "mixed",
+      "file": "3-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 493,
+      "sha256": "1e95e671afa2aa2b3cb0dc78093e96cd2dec394e37d17143a4fde1faf8794a7b"
+    },
+    "4-17": {
+      "fill": "land"
+    },
+    "5-17": {
+      "fill": "land"
+    },
+    "6-17": {
+      "fill": "land"
+    },
+    "7-17": {
+      "fill": "land"
+    },
+    "8-17": {
+      "fill": "land"
+    },
+    "9-17": {
+      "fill": "land"
+    },
+    "10-17": {
+      "fill": "mixed",
+      "file": "10-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 935,
+      "sha256": "50605c76813d42bc31aff6b7447a003c755b1c34fa28b8709172d3e9bf4ca70d"
+    },
+    "11-17": {
+      "fill": "mixed",
+      "file": "11-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 2298,
+      "sha256": "8ecf64798b8409e33f6b671565d6900ac9445816f609ab73f08d788b110676f8"
+    },
+    "12-17": {
+      "fill": "mixed",
+      "file": "12-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1469,
+      "sha256": "4ed5aee3b44e3766f1c73f0cb0aae348e4c9376ba715b321a00fc1e9bcbd12d2"
+    },
+    "13-17": {
+      "fill": "mixed",
+      "file": "13-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1402,
+      "sha256": "3015dd3bcea1a82423779dd71e4b8c6d3a40eb19b422f862e3132daa81b3d6b0"
+    },
+    "14-17": {
+      "fill": "mixed",
+      "file": "14-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 753,
+      "sha256": "1d779534b555dd1f54ebddf794941ed7b255690bb7e2792e1a2087be6aa8f6e1"
+    },
+    "15-17": {
+      "fill": "mixed",
+      "file": "15-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 349,
+      "sha256": "99e33ae4de19f4904c99f207005b7e9820ba0ee70198105d0d2da29cd95e252a"
+    },
+    "16-17": {
+      "fill": "land"
+    },
+    "17-17": {
+      "fill": "land"
+    },
+    "18-17": {
+      "fill": "land"
+    },
+    "19-17": {
+      "fill": "land"
+    },
+    "20-17": {
+      "fill": "land"
+    },
+    "21-17": {
+      "fill": "land"
+    },
+    "22-17": {
+      "fill": "land"
+    },
+    "23-17": {
+      "fill": "land"
+    },
+    "24-17": {
+      "fill": "land"
+    },
+    "25-17": {
+      "fill": "land"
+    },
+    "26-17": {
+      "fill": "land"
+    },
+    "27-17": {
+      "fill": "land"
+    },
+    "28-17": {
+      "fill": "land"
+    },
+    "29-17": {
+      "fill": "land"
+    },
+    "30-17": {
+      "fill": "land"
+    },
+    "31-17": {
+      "fill": "land"
+    },
+    "32-17": {
+      "fill": "land"
+    },
+    "33-17": {
+      "fill": "mixed",
+      "file": "33-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 453,
+      "sha256": "32cd575c7ed0e6372c0666256961d312187e8c9e407e17206f3bbf67896803df"
+    },
+    "34-17": {
+      "fill": "mixed",
+      "file": "34-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 1815,
+      "sha256": "b3fc55722790924ad0099a06149bbd11d4633fd6ca5ea1e05dc5a3e01c57442d"
+    },
+    "35-17": {
+      "fill": "mixed",
+      "file": "35-17.bin.gz",
+      "bytes": 180009,
+      "storedBytes": 728,
+      "sha256": "bd7aec1fbfab1e76c5c053709761e9b50d918562ceb243b2d53dd8cba7e34b32"
+    }
+  }
+}

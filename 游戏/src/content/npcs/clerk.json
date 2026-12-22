@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "clerk",
+  "label": "书记",
+  "kind": "person",
+  "speed": 1.15,
+  "pause": [5, 15],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "书记：海关、港务所里的文书，走得慢、停得久。"
+}

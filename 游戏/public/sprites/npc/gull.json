@@ -1,0 +1,87 @@
+{
+  "name": "gull",
+  "variant": "grid",
+  "image": "gull.png",
+  "frameWidth": 28,
+  "frameHeight": 28,
+  "columns": 9,
+  "rows": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "walk": {
+    "down": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "left": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "idle": {
+    "down": 0,
+    "left": 0,
+    "right": 0,
+    "up": 0
+  },
+  "fps": {
+    "down": 10.0,
+    "left": 10.0,
+    "right": 10.0,
+    "up": 10.0
+  },
+  "stride": null,
+  "texelsPerUnit": 32.0,
+  "baseline": 2,
+  "anchorX": 14.0,
+  "figureHeight": 15,
+  "paletteSize": 13,
+  "source": {
+    "file": "docs/art/npcs/animals/build_animals.py",
+    "sha1": "d090e27ac2606a7dbcdbdd0a7ff2b74d92e808b3"
+  },
+  "qa": {
+    "lightFringeInSource": 0,
+    "lightFringeRemaining": 0,
+    "defringe": "on",
+    "semiTransparent": 0,
+    "transparentTexelsWithColourInSource": 0
+  },
+  "generator": "docs/art/npcs/animals/build_animals.py"
+}

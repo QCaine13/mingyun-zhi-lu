@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "shop-sign",
+  "label": "挂牌",
+  "category": "motion",
+  "placement": { "kind": "wall" },
+  "traits": { "surface": "land", "blocks": false, "occluderHeight": null },
+  "params": [
+    { "id": "icon", "label": "图案", "type": "enum", "values": ["tavern", "inn", "bank", "harbour", "shop", "guild", "market", "shipyard"], "valueLabels": ["酒馆", "旅店", "钱庄", "港务", "商店", "行会", "集市", "船厂"], "default": "shop", "write": "always" }
+  ],
+  "parts": [
+    { "id": "bracket", "shape": "box", "material": "iron", "at": [0, 0.05, 0.4], "size": [0.05, 0.05, 0.8] },
+    { "id": "board", "shape": "card", "atlas": "shop-signs", "at": [0, -0.6, 0.6], "size": [0.875, 0.625] }
+  ],
+  "animation": [
+    { "part": "board", "motion": "sway", "amplitude": 0.12, "frequency": 0.3, "pivot": "top", "axis": "x", "followsWind": true }
+  ],
+  "styles": "any",
+  "budget": { "triangles": 40 },
+  "notes": "挂在墙上的店招：铁支架 + 木牌（图案 icon：酒馆、旅店、钱庄、港务、商店、行会、集市、船厂），木牌绕支架摆动。挂高 h 约 2.6–2.9。"
+}

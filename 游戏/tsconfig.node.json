@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": [
+    "src/port/styles.ts",
+    "src/port/layout.ts",
+    "src/port/format.ts",
+    "src/port/ops.ts",
+    "src/port/textmap.ts",
+    "src/port/analyze.ts",
+    "src/world",
+    "src/npc",
+    "src/sail",
+    "src/play",
+    "src/combat",
+    "src/puzzle",
+    "src/ai",
+    "src/props",
+    "tools",
+    "vite.config.ts",
+    "tests"
+  ],
+  "exclude": ["src/props/bundled.ts", "src/npc/defs/bundled.ts"]
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "wall",
+  "label": "城墙",
+  "category": "structure",
+  "builder": "code:wall",
+  "placement": { "kind": "cell" },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": 3.85 },
+  "styles": {
+    "iberian": {},
+    "arabian": { "occluderHeight": 4.05 },
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "glyph": "|",
+  "notes": "城墙：与相邻城墙 / 城塔 / 建筑连接的厚墙，顶上雉堞（风格包 cityWall）。阿拉伯风格墙更高、雉堞为阶梯形。"
+}

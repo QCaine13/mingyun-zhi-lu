@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "laundry-line",
+  "label": "晾衣绳",
+  "category": "motion",
+  "placement": { "kind": "span", "minLength": 2, "maxLength": 7, "anchors": ["wall", "pole"] },
+  "traits": { "surface": "land", "blocks": false, "occluderHeight": null },
+  "parts": [
+    { "id": "rope", "shape": "catenary", "material": "timber", "tint": "#6b5a44", "sag": 0.25, "thickness": 0.04 },
+    { "id": "cloth", "shape": "cards-along", "atlas": "laundry", "spacing": [0.75, 1.1], "seedVariants": 6 }
+  ],
+  "animation": [
+    { "part": "cloth", "motion": "sway", "amplitude": 0.1, "frequency": 0.6, "pivot": "top", "followsWind": true }
+  ],
+  "styles": {
+    "iberian": { "tints": { "cloth": ["#f4f1e8", "#c9d4e0", "#e3c9b8", "#d9d2bd", "#b8c9b0"] } },
+    "arabian": { "tints": { "cloth": ["#e6d6b0", "#c27a50", "#5a7d9e", "#efe9da", "#a8b07a"] } },
+    "swahili": { "tints": { "cloth": ["#e9e2d0", "#3c4f7a", "#a8483a", "#d9b26a", "#5f7a5a"] } },
+    "indian": { "tints": { "cloth": ["#f2ede0", "#efe6cc", "#d9a441", "#b84a32", "#f4f1e8"] } },
+    "sahel": { "tints": { "cloth": ["#c2a674", "#3a3f6a", "#a98c5a", "#8c2a1c", "#e8e2d2"] } },
+    "chinese": { "tints": { "cloth": ["#2f4a72", "#e9e4d6", "#5f7f9e", "#8a8f8a", "#3b3f4a"] } },
+    "english": { "tints": { "cloth": ["#f4f1e8", "#c9d4e0", "#e3c9b8", "#d9d2bd", "#b8c9b0"] } }
+  },
+  "budget": { "triangles": 420 },
+  "notes": "两栋楼之间（或楼与立杆之间）的晾衣绳：下垂的绳子 + 一串洗晒的衣物（衬衫、床单、长裤、围裙……），衣物绕绳子摆动，随风。阿尔法玛巷子：两侧房屋二层窗下，h 约 2.2–2.6。"
+}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "merchant",
+  "label": "商人",
+  "kind": "person",
+  "speed": 1.25,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.3],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "商人：在交易所、海关一带走动。"
+}

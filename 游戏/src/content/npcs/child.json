@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "child",
+  "label": "孩童",
+  "kind": "person",
+  "speed": 1.9,
+  "pause": [0.5, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.2, 1.8],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "孩童：跑得快、停得短，个子小。"
+}

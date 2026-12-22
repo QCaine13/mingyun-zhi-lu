@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "wall-flag",
+  "label": "墙上旗杆",
+  "category": "motion",
+  "placement": { "kind": "wall" },
+  "traits": { "surface": "land", "blocks": false, "occluderHeight": null },
+  "parts": [
+    { "id": "pole", "shape": "box", "material": "timber", "at": [0, -0.03, 0.6], "size": [0.06, 0.06, 1.2] },
+    { "id": "finial", "shape": "box", "material": "iron", "at": [0, -0.06, 1.14], "size": [0.12, 0.12, 0.12] },
+    { "id": "flag", "shape": "card", "atlas": "flag-iberian", "at": [0, -0.72, 0.62], "yaw": 90, "size": [1.125, 0.6875] }
+  ],
+  "animation": [
+    { "part": "flag", "motion": "flutter", "amplitude": 0.28, "frequency": 0.8, "pivot": "right", "followsWind": true }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": { "parts": { "flag": { "atlas": "flag-arabian" } } },
+    "swahili": { "parts": { "flag": { "atlas": "flag-swahili" } } },
+    "indian": { "parts": { "flag": { "atlas": "flag-indian" } } },
+    "sahel": { "parts": { "flag": { "atlas": "flag-sahel" } } },
+    "chinese": { "absent": true },
+    "english": {}
+  },
+  "budget": { "triangles": 40 },
+  "notes": "从墙面水平伸出的旗杆，旗面挂在杆下随风飘：伊比利亚港用四分十字旗，阿拉伯港用绿底星章旗。挂高 h 约 4–7（塔楼、港务所）。"
+}

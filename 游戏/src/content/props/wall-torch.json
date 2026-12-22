@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "wall-torch",
+  "label": "墙上火盆",
+  "category": "light",
+  "placement": { "kind": "wall" },
+  "traits": { "surface": "land", "blocks": false, "occluderHeight": null },
+  "parts": [
+    { "id": "bracket", "shape": "box", "material": "iron", "at": [0, -0.04, 0.18], "size": [0.06, 0.06, 0.36] },
+    { "id": "strut", "shape": "box", "material": "iron", "at": [0, -0.4, 0.03], "size": [0.05, 0.38, 0.05] },
+    { "id": "bowl", "shape": "cylinder", "material": "iron", "at": [0, 0, 0.36], "radius": 0.16, "height": 0.16, "segments": 8 },
+    { "id": "flame", "shape": "cross-card", "material": "flame", "at": [0, 0.06, 0.36], "size": [0.5, 0.75] },
+    { "id": "sparks", "shape": "emitter", "at": [0, 0.65, 0.36], "emitter": "sparks", "rate": 3 },
+    { "id": "glow", "shape": "light", "at": [0, 0.45, 0.36], "radius": 5, "color": "#ffa65a", "intensity": 1 }
+  ],
+  "animation": [
+    { "part": "flame", "motion": "flipbook", "frames": 6, "fps": 9 }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": { "tints": { "bowl": ["#d9b06a"], "bracket": ["#d9b06a"] } },
+    "swahili": {},
+    "indian": { "tints": { "bowl": ["#d9b06a"], "bracket": ["#d9b06a"] } },
+    "sahel": {},
+    "chinese": { "absent": true },
+    "english": {}
+  },
+  "budget": { "triangles": 80 },
+  "notes": "墙上的火盆（铁托架 + 铁碗 + 帧动画火焰 + 火星）：白天是余烬，路灯点亮后是明火；只发光（泛光），不进灯池。城门两侧、码头仓库墙上。"
+}

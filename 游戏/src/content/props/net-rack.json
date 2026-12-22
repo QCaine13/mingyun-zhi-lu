@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "net-rack",
+  "label": "晒网架",
+  "category": "harbor",
+  "placement": { "kind": "rect", "w": 2, "d": 1, "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "post-w", "shape": "box", "material": "timber", "at": [-0.95, 0, 0], "size": [0.08, 1.6, 0.08] },
+    { "id": "post-e", "shape": "box", "material": "timber", "at": [0.95, 0, 0], "size": [0.08, 1.6, 0.08] },
+    { "id": "bar", "shape": "box", "material": "timber", "at": [0, 1.55, 0], "size": [1.98, 0.06, 0.06] },
+    { "id": "net", "shape": "cloth", "atlas": "net", "at": [0, 0.18, 0.04], "size": [2, 1.375], "segments": [4, 3] }
+  ],
+  "animation": [
+    { "part": "net", "motion": "sway", "amplitude": 0.07, "frequency": 0.45, "pivot": "top", "axis": "x", "followsWind": true }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {}
+  },
+  "budget": { "triangles": 120 },
+  "notes": "海滩或码头边晾晒渔网的木架（2×1 格），网随风轻摆。网是透空的，不挡视线。"
+}
