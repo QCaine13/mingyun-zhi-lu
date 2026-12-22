@@ -24,9 +24,14 @@ export const 城样们: Record<string, 城样> = {
     { x: 1, z: 12, w: 6, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 1 }, { x: 7, z: 12, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'brick', variant: 6 },
     { x: 14, z: 12, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['belltower'], variant: 1 }, { x: 19, z: 11, w: 4, d: 5, kind: 'house', floors: 2, wall: 'timber', variant: 6 },
   ] },
+  黎凡特港: { 风格: 'arabian', 宽: 16, 深: 12, 高: 9, 比: 0.13, 屋: [
+    { x: 1, z: 0, w: 5, d: 5, kind: 'temple', roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 2 }, { x: 7, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['belltower'], variant: 2 },
+    { x: 11, z: 1, w: 5, d: 4, kind: 'house', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'plaster', variant: 6 }, { x: 0, z: 7, w: 5, d: 4, kind: 'house', roof: 'flat', roofTile: 'plastered', wall: 'whitewash', variant: 3 },
+    { x: 6, z: 7, w: 5, d: 5, kind: 'market', roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['arcade'], variant: 8 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', roof: 'flat', roofTile: 'plastered', wall: 'stone', variant: 11 },
+  ] },
   闽村: { 风格: 'chinese', 宽: 14, 深: 11, 高: 7, 比: 0.12, 屋: [{ x: 0, z: 0, w: 6, d: 5, kind: 'temple', wall: 'brick', variant: 2 }, { x: 8, z: 1, w: 5, d: 4, floors: 2, wall: 'brick', variant: 5 }, { x: 1, z: 7, w: 4, d: 4, wall: 'stone', variant: 6 }, { x: 7, z: 7, w: 5, d: 4, wall: 'brick', variant: 14 }] },
 };
-/** 站：引擎港口 id、中文名、经纬、用哪个摆件 */
+/** 站：引擎港口 id、岸上那座城的中文名、经纬、用哪个摆件。内陆的城写它的外港（阿勒颇的船停在伊斯肯德伦） */
 export const 站: [string, string, number, number, string][] = [
-  ['fujian', '泉州', 118.6, 24.88, '泉州'], ['coromandel', '马德拉斯', 80.27, 13.03, '印度'], ['london', '伦敦', 0.6, 51.66, '伦敦'], ['yuegang', '月港', 117.85, 24.41, '闽村'], ['canton', '广州', 113.25, 23.12, '闽村'],
+  ['fujian', '泉州', 118.6, 24.88, '泉州'], ['coromandel', '马德拉斯', 80.27, 13.03, '印度'], ['london', '伦敦', 0.6, 51.66, '伦敦'], ['aleppo', '伊斯肯德伦', 36.17, 36.58, '黎凡特港'], ['yuegang', '月港', 117.85, 24.41, '闽村'], ['canton', '广州', 113.25, 23.12, '闽村'],
 ];

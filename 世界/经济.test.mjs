@@ -186,3 +186,20 @@ test('以后加一座城、一条路：旧存档接得上，老城的价钱不�
   for (let i = 0; i < 80; i++) 过一季(大, 世);
   for (const 表 of [世.价, 世.存货]) for (const 行 of Object.values(表)) for (const 数 of Object.values(行)) assert.ok(Number.isFinite(数));
 });
+test('路改宽了，旧存档的船照比例换算，不会凭空多出或少掉几成', () => {
+  const 路 = '黎凡特航线', 窄 = 抄((o) => { o.路[路].运力 = 2; }), 世 = 起始(窄, 9);
+  for (let i = 0; i < 12; i++) 过一季(窄, 世);
+  const 几成 = 世.运具[路] / 世.运具底[路], 前 = structuredClone(世.价); delete 世.运力; // 更早的存档没记运力
+  补齐(本体, 世);
+  assert.ok(Math.abs(世.运具[路] / 世.运具底[路] - 几成) < 1e-9);
+  assert.equal(世.运具底[路], 起始(本体, 9).运具底[路]); assert.deepEqual(世.价, 前);
+  const 照 = JSON.stringify(世); 补齐(本体, 世); assert.equal(JSON.stringify(世), 照, '换算过就不再动');
+});
+// 一箱货按常年的价钱跑一趟，每季赚多少（只算那头常年买得到的货）
+test('没有哪条海路特别赚：最赚的一条，每季不超过最不赚的一条的两倍', () => {
+  const 和 = {}, 有 = {}; let 次 = 0;
+  for (const 种 of [77, 154, 231, 308]) { const 世 = 起始(本体, 种); for (let i = 0; i < 60; i++) { 过一季(本体, 世); 次++; for (const 地 of Object.keys(本体.地)) for (const 物 of 活货(本体)) { const 键 = 地 + 物; 和[键] = (和[键] ?? 0) + 世.价[地][物]; 有[键] = (有[键] ?? 0) + (世.存货[地][物] >= 1); } } }
+  const 最好 = (甲, 乙) => Math.max(...活货(本体).filter((物) => !本体.物[物].不远运 && 有[甲 + 物] / 次 > 0.5).map((物) => (和[乙 + 物] - 和[甲 + 物]) / 次));
+  const 赚 = 海路.map((路) => { const { 连着: [甲, 乙], 几季 } = 本体.路[路]; return [路, (最好(甲, 乙) + 最好(乙, 甲)) / (2 * 几季)]; }).sort((a, b) => b[1] - a[1]);
+  assert.ok(赚[0][1] < 赚.at(-1)[1] * 2, 赚.map(([路, 值]) => `${路} ${值.toFixed(2)}`).join('，'));
+});

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { World } from '../../world/world.ts';
 import { 找路, 是海, 点到, 到点, 距, 近水, 长, 躲, 挪, 翻段, 接回, 敞, 外海速, type 点, 起航向 } from './航线.ts';
+import type { LonLat } from '../../world/grid.ts';
 import { hash2 } from '../../sea/coords.ts';
 import type { 大海图 } from './海图.ts';
 import type { 船种 } from './小影.ts';
@@ -44,14 +45,14 @@ export class 航行 {
     if (宽.length) { this.暴点 = 宽[Math.floor(hash2(this.起季, 3, 502) * 宽.length)]; const [经, 纬] = 到点(this.暴点); this.图.暴 = { 经, 纬, 半径: 8, 强: 1 }; } else this.图.暴 = null;
   }
 
-  private 种们(lon: number): 船种[] { return lon > 98 ? ['戎克', '福船', '舢板', '大帆船'] : lon > 60 ? ['印度帆船', '阿拉伯帆船', '大帆船', '渔船'] : lon > 30 ? ['阿拉伯帆船', '缝合船', '大帆船'] : ['大帆船', '三桅船', '渔船']; }
+  private 种们([lon, lat]: LonLat): 船种[] { return lat > 30 && lon > 5 && lon < 42 ? ['阿拉伯帆船', '三桅船', '渔船'] : lon > 98 ? ['戎克', '福船', '舢板', '大帆船'] : lon > 60 ? ['印度帆船', '阿拉伯帆船', '大帆船', '渔船'] : lon > 30 ? ['阿拉伯帆船', '缝合船', '大帆船'] : ['大帆船', '三桅船', '渔船']; }
   private 放路船(): void {
     for (const q of this.图.路船.splice(0)) this.图.scene.remove(q.影.牌);
-    for (const 种 of [...new Set([...this.种们(到点(this.处)[0]), ...this.种们(到点(this.终)[0])])]) { this.图.加路船(种, 0, 0, 0, 0.25 + Math.random() * 0.35); this.图.路船.at(-1)!.纬 = 89; }
+    for (const 种 of [...new Set([...this.种们(到点(this.处)), ...this.种们(到点(this.终))])]) { this.图.加路船(种, 0, 0, 0, 0.25 + Math.random() * 0.35); this.图.路船.at(-1)!.纬 = 89; }
   }
   /** 走远了的船，换到前方去再遇见 */
   private 遇船(): void {
-    const 合 = this.种们(到点(this.处)[0]);
+    const 合 = this.种们(到点(this.处));
     for (const q of this.图.路船) {
       if (距(点到([q.经, q.纬]), this.处) < 34) continue;
       if (!合.includes(q.影.种) || Math.random() > 0.05) { continue; }

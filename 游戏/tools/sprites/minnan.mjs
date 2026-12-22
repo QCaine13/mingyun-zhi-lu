@@ -78,6 +78,23 @@ const 样 = {
   'en-woman-2': { 从: 'townswoman-2', 头: 'mobcap', 上: R.rose, 下: R.rose },
   'en-woman-3': { 从: 'townswoman-3', 头: 'mobcap', 上: R.brown, 下: R.ochre, 肤: 1.1 },
   'en-child': { 从: 'child', 头: 'cap', 巾: R.slate, 上: R.white, 下: R.brown, 肤: 1.1 },
+  // 阿勒颇：大缠头、长袍束腰带；城里的妇人出门披一整幅白罩袍；沙漠来的人用头巾和头箍
+  'sy-merchant': { 从: 'friar', 头: 'turban', 巾: R.white, 上: R.jade, 下: R.jade, 带: R.ochre, 肤: 0.94 },
+  'sy-merchant-2': { 从: 'friar', 头: 'turban', 巾: R.white, 上: R.plum, 下: R.plum, 带: R.white, 肤: 0.96 },
+  'sy-townsman': { 从: 'townsman', 头: 'turban', 巾: R.white, 上: R.rose, 下: R.indigo, 带: R.ochre, 肤: 0.94 },
+  'sy-townsman-2': { 从: 'townsman', 头: 'turban', 巾: R.red, 上: R.faded, 下: R.brown, 带: R.red, 肤: 0.9 },
+  'sy-townsman-3': { 从: 'friar', 头: 'turban', 巾: R.ochre, 上: R.indigo, 下: R.indigo, 带: R.white, 肤: 0.92 },
+  'sy-porter': { 从: 'stevedore', 头: 'cap', 巾: R.red, 上: R.hemp, 下: R.brown, 带: R.red, 肤: 0.88 },
+  'sy-porter-2': { 从: 'stevedore-3', 头: 'turban', 巾: R.hemp, 上: R.faded, 下: R.hemp, 带: R.brown, 肤: 0.88 },
+  'sy-vendor': { 从: 'clerk', 头: 'turban', 巾: R.white, 上: R.ochre, 下: R.brown, 带: R.jade, 肤: 0.92 },
+  'sy-vendor-2': { 从: 'water-carrier', 头: 'cap', 巾: R.red, 上: R.white, 下: R.indigo, 带: R.red, 肤: 0.9 },
+  'sy-bedouin': { 从: 'friar', 头: 'keffiyeh', 巾: R.white, 上: R.brown, 下: R.hemp, 带: R.dark, 肤: 0.82 },
+  'sy-bedouin-2': { 从: 'friar', 头: 'keffiyeh', 巾: R.red, 上: R.hemp, 下: R.hemp, 带: R.brown, 肤: 0.8 },
+  'sy-guard': { 从: 'watchman', 头: 'turban', 巾: R.white, 上: R.red, 下: R.indigo, 带: R.ochre, 肤: 0.94 },
+  'sy-woman': { 从: 'townswoman', 头: 'veil', 巾: R.white, 上: R.white, 下: R.white, 肤: 0.98 },
+  'sy-woman-2': { 从: 'townswoman-2', 头: 'veil', 巾: R.white, 上: R.white, 下: R.rose, 肤: 0.96 },
+  'sy-woman-3': { 从: 'townswoman-3', 头: 'veil', 巾: R.indigo, 上: R.indigo, 下: R.faded, 肤: 0.94 },
+  'sy-child': { 从: 'child', 头: 'cap', 巾: R.red, 上: R.white, 下: R.jade, 带: R.ochre, 肤: 0.96 },
   'min-watchman': { 从: 'watchman', 头: 'official', 上: R.black, 下: R.brown, 辫: true },
 };
 
@@ -136,7 +153,8 @@ for (const [名, 装] of Object.entries(样)) {
         else if (装.襟) put(x, y, Math.abs(x - hx) === 2 ? at(装.上, 0.08) : x === hx && (y - yh) % 3 === 0 ? GOLD : at(装.襟, 0.72 - (x - hx) * 0.08));
       }
     }
-    if (!英 && dir === 'down' && !装.赤膊) for (let i = 0; i < 10 * k; i++) { const y = yh + 1 + i, x = hx - 1 + Math.round(Math.min(7, i * 1.1)); if (get(x, y) && y < yw) put(x, y, at(装.上, i % 4 === 3 ? 0.95 : 0.12)); }
+    if (!英 && dir === 'down' && !装.赤膊 && 装.头 !== 'veil') for (let i = 0; i < 10 * k; i++) { const y = yh + 1 + i, x = hx - 1 + Math.round(Math.min(7, i * 1.1)); if (get(x, y) && y < yw) put(x, y, at(装.上, i % 4 === 3 ? 0.95 : 0.12)); }
+    if (装.带) for (let y = yw - Math.round(3 * k); y < yw + 1; y++) for (let x = 0; x < W; x++) { const c = get(x, y); if (c && !isSkin(c) && lum(c) >= 0.075) put(x, y, at(装.带, Math.min(0.95, lum(c) * 1.2 + ((x + y) % 4 === 0 ? -0.05 : 0.12)))); } // 腰带
     // 辫子
     if (装.辫) {
       const L = Math.round(tall * 0.36);
@@ -220,6 +238,20 @@ for (const [名, 装] of Object.entries(样)) {
       if (装.头 === 'tuft') { for (const [a, b] of [[0, 0], [-1, 0], [1, 0], [0, -1], [1, -1], [0, -2], [-1, 1], [1, 1], [0, 1], [2, 0]]) put(hx + a, top + b, R.hair[1 + ((a + b) & 1)]); put(hx, top + 1, REDS); put(hx + 1, top + 1, REDS); }
     }
     if (装.头 === 'wrap') for (let y = top; y < top + 9 * k; y++) for (let x = 0; x < W; x++) { const c = get(x, y); if (c && lum(c) > 0.075 && !(isSkin(c) && y > top + 5 * k)) put(x, y, at(装.巾, Math.min(0.99, lum(c) * 1.15 + ((x + y) % 5 === 0 ? -0.12 : 0.08)))); }
+    if (装.头 === 'veil' || 装.头 === 'keffiyeh') { // 从头顶披到肩上的布，正面露出脸
+      const 帕 = 装.头 === 'keffiyeh', y1 = yh + Math.round((帕 ? 7 : 9) * k);
+      for (let y = top - 1; y <= y1; y++) {
+        const f = (y - top + 1) / (y1 - top + 1), s = y > yh ? span(y) : null;
+        const wd = Math.min(f < 0.62 ? (headHalf + 1.4) * Math.sqrt(1 - Math.max(0, 1 - f / 0.3) ** 2.2) : headHalf + 1.4 + (f - 0.62) * 9 * k, s ? Math.max(hx - s[0], s[1] - hx) + 1 : 99);
+        for (let x = Math.round(hx - wd); x <= Math.round(hx + wd); x++) {
+          const u = (x - hx) / (wd || 1), 脸 = y > top + 5.5 * k && y < yh + (帕 ? 1 : 0) && (dir === 'down' ? Math.abs(x - hx) < headHalf * 0.68 : side ? (x - hx) * side > headHalf * 0.12 : false);
+          if (脸 || (y > yh + 1 && dir === 'down' && Math.abs(x - hx) < (y - yh) * 0.5)) continue;
+          if (side && 帕 && y > yh && (x - hx) * side > 2) continue;
+          put(x, y, Math.abs(x - hx) > wd - 0.8 || y === top - 1 ? 装.巾[1] : at(装.巾, 0.9 - (u + 1) * 0.2 - (Math.abs(x - hx + (y >> 2)) % 5 === 0 && f > 0.4 ? 0.2 : 0)));
+        }
+      }
+      if (帕) for (let y = top + Math.round(3.4 * k); y < top + Math.round(5.6 * k); y++) for (let x = Math.round(hx - headHalf - 1.2); x <= hx + headHalf + 1.2; x++) put(x, y, R.black[(x + y) % 3 === 0 ? 2 : 0]); // 头箍
+    }
     if (装.头 === 'bun') { // 髻上一朵红花、一支簪
       const bx = side ? hx - side * 6 : dir === 'up' ? hx + 4 : hx + 6, by = top + 4;
       for (const [a, b] of [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]]) put(bx + a, by + b, a || b ? REDS : GOLD);

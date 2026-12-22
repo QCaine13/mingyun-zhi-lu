@@ -531,19 +531,23 @@ const parts: StyleParts = {
   tower,
 };
 
+/** City walls follow the town: pale limestone where most houses are stone (Aleppo), rammed earth elsewhere (the Maghreb). */
+const wallSurface = (P: PortCtx): Surface =>
+  P.L.buildings.filter((b) => b.wall === 'stone').length * 2 > P.L.buildings.length ? { mat: 'ashlar', tint: [1.06, 0.95, 0.8] } : { mat: 'adobe', tint: [1.02, 0.95, 0.88] };
+
 export const arabian: StyleKit = {
   id: 'arabian',
   parts,
   lantern,
-  cityWall: (P, x, z, h) => curtainWall(P, x, z, h, { mat: 'adobe', tint: [1.02, 0.95, 0.88] }, 'stepped', 3.6),
-  tower: (P, x, z, h) => wallTower(P, x, z, h, { mat: 'adobe', tint: [1.02, 0.95, 0.88] }, 'stepped', 5.0),
+  cityWall: (P, x, z, h) => curtainWall(P, x, z, h, wallSurface(P), 'stepped', 3.6),
+  tower: (P, x, z, h) => wallTower(P, x, z, h, wallSurface(P), 'stepped', 5.0),
   fountain,
   well,
   jars: (P, cx, cz, h, seed) => jars(P, cx, cz, h, seed, [1.15, 0.8, 0.6]),
   balustrade: (P, x, z, h) => balustrade(P, x, z, h, { stone: STUCCO, infill: { mat: 'lattice', tint: WHITE } }),
   gate: (P, x, z, h) =>
     gateArch(P, x, z, h, {
-      mat: { mat: 'adobe', tint: [1.02, 0.95, 0.88] },
+      mat: wallSurface(P),
       trim: STUCCO,
       profile: 'horseshoe',
       height: 4.4,

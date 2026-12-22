@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sy-guard",
+  "label": "城堡守军",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [2, 5],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "守城堡的兵。"
+}

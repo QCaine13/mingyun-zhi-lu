@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "camel",
+  "label": "骆驼",
+  "kind": "animal",
+  "speed": 0.7,
+  "pause": [8, 24],
+  "carries": [],
+  "height": [1.9, 2.6],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "驮着两包货的单峰骆驼，走得慢，站得久。"
+}

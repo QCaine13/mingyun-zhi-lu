@@ -50,6 +50,23 @@ test('伦敦的船绕好望角，不钻北极，一步也不压陆地', () => {
     assert.ok(距(处, 终) <= 1.5, `没走到，停在 ${到点(处)}`);
   }
 });
+test('去阿勒颇的船穿直布罗陀，停在伊斯肯德伦，来回一步也不压陆地', () => {
+  const 水 = (p: { x: number; z: number }) => { const [lon, lat] = 到点(p); return 是啥(lon, lat) === Kind.Sea; };
+  for (const [a, b] of [['london', 'aleppo'], ['aleppo', 'london']]) {
+    const 路 = 找路(world, 近水(world, [位[a][0], 位[a][1]]), 近水(world, [位[b][0], 位[b][1]]));
+    assert.ok(路, '找得到航线');
+    assert.ok(长(路) > 480 && 长(路) < 600, `${a}→${b} 长 ${长(路)}`);
+    assert.ok(路.some((p) => { const [x, y] = 到点(p); return x > -6.2 && x < -5 && y > 35.7 && y < 36.3; }), '走直布罗陀');
+    let 处 = 路[0], 段 = 0, 步 = 0, 航 = 起航向(路); const 终 = 路.at(-1)!;
+    while (距(处, 终) > 1.5 && 步 < 12000) {
+      段 = 翻段(world, 路, 段, 处); const q = 路[段 + 1], 向 = 躲(处, Math.atan2(q.x - 处.x, 处.z - q.z), 水, Math.min(3.2, 距(处, 终)));
+      航 += Math.atan2(Math.sin(向 - 航), Math.cos(向 - 航)) * 0.08;
+      处 = 挪(处, 航, 0.12, 水) ?? 处; 步++;
+      assert.ok(水(处), `${到点(处)} 压上了陆地`);
+    }
+    assert.ok(距(处, 终) <= 1.5, `没走到，停在 ${到点(处)}`);
+  }
+});
 test('每座小城都站在陆地上，离自己的港口不远', () => {
   for (const [id, 名, lon, lat, 样名] of 站) {
     const [x, y] = 位[id], 样 = 城样们[样名]; let 海 = 0;
@@ -67,7 +84,7 @@ test('山、树、兽都在陆地上；赤道有雨林没有雪杉', () => {
 });
 test('往岸上硬撞，船也不会压上陆地', () => {
   const 水 = (p: { x: number; z: number }) => { const [lon, lat] = 到点(p); return 是啥(lon, lat) === Kind.Sea; };
-  for (const id of ['fujian', 'coromandel', 'london']) for (let k = 0; k < 16; k++) {
+  for (const id of ['fujian', 'coromandel', 'london', 'aleppo']) for (let k = 0; k < 16; k++) {
     let 处 = 近水(world, [位[id][0], 位[id][1]]); if (!水(处)) continue;
     for (let i = 0; i < 400; i++) { 处 = 挪(处, (k / 16) * Math.PI * 2, 0.12, 水) ?? 处; assert.ok(水(处), `${id} 朝 ${k} 压上了陆地 ${到点(处)}`); }
   }

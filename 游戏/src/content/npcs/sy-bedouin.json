@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sy-bedouin",
+  "label": "驼夫",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "赶骆驼的贝都因人。"
+}

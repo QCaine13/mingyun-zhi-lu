@@ -48,3 +48,14 @@ test('每家铺子和客栈的门口，都能从码头走到看得清牌子的�
     }
   }
 });
+
+test('带信的人都真的站在城里，消息来的那座城有路相通；每条海路两头都有上船的地方', () => {
+  for (const [城, 定] of Object.entries(城们)) {
+    const L = JSON.parse(readFileSync(new URL(`../src/content/ports/${定.港}.json`, import.meta.url), 'utf8')) as { npcs: { id: string }[]; spots: { kind: string }[] };
+    assert.ok(L.spots.some((s) => s.kind === 'berth'), `${城} 没有上船的地方`);
+    for (const [来, 人] of Object.entries(定.信)) {
+      assert.ok(L.npcs.some((n) => n.id === 人), `${城} 找不到 ${人}`);
+      assert.ok(Object.values(本体.路 as Record<string, { 连着: string[] }>).some((路) => 路.连着.includes(城) && 路.连着.includes(来)), `${来}和${城}不相通`);
+    }
+  }
+});

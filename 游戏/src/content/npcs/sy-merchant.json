@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sy-merchant",
+  "label": "商人",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [4, 12],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "阿勒颇的商人：白缠头、长袍、腰带。"
+}

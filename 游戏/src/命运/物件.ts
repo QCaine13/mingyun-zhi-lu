@@ -205,6 +205,13 @@ const 画法: Record<string, (p: Pix) => void> = {
     const 黄 = ramp('#a8772c', '#d9a83c', '#f5d576', '#fff1b8');
     for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) if (Math.hypot(x - 11, y - 12) < 9 && Math.hypot(x - 15.5, y - 9.5) > 7.6) p.put(x, y, pick(黄, 0.9 - (x + y) * 0.018, x, y, 0.3));
   },
+  驼(p) { // 驮着货的骆驼剪影
+    const 毛 = ramp('#70502f', '#957043', '#b78f5b', '#d2ae78', '#e6cb98'), 毯 = hex('#a83324');
+    const 圆 = (cx: number, cy: number, rx: number, ry: number) => { for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const u = (x - cx) / rx, v = (y - cy) / ry; if (u * u + v * v <= 1) p.put(x, y, pick(毛, 0.62 - v * 0.34, x, y, 0.2)); } };
+    for (const x of [4, 6, 13, 15]) for (let y = 13; y < 22; y++) { p.put(x, y, 毛[x % 4 === 0 || x === 15 ? 2 : 1]); p.put(x + 1, y, 毛[1]); }
+    圆(10, 12, 7.5, 3.8); 圆(9.5, 7.5, 3.6, 3.6); for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) p.put(16 + Math.round(i * 0.35) + j, 13 - i, 毛[3 - (j >> 1)]); 圆(20.5, 4, 2.6, 1.7); p.put(20, 3, hex('#1d140e'));
+    for (let y = 6; y < 13; y++) for (let x = 7; x < 13; x++) p.put(x, y, y === 9 || y === 12 ? hex('#d9a83c') : 毯);
+  },
   船(p) { // 福船剪影
     const 木 = ramp('#3a2212', '#6b4224', '#96643a', '#bb8853'), 帆 = ramp('#8a5a34', '#b98452', '#dcae78');
     for (let y = 16; y < 22; y++) for (let x = 1; x < 23; x++) { const 上 = x < 6 ? 14 : x > 19 ? 15 : 17; if (y >= 上 && y < 22 - Math.max(0, (Math.abs(x - 11) - 7) * 0.9)) p.put(x, y, pick(木, 0.8 - (y - 14) * 0.09, x, y, 0.3)); }

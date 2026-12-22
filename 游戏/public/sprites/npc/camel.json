@@ -1,0 +1,76 @@
+{
+  "name": "camel",
+  "variant": "grid",
+  "image": "camel.png",
+  "frameWidth": 104,
+  "frameHeight": 84,
+  "columns": 9,
+  "rows": 4,
+  "directions": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "walk": {
+    "down": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "left": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "up": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "idle": {
+    "down": 0,
+    "left": 0,
+    "right": 0,
+    "up": 0
+  },
+  "fps": {
+    "down": 7,
+    "left": 7,
+    "right": 7,
+    "up": 7
+  },
+  "stride": null,
+  "texelsPerUnit": 32,
+  "baseline": 4,
+  "anchorX": 52,
+  "figureHeight": 72,
+  "paletteSize": 23,
+  "generator": "tools/sprites/camel.mjs"
+}
