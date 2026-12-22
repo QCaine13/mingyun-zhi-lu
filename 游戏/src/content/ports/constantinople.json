@@ -659,7 +659,10 @@
     { "id": "huo-1", "type": "wall-torch", "attach": { "building": "zhupao", "side": "south", "t": 0.2, "h": 2.2 } },
     { "id": "huo-2", "type": "wall-torch", "attach": { "building": "zhupao", "side": "south", "t": 0.8, "h": 2.2 } },
     { "id": "huo-3", "type": "wall-torch", "attach": { "building": "haiguan", "side": "south", "t": 0.15, "h": 2.2 } },
-    { "id": "huo-4", "type": "wall-torch", "attach": { "building": "huozhan", "side": "south", "t": 0.15, "h": 2.2 } }
+    { "id": "huo-4", "type": "wall-torch", "attach": { "building": "huozhan", "side": "south", "t": 0.15, "h": 2.2 } },
+    { "type": "cannon", "x": 1, "z": 46 },
+    { "type": "cannon", "x": 12, "z": 46 },
+    { "type": "cannon", "x": 14, "z": 46 }
   ],
   "npcs": [
     { "id": "xin-livorno", "label": "里窝那来的珊瑚商人", "x": 33, "z": 55, "facing": "down", "palette": "teal", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },

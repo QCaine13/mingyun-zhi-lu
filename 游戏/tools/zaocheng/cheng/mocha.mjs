@@ -53,7 +53,7 @@ for (let x = 18; x <= 56; x++) 城.摆(塔.has(x) ? 'tower' : x > 28 && x < 32 ?
 for (let z = 0; z < 墙; z++) 城.摆([0, 18, 22].includes(z) ? 'tower' : z > 18 && z < 22 ? 'gate' : 'wall', 56, z);
 
 // ---------------- 船 ----------------
-城.船('hechuan', 12, 58.6, 18, 5.4, 'nau', { label: '荷兰商船' });
+城.船('hechuan', 12, 58.6, 18, 5.4, 'indiaman', { label: '荷兰商船' });
 城.船('sulate', 56, 58.5, 16, 5, 'nau', { label: '苏拉特来的大船' });
 城.船('dao-1', 38.5, 55, 12, 3.2, 'pattamar', { label: '沿岸三角帆船' }).船('dao-2', 40, 59.5, 13, 3.4, 'pattamar', { sails: 'set' }).船('dao-3', 22, 54.6, 10, 3, 'mtepe', { label: '缝合帆船' }).船('dao-4', 63, 53.6, 11, 3, 'mtepe');
 [[3, 'fishing', 6.5, 2], [10.5, 'skiff', 5, 1.6], [16.5, 'dugout', 5.5, 0.9], [25.5, 'skiff', 5, 1.6], [35, 'dugout', 5, 0.9], [46.5, 'fishing', 6.5, 2], [53, 'skiff', 5, 1.6], [58.7, 'dugout', 5, 0.9], [66.5, 'skiff', 5, 1.6]]
@@ -118,4 +118,6 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('tuofu', 'sy-bedouin', 'tuochang', 数(1, 3, 2, 1)).群('luotuo', 'camel', 'tuochang', 数(2, 4, 3, 1)).群('luotuo-2', 'camel', 'menli', 数(0, 1, 1, 0))
   .群('gou', 'dog', 'menli', 数(1, 1, 1, 1)).群('gezi', 'pigeon', 'siqian', 数(1, 3, 1, 0)).群('ou', 'gull', 'haitan', 数(1, 4, 1, 0));
 console.log('人数', ['dawn', 'day', 'dusk', 'night'].map((t) => 城.population.reduce((s, p) => s + p.count[t], 0)).join(' / '));
+// 两座炮台边上的炮，朝红海
+城.摆多('cannon', [[0, 42], [6, 42], [50, 42], [57, 42]]);
 城.写();

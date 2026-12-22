@@ -443,7 +443,15 @@
     { "id": "huo-4", "type": "wall-torch", "attach": { "building": "cang", "side": "south", "t": 0.1, "h": 2.2 } },
     { "id": "huo-5", "type": "wall-torch", "attach": { "building": "buhang", "side": "south", "t": 0.06, "h": 2.4 } },
     { "id": "qi-xi", "type": "wall-flag", "attach": { "building": "xibao", "side": "south", "t": 0.85, "h": 2.9 } },
-    { "id": "qi-dong", "type": "wall-flag", "attach": { "building": "dongbao", "side": "south", "t": 0.85, "h": 2.9 } }
+    { "id": "qi-dong", "type": "wall-flag", "attach": { "building": "dongbao", "side": "south", "t": 0.85, "h": 2.9 } },
+    { "type": "cannon", "x": 3, "z": 52 },
+    { "type": "cannon", "x": 8, "z": 52 },
+    { "type": "cannon", "x": 12, "z": 45, "rot": 90 },
+    { "type": "cannon", "x": 12, "z": 48, "rot": 90 },
+    { "type": "cannon", "x": 60, "z": 48, "rot": 270 },
+    { "type": "cannon", "x": 60, "z": 51, "rot": 270 },
+    { "type": "cannon", "x": 66, "z": 52 },
+    { "type": "cannon", "x": 69, "z": 52 }
   ],
   "npcs": [
     { "id": "xin-mocha", "label": "摩卡来的咖啡商人", "x": 27, "z": 43, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] },

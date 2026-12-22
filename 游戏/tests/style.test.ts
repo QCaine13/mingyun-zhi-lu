@@ -109,8 +109,8 @@ test('showcase ports cover every wall, roof, tile, feature, kind, prop, ground t
     assert.ok(new Set(B.map((b) => b.variant)).size >= 8, `${id} should show several variants`);
     // every ship kind, each both furled and set
     const ships = props.flatMap((p) => (p.type === 'boat' ? [`${p.kind}/${p.sails}`] : []));
-    // (the Iberian four here; the local kinds in the tropical showcases, test below)
-    has(ships, ids(BOAT_KINDS).filter((k) => !LOCAL_BOATS.includes(k)).flatMap((k) => ids(SAIL_STATES).map((s) => `${k}/${s}`)), 'ship');
+    // (the Iberian four here; the local and the visiting kinds in their own showcases, tests below)
+    has(ships, ids(BOAT_KINDS).filter((k) => !LOCAL_BOATS.includes(k) && !VISITOR_BOATS.includes(k)).flatMap((k) => ids(SAIL_STATES).map((s) => `${k}/${s}`)), 'ship');
     // a 2-cell gate run in a wall line, and balustrades on a terrace edge that drops away
     const L = kit2;
     assert.ok(L.props.some((p) => p.type === 'gate' && L.props.some((q) => q.type === 'gate' && q.x === p.x && q.z === p.z + 1)), `${id}: a 2-cell gate`);
@@ -129,6 +129,14 @@ test('the tropical showcases sail every local boat kind furled and set, and plan
   for (const k of LOCAL_BOATS) for (const s of ids(SAIL_STATES)) assert.ok(ships.includes(`${k}/${s}`), `tropical showcases lack ship ${k}/${s}`);
   const trees = new Set(all.flatMap((L) => L.props.flatMap((p) => (p.type === 'tree' ? [p.variant] : []))));
   for (const v of [6, 7, 8, 9, 10, 11, 12]) assert.ok(trees.has(v), `tropical showcases lack tree variant ${v}`);
+});
+
+const VISITOR_BOATS: string[] = ['fluyt', 'indiaman', 'kaag', 'galley', 'tartana', 'gondola', 'bezaisen', 'wasen'];
+test('the ship showcase holds every Dutch, Italian and Japanese ship furled and set, and a cannon facing each way', () => {
+  const L = JSON.parse(readFileSync(fileURLToPath(new URL('../tools/zaocheng/样板/style-test-ships.json', import.meta.url)), 'utf8')) as { props: { type: string; kind?: string; sails?: string; rot?: number }[] };
+  const ships = L.props.flatMap((p) => (p.type === 'boat' ? [`${p.kind}/${p.sails ?? 'furled'}`] : []));
+  for (const k of VISITOR_BOATS) for (const s of ids(SAIL_STATES)) assert.ok(ships.includes(`${k}/${s}`), `ship showcase lacks ${k}/${s}`);
+  assert.equal(new Set(L.props.flatMap((p) => (p.type === 'cannon' ? [p.rot ?? 0] : []))).size, 4);
 });
 
 test('building looks are seeded by id + variant, not array position', () => {

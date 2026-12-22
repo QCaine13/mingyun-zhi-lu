@@ -196,12 +196,12 @@
     { "id": "muchang", "name": "木场", "kind": "shipyard", "x": 65, "z": 41, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 }
   ],
   "props": [
-    { "id": "liangchuan", "label": "装粮食的荷兰船", "type": "boat", "x": 18, "z": 59, "length": 20, "beam": 6, "heading": "x", "kind": "nau" },
-    { "id": "hai-1", "label": "阿姆斯特丹来的商船", "type": "boat", "x": 60, "z": 61.8, "length": 17, "beam": 5.2, "heading": "x", "kind": "nau" },
-    { "id": "hai-2", "label": "等吊门装桅杆的船", "type": "boat", "x": 43.5, "z": 62.5, "length": 13, "beam": 3.8, "heading": "x", "kind": "caravel" },
+    { "id": "liangchuan", "label": "装粮食的荷兰船", "type": "boat", "x": 18, "z": 59, "length": 18, "beam": 5.2, "heading": "x", "kind": "fluyt" },
+    { "id": "hai-1", "label": "阿姆斯特丹来的商船", "type": "boat", "x": 60, "z": 61.8, "length": 16, "beam": 4.8, "heading": "x", "kind": "fluyt" },
+    { "id": "hai-2", "label": "等吊门装桅杆的船", "type": "boat", "x": 43.5, "z": 62.5, "length": 13, "beam": 3.9, "heading": "x", "kind": "fluyt" },
     { "id": "hai-5", "label": "吊门下的驳船", "type": "boat", "x": 49, "z": 54.6, "length": 7, "beam": 2.2, "heading": "x" },
-    { "id": "hai-3", "type": "boat", "x": 71, "z": 55, "length": 6.5, "beam": 2.2, "heading": "x", "kind": "fishing" },
-    { "id": "hai-4", "type": "boat", "x": 32, "z": 63, "length": 7, "beam": 2.2, "heading": "x", "kind": "fishing", "sails": "set" },
+    { "id": "hai-3", "type": "boat", "x": 71, "z": 55, "length": 6.5, "beam": 2.2, "heading": "x", "kind": "kaag" },
+    { "id": "hai-4", "type": "boat", "x": 32, "z": 63, "length": 7, "beam": 2.2, "heading": "x", "kind": "kaag", "sails": "set" },
     { "id": "bo-1", "label": "运粮的驳船", "type": "boat", "x": 9, "z": 30, "length": 7, "beam": 2, "heading": "x" },
     { "id": "bo-2", "label": "运粮的驳船", "type": "boat", "x": 21, "z": 30, "length": 7, "beam": 2, "heading": "x" },
     { "id": "bo-3", "type": "boat", "x": 30.5, "z": 38, "length": 5, "beam": 1.6, "heading": "z" },

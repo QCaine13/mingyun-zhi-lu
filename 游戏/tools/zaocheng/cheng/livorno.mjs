@@ -67,11 +67,11 @@ const 堡 = { roof: 'flat', wall: 'brick', features: ['crenellated'], floorHeigh
 楼('muliao', '船料行', 'warehouse', 57, 36, 6, 4, 1, { wall: 'timber', variant: 0, floorHeight: 2.8 });
 
 // ---------------- 船 ----------------
-城.船('shang-1', 19, 58, 19, 5.6, 'nau', { label: '装粮食的大船' });
-城.船('shang-2', 47, 61, 17, 5.2, 'nau', { label: '去士麦那的商船' });
-城.船('fan-1', 45, 55, 12, 3.6, 'caravel', { label: '沿岸帆船' });
-城.船('fan-2', 5, 52, 6, 1.9, 'fishing').船('fan-3', 67, 55, 9, 2.8, 'caravel');
-城.船('ting-1', 30, 51.6, 5, 1.6, 'skiff').船('ting-2', 38.8, 51.4, 5, 1.6, 'skiff').船('yu-1', 23, 52, 7, 2.1, 'fishing', { label: '采珊瑚的船' }).船('yu-2', 65, 51.4, 4.6, 1.5, 'skiff');
+城.船('shang-1', 19, 58, 18, 5.2, 'fluyt', { label: '荷兰来的运粮船' });
+城.船('shang-2', 45, 62, 19, 3.2, 'galley', { label: '圣斯德望骑士团的桨帆船' });
+城.船('fan-1', 45, 55, 12, 3.5, 'tartana', { label: '沿岸帆船' });
+城.船('fan-2', 5, 52, 6, 1.9, 'fishing').船('fan-3', 67, 55, 9, 2.7, 'tartana');
+城.船('ting-1', 30, 51.6, 5, 1.6, 'skiff').船('ting-2', 38.8, 51.4, 5, 1.6, 'skiff').船('yu-1', 23, 52, 8, 2.4, 'tartana', { label: '采珊瑚的船' }).船('yu-2', 65, 51.4, 4.6, 1.5, 'skiff');
 // 运河里的驳船
 城.船('bo-1', 58, 21.3, 7, 1.8, 'fishing', { label: '运货的驳船' }).船('bo-2', 63.4, 22.7, 5, 1.4, 'skiff').船('bo-3', 51.2, 26.5, 5, 1.4, 'skiff', { heading: 'z' })
   .船('bo-4', 52.6, 39, 7, 1.8, 'fishing', { heading: 'z', label: '运货的驳船' }).船('bo-5', 51, 46, 5, 1.5, 'skiff', { heading: 'z' });

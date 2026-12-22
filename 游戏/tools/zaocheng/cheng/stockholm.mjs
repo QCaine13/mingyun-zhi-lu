@@ -76,9 +76,9 @@ const 黑 = { roofTile: 'glazed' };
 for (const [x, z, w, d, 级] of 铁垛) 城.铺(x, z, w, d, 'Q').抬(x, z, w, d, 级);
 
 // ---------------- 船 ----------------
-城.船('ying', 13, 63.5, 19, 5.8, 'nau', { label: '来装铁的英国船' }).船('mu', 46, 63.5, 17, 5.2, 'nau', { label: '去伦敦的铁船' })
-  .船('danze', 64.5, 59.6, 12, 3.8, 'caravel', { sails: 'set', label: '但泽来的粮船' })
-  .船('yu-1', 20, 53, 5.5, 1.6, 'skiff').船('yu-2', 42, 56, 7, 2.1, 'fishing').船('yu-3', 2, 30, 6, 1.9, 'fishing', { heading: 'z' }).船('yu-4', 69.3, 38, 7, 2, 'fishing', { heading: 'z' })
+城.船('ying', 13, 63.5, 19, 5.8, 'indiaman', { label: '来装铁的英国船' }).船('mu', 46, 63.5, 17, 5, 'fluyt', { label: '去伦敦的铁船' })
+  .船('danze', 64.5, 59.6, 13, 3.9, 'fluyt', { sails: 'set', label: '但泽来的粮船' })
+  .船('yu-1', 20, 53, 5.5, 1.6, 'skiff').船('yu-2', 42, 56, 7, 2.2, 'kaag').船('yu-3', 2, 30, 6, 2, 'kaag', { heading: 'z' }).船('yu-4', 69.3, 38, 7, 2.2, 'kaag', { heading: 'z' })
   .船('ting-1', 26, 54, 4.5, 1.5, 'skiff', { heading: 'z' }).船('ting-2', 32.4, 54, 4.5, 1.5, 'skiff', { heading: 'z' }).船('ting-3', 55.3, 53.5, 4.5, 1.5, 'skiff', { heading: 'z' }).船('ting-4', 8, 52.4, 5, 1.6, 'skiff').船('ting-5', 68.5, 18, 4.5, 1.5, 'skiff', { heading: 'z' }).船('ting-6', 2.5, 12, 5, 1.6, 'skiff', { heading: 'z' });
 
 // ---------------- 摆设 ----------------
@@ -156,4 +156,6 @@ const 搬 = (from, to, item, 家) => [{ when: 'day', do: 'carry', from, to, item
   .群('shigong', 人.夫, 'gongdi', 数(1, 4, 1, 0), 干('gongdi'))
   .群('gengfu', 人.民, 'zhongjie', 数(0, 0, 1, 1), [{ when: '*', do: 'patrol', zone: 'zhongjie' }]).群('gengfu-2', 人.民, 'gaojie', 数(0, 0, 0, 1), [{ when: '*', do: 'patrol', zone: 'gaojie' }])
   .群('gou', 'dog', 'matou', 数(1, 2, 1, 1)).群('gezi', 'pigeon', 'jiaotangqian', 数(2, 3, 2, 0)).群('ou', 'gull', 'matou', 数(2, 3, 1, 0));
+// 铸炮局门前刚铸好的铁炮
+城.摆多('cannon', [[45, 33], [48, 33]]);
 城.写();

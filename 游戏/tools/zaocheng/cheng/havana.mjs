@@ -164,4 +164,6 @@ const 搬 = (from, to, item, zone) => [{ when: 'day', do: 'carry', from, to, ite
   .群('bing', 'watchman', 'junmen', 数(1, 1, 1, 1), 巡('junmen')).群('bing-2', 'watchman', 'moluo', 数(1, 2, 1, 1), 巡('moluo')).群('bing-3', 'watchman', 'fuqian', 数(0, 1, 1, 1), 巡('fuqian')).群('gengfu', 'watchman', 'zhongjie', 数(0, 0, 0, 1), 巡('zhongjie'))
   .群('gou', 'dog', 'nanjie', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'beijie', 数(0, 1, 1, 0)).群('gezi', 'pigeon', 'jiaotangqian', 数(1, 3, 1, 0)).群('ou', 'gull', 'matou', 数(1, 3, 1, 0));
 } else 城.泊(37, 46).生(37.5, 37.5);
+// 两岸的炮守着水道，军队堡前的朝外海
+城.摆多('cannon', [[30, 61, { rot: 90 }], [44, 62, { rot: 270 }], [52, 66]]);
 城.写();

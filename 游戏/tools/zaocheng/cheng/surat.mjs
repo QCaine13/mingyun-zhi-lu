@@ -66,7 +66,7 @@ const 堡 = { style: 'northern', wall: 'stone', features: ['crenellated'] };
 
 // ---------------- 船 ----------------
 城.船('chaosheng', 14, 59, 20, 6, 'nau', { label: '去吉达的朝圣船' });
-城.船('yingchuan', 60, 61.5, 17, 5.4, 'nau', { label: '英国商船' });
+城.船('yingchuan', 60, 61.5, 17, 5.4, 'indiaman', { label: '英国商船' });
 城.船('pa-1', 45, 55, 13, 3.6, 'pattamar', { label: '沿岸帆船' });
 城.船('pa-2', 43, 62.5, 13, 3.6, 'pattamar', { sails: 'set' });
 城.船('pa-3', 67, 54, 11, 3.2, 'pattamar', { label: '刚下水的新船' });

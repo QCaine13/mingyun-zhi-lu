@@ -200,7 +200,7 @@
   ],
   "props": [
     { "id": "chaosheng", "label": "去吉达的朝圣船", "type": "boat", "x": 14, "z": 59, "length": 20, "beam": 6, "heading": "x", "kind": "nau" },
-    { "id": "yingchuan", "label": "英国商船", "type": "boat", "x": 60, "z": 61.5, "length": 17, "beam": 5.4, "heading": "x", "kind": "nau" },
+    { "id": "yingchuan", "label": "英国商船", "type": "boat", "x": 60, "z": 61.5, "length": 17, "beam": 5.4, "heading": "x", "kind": "indiaman" },
     { "id": "pa-1", "label": "沿岸帆船", "type": "boat", "x": 45, "z": 55, "length": 13, "beam": 3.6, "heading": "x", "kind": "pattamar" },
     { "id": "pa-2", "type": "boat", "x": 43, "z": 62.5, "length": 13, "beam": 3.6, "heading": "x", "kind": "pattamar", "sails": "set" },
     { "id": "pa-3", "label": "刚下水的新船", "type": "boat", "x": 67, "z": 54, "length": 11, "beam": 3.2, "heading": "x", "kind": "pattamar" },

@@ -11,7 +11,7 @@ import { FLAG_FLUTTER, PENNANT_FLUTTER, SAIL_LUFF } from './motion';
 import type { BoatProp } from '../layout';
 import type { MatKey, Materials } from './materials';
 
-type Rig = 'square' | 'lateen' | 'junk' | 'none';
+type Rig = 'square' | 'lateen' | 'junk' | 'sprit' | 'none';
 interface MastSpec {
   /** position along the hull, 0 = stern .. 1 = bow */
   at: number;
@@ -22,6 +22,10 @@ interface MastSpec {
   rig: Rig;
   /** square rig: 1 = course only, 2 = course + topsail */
   yards?: number;
+  /** square rig: heights of the yards as fractions of the mast (instead of `yards`), lowest first */
+  yardAt?: number[];
+  /** square rig: a furled yard is lowered to this fraction of the mast */
+  lowered?: number;
   top?: boolean;
 }
 export interface ShipSpec {
@@ -52,14 +56,34 @@ export interface ShipSpec {
   lantern: boolean;
   nets?: boolean;
   /** a thatched deckhouse (mtepe, pattamar): from `at` (0 = stern) over `len` of the hull, `h` tall */
-  deckhouse?: { at: number; len: number; h: number };
+  deckhouse?: { at: number; len: number; h: number; /** a cloth tilt or a plank roof instead of mats and thatch */ skin?: 'cloth' | 'plank'; tint?: Tint };
   /** paddles laid inside the hull (canoes) */
   paddles?: number;
   /** Fujian junk: square bow of this width (fraction of the half beam), painted eyes, white boot-top */
   junk?: { bow: number; brow: Tint };
   /** a hollowed single log: no thwarts, no tiller, no stem post */
   dugout?: boolean;
+  /** half-section other than PROFILE (tumblehome); the castles stand in to its top width */
+  profile?: Profile;
+  /** how full the bow is: exponent of the waterline forward (1.8 = fine, 3+ = apple-cheeked) */
+  bluff?: number;
+  /** rows of lidded gun ports: height as a fraction of the side, `n` ports from station a to b */
+  gunports?: { h: number; from: number; to: number; n: number }[];
+  /** the knee of the head: a pointed platform this far ahead of the stem, with a gilt lion */
+  beak?: number;
+  /** galley: a spur this long at deck height, and a bank of oars per side */
+  spur?: number;
+  oarBank?: { from: number; to: number; n: number; len: number };
+  /** Dutch inland craft: a wooden drop keel hung on each side */
+  leeboards?: boolean;
+  /** Japanese coasters: a trellis bulwark of this height standing on the rail */
+  trellis?: { from: number; to: number; h: number };
+  /** gondola: the steel comb on the stem */
+  ferro?: boolean;
+  /** one long sculling oar over the stern quarter */
+  sweep?: boolean;
 }
+type Profile = readonly [number, number][];
 /** 'iberian' carvel ships; 'dhow' Arabian sewn-plank lateen craft; 'swahili' the same hulls with
  *  plaited-mat sails, mangrove-red trim and the coast's own flag (styles/swahili.ts). */
 export type ShipFlavor = 'iberian' | 'dhow' | 'swahili' | 'malabar' | 'forest' | 'chinese' | 'english';
@@ -110,10 +134,17 @@ export function shipSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails
   return { ...s, sail: MAT_SAIL, trim: s.flag ? OCHRE_RED : s.trim, flag: s.flag ? 'flag.sw' : null };
 }
 
+const OAK: Tint = [1.0, 0.72, 0.46];
+/** bare cedar and cypress of the Japanese coasters */
+const SUGI: Tint = [1.42, 1.12, 0.76];
+/** sides that lean in above the waterline: a merchant flute's a lot, an Indiaman's a little */
+const FLUTE: Profile = [[0, 0], [0.66, 0.05], [0.98, 0.26], [1, 0.52], [0.66, 1]];
+const TUMBLE: Profile = [[0, 0], [0.55, 0.06], [0.9, 0.28], [1, 0.55], [0.84, 1]];
 const MAT_SAIL_LOCAL: Tint = [1.15, 0.95, 0.62];
 /**
- * The local craft of the Indian Ocean and Atlantic African coasts (BOAT_KINDS mtepe / pattamar /
- * dugout): the same in every style (a Swahili mtepe is a Swahili mtepe wherever it is moored).
+ * Craft of one country (every BOAT_KINDS entry after the first four): the same in every style (a
+ * Swahili mtepe is a Swahili mtepe wherever it is moored, a Dutch flute a Dutch flute). Shapes and
+ * colours are from general knowledge of the ships of about 1700, not from drawings of single ships.
  */
 function localSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails?: BoatProp['sails'] }): ShipSpec | null {
   const L = p.length;
@@ -164,6 +195,87 @@ function localSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails?: Boa
         L, B, draft: 0.3, free: 0.42, riseAft: 0.35, riseFore: 0.3, bowRake: 0.35, transom: 0.6, bulwark: 0.2,
         masts: [], hull: [0.62, 0.46, 0.34], upper: [0.9, 0.68, 0.46], sail: [0.86, 0.56, 0.34], trim: [1.2, 0.42, 0.32],
         cross: false, flag: null, lantern: false, oars: 1, junk: { bow: 0.5, brow: [0.32, 0.95, 0.62] }, deckhouse: { at: 0.28, len: 0.4, h: 1.0 },
+      };
+    // ---- Dutch ----
+    case 'fluyt': {
+      // the grain and timber carrier: round belly, sides leaning far in, small high stern, few guns
+      const k = L / 20;
+      return {
+        L, B, draft: 1.3, free: 2.3 * k + 0.5, riseAft: 2.3 * k, riseFore: 1.1 * k, bowRake: 0.5, transom: 0.34, bulwark: 0.5, bluff: 3.4, profile: FLUTE,
+        aft: { len: 0.2, h: 1.2 * k + 0.7 },
+        masts: [
+          { at: 0.8, h: L * 0.56, rake: 0.01, rig: 'square', yards: 2, top: true },
+          { at: 0.5, h: L * 0.72, rake: 0.02, rig: 'square', yards: 2, top: true },
+          { at: 0.17, h: L * 0.4, rake: 0.04, rig: 'lateen' },
+        ],
+        bowsprit: L * 0.24, hull: [1.15, 0.84, 0.52], upper: [0.44, 0.7, 0.5], sail: LINEN, trim: [1.7, 1.3, 0.55],
+        cross: false, flag: 'flag.nl', lantern: true,
+      };
+    }
+    case 'indiaman': {
+      // the company's armed ship: long gun deck, gilt stern, lion on the head, three yards a mast
+      const k = L / 20;
+      return {
+        L, B, draft: 1.5, free: 2.4 * k + 0.5, riseAft: 1.9 * k, riseFore: 0.9 * k, bowRake: 0.8 * k, transom: 0.62, bulwark: 0.6, bluff: 2.8, profile: TUMBLE,
+        aft: { len: 0.3, h: 1.6 * k + 0.2, poop: { len: 0.15, h: 1.5 * k + 0.1 } },
+        masts: [
+          { at: 0.78, h: L * 0.62, rake: 0.01, rig: 'square', yardAt: [0.4, 0.68, 0.9], top: true },
+          { at: 0.51, h: L * 0.76, rake: 0.02, rig: 'square', yardAt: [0.4, 0.68, 0.9], top: true },
+          { at: 0.2, h: L * 0.46, rake: 0.04, rig: 'lateen', top: true },
+        ],
+        bowsprit: L * 0.24, beak: 1.9 * k, gunports: [{ h: 0.73, from: 0.1, to: 0.86, n: Math.max(4, Math.round(L * 0.42)) }],
+        hull: [0.62, 0.46, 0.34], upper: [1.5, 1.08, 0.5], sail: LINEN, trim: [0.5, 0.72, 0.5], cross: false, flag: 'flag.nl', lantern: true,
+      };
+    }
+    case 'kaag':
+      // shoal-water lighter: flat, round-ended, a spritsail, a leeboard on each side
+      return {
+        L, B, draft: 0.4, free: 0.7, riseAft: 0.35, riseFore: 0.55, bowRake: 0.4, transom: 0, bulwark: 0.3, bluff: 3,
+        masts: [{ at: 0.66, h: L * 0.88, rake: 0.01, rig: 'sprit' }],
+        hull: OAK, upper: [0.44, 0.66, 0.5], sail: [1.12, 0.74, 0.5], trim: OCHRE,
+        cross: false, flag: null, lantern: false, leeboards: true,
+      };
+    // ---- Italian ----
+    case 'galley':
+      // red and gold, low and narrow: a bank of oars, two lateens, a spur, a cloth tilt over the stern
+      return {
+        L, B, draft: 0.6, free: 0.95, riseAft: 0.8, riseFore: 0.3, bowRake: 0.5, transom: 0.4, bulwark: 0.32,
+        masts: [
+          { at: 0.55, h: L * 0.5, rake: 0, rig: 'lateen' },
+          { at: 0.8, h: L * 0.36, rake: -0.03, rig: 'lateen' },
+        ],
+        spur: L * 0.13, oarBank: { from: 0.22, to: 0.76, n: Math.max(6, Math.round(L * 0.65)), len: 2.1 },
+        hull: [1.1, 0.36, 0.3], upper: [1.75, 0.46, 0.36], sail: LINEN, trim: [1.8, 1.35, 0.55],
+        cross: false, flag: 'flag.it', lantern: false, deckhouse: { at: 0.02, len: 0.17, h: 1.7, skin: 'cloth', tint: [0.32, 0.06, 0.05] },
+      };
+    case 'tartana':
+      // one mast, one big rust-coloured lateen, a painted strake
+      return {
+        L, B, draft: 0.8, free: 1.05, riseAft: 0.55, riseFore: 0.6, bowRake: 0.8, transom: 0.45, bulwark: 0.45,
+        masts: [{ at: 0.56, h: L * 0.74, rake: -0.03, rig: 'lateen' }],
+        bowsprit: L * 0.18, hull: TAR, upper: [0.5, 0.82, 1.0], sail: [1.22, 0.7, 0.42], trim: OCHRE,
+        cross: false, flag: null, lantern: false,
+      };
+    case 'gondola':
+      // black, both ends curling up, the steel comb forward, a small cloth cabin, one oar
+      return {
+        L, B, draft: 0.18, free: 0.36, riseAft: 0.95, riseFore: 0.8, bowRake: 0.9, transom: 0, bulwark: 0.12,
+        masts: [], hull: [0.2, 0.18, 0.2], upper: [0.17, 0.16, 0.18], sail: LINEN, trim: GOLD,
+        cross: false, flag: null, lantern: false, dugout: true, ferro: true, sweep: true, deckhouse: { at: 0.4, len: 0.2, h: 1.0, skin: 'cloth', tint: [0.045, 0.04, 0.05] },
+      };
+    // ---- Japanese ----
+    case 'bezaisen':
+      // the coasting trader: bare wood, a trellis along the hold, one mast with one huge white sail
+      return {
+        L, B, draft: 0.9, free: 1.5, riseAft: 1.7, riseFore: 1.0, bowRake: 1.5, transom: 0.8, bulwark: 0.45,
+        masts: [{ at: 0.44, h: L * 0.78, rake: 0.01, rig: 'square', yardAt: [0.93], lowered: 0.27 }],
+        hull: SUGI, upper: SUGI, sail: [1.12, 1.1, 1.02], trim: [0.32, 0.28, 0.27],
+        cross: false, flag: null, lantern: false, trellis: { from: 0.2, to: 0.74, h: 0.75 }, deckhouse: { at: 0.05, len: 0.27, h: 1.55, skin: 'plank', tint: [1.0, 0.8, 0.56] },
+      };
+    case 'wasen':
+      return {
+        L, B, draft: 0.25, free: 0.42, riseAft: 0.2, riseFore: 0.35, bowRake: 0.9, transom: 0.72, bulwark: 0.22,
+        masts: [], hull: SUGI, upper: SUGI, sail: LINEN, trim: TAR, cross: false, flag: null, lantern: false, sweep: true,
       };
     default:
       return null;
@@ -253,7 +365,7 @@ export function spar(g: Geo, a: V3, b: V3, r0: number, r1 = r0, caps = false): v
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** half-section profile: (fraction of half-width, fraction of keel->sheer height) */
-const PROFILE: readonly [number, number][] = [
+const PROFILE: Profile = [
   [0, 0],
   [0.5, 0.07],
   [0.85, 0.28],
@@ -263,6 +375,7 @@ const PROFILE: readonly [number, number][] = [
 
 interface Hull {
   spec: ShipSpec;
+  prof: Profile;
   x(t: number): number;
   w(t: number): number;
   ys(t: number): number;
@@ -276,11 +389,12 @@ interface Hull {
 
 function makeHull(S: ShipSpec): Hull {
   const L = S.L;
+  const prof = S.profile ?? PROFILE;
   const x = (t: number) => -L / 2 + t * L;
   const w = (t: number) => {
     let f = 1;
     if (t < 0.32) f = 1 - (1 - S.transom) * ((0.32 - t) / 0.32) ** 1.6;
-    else if (t > 0.6) f = 1 - (1 - (S.junk?.bow ?? 0)) * ((t - 0.6) / 0.4) ** 1.8;
+    else if (t > 0.6) f = 1 - (1 - (S.junk?.bow ?? 0)) * ((t - 0.6) / 0.4) ** (S.bluff ?? 1.8);
     return (S.B / 2) * Math.max(0, f);
   };
   const ys = (t: number) => S.free + S.riseAft * clamp01((0.3 - t) / 0.3) ** 2 + S.riseFore * clamp01((t - 0.7) / 0.3) ** 2;
@@ -307,14 +421,14 @@ function makeHull(S: ShipSpec): Hull {
     const k0 = yk(t);
     const k1 = ys(t);
     const hf = clamp01((y - k0) / Math.max(1e-6, k1 - k0));
-    for (let i = 0; i < PROFILE.length - 1; i++) {
-      const [z0, h0] = PROFILE[i];
-      const [z1, h1] = PROFILE[i + 1];
+    for (let i = 0; i < prof.length - 1; i++) {
+      const [z0, h0] = prof[i];
+      const [z1, h1] = prof[i + 1];
       if (hf <= h1) return w(t) * (z0 + ((hf - h0) / (h1 - h0)) * (z1 - z0));
     }
-    return w(t) * PROFILE[PROFILE.length - 1][0];
+    return w(t) * prof[prof.length - 1][0];
   };
-  return { spec: S, x, w, ys, yk, yd, P, widthAt };
+  return { spec: S, prof, x, w, ys, yk, yd, P, widthAt };
 }
 
 const STATIONS = 16;
@@ -329,19 +443,22 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
   kit.phaseOrigin = [p.x, 0, p.z];
   const K = (m: MatKey, t?: Tint): Geo => (t ? kit.tinted(m, t) : kit.get(m));
   const H = makeHull(S);
+  const prof = H.prof;
+  /** the castles stand in with the leaning sides */
+  const lean = S.profile ? prof[prof.length - 1][0] : 1;
   const Y: V3 = [0, 1, 0];
 
   // ---- hull shell ----
   for (let i = 0; i < STATIONS; i++) {
     const t0 = stationT(i);
     const t1 = stationT(i + 1);
-    for (let k = 0; k < PROFILE.length - 1; k++) {
+    for (let k = 0; k < prof.length - 1; k++) {
       const g = K('shipHull', S.junk ? (k === 0 ? [1.9, 1.85, 1.75] : k >= 3 ? (t0 > 0.8 ? S.junk.brow : S.upper) : k === 2 && t0 > 0.86 ? S.trim : S.hull) : k >= 3 ? S.upper : S.hull);
       for (const s of [1, -1]) {
-        const a = H.P(t0, PROFILE[k] as [number, number], s);
-        const b = H.P(t1, PROFILE[k] as [number, number], s);
-        const c = H.P(t1, PROFILE[k + 1] as [number, number], s);
-        const d = H.P(t0, PROFILE[k + 1] as [number, number], s);
+        const a = H.P(t0, prof[k] as [number, number], s);
+        const b = H.P(t1, prof[k] as [number, number], s);
+        const c = H.P(t1, prof[k + 1] as [number, number], s);
+        const d = H.P(t0, prof[k + 1] as [number, number], s);
         const f: V3 = norm([0, k < 2 ? -0.8 : 0.05, s]);
         g.quadW(a, b, c, d, [1, 0, 0], Y, 0, 0, f, k === 0 ? [0.6, 0.6, 0.7, 0.7] : undefined);
       }
@@ -350,17 +467,17 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
   // transom
   if (S.transom > 0) {
     const g = K('shipHull', S.upper);
-    for (let k = 0; k < PROFILE.length - 1; k++) {
-      const fa = PROFILE[k] as [number, number];
-      const fb = PROFILE[k + 1] as [number, number];
+    for (let k = 0; k < prof.length - 1; k++) {
+      const fa = prof[k] as [number, number];
+      const fb = prof[k + 1] as [number, number];
       g.quadW(H.P(0, fa, -1), H.P(0, fa, 1), H.P(0, fb, 1), H.P(0, fb, -1), [0, 0, 1], Y, 0, 0, [-1, 0, 0]);
     }
   }
   if (S.junk) {
     // the square bow, and an eye on each cheek; the painted stern
-    for (let k = 0; k < PROFILE.length - 1; k++) {
-      const fa = PROFILE[k] as [number, number];
-      const fb = PROFILE[k + 1] as [number, number];
+    for (let k = 0; k < prof.length - 1; k++) {
+      const fa = prof[k] as [number, number];
+      const fb = prof[k + 1] as [number, number];
       K('shipHull', k >= 2 ? S.junk.brow : S.hull).quadW(H.P(1, fa, -1), H.P(1, fa, 1), H.P(1, fb, 1), H.P(1, fb, -1), [0, 0, 1], Y, 0, 0, [1, 0.2, 0]);
     }
     const te = S.L >= 9 ? 0.9 : 0.86;
@@ -387,8 +504,8 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     const x1 = H.x(t1) + (t1 > 0.8 ? S.bowRake * ((t1 - 0.8) / 0.2) ** 2 * 0.85 : 0);
     dk.quadW([x0, y0, -w0], [x1, y1, -w1], [x1, y1, w1], [x0, y0, w0], [1, 0, 0], [0, 0, 1], 0, 0, Y);
     for (const s of [1, -1]) {
-      const top0 = H.P(t0, PROFILE[4] as [number, number], s);
-      const top1 = H.P(t1, PROFILE[4] as [number, number], s);
+      const top0 = H.P(t0, prof[4] as [number, number], s);
+      const top1 = H.P(t1, prof[4] as [number, number], s);
       inner.quadW([x0, y0, s * w0], [x1, y1, s * w1], top1, top0, [1, 0, 0], Y, 0, 0, [0, 0.3, -s], [0.7, 0.7, 0.9, 0.9]);
       const o0: V3 = [top0[0], top0[1] + 0.06, top0[2] + s * 0.04];
       const o1: V3 = [top1[0], top1[1] + 0.06, top1[2] + s * 0.04];
@@ -442,8 +559,8 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     const ta = S.aft.len;
     const xa = H.x(0) - 0.1;
     const xb = H.x(ta);
-    const wa = Math.max(H.w(0) * 1.0, S.B * 0.25);
-    const wb = H.w(ta) * 1.0;
+    const wa = Math.max(H.w(0) * lean, S.B * 0.25 * lean);
+    const wb = H.w(ta) * lean;
     const y0 = H.yd(ta * 0.5);
     castleBox(xa, xb, wa, wb, y0, S.aft.h + (H.ys(0) - H.ys(ta)) * 0.5, castleWall, castleTop, 0.45);
     const yTop = y0 + S.aft.h + (H.ys(0) - H.ys(ta)) * 0.5;
@@ -486,10 +603,11 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     const y0 = H.yd(tm) - 0.02;
     const hw = Math.min(H.widthAt(tm, y0) * 0.75, S.B * 0.36);
     const yw = y0 + dh.h * 0.6;
-    const Wm = K('mat');
+    const skin = dh.tint ?? ([1, 1, 1] as Tint);
+    const Wm = dh.skin ? K(dh.skin === 'cloth' ? 'canvas' : 'shipHull', skin) : K('mat');
     for (const sz of [1, -1]) Wm.quadW([xa, y0, sz * hw], [xb, y0, sz * hw], [xb, yw, sz * hw], [xa, yw, sz * hw], [1, 0, 0], Y, 0, 0, [0, 0, sz]);
     for (const [xx, nx] of [[xa, -1], [xb, 1]] as const) Wm.quadW([xx, y0, -hw], [xx, y0, hw], [xx, yw, hw], [xx, yw, -hw], [0, 0, 1], Y, 0, 0, [nx, 0, 0]);
-    const Th = K('makuti');
+    const Th = dh.skin ? K(dh.skin === 'cloth' ? 'canvas' : 'shipHull', [skin[0] * 1.15, skin[1] * 1.15, skin[2] * 1.15]) : K('makuti');
     const ridge = y0 + dh.h;
     const o = 0.18;
     for (const sz of [1, -1]) {
@@ -546,26 +664,26 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     for (const s of S.dugout || S.junk ? [] : [1, -1])
       for (const dx of [-0.55, -0.1, 0.35].map((v) => v * Math.max(1, S.B * 0.35))) {
         const tt = clamp01(m.at + dx / S.L);
-        const foot = H.P(tt, PROFILE[4] as [number, number], s);
+        const foot = H.P(tt, prof[4] as [number, number], s);
         spar(rope, [foot[0], foot[1] + 0.05, foot[2]], head, 0.018);
       }
     if (m.rig === 'square') {
       const yardLen = (m.at > 0.6 ? 1.05 : 1.25) * S.B * 1.1;
-      const levels = [{ f: 0.52, len: yardLen }];
-      if ((m.yards ?? 1) > 1) levels.push({ f: 0.86, len: yardLen * 0.62 });
+      const levels = m.yardAt ? m.yardAt.map((f, i) => ({ f, len: yardLen * (1 - i * 0.26) })) : [{ f: 0.52, len: yardLen }];
+      if (!m.yardAt && (m.yards ?? 1) > 1) levels.push({ f: 0.86, len: yardLen * 0.62 });
       levels.forEach((lv, li) => {
-        const c = at(lv.f);
+        const c = at(set ? lv.f : (m.lowered ?? lv.f));
         spar(T, [c[0] + 0.12, c[1], -lv.len / 2], [c[0] + 0.12, c[1], lv.len / 2], 0.06 + S.B * 0.006, 0.04);
         if (!set) {
           // furled: the sail bundled along the yard
           still(c, () => spar(sailG(), [c[0] + 0.2, c[1] - 0.14, -lv.len * 0.44], [c[0] + 0.2, c[1] - 0.14, lv.len * 0.44], 0.13, 0.13));
           return;
         }
-        const footY = li === 0 ? Math.max(deckAtX(m.at) + 1.6, c[1] - (c[1] - deckAtX(m.at)) * 0.86) : at(levels[0].f)[1] + 0.15;
+        const footY = li === 0 ? Math.max(deckAtX(m.at) + 1.6, c[1] - (c[1] - deckAtX(m.at)) * 0.86) : at(levels[li - 1].f)[1] + 0.15;
         const head: V3 = [c[0] + 0.2, c[1] - 0.05, 0];
         // the sail luffs: its head stays on the yard, the foot breathes fore and aft
         kit.animated({ kind: 'flutter', pivot: head, along: [0, -1, 0], normal: [1, 0, 0], amplitude: SAIL_LUFF, frequency: 0.35, followsWind: true }, () =>
-          squareSail(sailG(), li === 0 && S.cross && m.at > 0.4 && m.at < 0.6 ? crossG() : null, head, footY, lv.len * 0.92, (li === 0 ? lv.len : levels[0].len) * 0.96, 0.18 + S.B * 0.06),
+          squareSail(sailG(), li === 0 && S.cross && m.at > 0.4 && m.at < 0.6 ? crossG() : null, head, footY, lv.len * 0.92, (li === 0 ? lv.len : levels[li - 1].len) * 0.96, 0.18 + S.B * 0.06),
         );
       });
     } else if (m.rig === 'junk') {
@@ -599,6 +717,25 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
           }
         }
       });
+    } else if (m.rig === 'sprit') {
+      // a four-cornered sail laced to the mast, its peak pushed up by a pole from the mast foot
+      const y0 = deckAtX(m.at) + 0.75;
+      const W = Math.min(m.h * 0.62, mx - H.x(0) - 0.2);
+      const throat = at(0.74);
+      const z = 0.12;
+      const peak: V3 = [mx - W * 0.86, top[1] + 0.1, z];
+      if (set) {
+        spar(T, [mx, y0 + 0.2, z + 0.06], peak, 0.045, 0.03);
+        const [a, b, c2, d]: V3[] = [[mx - 0.08, y0, z], [throat[0] - 0.08, throat[1], z], peak, [mx - W, y0 + 0.25, z]];
+        const mid: V3 = [mx - W / 2, (y0 + throat[1]) / 2, z];
+        kit.animated({ kind: 'flutter', pivot: mid, along: [-1, 0, 0], normal: [0, 0, 1], amplitude: SAIL_LUFF, frequency: 0.35, followsWind: true }, () =>
+          sailG().quad(a, b, c2, d, [[a[0], a[1]], [b[0], b[1]], [c2[0], c2[1]], [d[0], d[1]]], [0, 0, 1]),
+        );
+      } else {
+        // brailed up against the mast, the pole standing beside it
+        spar(T, [mx - 0.12, y0, z + 0.06], [mx - 0.5, at(0.95)[1], z + 0.06], 0.045, 0.03);
+        still(at(0.5), () => spar(sailG(), [mx - 0.16, y0 + 0.2, z], [mx - 0.24, throat[1], z], 0.15, 0.1));
+      }
     } else if (m.rig === 'lateen') {
       const Ly = m.h * 0.95 + S.L * 0.05;
       const a = 0.5; // yard angle above horizontal, rising aft
@@ -666,6 +803,107 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
   } else if (foreHead && !S.junk) {
     const st = H.P(1, [0, 1], 1);
     spar(rope, foreHead, [st[0], st[1] + 0.2, 0], 0.018);
+  }
+
+  // ---- what only some countries' ships carry ----
+  for (const row of S.gunports ?? []) {
+    // a black mouth with a red lid lifted over it and the gun's muzzle run out
+    for (let i = 0; i < row.n; i++) {
+      const t = row.from + ((row.to - row.from) * i) / Math.max(1, row.n - 1);
+      const y = H.yk(0.5) + row.h * (H.ys(0.5) - H.yk(0.5));
+      for (const s of [1, -1]) {
+        const z = s * H.widthAt(t, y);
+        const x = H.x(t);
+        const q = 0.24;
+        box(K('shipHull', [0.14, 0.12, 0.12]), [x - q, y - q, Math.min(z - s * 0.12, z + s * 0.05)], [x + q, y + q, Math.max(z - s * 0.12, z + s * 0.05)]);
+        const lid = K('shipHull', [1.9, 0.42, 0.34]);
+        lid.quadW([x - q, y + q, z + s * 0.05], [x + q, y + q, z + s * 0.05], [x + q, y + q + 0.16, z + s * 0.4], [x - q, y + q + 0.16, z + s * 0.4], [1, 0, 0], [0, 0, 1], 0, 0, Y);
+        lid.quadW([x - q, y + q - 0.02, z + s * 0.05], [x + q, y + q - 0.02, z + s * 0.05], [x + q, y + q + 0.14, z + s * 0.4], [x - q, y + q + 0.14, z + s * 0.4], [1, 0, 0], [0, 0, 1], 0, 0, [0, -1, 0]);
+        spar(K('iron'), [x, y - 0.04, z - s * 0.05], [x, y - 0.04, z + s * 0.38], 0.085, 0.07, true);
+      }
+    }
+  }
+  if (S.beak) {
+    const st = H.P(1, [0, 0.72], 1);
+    const tip: V3 = [st[0] + S.beak, st[1] + 0.35, 0];
+    const wood = K('shipHull', S.upper);
+    for (const s of [1, -1]) spar(wood, [H.x(0.95), st[1] + 0.35, s * H.w(0.95) * 0.8], [tip[0] - 0.2, tip[1] + 0.1, s * 0.08], 0.07, 0.05);
+    spar(wood, [st[0] - 0.4, st[1] - 0.5, 0], [tip[0] - 0.15, tip[1] - 0.1, 0], 0.16, 0.08);
+    const g = K('shipHull', GOLD);
+    box(g, [tip[0] - 0.25, tip[1] - 0.1, -0.12], [tip[0] + 0.12, tip[1] + 0.42, 0.12]);
+    box(g, [tip[0] - 0.02, tip[1] + 0.3, -0.16], [tip[0] + 0.3, tip[1] + 0.64, 0.16]);
+  }
+  if (S.spur) {
+    const st = H.P(1, [0, 0.9], 1);
+    spar(K('shipHull', S.trim), [st[0] - 0.8, st[1], 0], [st[0] + S.spur, st[1] + 0.35, 0], 0.17, 0.06, true);
+    spar(K('shipHull', S.hull), [st[0] - 0.5, st[1] - 0.5, 0], [st[0] + S.spur * 0.55, st[1] + 0.12, 0], 0.12, 0.05);
+  }
+  if (S.oarBank) {
+    const { from, to, n, len } = S.oarBank;
+    const oar = K('shipHull', [1.35, 1.1, 0.8]);
+    for (const s of [1, -1]) {
+      const zr = s * (S.B / 2 + 0.28);
+      const yr = H.ys(0.5) + 0.05;
+      box(K('shipHull', S.trim), [H.x(from) - 0.3, yr - 0.1, Math.min(zr, zr - s * 0.14)], [H.x(to) + 0.3, yr + 0.06, Math.max(zr, zr - s * 0.14)]);
+      for (let i = 0; i < n; i++) {
+        const x = H.x(from + ((to - from) * i) / (n - 1));
+        spar(oar, [x, yr + 0.25, s * S.B * 0.2], [x - 0.35, 0.05, zr + s * len], 0.035, 0.045);
+        spar(oar, [x - 0.29, 0.24, zr + s * len * 0.82], [x - 0.36, 0.03, zr + s * (len + 0.05)], 0.085, 0.085);
+      }
+    }
+  }
+  if (S.leeboards) {
+    for (const s of [1, -1]) {
+      // hauled up, as it hangs in port: pivoted forward, the blade lying aft along the side
+      const x = H.x(0.56);
+      const y = H.ys(0.52) + 0.04;
+      const z = s * (S.B / 2 + 0.1);
+      const pts = [[0.2, 0.1], [0.3, -0.18], [-0.25, -0.46], [-1.0, -0.66], [-1.4, -0.42], [-1.3, -0.08], [-0.3, 0.12]] as const;
+      const g = K('shipHull', [1.5, 0.95, 0.5]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const v = (q: readonly [number, number]): V3 => [x + q[0] * 1.15, y + q[1] * 0.9, z];
+        const [a, b, c2] = [v(pts[0]), v(pts[i]), v(pts[i + 1])];
+        g.tri(a, b, c2, [[a[0], a[1]], [b[0], b[1]], [c2[0], c2[1]]], [0, 0, s]);
+      }
+    }
+  }
+  if (S.trellis) {
+    const { from, to, h } = S.trellis;
+    const wood = K('shipHull', [1.2, 0.92, 0.62]);
+    const n = Math.round(((to - from) * S.L) / 0.45);
+    for (const s of [1, -1]) {
+      const foot = (i: number): V3 => H.P(from + ((to - from) * i) / n, prof[4] as [number, number], s);
+      for (let i = 0; i <= n; i++) {
+        const a = foot(i);
+        box(wood, [a[0] - 0.035, a[1], a[2] - 0.035], [a[0] + 0.035, a[1] + h, a[2] + 0.035]);
+        if (i === n) break;
+        const b = foot(i + 1);
+        for (const f of [0.36, 0.68, 1]) spar(wood, [a[0], a[1] + h * f, a[2]], [b[0], b[1] + h * f, b[2]], f === 1 ? 0.06 : 0.03);
+      }
+    }
+    // the tall rudder head, the plank wings of the stern, the black tassel on the stem
+    const xs = H.x(0);
+    box(K('shipHull', S.trim), [xs - 0.32, -S.draft, -0.09], [xs - 0.1, H.ys(0) + 0.55, 0.09]);
+    for (const s of [1, -1]) {
+      const a = H.P(0, prof[4] as [number, number], s);
+      box(K('shipHull', S.upper), [a[0] - 0.75, a[1] - 0.75, Math.min(a[2], a[2] - s * 0.08)], [a[0], a[1] + 0.12, Math.max(a[2], a[2] - s * 0.08)]);
+    }
+    const st = H.P(1, [0, 1], 1);
+    box(K('shipHull', [0.16, 0.14, 0.15]), [st[0] + 0.02, st[1] - 0.45, -0.13], [st[0] + 0.24, st[1] + 0.25, 0.13]);
+  }
+  if (S.ferro) {
+    const st = H.P(1, [0, 1], 1);
+    const steel = K('shipHull', [1.7, 1.95, 2.2]);
+    box(steel, [st[0] - 0.05, st[1] - 0.55, -0.035], [st[0] + 0.07, st[1] + 0.38, 0.035]);
+    box(steel, [st[0] - 0.02, st[1] + 0.3, -0.04], [st[0] + 0.3, st[1] + 0.52, 0.04]);
+    for (let i = 0; i < 5; i++) box(steel, [st[0] + 0.05, st[1] + 0.12 - i * 0.14, -0.03], [st[0] + 0.27, st[1] + 0.19 - i * 0.14, 0.03]);
+  }
+  if (S.sweep) {
+    const t = 0.16;
+    const w = H.w(t);
+    const y = H.ys(t);
+    box(T, [H.x(t) - 0.04, y - 0.05, w * 0.85 - 0.04], [H.x(t) + 0.04, y + 0.3, w * 0.85 + 0.04]);
+    spar(T, [H.x(t) + 1.0, y + 0.75, w * 0.4], [H.x(t) - 1.35, -0.12, w + 0.75], 0.035, 0.05);
   }
 
   // ---- deck furniture (a person is 2 units tall) ----

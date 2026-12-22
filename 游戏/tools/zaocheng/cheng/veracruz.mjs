@@ -150,4 +150,6 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('shen', 人.绅, 'yinjie', 数(0, 3, 1, 0), 聊('yinjie')).群('shen-2', 人.绅, 'guangchang', 数(0, 2, 2, 0)).群('jiaoshi', 人.教士, 'jiaotangqian', 数(1, 2, 1, 0)).群('jiaoshi-2', 人.教士, 'xiyuan', 数(1, 2, 1, 0))
   .群('bing', 人.兵, 'yinjie', 数(1, 2, 2, 2), 干('yinjie')).群('bing-2', 人.兵, 'lumenqian', 数(1, 1, 1, 1), 干('lumenqian')).群('bing-3', 人.兵, 'baotai', 数(1, 3, 1, 1), [{ when: '*', do: 'patrol', zone: 'baotai' }]).群('gengfu', 人.兵, 'puzijie', 数(0, 0, 1, 1), [{ when: '*', do: 'patrol', zone: 'puzijie' }])
   .群('gou', 'dog', 'luodui', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'shatan-dong', 数(0, 1, 1, 0)).群('gezi', 'pigeon', 'guangchang', 数(1, 3, 1, 0)).群('ou', 'gull', 'matou', 数(2, 2, 1, 0)).群('ou-2', 'gull', 'shatan-xi', 数(1, 2, 0, 0));
+// 炮口伸在堡台石栏的垛口里
+城.摆多('cannon', [[52, 61], [54, 61], [58, 61], [60, 61], [62, 61]]);
 城.写();

@@ -584,7 +584,10 @@
     { "id": "q-1", "type": "wall-flag", "attach": { "building": "zongdufu", "side": "south", "t": 0.1, "h": 4.6 } },
     { "id": "q-2", "type": "wall-flag", "attach": { "building": "zongdufu", "side": "south", "t": 0.9, "h": 4.6 } },
     { "id": "q-3", "type": "wall-flag", "attach": { "building": "moluobao", "side": "south", "t": 0.5, "h": 4.2 } },
-    { "id": "q-4", "type": "wall-flag", "attach": { "building": "junduibao", "side": "south", "t": 0.5, "h": 4 } }
+    { "id": "q-4", "type": "wall-flag", "attach": { "building": "junduibao", "side": "south", "t": 0.5, "h": 4 } },
+    { "type": "cannon", "x": 30, "z": 61, "rot": 90 },
+    { "type": "cannon", "x": 44, "z": 62, "rot": 270 },
+    { "type": "cannon", "x": 52, "z": 66 }
   ],
   "npcs": [
     { "id": "xin-cadiz", "label": "加的斯来的船队管事", "x": 34, "z": 35, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },

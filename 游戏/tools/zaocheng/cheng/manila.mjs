@@ -182,4 +182,6 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('qiaoren', 'mn-townsman', 'qiao', 数(0, 1, 1, 0)).群('hefu', 'mn-porter', 'hetan', 数(1, 2, 1, 0)).群('jiang', 'shipwright', 'shatan-2', 数(0, 2, 1, 0), 干('shatan-2'))
   .群('weibing', 'watchman', 'guangchang', 数(1, 2, 2, 1), 干('guangchang')).群('xun', 'watchman', 'dajie', 数(0, 1, 1, 1), [{ when: '*', do: 'patrol', zone: 'dajie' }]).群('gengfu', 'min-watchman', 'sichoujie', 数(0, 0, 1, 1), [{ when: '*', do: 'patrol', zone: 'sichoujie' }])
   .群('gou', 'dog', 'nanjie', 数(1, 1, 1, 1)).群('gezi', 'pigeon', 'guangchang', 数(2, 3, 1, 0)).群('ou', 'gull', 'shatan', 数(2, 3, 1, 0));
+// 圣地亚哥堡两边朝海的炮
+城.摆多('cannon', [[42, 42], [51, 42]]);
 城.写();

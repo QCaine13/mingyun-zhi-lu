@@ -207,7 +207,7 @@
     { "id": "min-6", "kind": "house", "x": 65, "z": 35, "w": 3, "d": 3, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "adobe", "door": "south", "litWindows": true, "variant": 2 }
   ],
   "props": [
-    { "id": "helan-1", "label": "从阿姆斯特丹来的公司船", "type": "boat", "x": 12, "z": 60.4, "length": 18, "beam": 5.6, "heading": "x", "kind": "nau" },
+    { "id": "helan-1", "label": "从阿姆斯特丹来的公司船", "type": "boat", "x": 12, "z": 60.4, "length": 18, "beam": 5.6, "heading": "x", "kind": "indiaman" },
     { "id": "baxi-1", "label": "巴伊亚来的烟草船", "type": "boat", "x": 61, "z": 60.4, "length": 14, "beam": 4.2, "heading": "x", "kind": "caravel" },
     { "id": "du-1", "type": "boat", "x": 33, "z": 52, "length": 5, "beam": 0.9, "heading": "x", "kind": "dugout" },
     { "id": "du-2", "type": "boat", "x": 42.3, "z": 52.2, "length": 6, "beam": 0.9, "heading": "x", "kind": "dugout" },
@@ -487,7 +487,11 @@
     { "id": "huo-4", "type": "wall-torch", "attach": { "building": "shilou", "side": "south", "t": 0.15, "h": 2 } },
     { "id": "huo-5", "type": "wall-torch", "attach": { "building": "xiaobao", "side": "south", "t": 0.2, "h": 2 } },
     { "id": "huo-6", "type": "wall-torch", "attach": { "building": "jinsha", "side": "south", "t": 0.1, "h": 2 } },
-    { "id": "huo-7", "type": "wall-torch", "attach": { "building": "xiangya", "side": "south", "t": 0.1, "h": 2 } }
+    { "id": "huo-7", "type": "wall-torch", "attach": { "building": "xiangya", "side": "south", "t": 0.1, "h": 2 } },
+    { "type": "cannon", "x": 4, "z": 46 },
+    { "type": "cannon", "x": 7, "z": 46 },
+    { "type": "cannon", "x": 10, "z": 46 },
+    { "type": "cannon", "x": 14, "z": 3 }
   ],
   "npcs": [
     { "id": "xin-amsterdam", "label": "阿姆斯特丹来的荷兰商人", "x": 33, "z": 47, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },

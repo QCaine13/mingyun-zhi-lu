@@ -351,6 +351,14 @@ export const BOAT_KINDS = [
   { id: 'dugout', label: '独木舟', length: 6, beam: 0.9 },
   { id: 'junk', label: '福船', length: 16, beam: 5 },
   { id: 'sampan', label: '舢板', length: 6, beam: 1.9 },
+  { id: 'fluyt', label: '笛形船（荷兰）', length: 16, beam: 4.6 },
+  { id: 'indiaman', label: '东印度公司大船（荷兰）', length: 20, beam: 6 },
+  { id: 'kaag', label: '披水板小帆船（荷兰）', length: 7, beam: 2.4 },
+  { id: 'galley', label: '桨帆船（意大利）', length: 20, beam: 3.2 },
+  { id: 'tartana', label: '塔坦船（意大利）', length: 11, beam: 3.2 },
+  { id: 'gondola', label: '贡多拉', length: 7, beam: 1 },
+  { id: 'bezaisen', label: '弁才船（日本）', length: 14, beam: 4.6 },
+  { id: 'wasen', label: '小和船（日本）', length: 6, beam: 1.5 },
 ] as const;
 
 /** Sail state of a boat (default furled). */

@@ -465,7 +465,7 @@ test('design guide: short digest for the server instructions, full guide by tool
 test('MCP: boat kind/sails through apply_ops; registries expose traits and ship types', async (t) => {
   const ctx = tempCtx(t);
   const reg = JSON.parse(textOf(await callTool('list_registries', {}, ctx)));
-  assert.deepEqual(reg.boatKinds.map((k: { id: string }) => k.id), ['skiff', 'fishing', 'caravel', 'nau', 'mtepe', 'pattamar', 'dugout', 'junk', 'sampan']);
+  assert.deepEqual(reg.boatKinds.map((k: { id: string }) => k.id), ['skiff', 'fishing', 'caravel', 'nau', 'mtepe', 'pattamar', 'dugout', 'junk', 'sampan', 'fluyt', 'indiaman', 'kaag', 'galley', 'tartana', 'gondola', 'bezaisen', 'wasen']);
   assert.equal(reg.propTypes.find((p: { id: string }) => p.id === 'wall').occluderHeight, 3.85);
   assert.equal(reg.propTypes.find((p: { id: string }) => p.id === 'boat').footprint, 'free');
   await callTool('create_port', { id: 'p', name: 'p', width: 30, depth: 12 }, ctx);

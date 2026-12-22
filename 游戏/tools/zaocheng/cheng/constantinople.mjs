@@ -182,4 +182,6 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('gongjiang', 人.民, 'paochang', 数(1, 3, 1, 0), 卖('paochang'))
   .群('bing', 人.兵, 'gongqian', 数(1, 2, 2, 1), 巡('gongqian')).群('bing-2', 人.兵, 'hangjie', 数(0, 2, 1, 1), 巡('hangjie')).群('bing-3', 人.兵, 'matou', 数(1, 2, 1, 1), 巡('matou')).群('bing-4', 人.兵, 'paochang', 数(1, 1, 1, 0), 巡('paochang'))
   .群('gou', 'dog', 'sanjie', 数(1, 2, 2, 1)).群('gou-2', 'dog', 'shiji', 数(1, 1, 1, 1)).群('gezi', 'pigeon', 'xinsiqian', 数(1, 3, 2, 0)).群('ou', 'gull', 'matou', 数(1, 2, 1, 0));
+// 刚铸好的铜炮，摆在场子上等着运走
+城.摆多('cannon', [[1, 46], [12, 46], [14, 46]]);
 城.写();

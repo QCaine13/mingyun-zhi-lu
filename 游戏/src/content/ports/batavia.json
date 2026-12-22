@@ -173,8 +173,8 @@
     { "id": "chuanchang", "name": "船厂铺", "kind": "shipyard", "x": 63, "z": 39, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 }
   ],
   "props": [
-    { "id": "gongsi-1", "label": "要回荷兰的公司大船", "type": "boat", "x": 21, "z": 62, "length": 20, "beam": 6, "heading": "x", "kind": "nau" },
-    { "id": "gongsi-2", "label": "从长崎回来的公司船", "type": "boat", "x": 65, "z": 62, "length": 18, "beam": 5.6, "heading": "x", "kind": "nau" },
+    { "id": "gongsi-1", "label": "要回荷兰的公司大船", "type": "boat", "x": 21, "z": 62, "length": 20, "beam": 6, "heading": "x", "kind": "indiaman" },
+    { "id": "gongsi-2", "label": "从长崎回来的公司船", "type": "boat", "x": 65, "z": 62, "length": 18, "beam": 5.6, "heading": "x", "kind": "indiaman" },
     { "id": "zhongguo", "label": "厦门来的中国船", "type": "boat", "x": 43, "z": 64.2, "length": 14, "beam": 4.4, "heading": "x", "kind": "junk" },
     { "id": "xiao-1", "type": "boat", "x": 5, "z": 57, "length": 7, "beam": 2, "heading": "x", "kind": "fishing" },
     { "id": "xiao-2", "type": "boat", "x": 14.5, "z": 55, "length": 6, "beam": 1, "heading": "x", "kind": "dugout" },
@@ -495,7 +495,10 @@
     { "id": "yi-1", "type": "laundry-line", "span": [{ "x": 44, "z": 7, "h": 2.3 }, { "x": 49, "z": 7, "h": 2.3 }] },
     { "id": "yi-2", "type": "laundry-line", "span": [{ "x": 3, "z": 21, "h": 2.3 }, { "x": 7, "z": 21, "h": 2.3 }] },
     { "id": "yi-3", "type": "laundry-line", "span": [{ "x": 70, "z": 19, "h": 2.3 }, { "x": 74, "z": 19, "h": 2.3 }] },
-    { "id": "yi-4", "type": "laundry-line", "span": [{ "x": 69, "z": 33, "h": 2.3 }, { "x": 73, "z": 33, "h": 2.3 }] }
+    { "id": "yi-4", "type": "laundry-line", "span": [{ "x": 69, "z": 33, "h": 2.3 }, { "x": 73, "z": 33, "h": 2.3 }] },
+    { "type": "cannon", "x": 5, "z": 41 },
+    { "type": "cannon", "x": 13, "z": 41 },
+    { "type": "cannon", "x": 15, "z": 41 }
   ],
   "npcs": [
     { "id": "xin-surat", "label": "苏拉特来的莫卧儿商人", "x": 32, "z": 47, "facing": "down", "palette": "teal", "archetype": "mg-merchant", "routine": [{ "when": "*", "do": "idle" }] },

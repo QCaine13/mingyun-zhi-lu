@@ -165,4 +165,6 @@ const 搬 = (from, to, item, zone) => [{ when: 'day', do: 'carry', from, to, ite
   .群('bing', 'watchman', 'fuqian', 数(1, 2, 1, 1), [{ when: '*', do: 'patrol', zone: 'fuqian' }]).群('bing-2', 'watchman', 'haibao-dao', 数(1, 1, 1, 1), [{ when: '*', do: 'patrol', zone: 'haibao-dao' }]).群('gengfu', 'watchman', 'shangjie', 数(0, 0, 0, 1), [{ when: '*', do: 'patrol', zone: 'shangjie' }])
   .群('gou', 'dog', 'xiajie', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'guangchang', 数(0, 1, 1, 1)).群('gezi', 'pigeon', 'jiaotangqian', 数(1, 3, 2, 0)).群('ou', 'gull', 'matou', 数(1, 3, 1, 0));
 } else 城.泊(35, 60).生(35.5, 51.5);
+// 海堡朝海湾的炮
+城.摆多('cannon', [[61, 66], [63, 66]]);
 城.写();

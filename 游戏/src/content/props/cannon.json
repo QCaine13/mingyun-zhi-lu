@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "cannon",
+  "label": "大炮",
+  "category": "harbor",
+  "placement": { "kind": "rect", "w": 1, "d": 2, "rotatable": true },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "cheek-w", "shape": "box", "material": "deck", "at": [-0.24, 0.2, -0.3], "tint": "#c07850", "size": [0.13, 0.48, 1.2] },
+    { "id": "cheek-e", "shape": "box", "material": "deck", "at": [0.24, 0.2, -0.3], "tint": "#c07850", "size": [0.13, 0.48, 1.2] },
+    { "id": "bed", "shape": "box", "material": "deck", "at": [0, 0.26, -0.3], "tint": "#8c5638", "size": [0.36, 0.1, 1.1] },
+    { "id": "wheel-fw", "shape": "cylinder", "material": "deck", "at": [-0.44, 0.2, 0.1], "roll": 90, "tint": "#a06a48", "radius": 0.2, "height": 0.12, "segments": 8 },
+    { "id": "wheel-fe", "shape": "cylinder", "material": "deck", "at": [0.32, 0.2, 0.1], "roll": 90, "tint": "#a06a48", "radius": 0.2, "height": 0.12, "segments": 8 },
+    { "id": "wheel-bw", "shape": "cylinder", "material": "deck", "at": [-0.44, 0.2, -0.7], "roll": 90, "tint": "#a06a48", "radius": 0.2, "height": 0.12, "segments": 8 },
+    { "id": "wheel-be", "shape": "cylinder", "material": "deck", "at": [0.32, 0.2, -0.7], "roll": 90, "tint": "#a06a48", "radius": 0.2, "height": 0.12, "segments": 8 },
+    { "id": "knob", "shape": "cylinder", "material": "plaster", "at": [0, 0.74, -0.96], "pitch": -90, "tint": "#20242c", "radius": 0.07, "height": 0.16, "segments": 6 },
+    { "id": "breech", "shape": "cylinder", "material": "plaster", "at": [0, 0.74, -0.82], "pitch": -90, "tint": "#20242c", "radius": 0.21, "height": 0.7, "segments": 8 },
+    { "id": "waist", "shape": "cylinder", "material": "plaster", "at": [0, 0.74, -0.12], "pitch": -90, "tint": "#20242c", "radius": 0.175, "height": 0.5, "segments": 8 },
+    { "id": "chase", "shape": "cylinder", "material": "plaster", "at": [0, 0.74, 0.38], "pitch": -90, "tint": "#20242c", "radius": 0.14, "height": 0.52, "segments": 8 },
+    { "id": "muzzle", "shape": "cylinder", "material": "plaster", "at": [0, 0.74, 0.88], "pitch": -90, "tint": "#20242c", "radius": 0.18, "height": 0.1, "segments": 8 },
+    { "id": "bore", "shape": "cylinder", "material": "iron", "at": [0, 0.74, 0.975], "pitch": -90, "tint": "#101010", "radius": 0.09, "height": 0.015, "segments": 6 }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": { "tints": { "knob": ["#b8803a"], "breech": ["#b8803a"], "waist": ["#b8803a"], "chase": ["#b8803a"], "muzzle": ["#b8803a"] } },
+    "japanese": {}
+  },
+  "budget": { "triangles": 420 },
+  "notes": "架在四轮木炮车上的前装炮，1×2 格，炮口默认朝南（out 方向），可旋转。放在炮台、堡垒石台、铸炮场前。奥斯曼样式是青铜炮，其余是铁炮。挡路，不挡视线。样子凭一般知识。"
+}

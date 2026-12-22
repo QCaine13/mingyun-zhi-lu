@@ -7,10 +7,10 @@
   "placement": { "kind": "free-water" },
   "traits": { "surface": "water", "blocks": false, "occluderHeight": null },
   "params": [
-    { "id": "length", "label": "船长", "type": "number", "min": 2, "max": 20, "default": 5, "defaultBy": { "param": "kind", "values": { "skiff": 5, "fishing": 7, "caravel": 14, "nau": 20, "mtepe": 12, "pattamar": 13, "dugout": 6, "junk": 16, "sampan": 6 } }, "write": "always" },
-    { "id": "beam", "label": "船宽", "type": "number", "min": 0.8, "max": 6, "default": 1.6, "defaultBy": { "param": "kind", "values": { "skiff": 1.6, "fishing": 2.2, "caravel": 4.2, "nau": 6, "mtepe": 3.2, "pattamar": 3.6, "dugout": 0.9, "junk": 5, "sampan": 1.9 } }, "write": "always" },
+    { "id": "length", "label": "船长", "type": "number", "min": 2, "max": 20, "default": 5, "defaultBy": { "param": "kind", "values": { "skiff": 5, "fishing": 7, "caravel": 14, "nau": 20, "mtepe": 12, "pattamar": 13, "dugout": 6, "junk": 16, "sampan": 6, "fluyt": 16, "indiaman": 20, "kaag": 7, "galley": 20, "tartana": 11, "gondola": 7, "bezaisen": 14, "wasen": 6 } }, "write": "always" },
+    { "id": "beam", "label": "船宽", "type": "number", "min": 0.8, "max": 6, "default": 1.6, "defaultBy": { "param": "kind", "values": { "skiff": 1.6, "fishing": 2.2, "caravel": 4.2, "nau": 6, "mtepe": 3.2, "pattamar": 3.6, "dugout": 0.9, "junk": 5, "sampan": 1.9, "fluyt": 4.6, "indiaman": 6, "kaag": 2.4, "galley": 3.2, "tartana": 3.2, "gondola": 1, "bezaisen": 4.6, "wasen": 1.5 } }, "write": "always" },
     { "id": "heading", "label": "朝向", "type": "enum", "values": ["x", "z"], "valueLabels": ["东西", "南北"], "default": "x", "write": "always" },
-    { "id": "kind", "label": "船型", "type": "enum", "values": ["skiff", "fishing", "caravel", "nau", "mtepe", "pattamar", "dugout", "junk", "sampan"], "valueLabels": ["小艇", "渔船", "卡拉维尔帆船", "卡拉克帆船", "缝合帆船（斯瓦希里）", "双桅三角帆船（马拉巴尔）", "独木舟", "福船", "舢板"], "default": "skiff", "write": "non-default" },
+    { "id": "kind", "label": "船型", "type": "enum", "values": ["skiff", "fishing", "caravel", "nau", "mtepe", "pattamar", "dugout", "junk", "sampan", "fluyt", "indiaman", "kaag", "galley", "tartana", "gondola", "bezaisen", "wasen"], "valueLabels": ["小艇", "渔船", "卡拉维尔帆船", "卡拉克帆船", "缝合帆船（斯瓦希里）", "双桅三角帆船（马拉巴尔）", "独木舟", "福船", "舢板", "笛形船（荷兰）", "东印度公司大船（荷兰）", "披水板小帆船（荷兰）", "桨帆船（意大利）", "塔坦船（意大利）", "贡多拉", "弁才船（日本）", "小和船（日本）"], "default": "skiff", "write": "non-default" },
     { "id": "sails", "label": "帆", "type": "enum", "values": ["furled", "set"], "valueLabels": ["收帆", "张帆"], "default": "furled", "write": "non-default" }
   ],
   "styles": {

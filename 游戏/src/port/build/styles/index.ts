@@ -45,8 +45,16 @@ export function portKit(L: { name: string; style: StyleId }): StyleKit {
   return own ? { ...kit, ...own, ...(own.flag ? { shipFlag: own.flag } : {}) } : kit;
 }
 
-/** Single buildings and ships that fly somebody else's flag: the Dutch flag platform on Dejima, the Dutch forts at Elmina and the Bahia ship there. Port name -> building or prop id -> flag. */
-const OWN_FLAG: Record<string, Record<string, string>> = { 长崎: { qitai: 'flag.nl' }, 埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' } };
+/** Single buildings and ships that fly somebody else's flag: the Dutch flag platform on Dejima, the Dutch forts at Elmina, a visitor among the home ships. Port name -> building or prop id -> flag. */
+const OWN_FLAG: Record<string, Record<string, string>> = {
+  长崎: { qitai: 'flag.nl' },
+  埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' },
+  但泽: { liangchuan: 'flag.nl', 'hai-1': 'flag.nl' },
+  斯德哥尔摩: { ying: 'flag.en', danze: 'flag.danzig' },
+  里窝那: { 'shang-1': 'flag.nl' },
+  苏拉特: { yingchuan: 'flag.en' },
+  摩卡: { sulate: 'flag.in' },
+};
 export const ownFlag = (port: string, id: string | undefined): string | undefined => (id ? OWN_FLAG[port]?.[id] : undefined);
 
 /** ids that have a dedicated kit (must equal the registry's `ready` styles; checked in the browser test hook) */

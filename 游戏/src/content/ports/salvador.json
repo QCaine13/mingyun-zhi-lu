@@ -782,7 +782,9 @@
     { "type": "tree", "x": 29, "z": 25, "variant": 7 },
     { "type": "tree", "x": 40, "z": 25, "variant": 7 },
     { "type": "tree", "x": 50, "z": 25, "variant": 7 },
-    { "type": "tree", "x": 58, "z": 25, "variant": 7 }
+    { "type": "tree", "x": 58, "z": 25, "variant": 7 },
+    { "type": "cannon", "x": 61, "z": 66 },
+    { "type": "cannon", "x": 63, "z": 66 }
   ],
   "npcs": [
     { "id": "xin-lisbon", "label": "里斯本来的船长", "x": 31, "z": 53, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },

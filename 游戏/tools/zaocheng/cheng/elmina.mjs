@@ -90,7 +90,7 @@ const 堡 = { style: 'northern', wall: 'whitewash', roof: 'flat', roofTile: 'ter
 for (const b of 城.buildings) if (b.floors === 1 && b.z > 14 && b.id !== 'baolei') b.floorHeight = 2.4;
 
 // ---------------- 船 ----------------
-城.船('helan-1', 12, 60.4, 18, 5.6, 'nau', { label: '从阿姆斯特丹来的公司船' }).船('baxi-1', 61, 60.4, 14, 4.2, 'caravel', { label: '巴伊亚来的烟草船' });
+城.船('helan-1', 12, 60.4, 18, 5.6, 'indiaman', { label: '从阿姆斯特丹来的公司船' }).船('baxi-1', 61, 60.4, 14, 4.2, 'caravel', { label: '巴伊亚来的烟草船' });
 // 水里的独木舟：有的刚下水，有的围着大船和栈桥
 [[33, 52], [42.3, 52.2], [42, 54.4], [50, 53.4], [57, 54], [64.5, 53], [66, 55.4], [30, 57.5], [46.5, 59.5], [33.4, 59.6], [5, 53.8], [22, 53], [13, 27.4], [20, 25.2], [21.5, 28.8]].forEach(([x, z], i) => 城.船(`du-${i + 1}`, x, z, i % 3 ? 6 : 5, 0.9, 'dugout'));
 城.船('du-kou-1', 28.4, 36, 6, 0.9, 'dugout', { heading: 'z' }).船('du-kou-2', 27, 47, 6, 0.9, 'dugout', { heading: 'z' }).船('yu-1', 44, 57, 6.5, 2, 'fishing', { sails: 'set' });
@@ -163,4 +163,6 @@ const 搬 = (from, to, item, 在) => [{ when: 'day', do: 'carry', from, to, item
   // 荷兰人只在堡垒、货栈和码头上
   .群('shaobing', 'watchman', 'baoshang', 数(1, 2, 1, 1), 干('baoshang')).群('shaobing-2', 'watchman', 'shanding', 数(1, 1, 1, 1), 干('shanding')).群('shuji', 'nl-gentleman', 'baoxia', 数(0, 1, 1, 0), 干('baoxia')).群('banyun', 'nl-porter', 'baoxia', 数(0, 2, 0, 0), 搬('zone:baoxia', 'door:baolei', 'barrel', 'baoxia')).群('shuishou', 'nl-sailor', 'matou', 数(1, 2, 2, 1))
   .群('gou', 'dog', 'xiajie', 数(1, 1, 1, 1)).群('gou-2', 'dog', 'shatan', 数(0, 1, 1, 0)).群('ou', 'gull', 'shatan', 数(1, 2, 1, 0)).群('ou-2', 'gull', 'matou', 数(1, 2, 1, 0));
+// 石台上朝海的炮；小堡垒门前一门
+城.摆多('cannon', [[4, 46], [7, 46], [10, 46], [14, 3]]);
 城.写();

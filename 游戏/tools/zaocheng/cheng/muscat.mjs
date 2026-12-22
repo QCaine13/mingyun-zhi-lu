@@ -178,4 +178,6 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('tuofu', 'sy-bedouin', 'menwai', 数(1, 2, 1, 1)).群('luotuo', 'camel', 'menwai', 数(1, 2, 2, 1))
   .群('gou', 'dog', 'haishi', 数(1, 1, 1, 1)).群('gezi', 'pigeon', 'gongqian', 数(1, 3, 1, 0)).群('ou', 'gull', 'dongtan', 数(1, 3, 1, 0));
 console.log('人数', ['dawn', 'day', 'dusk', 'night'].map((t) => 城.population.reduce((s, p) => s + p.count[t], 0)).join(' / '));
+// 两边岩顶的炮，一半对着湾口、一半对着外海
+城.摆多('cannon', [[3, 52], [8, 52], [12, 45, { rot: 90 }], [12, 48, { rot: 90 }], [60, 48, { rot: 270 }], [60, 51, { rot: 270 }], [66, 52], [69, 52]]);
 城.写();

@@ -216,13 +216,13 @@
     { "id": "tiecheng", "name": "铁秤院", "kind": "market", "x": 57, "z": 34, "w": 8, "d": 5, "floors": 1, "floorHeight": 3, "roof": "hip", "roofTile": "slate", "wall": "plaster", "door": "south", "litWindows": true, "features": ["belltower"] }
   ],
   "props": [
-    { "id": "ying", "label": "来装铁的英国船", "type": "boat", "x": 13, "z": 63.5, "length": 19, "beam": 5.8, "heading": "x", "kind": "nau" },
-    { "id": "mu", "label": "去伦敦的铁船", "type": "boat", "x": 46, "z": 63.5, "length": 17, "beam": 5.2, "heading": "x", "kind": "nau" },
-    { "id": "danze", "label": "但泽来的粮船", "type": "boat", "x": 64.5, "z": 59.6, "length": 12, "beam": 3.8, "heading": "x", "kind": "caravel", "sails": "set" },
+    { "id": "ying", "label": "来装铁的英国船", "type": "boat", "x": 13, "z": 63.5, "length": 19, "beam": 5.8, "heading": "x", "kind": "indiaman" },
+    { "id": "mu", "label": "去伦敦的铁船", "type": "boat", "x": 46, "z": 63.5, "length": 17, "beam": 5, "heading": "x", "kind": "fluyt" },
+    { "id": "danze", "label": "但泽来的粮船", "type": "boat", "x": 64.5, "z": 59.6, "length": 13, "beam": 3.9, "heading": "x", "kind": "fluyt", "sails": "set" },
     { "id": "yu-1", "type": "boat", "x": 20, "z": 53, "length": 5.5, "beam": 1.6, "heading": "x" },
-    { "id": "yu-2", "type": "boat", "x": 42, "z": 56, "length": 7, "beam": 2.1, "heading": "x", "kind": "fishing" },
-    { "id": "yu-3", "type": "boat", "x": 2, "z": 30, "length": 6, "beam": 1.9, "heading": "z", "kind": "fishing" },
-    { "id": "yu-4", "type": "boat", "x": 69.3, "z": 38, "length": 7, "beam": 2, "heading": "z", "kind": "fishing" },
+    { "id": "yu-2", "type": "boat", "x": 42, "z": 56, "length": 7, "beam": 2.2, "heading": "x", "kind": "kaag" },
+    { "id": "yu-3", "type": "boat", "x": 2, "z": 30, "length": 6, "beam": 2, "heading": "z", "kind": "kaag" },
+    { "id": "yu-4", "type": "boat", "x": 69.3, "z": 38, "length": 7, "beam": 2.2, "heading": "z", "kind": "kaag" },
     { "id": "ting-1", "type": "boat", "x": 26, "z": 54, "length": 4.5, "beam": 1.5, "heading": "z" },
     { "id": "ting-2", "type": "boat", "x": 32.4, "z": 54, "length": 4.5, "beam": 1.5, "heading": "z" },
     { "id": "ting-3", "type": "boat", "x": 55.3, "z": 53.5, "length": 4.5, "beam": 1.5, "heading": "z" },
@@ -619,7 +619,9 @@
     { "id": "huo-3", "type": "wall-torch", "attach": { "building": "zhupao", "side": "south", "t": 0.12, "h": 2 } },
     { "id": "huo-4", "type": "wall-torch", "attach": { "building": "liangcang", "side": "south", "t": 0.12, "h": 2 } },
     { "id": "huo-5", "type": "wall-torch", "attach": { "building": "wanggong", "side": "south", "t": 0.3, "h": 2 } },
-    { "id": "huo-6", "type": "wall-torch", "attach": { "building": "wanggong", "side": "south", "t": 0.7, "h": 2 } }
+    { "id": "huo-6", "type": "wall-torch", "attach": { "building": "wanggong", "side": "south", "t": 0.7, "h": 2 } },
+    { "type": "cannon", "x": 45, "z": 33 },
+    { "type": "cannon", "x": 48, "z": 33 }
   ],
   "npcs": [
     { "id": "xin-london", "label": "来买铁的伦敦商人", "x": 24, "z": 45, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },

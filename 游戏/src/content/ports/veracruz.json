@@ -574,7 +574,12 @@
     { "id": "huo-4", "type": "wall-torch", "attach": { "building": "wuluya", "side": "south", "t": 0.25, "h": 1.9 } },
     { "id": "huo-5", "type": "wall-torch", "attach": { "building": "shengdiyage", "side": "south", "t": 0.2, "h": 2.2 } },
     { "id": "qi-ta", "type": "wall-flag", "attach": { "building": "wuluya-ta", "side": "south", "t": 0.5, "h": 5.6 } },
-    { "id": "qi-bao", "type": "wall-flag", "attach": { "building": "shengdiyage", "side": "south", "t": 0.5, "h": 3 } }
+    { "id": "qi-bao", "type": "wall-flag", "attach": { "building": "shengdiyage", "side": "south", "t": 0.5, "h": 3 } },
+    { "type": "cannon", "x": 52, "z": 61 },
+    { "type": "cannon", "x": 54, "z": 61 },
+    { "type": "cannon", "x": 58, "z": 61 },
+    { "type": "cannon", "x": 60, "z": 61 },
+    { "type": "cannon", "x": 62, "z": 61 }
   ],
   "npcs": [
     { "id": "xin-cadiz", "label": "加的斯船队的代理商", "x": 35, "z": 42, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },

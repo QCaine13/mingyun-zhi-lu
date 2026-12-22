@@ -558,7 +558,9 @@
     { "id": "huo-1", "type": "wall-torch", "attach": { "building": "chengbao", "side": "south", "t": 0.2, "h": 2.2 } },
     { "id": "huo-2", "type": "wall-torch", "attach": { "building": "chengbao", "side": "south", "t": 0.8, "h": 2.2 } },
     { "id": "huo-3", "type": "wall-torch", "attach": { "building": "zongdufu", "side": "south", "t": 0.1, "h": 2.2 } },
-    { "id": "huo-4", "type": "wall-torch", "attach": { "building": "zongdufu", "side": "south", "t": 0.9, "h": 2.2 } }
+    { "id": "huo-4", "type": "wall-torch", "attach": { "building": "zongdufu", "side": "south", "t": 0.9, "h": 2.2 } },
+    { "type": "cannon", "x": 42, "z": 42 },
+    { "type": "cannon", "x": 51, "z": 42 }
   ],
   "npcs": [
     { "id": "xin-coromandel", "label": "马德拉斯来的布商", "x": 50, "z": 45, "facing": "down", "palette": "teal", "archetype": "in-merchant", "routine": [{ "when": "*", "do": "idle" }] },

@@ -63,7 +63,7 @@ const 白 = { wall: 'whitewash', roofTile: 'terracotta', floorHeight: 2.1 }, 四
 城.楼('chuanchang', '船厂铺', 'shipyard', 63, 39, 8, 4, 1, { wall: 'timber', roofTile: 'terracotta', variant: 1 });
 
 // ---------------- 船 ----------------
-城.船('gongsi-1', 21, 62, 20, 6, 'nau', { label: '要回荷兰的公司大船' }).船('gongsi-2', 65, 62, 18, 5.6, 'nau', { label: '从长崎回来的公司船' });
+城.船('gongsi-1', 21, 62, 20, 6, 'indiaman', { label: '要回荷兰的公司大船' }).船('gongsi-2', 65, 62, 18, 5.6, 'indiaman', { label: '从长崎回来的公司船' });
 城.船('zhongguo', 43, 64.2, 14, 4.4, 'junk', { label: '厦门来的中国船' });
 [[5, 57, 7, 2, 'x', 'fishing'], [14.5, 55, 6, 1, 'x', 'dugout'], [28.5, 54, 6, 1.8, 'x', 'sampan'], [36.8, 55, 7, 2, 'z', 'fishing'], [41, 54, 5, 1.6, 'x'], [51.5, 54, 6, 1.8, 'x', 'sampan'], [58.5, 55, 6, 1, 'z', 'dugout'], [64, 54, 6, 1, 'x', 'dugout'], [73, 55, 5, 1.6, 'z'], [7, 65, 7, 2.1, 'x', 'fishing', 'set'],
   // 河里和运河里
@@ -137,4 +137,6 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('hai-1', 'ba-child', 'dongan', 数(0, 2, 1, 0)).群('hai-2', 'min-child', 'huarenjie', 数(0, 2, 1, 0)).群('hai-3', 'nl-child', 'jiaotangqian', 数(0, 1, 0, 0))
   .群('bing', 'watchman', 'caochang', 数(1, 1, 1, 1), 干('caochang')).群('bing-2', 'watchman', 'caochang', 数(1, 2, 1, 1), [{ when: '*', do: 'patrol', zone: 'caochang' }]).群('geng', 'watchman', 'guangchang', 数(0, 0, 1, 1), [{ when: '*', do: 'patrol', zone: 'guangchang' }]).群('geng-2', 'min-watchman', 'huarenjie', 数(0, 0, 0, 1), [{ when: '*', do: 'patrol', zone: 'huarenjie' }])
   .群('gou', 'dog', 'yushichang', 数(1, 1, 1, 1)).群('gezi', 'pigeon', 'guangchang', 数(1, 2, 1, 0)).群('ou', 'gull', 'yushichang', 数(2, 2, 1, 0));
+// 城堡朝海的炮
+城.摆多('cannon', [[5, 41], [13, 41], [15, 41]]);
 城.写();

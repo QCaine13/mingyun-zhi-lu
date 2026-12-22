@@ -243,7 +243,7 @@
     { "type": "wall", "x": 56, "z": 34 },
     { "type": "wall", "x": 56, "z": 35 },
     { "type": "wall", "x": 56, "z": 36 },
-    { "id": "hechuan", "label": "荷兰商船", "type": "boat", "x": 12, "z": 58.6, "length": 18, "beam": 5.4, "heading": "x", "kind": "nau" },
+    { "id": "hechuan", "label": "荷兰商船", "type": "boat", "x": 12, "z": 58.6, "length": 18, "beam": 5.4, "heading": "x", "kind": "indiaman" },
     { "id": "sulate", "label": "苏拉特来的大船", "type": "boat", "x": 56, "z": 58.5, "length": 16, "beam": 5, "heading": "x", "kind": "nau" },
     { "id": "dao-1", "label": "沿岸三角帆船", "type": "boat", "x": 38.5, "z": 55, "length": 12, "beam": 3.2, "heading": "x", "kind": "pattamar" },
     { "id": "dao-2", "type": "boat", "x": 40, "z": 59.5, "length": 13, "beam": 3.4, "heading": "x", "kind": "pattamar", "sails": "set" },
@@ -470,7 +470,11 @@
     { "id": "huo-2", "type": "wall-torch", "attach": { "building": "shuiguan", "side": "south", "t": 0.15, "h": 2.2 } },
     { "id": "huo-3", "type": "wall-torch", "attach": { "building": "cang-1", "side": "south", "t": 0.15, "h": 2.2 } },
     { "id": "huo-4", "type": "wall-torch", "attach": { "building": "cang-2", "side": "south", "t": 0.15, "h": 2.2 } },
-    { "id": "qi-tai", "type": "wall-flag", "attach": { "building": "paotai-dong", "side": "south", "t": 0.5, "h": 2.9 } }
+    { "id": "qi-tai", "type": "wall-flag", "attach": { "building": "paotai-dong", "side": "south", "t": 0.5, "h": 2.9 } },
+    { "type": "cannon", "x": 0, "z": 42 },
+    { "type": "cannon", "x": 6, "z": 42 },
+    { "type": "cannon", "x": 50, "z": 42 },
+    { "type": "cannon", "x": 57, "z": 42 }
   ],
   "npcs": [
     { "id": "xin-surat", "label": "苏拉特来的布商", "x": 27, "z": 40, "facing": "down", "palette": "teal", "archetype": "mg-merchant", "routine": [{ "when": "*", "do": "idle" }] },
