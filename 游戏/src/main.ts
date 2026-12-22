@@ -46,6 +46,12 @@ async function 开场(): Promise<void> {
   话.setAttribute('role', 'status');
   let 话钟 = 0;
   const 说 = (句: string) => { 话.textContent = 句; 话.classList.add('亮'); clearTimeout(话钟); 话钟 = window.setTimeout(() => 话.classList.remove('亮'), 5200); };
+  /** 牌子（底边中点在 x, y）是不是压在正亮着的那句话上：是就先隐去，等话说完 */
+  const 压话 = (元: HTMLElement, x: number, y: number) => {
+    if (!话.classList.contains('亮')) return false;
+    const r = 话.getBoundingClientRect(), 半 = 元.offsetWidth / 2;
+    return x + 半 > r.left - 6 && x - 半 < r.right + 6 && y > r.top - 6 && y - 元.offsetHeight < r.bottom + 6;
+  };
 
   // ── 挂在世界里的牌子：铺子、客栈、带消息的人、栈桥 ──
   type 牌 = { 元: HTMLElement; 处: () => [number, number, number] | null; 近: number; 远: number; 做?: () => void; 距: number };
@@ -188,8 +194,12 @@ async function 开场(): Promise<void> {
             for (const q of 名牌) {
               const w = 海图.城在(q.id), s = w && 海图.投(w.x, w.y, w.z), 去 = q.名 === 到;
               q.元.classList.toggle('见', !!s?.见 || 去); q.元.classList.toggle('远', !s?.见);
-              if (s?.见) q.元.style.transform = `translate(${Math.round(Math.max(60, Math.min(innerWidth - 60, s.x)))}px,${Math.round(Math.max(40, s.y))}px) translate(-50%,-100%)`;
-              else if (去) { // 目的地还在画外：在画边上指个方向
+              if (s?.见) {
+                const x = Math.max(60, Math.min(innerWidth - 60, s.x)), y = Math.min(船舱.offsetTop - 8, Math.max(40, s.y));
+                q.元.classList.toggle('避', 压话(q.元, x, y));
+                q.元.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
+              } else q.元.classList.remove('避');
+              if (!s?.见 && 去) { // 目的地还在画外：在画边上指个方向
                 const g = 程.目标(), 角 = Math.atan2(g.x - 程.处.x, 程.处.z - g.z), k = Math.min((innerWidth / 2 - 74) / Math.max(1e-3, Math.abs(Math.sin(角))), (innerHeight / 2 - 92) / Math.max(1e-3, Math.abs(Math.cos(角))));
                 q.元.style.transform = `translate(${Math.round(innerWidth / 2 + Math.sin(角) * k)}px,${Math.round(innerHeight / 2 - Math.cos(角) * k)}px) translate(-50%,-50%)`;
                 (q.元.lastElementChild as HTMLElement).style.transform = `rotate(${角}rad)`;
@@ -252,6 +262,8 @@ async function 开场(): Promise<void> {
         const 半 = q.元.offsetWidth / 2 + 6; // 走近了看的牌子不许出屏
         x = Math.max(半, Math.min(innerWidth - 半, x));
       }
+      y = Math.min(y, 船舱.offsetTop - 8); // 不压在船舱格子上
+      q.元.classList.toggle('避', q.距 >= q.近 && 压话(q.元, x, y));
       q.元.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
       if (q.距 < q.近 && q.做 && (!最近 || q.距 < 最近.距)) 最近 = q;
     }

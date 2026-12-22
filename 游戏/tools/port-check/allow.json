@@ -1,4 +1,11 @@
 {
+  "fujian": {
+    "allow": [
+      "window-coverage",
+      "hidden-yaw0"
+    ],
+    "reason": "playable town, accepted as built by the owner (2026-12-22) rather than re-laid: the densest 16x16 window (53,26) sits at the 40% limit and 28% of walkable cells are behind buildings (limit 25%); the in-game cut-away opens whatever hides the hero"
+  },
   "lisbon-v1": {
     "archived": true,
     "allow": [
@@ -20,6 +27,13 @@
     ],
     "reason": "archived second Lisbon; kept for comparison, never edited"
   },
+  "london": {
+    "allow": [
+      "window-coverage",
+      "hidden-yaw0"
+    ],
+    "reason": "playable town, accepted as built by the owner (2026-12-22) rather than re-laid: the densest 16x16 window (3,0) is 64% because St Paul's fills it, and 34% of walkable cells are behind buildings (limit 25%); the in-game cut-away opens whatever hides the hero"
+  },
   "style-test-arabian": {
     "allow": [
       "coverage",
@@ -30,6 +44,22 @@
       "door-corridor",
       "spawn-hidden",
       "door-blocked"
+    ],
+    "reason": "kit style-test scene (a dense catalogue of building pieces), not a playable town"
+  },
+  "style-test-chinese": {
+    "allow": [
+      "window-coverage"
+    ],
+    "reason": "kit style-test scene (a dense catalogue of building pieces), not a playable town"
+  },
+  "style-test-english": {
+    "allow": [
+      "coverage",
+      "window-coverage",
+      "hidden-yaw0",
+      "door-hidden",
+      "spawn-hidden"
     ],
     "reason": "kit style-test scene (a dense catalogue of building pieces), not a playable town"
   },

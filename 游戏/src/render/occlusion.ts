@@ -2,11 +2,12 @@
 // front of him.
 //
 // How: every vertex of a port carries an occluder id (src/port/kit.ts OccluderIds; ground and stairs
-// share the terrain id). Each frame OcclusionFade picks the ids whose box any camera->hero ray crosses
-// (occluders.ts). While anything hides him, every occluder whose bulk (box centre) lies in front of
-// his sprite plane is cut WHOLE inside an ellipse around his body - so the opening is one clean
-// shape, never a building split into a cut front and floating sills/frames/eaves behind. Occluders
-// whose bulk is behind him are cut only in front of the plane, and only if they actually hide him.
+// share the terrain id). Each frame OcclusionFade asks whether he is lost from view (his upper body,
+// occluders.ts coreSamples); only then it picks the ids whose box a camera->hero ray crosses, and only
+// those are cut: the crates, stalls, trees and people around him stay as they are. People carry no id
+// at all. An occluder whose bulk (box centre) lies in front of his sprite plane is cut WHOLE inside an
+// ellipse around his body - one clean opening, never a building split into a cut front and floating
+// sills/frames/eaves behind. One whose bulk is behind him is cut only in front of the plane.
 // The terrain (a ledge in front of him) has its own height-field test and is cut only above his
 // feet. Weights ease per id (~0.2 s) through a small RG data texture. The ellipse is sized in world
 // units (CUTAWAY, view-space tangent coordinates: same at every yaw/zoom and in setViewOffset crops).
@@ -16,23 +17,19 @@
 // depth for DoF/bloom). Shadow depth materials are not patched, so cut parts still cast shadows.
 // Disabled (uniform off) the shaders take an early branch and render exactly as before.
 import * as THREE from 'three';
-import { DEFAULT_SELECT, FADE_IN, heroSamples, selectOccluders, stepFades, terrainBlocks, type HeroShape } from './occluders.ts';
+import { DEFAULT_SELECT, FADE_IN, coreSamples, heroSamples, selectOccluders, stepFades, terrainBlocks, type HeroShape } from './occluders.ts';
 
 /** fade-in time while the camera turns (s) */
 const FAST_IN = 0.06;
 
 const TEX_W = 256;
-/** ids reserved per port for moving occluders (NPCs) */
-export const DYNAMIC_SLOTS = 64;
-/** a box no ray can hit (and below any hero, so the minTop test skips it first) */
-const EMPTY_BOX = [1e9, -1e9, 1e9, -1e9, -1e9, -1e9] as const;
 
 /**
  * The cut-away ellipse, in world units at the hero's distance: horizontal / vertical radius on
  * screen around the centre of his body, and the width of the dithered rim (inside the radii).
  * Live-tweakable through setCutaway (debug hook __lookTest.setCutaway).
  */
-export const CUTAWAY = { rx: 5.5, ry: 4.5, soft: 0.5 };
+export const CUTAWAY = { rx: 3, ry: 3, soft: 0.5 };
 
 /** how far (world units) the ellipse centre sits above the middle of the hero */
 const CUTAWAY_LIFT = 0.6;
@@ -189,8 +186,10 @@ export class OcclusionFade {
   readonly count: number;
   private fade: Float32Array;
   private target: Uint8Array;
-  /** ids a camera->hero ray crosses */
+  /** ids to open: a camera->hero ray crosses them while he is lost from view */
   private hit: Uint8Array;
+  /** scratch: ids between the camera and his upper body in one view */
+  private lost: Uint8Array;
   /** 1 = cut only in front of the sprite plane (bulk behind him), 0 = cut whole inside the ellipse */
   private planeCut: Uint8Array;
   private cx: Float32Array;
@@ -209,26 +208,18 @@ export class OcclusionFade {
    * `terrainId`: the id the ground and stairs were built with (0 = none); its box is ignored and
    * `terrainHeight(x, z)` (ground height of the cell containing the point) decides instead.
    */
-  readonly boxes: Float32Array;
-  /** first of the DYNAMIC_SLOTS ids reserved for moving occluders (characters), see setDynamic */
-  readonly dynamicBase: number;
-
   constructor(
     readonly uniforms: OcclusionUniforms,
-    staticBoxes: Float32Array,
+    readonly boxes: Float32Array,
     readonly terrainId = 0,
     private terrainHeight: ((x: number, z: number) => number) | null = null,
   ) {
     uniforms.uOccTerrain.value = terrainId;
-    this.dynamicBase = staticBoxes.length / 6;
-    const boxes = new Float32Array(staticBoxes.length + DYNAMIC_SLOTS * 6);
-    boxes.set(staticBoxes);
-    for (let i = this.dynamicBase; i < this.dynamicBase + DYNAMIC_SLOTS; i++) boxes.set(EMPTY_BOX, i * 6);
-    this.boxes = boxes;
     this.count = boxes.length / 6;
     const rows = Math.max(1, Math.ceil(this.count / TEX_W));
     this.data = new Uint8Array(TEX_W * rows * 2);
     this.hit = new Uint8Array(this.count);
+    this.lost = new Uint8Array(this.count);
     this.planeCut = new Uint8Array(this.count);
     this.cx = new Float32Array(this.count);
     this.cz = new Float32Array(this.count);
@@ -283,20 +274,23 @@ export class OcclusionFade {
     hit.fill(0);
     let terrain = false;
     for (const v of views) {
-      const samples = heroSamples(v.hero, v.right);
-      selectOccluders(this.boxes, this.count, v.eye, samples, v.hero.y, hit, DEFAULT_SELECT, this.terrainId, true);
-      if (!terrain && this.terrainId && this.terrainHeight) terrain = terrainBlocks(this.terrainHeight, v.eye, samples, DEFAULT_SELECT.endGap);
+      const core = coreSamples(v.hero);
+      const ledge = !!this.terrainId && !!this.terrainHeight && terrainBlocks(this.terrainHeight, v.eye, core, DEFAULT_SELECT.endGap);
+      terrain ||= ledge;
+      this.lost.fill(0);
+      const lost = selectOccluders(this.boxes, this.count, v.eye, core, v.hero.y, this.lost, DEFAULT_SELECT, this.terrainId) > 0;
+      // lost from view: open what covers any part of him (three segments of a city wall, not one slit)
+      if (lost || ledge) selectOccluders(this.boxes, this.count, v.eye, heroSamples(v.hero, v.right), v.hero.y, hit, DEFAULT_SELECT, this.terrainId, true);
     }
     let n = 0;
     for (let i = 0; i < this.count; i++) n += hit[i];
     if (terrain) n++;
     this.active = n;
-    // One clean hole while anything hides him: every occluder whose bulk (box centre) is in front of
-    // his sprite plane is cut whole inside the ellipse, so no building is split into a cut front and
-    // a floating back (sills, frames, eaves left hanging in the opening). Occluders whose bulk is
-    // behind him are cut only in front of the plane, and only if they actually hide him (an eave over
-    // his head) - the wall behind him stays. The terrain is cut by its own test, in front only.
-    const hidden = n > 0;
+    // Only what is in the way opens. An occluder whose bulk (box centre) is in front of his sprite
+    // plane is cut whole inside the ellipse, so no building is split into a cut front and a floating
+    // back (sills, frames, eaves left hanging in the opening). One whose bulk is behind him (an eave
+    // over his head) is cut only in front of the plane - the wall behind him stays. The terrain is cut
+    // by its own test, in front only.
     for (let i = 1; i < this.count; i++) {
       if (i === this.terrainId) {
         this.target[i] = terrain ? 1 : 0;
@@ -309,14 +303,14 @@ export class OcclusionFade {
       const o = i * 6;
       const under = hero.x > this.boxes[o] && hero.x < this.boxes[o + 3] && hero.z > this.boxes[o + 2] && hero.z < this.boxes[o + 5];
       const whole = sc < 0 && !under;
-      this.target[i] = hidden && (whole || hit[i]) ? 1 : 0;
+      this.target[i] = hit[i];
       // keep the mode while the occluder is (fading) cut, so it never flips mid-fade
       if (this.fade[i] === 0 || this.target[i]) this.planeCut[i] = whole ? 0 : 1;
     }
     const fadeIn = fast ? FAST_IN : FADE_IN;
     stepFades(this.fade, this.target, dt, fadeIn);
     this.upload();
-    this.global = hidden ? 1 : 0;
+    this.global = n > 0 ? 1 : 0;
 
     // the ellipse: centred on his body, radii in world units at his distance from the camera
     const view = camera.matrixWorldInverse;
@@ -331,18 +325,6 @@ export class OcclusionFade {
     u.uOccFeetTan.value = f.y / Math.max(-f.z, 1e-3);
     u.uOccPlane.value.set(hero.x, hero.z, this.fwd.x, this.fwd.z);
     u.uOccFeet.value = hero.y;
-  }
-
-  /**
-   * Place a moving occluder (slot 0..DYNAMIC_SLOTS-1; e.g. an NPC sprite) or remove it (null).
-   * Its geometry must carry the id dynamicBase + slot in its `occluder` attribute.
-   */
-  setDynamic(slot: number, box: readonly [number, number, number, number, number, number] | null): void {
-    if (slot < 0 || slot >= DYNAMIC_SLOTS) return;
-    const i = this.dynamicBase + slot;
-    this.boxes.set(box ?? EMPTY_BOX, i * 6);
-    this.cx[i] = box ? (box[0] + box[3]) / 2 : 1e9;
-    this.cz[i] = box ? (box[2] + box[5]) / 2 : 1e9;
   }
 
   /** Current weight of an id (debug/tests). */

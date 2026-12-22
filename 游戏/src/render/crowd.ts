@@ -11,7 +11,6 @@ import * as THREE from 'three';
 import type { NpcAgentView } from '../npc/sim.ts';
 import { screenFacing } from '../character';
 import { ROWS, atlasSize, crowdAtlas, frameCell, itemCell, placeholderRect, realSheet, sheetIndex, sheetRect, type CellRect } from './crowdArt';
-import { DYNAMIC_SLOTS, applyOcclusion, type OcclusionFade } from './occlusion';
 import { TurnMemory, poseOf } from './crowdPose.ts';
 
 /** placeholder walk cycle: frames per second at 1.6 units/s (scaled with the agent's speed) */
@@ -103,7 +102,7 @@ export interface CrowdFrame {
   agents: readonly NpcAgentView[];
   simTime: number;
   cameraYaw: number;
-  /** the player (cut-away slots go to the agents nearest him; his contact shadow) */
+  /** the player (his contact shadow) */
   hero: { x: number; y: number; z: number } | null;
 }
 
@@ -113,7 +112,6 @@ export class CrowdRenderer {
   readonly blobs: THREE.Mesh;
   private iRect: THREE.InstancedBufferAttribute;
   private iFade: THREE.InstancedBufferAttribute;
-  private iOcc: THREE.InstancedBufferAttribute;
   private iBlob: THREE.InstancedBufferAttribute;
   private blobGeo: THREE.InstancedBufferGeometry;
   private off = new THREE.Vector3();
@@ -124,7 +122,6 @@ export class CrowdRenderer {
   private up = new THREE.Vector3(0, 1, 0);
   private shear = new THREE.Matrix4();
   private turns = new TurnMemory();
-  private order: { i: number; d: number }[] = [];
   /**
    * Whether the crowd is drawn into lantern (point-light) shadow maps. The crowd lives on its own
    * render layer (CROWD_LAYER); Lighting.setLanternLayer() includes / excludes that layer from the
@@ -137,30 +134,21 @@ export class CrowdRenderer {
   /** blob strength (contact shadows) */
   readonly blobStrength = { value: 0.55 };
 
-  constructor(
-    capacity: number,
-    private occlusion: OcclusionFade,
-  ) {
+  constructor(capacity: number) {
     const cap = Math.max(1, capacity * 2);
     this.cap = cap;
     const g = spriteGeometry();
     this.iRect = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4);
     this.iFade = new THREE.InstancedBufferAttribute(new Float32Array(cap).fill(1), 1);
-    this.iOcc = new THREE.InstancedBufferAttribute(new Float32Array(cap), 1);
-    for (const a of [this.iRect, this.iFade, this.iOcc]) a.setUsage(THREE.DynamicDrawUsage);
+    for (const a of [this.iRect, this.iFade]) a.setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('iRect', this.iRect);
     g.setAttribute('iFade', this.iFade);
-    g.setAttribute('occluder', this.iOcc);
     const map = crowdAtlas();
     const mat = new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide });
-    applyOcclusion(mat, occlusion.uniforms);
-    const occPatch = mat.onBeforeCompile;
-    mat.onBeforeCompile = (shader, r) => {
-      occPatch.call(mat, shader, r);
-      patch(shader);
-    };
-    const occKey = mat.customProgramCacheKey.bind(mat);
-    mat.customProgramCacheKey = () => `${occKey()}|crowd-v1`;
+    // people are never part of the cut-away around the player (render/occlusion.ts): one who walks in
+    // front of him is a person in front of him, not a wall to see through
+    mat.onBeforeCompile = (shader) => patch(shader);
+    mat.customProgramCacheKey = () => 'crowd-v1';
     this.mesh = new THREE.InstancedMesh(g, mat, cap);
     this.mesh.name = 'crowd';
     this.mesh.layers.set(CROWD_LAYER);
@@ -197,7 +185,6 @@ export class CrowdRenderer {
     this.group.add(this.blobs);
   }
 
-  /** Per frame: instances from the agent views; cut-away slots to the agents nearest the hero. */
   /** instances the buffers hold (figures + items) */
   private cap = 0;
 
@@ -209,11 +196,9 @@ export class CrowdRenderer {
     const g = this.mesh.geometry;
     this.iRect = new THREE.InstancedBufferAttribute(new Float32Array(cap * 4), 4);
     this.iFade = new THREE.InstancedBufferAttribute(new Float32Array(cap).fill(1), 1);
-    this.iOcc = new THREE.InstancedBufferAttribute(new Float32Array(cap), 1);
-    for (const a of [this.iRect, this.iFade, this.iOcc]) a.setUsage(THREE.DynamicDrawUsage);
+    for (const a of [this.iRect, this.iFade]) a.setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('iRect', this.iRect);
     g.setAttribute('iFade', this.iFade);
-    g.setAttribute('occluder', this.iOcc);
     this.mesh.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(cap * 16), 16);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.iBlob = new THREE.InstancedBufferAttribute(new Float32Array((cap + 1) * 4), 4);
@@ -227,31 +212,10 @@ export class CrowdRenderer {
     this.turns.reset();
   }
 
+  /** Per frame: instances from the agent views. */
   update(f: CrowdFrame): void {
     this.ensureCapacity(f.agents.length);
     const { agents, cameraYaw } = f;
-    const occ = this.occlusion;
-    // cut-away slots: the DYNAMIC_SLOTS present agents nearest the hero (the first ones without a hero)
-    const order = this.order;
-    order.length = 0;
-    agents.forEach((a, i) => {
-      if (a.present && a.fade > 0) order.push({ i, d: f.hero ? (a.x - f.hero.x) ** 2 + (a.z - f.hero.z) ** 2 : i });
-    });
-    order.sort((a, b) => a.d - b.d || a.i - b.i);
-    const slotOf = new Map<number, number>();
-    for (let k = 0; k < DYNAMIC_SLOTS; k++) {
-      const o = order[k];
-      if (!o) {
-        occ.setDynamic(k, null);
-        continue;
-      }
-      const a = agents[o.i];
-      slotOf.set(o.i, k);
-      const r = a.kind === 'animal' ? 0.25 : 0.35;
-      const h = a.kind === 'animal' ? 0.6 : FIGURE_H * 0.95 + (a.carrying ? 0.6 : 0);
-      occ.setDynamic(k, [a.x - r, a.y, a.z - r, a.x + r, a.y + h, a.z + r]);
-    }
-
     this.q.setFromAxisAngle(this.up, cameraYaw);
     let n = 0;
     let b = 0;
@@ -261,7 +225,7 @@ export class CrowdRenderer {
     const rz = right.z;
     // a cell at its world size, its anchor on (x, z) and its soles on y (scaleY squashes the figure,
     // scaleX narrows it, lean shears it sideways on screen: units of x per unit of height)
-    const put = (x: number, y: number, z: number, scale: number, scaleY: number, r: CellRect, fade: number, occId: number, scaleX = 1, lean = 0) => {
+    const put = (x: number, y: number, z: number, scale: number, scaleY: number, r: CellRect, fade: number, scaleX = 1, lean = 0) => {
       const w = (r.w / r.tpu) * scale * scaleX;
       const h = (r.h / r.tpu) * scale * scaleY;
       const ax = (r.w / 2 - r.anchorX) / r.tpu * scale * scaleX; // plane centre relative to the anchor
@@ -280,10 +244,9 @@ export class CrowdRenderer {
       this.mesh.setMatrixAt(n, this.m);
       this.iRect.setXYZW(n, r.x / AW, 1 - (r.y + r.h) / AH, r.w / AW, r.h / AH);
       this.iFade.setX(n, fade);
-      this.iOcc.setX(n, occId);
       n++;
     };
-    agents.forEach((a, i) => {
+    agents.forEach((a) => {
       if (!a.present || a.fade <= 0) return;
       const ov = (a as Partial<LookBookPose>).pose;
       const standing = !a.moving;
@@ -313,14 +276,12 @@ export class CrowdRenderer {
       const working = a.action === 'lift' || a.action === 'putdown';
       const sy = (working ? 0.9 : 1) * pose.sy;
       const sx = turn.sx * pose.sx;
-      const slot = slotOf.get(i);
-      const occId = slot === undefined ? 0 : occ.dynamicBase + slot;
       if (pose.crop > 0) {
         // sitting stand-in: the legs cut off at the knee, the cut line at seat height
         const fig = (real ? real.head : FIGURE_H) * rect.tpu;
         const cut = Math.min(rect.h - 1, Math.round(rect.baseline + pose.crop * fig));
-        put(a.x, a.y + pose.seat, a.z, 1, sy, { ...rect, h: rect.h - cut, baseline: 0 }, a.fade, occId, sx, pose.lean);
-      } else put(a.x, a.y + pose.dy, a.z, 1, sy, rect, a.fade, occId, sx, pose.lean);
+        put(a.x, a.y + pose.seat, a.z, 1, sy, { ...rect, h: rect.h - cut, baseline: 0 }, a.fade, sx, pose.lean);
+      } else put(a.x, a.y + pose.dy, a.z, 1, sy, rect, a.fade, sx, pose.lean);
       if (a.carrying && a.kind === 'person') {
         // the item rests on the head while walking, at the hands while lifting; anchors come from
         // the sheet (its `anchors` or its measured figure height), so a child carries lower
@@ -331,7 +292,7 @@ export class CrowdRenderer {
         // a hair in front of the figure along the view, so it draws over the head
         const dx = Math.sin(cameraYaw) * 0.02;
         const dz = Math.cos(cameraYaw) * 0.02;
-        put(a.x + dx, a.y + y, a.z + dz, 0.75, 1, placeholderRect(itemCell(a.carrying)), a.fade, occId);
+        put(a.x + dx, a.y + y, a.z + dz, 0.75, 1, placeholderRect(itemCell(a.carrying)), a.fade);
       }
       // contact shadow sized from the figure: real sheets by their measured height, placeholders by kind
       const r = real ? Math.min(0.42, Math.max(0.14, 0.12 + real.head * 0.15)) : a.kind === 'animal' ? (a.archetype === 'dog' ? 0.34 : 0.2) : 0.42;
@@ -344,7 +305,6 @@ export class CrowdRenderer {
     this.mesh.instanceMatrix.needsUpdate = true;
     this.iRect.needsUpdate = true;
     this.iFade.needsUpdate = true;
-    this.iOcc.needsUpdate = true;
     this.blobGeo.instanceCount = b;
     this.iBlob.needsUpdate = true;
   }

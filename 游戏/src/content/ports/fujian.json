@@ -404,11 +404,20 @@
     { "id": "chengli", "label": "城里巷子", "tags": ["street", "residential"], "rects": [{ "x": 3, "z": 16, "w": 48, "d": 3 }] }
   ],
   "spots": [
-    { "id": "player-berth", "kind": "berth", "label": "登船出航", "x": 36, "z": 53, "facing": "down" }
+    { "id": "player-berth", "kind": "berth", "label": "登船出航", "x": 36, "z": 53, "facing": "down" },
+    { "id": "tan-1", "kind": "sell", "label": "摊位1", "prop": { "at": [7, 31] } },
+    { "id": "tan-2", "kind": "sell", "label": "摊位2", "prop": { "at": [11, 32] } },
+    { "id": "tan-3", "kind": "sell", "label": "摊位3", "prop": { "at": [16, 32] } },
+    { "id": "tan-4", "kind": "sell", "label": "摊位4", "prop": { "at": [18, 31] } },
+    { "id": "tan-5", "kind": "sell", "label": "摊位5", "prop": { "at": [24, 32] } },
+    { "id": "tan-6", "kind": "sell", "label": "摊位6", "prop": { "at": [28, 31] } },
+    { "id": "tan-7", "kind": "sell", "label": "摊位7", "prop": { "at": [42, 32] } },
+    { "id": "tan-8", "kind": "sell", "label": "摊位8", "prop": { "at": [48, 32] } },
+    { "id": "tan-9", "kind": "sell", "label": "摊位9", "prop": { "at": [56, 31] } }
   ],
   "population": [
     { "id": "tiaofu", "archetype": "min-porter", "zone": "matou", "count": { "dawn": 2, "day": 4, "dusk": 2, "night": 0 }, "seed": 1, "routineOverride": [{ "when": "day", "do": "carry", "from": "door:chazhan", "to": "prop:fuchuan", "item": "crate" }, { "when": "*", "do": "wander", "zone": "matou", "pause": [1, 4] }] },
-    { "id": "tiaofu-2", "archetype": "min-porter", "zone": "matou", "count": { "dawn": 0, "day": 2, "dusk": 1, "night": 0 }, "seed": 12, "routineOverride": [{ "when": "day", "do": "carry", "from": "door:buzhan", "to": "prop:fuchuan-2", "item": "sack" }, { "when": "*", "do": "wander", "zone": "matou", "pause": [1, 4] }] },
+    { "id": "tiaofu-2", "archetype": "min-porter", "zone": "matou", "count": { "dawn": 0, "day": 2, "dusk": 1, "night": 0 }, "seed": 12, "routineOverride": [{ "when": "day", "do": "carry", "from": "door:haiguan", "to": "prop:fuchuan-2", "item": "sack" }, { "when": "*", "do": "wander", "zone": "matou", "pause": [1, 4] }] },
     { "id": "chuangong", "archetype": "min-sailor", "zone": "matou", "count": { "dawn": 2, "day": 3, "dusk": 2, "night": 1 }, "seed": 2 },
     { "id": "yufu", "archetype": "min-sailor", "zone": "tan", "count": { "dawn": 2, "day": 2, "dusk": 1, "night": 0 }, "seed": 3 },
     { "id": "xiaofan", "archetype": "min-vendor", "zone": "hengjie", "count": { "dawn": 2, "day": 5, "dusk": 2, "night": 0 }, "seed": 4, "routineOverride": [{ "when": "*", "do": "work", "zone": "hengjie" }] },

@@ -34,6 +34,9 @@
 .渡 .断 { background: #6d625a; cursor: default; }
 .渡 .断 b { text-decoration: line-through; }
 
+/* 正好压在话上的牌子，等话说完再出来 */
+.层 .避.避 { opacity: 0; }
+
 /* 海上：只剩城的名牌、舱里的货 */
 .海上 .牌, .海上 .信, .海上 .渡 { display: none; }
 .层.海上 .格 { pointer-events: none; }

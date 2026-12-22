@@ -132,11 +132,6 @@ export async function renderPortImage(art: ArtSet, layout: PortLayout, opts: Sho
     const renderAt = (t: number) => {
       view.setSimTime(t);
       view.update(0, focus, cam);
-      // the crowd moved: select occluders again (NPCs in front of the hero)
-      if (opts.cutaway && hero) {
-        const p = hero.pos;
-        view.port.occlusion.update(Infinity, true, cam.camera, { x: p.x, y: p.y, z: p.z, width: hero.width, height: hero.height });
-      }
       cam.snap(); // env().far may have changed with the override
       post.settings.dof = cam.env().dof;
       post.focus = -focus.clone().applyMatrix4(cam.camera.matrixWorldInverse).z;

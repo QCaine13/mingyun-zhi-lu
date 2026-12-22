@@ -4,7 +4,8 @@
 // Every building / prop / tree of a port is one occluder with an id (1..n; 0 = ground, never fades)
 // and a world AABB (6 floats per id in `boxes`, id i at offset 6*i: minX minY minZ maxX maxY maxZ).
 // Each frame, rays from the camera to a few points on the hero sprite are tested against the boxes;
-// an occluder whose box any ray crosses before it reaches the hero is "in the way" (target 1).
+// an occluder whose box any ray crosses before it reaches the hero is "in the way" (target 1), once
+// the hero is lost from view at all (coreSamples). People are not occluders: they never fade.
 // The weights ease toward their targets in fixed time, and the shader only cuts the part of an
 // occluder that is in front of the hero and near him on screen (src/render/occlusion.ts).
 
@@ -46,6 +47,14 @@ export function heroSamples(h: HeroShape, right: { x: number; z: number }): Vec3
   const s = h.width * 0.4;
   for (const sgn of [-1, 1]) for (const f of [0.35, 0.7]) out.push({ x: h.x + right.x * s * sgn, y: h.y + h.height * f, z: h.z + right.z * s * sgn });
   return out;
+}
+
+/**
+ * Is he lost from view? The points that decide it: the midline from the waist up. Hidden feet, or a
+ * corner across one shoulder, still leave a figure the player can follow, so nothing opens for them.
+ */
+export function coreSamples(h: HeroShape): Vec3[] {
+  return [0.55, 0.8, 0.97].map((f) => ({ x: h.x, y: h.y + h.height * f, z: h.z }));
 }
 
 /**

@@ -280,7 +280,21 @@
     { "id": "yutan", "label": "渔滩", "tags": ["work"], "rects": [{ "x": 3, "z": 44, "w": 16, "d": 4 }] }
   ],
   "spots": [
-    { "id": "player-berth", "kind": "berth", "label": "登船出航", "x": 33, "z": 49, "facing": "down" }
+    { "id": "player-berth", "kind": "berth", "label": "登船出航", "x": 33, "z": 49, "facing": "down" },
+    { "id": "tan-1", "kind": "sell", "label": "摊位1", "prop": { "at": [9, 30] } },
+    { "id": "tan-2", "kind": "sell", "label": "摊位2", "prop": { "at": [12, 31] } },
+    { "id": "tan-3", "kind": "sell", "label": "摊位3", "prop": { "at": [16, 30] } },
+    { "id": "tan-4", "kind": "sell", "label": "摊位4", "prop": { "at": [20, 31] } },
+    { "id": "tan-5", "kind": "sell", "label": "摊位5", "prop": { "at": [25, 30] } },
+    { "id": "tan-6", "kind": "sell", "label": "摊位6", "prop": { "at": [40, 30] } },
+    { "id": "tan-7", "kind": "sell", "label": "摊位7", "prop": { "at": [43, 31] } },
+    { "id": "tan-8", "kind": "sell", "label": "摊位8", "prop": { "at": [47, 30] } },
+    { "id": "tan-9", "kind": "sell", "label": "摊位9", "prop": { "at": [57, 31] } },
+    { "id": "tan-10", "kind": "sell", "label": "摊位10", "prop": { "at": [27, 31] } },
+    { "id": "zhibu-1", "kind": "work", "label": "织布1", "building": { "id": "zhi-1", "side": "south", "t": 0 } },
+    { "id": "zhibu-2", "kind": "work", "label": "织布2", "building": { "id": "zhi-2", "side": "south", "t": 0 } },
+    { "id": "zhibu-3", "kind": "work", "label": "织布3", "building": { "id": "zhi-3", "side": "south", "t": 0 } },
+    { "id": "zhibu-4", "kind": "work", "label": "织布4", "building": { "id": "zhi-4", "side": "south", "t": 0 } }
   ],
   "population": [
     { "id": "tiaofu", "archetype": "in-porter", "zone": "haitan", "count": { "dawn": 2, "day": 5, "dusk": 2, "night": 0 }, "seed": 1, "routineOverride": [{ "when": "day", "do": "carry", "from": "door:huozhan", "to": "prop:masula", "item": "sack" }, { "when": "*", "do": "wander", "zone": "haitan", "pause": [1, 4] }] },

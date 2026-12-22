@@ -196,7 +196,7 @@ export class PortView {
   private spawnNpcs(): [NpcSim, CrowdRenderer] {
     const sim = NpcSim.create(this.layout, { seed: this.npcSeed, period: this.lighting?.timeName ?? 'dusk' });
     this.simBase = sim.snapshot();
-    const crowd = new CrowdRenderer(sim.agents.length, this.port.occlusion);
+    const crowd = new CrowdRenderer(sim.agents.length);
     crowd.lanternShadows = this.npcLanternFlag ?? false;
     this.scene.add(crowd.group);
     return [sim, crowd];

@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROPS_DIR, isValidContentId, revOf, syncPropRegistry } from '../contentFiles.ts';
+import { PROPS_DIR, isValidContentId, revOf, syncNpcRegistry, syncPropRegistry } from '../contentFiles.ts';
 import { PORTS_DIR } from '../portFiles.ts';
 import { pngSize } from './atlases.ts';
 import { GEOMETRY_STEPS, NOT_IMPLEMENTED, propCheckSteps, type PropCheckReport, type PropCheckStep } from './core.ts';
@@ -41,6 +41,7 @@ export function checkProp(id: string, opts: PropCheckOptions = {}): PropCheckRep
     return { id, rev: revOf(text), pass: false, problems: [m], steps: [{ name: '1-structure', status: 'fail', detail: `JSON 读不出来：${m}`, en: m }, ...NOT_IMPLEMENTED] };
   }
   syncPropRegistry(dir);
+  syncNpcRegistry(); // ports are peopled by definition-file archetypes too
   const atlasDir = opts.atlasDir ?? ATLAS_DIR;
   const portsDir = opts.portsDir ?? (process.env.QIMINGXING_PORTS_DIR || PORTS_DIR);
   const ports: { id: string; raw: unknown }[] = [];

@@ -179,9 +179,9 @@
   ],
   "buildings": [
     { "id": "paul", "name": "圣保罗大教堂（未完工）", "kind": "temple", "x": 4, "z": 1, "w": 15, "d": 11, "floors": 2, "floorHeight": 3.2, "roof": "dome", "roofTile": "plastered", "wall": "stone", "door": "south", "litWindows": true, "variant": 3 },
-    { "id": "bow", "name": "圣玛利勒波教堂", "kind": "temple", "x": 23, "z": 3, "w": 6, "d": 9, "floors": 1, "floorHeight": 4.2, "roof": "gable", "roofTile": "slate", "wall": "brick", "door": "south", "litWindows": true, "features": ["belltower"], "variant": 1 },
+    { "id": "bow", "name": "圣玛利勒波教堂", "kind": "temple", "x": 23, "z": 2, "w": 6, "d": 9, "floors": 1, "floorHeight": 4.2, "roof": "gable", "roofTile": "slate", "wall": "brick", "door": "south", "litWindows": true, "features": ["belltower"], "variant": 1 },
     { "id": "exch", "name": "皇家交易所", "kind": "market", "x": 32, "z": 4, "w": 11, "d": 7, "floors": 2, "floorHeight": 2.8, "roof": "hip", "roofTile": "slate", "wall": "stone", "door": "south", "litWindows": true, "features": ["belltower"], "variant": 5 },
-    { "id": "guild", "name": "布业公会", "kind": "guild", "x": 46, "z": 5, "w": 8, "d": 6, "floors": 2, "floorHeight": 2.8, "roof": "hip", "roofTile": "slate", "wall": "brick", "door": "south", "litWindows": true, "variant": 7 },
+    { "id": "guild", "name": "布业公会", "kind": "guild", "x": 46, "z": 4, "w": 8, "d": 6, "floors": 2, "floorHeight": 2.8, "roof": "hip", "roofTile": "slate", "wall": "brick", "door": "south", "litWindows": true, "variant": 7 },
     { "id": "tower", "name": "伦敦塔", "kind": "landmark", "x": 62, "z": 2, "w": 9, "d": 9, "floors": 3, "floorHeight": 2.8, "roof": "flat", "roofTile": "plastered", "wall": "stone", "door": "south", "litWindows": true, "features": ["crenellated"], "variant": 2 },
     { "id": "n1", "kind": "house", "x": 56, "z": 7, "w": 4, "d": 4, "floors": 2, "roof": "gable", "roofTile": "terracotta", "wall": "brick", "door": "south", "litWindows": true, "variant": 4 },
     { "id": "w1", "kind": "house", "x": 3, "z": 22, "w": 5, "d": 4, "floors": 3, "roof": "gable", "roofTile": "terracotta", "wall": "brick", "door": "south", "litWindows": true, "variant": 2 },
@@ -344,7 +344,16 @@
     { "id": "tan", "label": "河滩", "tags": ["work"], "rects": [{ "x": 2, "z": 45, "w": 9, "d": 3 }] }
   ],
   "spots": [
-    { "id": "player-berth", "kind": "berth", "label": "登船出航", "x": 35, "z": 56, "facing": "down" }
+    { "id": "player-berth", "kind": "berth", "label": "登船出航", "x": 35, "z": 56, "facing": "down" },
+    { "id": "tan-1", "kind": "sell", "label": "摊位1", "prop": { "at": [13, 30] } },
+    { "id": "tan-2", "kind": "sell", "label": "摊位2", "prop": { "at": [18, 30] } },
+    { "id": "tan-3", "kind": "sell", "label": "摊位3", "prop": { "at": [23, 31] } },
+    { "id": "tan-4", "kind": "sell", "label": "摊位4", "prop": { "at": [29, 30] } },
+    { "id": "tan-5", "kind": "sell", "label": "摊位5", "prop": { "at": [42, 31] } },
+    { "id": "tan-6", "kind": "sell", "label": "摊位6", "prop": { "at": [47, 30] } },
+    { "id": "tan-7", "kind": "sell", "label": "摊位7", "prop": { "at": [51, 31] } },
+    { "id": "tan-8", "kind": "sell", "label": "摊位8", "prop": { "at": [26, 33] } },
+    { "id": "tan-9", "kind": "sell", "label": "摊位9", "prop": { "at": [45, 33] } }
   ],
   "population": [
     { "id": "gong-1", "archetype": "en-porter", "zone": "matou", "count": { "dawn": 2, "day": 4, "dusk": 2, "night": 0 }, "seed": 21, "routineOverride": [{ "when": "day", "do": "carry", "from": "prop:indiaman", "to": "door:eic", "item": "crate" }, { "when": "*", "do": "wander", "zone": "matou", "pause": [1, 4] }] },

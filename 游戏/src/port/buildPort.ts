@@ -141,6 +141,12 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
       kit.occluders.scope(() => buildPropFromDef(P, propDef(p.type), resolvePlacement(L, p), p));
       continue;
     }
+    // street lamps get no id, so they never fade: a post covers him for a step or two at most, and a
+    // street of lamps blinking in and out as he walks by is worse than that
+    if (p.type === 'lantern') {
+      buildProp(P, p);
+      continue;
+    }
     // a tree prop opens its own scope inside P.tree; that nested id is the one that matters
     kit.occluders.scope(() => buildProp(P, p));
   }

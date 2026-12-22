@@ -1,7 +1,7 @@
 // Occluder selection + fade easing for the play-mode cut-away (src/render/occluders.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEFAULT_SELECT, FADE_IN, FADE_OUT, heroSamples, segmentHitsBox, selectOccluders, stepFades, terrainBlocks, type HeroShape, type Vec3 } from '../src/render/occluders.ts';
+import { DEFAULT_SELECT, FADE_IN, FADE_OUT, coreSamples, heroSamples, segmentHitsBox, selectOccluders, stepFades, terrainBlocks, type HeroShape, type Vec3 } from '../src/render/occluders.ts';
 
 const PITCH = (38 * Math.PI) / 180;
 const DIST = 27;
@@ -71,6 +71,23 @@ test('a low crate at his feet in front of him does not count; a stack of three d
   const stack = [10.1, 0, 11.2, 10.9, 2.25, 12];
   assert.deepEqual(select(boxes(crate), 0), []);
   assert.deepEqual(select(boxes(stack), 0), [1]);
+});
+
+test('coreSamples: he is lost from view behind a house, not beside its corner nor above a low roof', () => {
+  const lost = (b: number[]) => selectOccluders(boxes(b), 2, eyeFor(focus, 0), coreSamples(hero), 0, new Uint8Array(2)) > 0;
+  assert.equal(lost(house(8, 11.2, 5, 4, 6.5)), true, 'right behind it');
+  // covers one shoulder: a side ray crosses it, his midline is free
+  const corner = house(10.9, 11.2, 5, 4, 6.5);
+  assert.deepEqual(select(boxes(corner), 0), [1]);
+  assert.equal(lost(corner), false, 'half of him shows');
+  // pressed against three stacked crates only his hair shows; two crates, or a step back, leave his chest free
+  assert.equal(lost([10.1, 0, 11, 10.9, 2.25, 11.8]), true, 'three crates right in front');
+  assert.equal(lost([10.1, 0, 11, 10.9, 1.5, 11.8]), false, 'two crates');
+  assert.equal(lost([10.1, 0, 12.2, 10.9, 2.25, 13]), false, 'three crates, a step back');
+  // far enough in front that only his legs are behind the roof line
+  const low = house(8, 13.4, 5, 4, 3.2);
+  assert.deepEqual(select(boxes(low), 0), [1]);
+  assert.equal(lost(low), false, 'only his feet are covered');
 });
 
 test('a house wall the hero stands against is selected only when it is between him and the camera', () => {
