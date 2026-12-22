@@ -5,6 +5,8 @@ declare module '*/经济本体.mjs' {
 }
 declare module '*/经济.mjs' {
   export function 起始(本体: 本体型, 种子?: number): 世型;
+  /** 旧存档缺了后来添的货：补上，已有的不动 */
+  export function 补齐(本体: 本体型, 世: 世型): 世型;
   export function 过一季(本体: 本体型, 世: 世型): 世型;
   export function 标价(本体: 本体型, 价: number): number;
   export function 年份(本体: 本体型, 世: 世型): number;

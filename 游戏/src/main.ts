@@ -1,10 +1,10 @@
 // 《命运之路》入口：走进城里，铺子门口挂着价牌，码头上有人带来远方的消息，栈桥尽头上船。
 // 价格由 ../世界 的经济算出来；这里只负责让人看见，不解释怎么算。
 import 本体 from '../../世界/经济本体.mjs';
-import { 起始, 过一季, 标价, 年份, 活货 } from '../../世界/经济.mjs';
+import { 起始, 补齐, 过一季, 标价, 年份, 活货 } from '../../世界/经济.mjs';
 import { App } from './game/app';
 import type { TimeName } from './render/lighting';
-import { 城们 } from './命运/城';
+import { 城们, 摆着 } from './命运/城';
 import { 图 } from './命运/物件';
 import type { 大海图 } from './命运/海图/海图';
 import type { 航行 } from './命运/海图/航行';
@@ -31,7 +31,7 @@ async function 开场(): Promise<void> {
   const 层 = 造('div', '层', document.body), 幕 = 造('div', '幕', document.body, '<p>命运之路</p>');
   await 等(30);
   const 档 = 读档();
-  const 世 = 档?.世 ?? 起始(本体, (Date.now() % 100000) + 1);
+  const 世 = 档 ? 补齐(本体, 档.世) : 起始(本体, (Date.now() % 100000) + 1);
   const 我: 我型 = 档?.我 ?? { 在: '泉州', 银: 60, 舱: [], 记: {}, 前: {} };
   const 存 = () => { try { localStorage.setItem(存处, JSON.stringify({ 世, 我 })); } catch { /* 存不下就不存 */ } };
   const 价 = (物: string) => 标价(本体, 世.价[我.在][物]);
@@ -54,7 +54,7 @@ async function 开场(): Promise<void> {
   };
 
   // ── 挂在世界里的牌子：铺子、客栈、带消息的人、栈桥 ──
-  type 牌 = { 元: HTMLElement; 处: () => [number, number, number] | null; 近: number; 远: number; 做?: () => void; 距: number };
+  type 牌 = { 元: HTMLElement; 处: () => [number, number, number] | null; 近: number; 远: number; 做?: () => void; 距: number; 行?: { 物: string; 元: HTMLElement }[]; 指?: number };
   let 牌们: 牌[] = [], 忙 = true, 面前: 牌 | null = null;
 
   const 门 = (id: string): [number, number, number] | null => {
@@ -77,7 +77,11 @@ async function 开场(): Promise<void> {
     我.银 += 价(物); 世.存货[我.在][物] += 1; 存(); 画舱();
   };
 
+  const 指 = (q: 牌, i: number) => { q.指 = i; q.行?.forEach((行, k) => 行.元.classList.toggle('指', k === i)); };
+  const 看缺 = () => { for (const q of 牌们) for (const 行 of q.行 ?? []) 行.元.classList.toggle('缺', 世.存货[我.在][行.物] < 1); };
+
   function 画舱(): void {
+    看缺();
     时地.innerHTML = `<b>${我.在}</b><span>${年份(本体, 世)}年 ${'春夏秋冬'[世.季 % 4]}</span>`;
     船舱.innerHTML = `<div class="银">${像('银')}<b>${我.银}</b></div>`;
     for (let i = 0; i < 舱位; i++) {
@@ -86,7 +90,7 @@ async function 开场(): Promise<void> {
       const p = 价(件.物);
       if (p > 件.本) e.classList.add('赚');
       e.setAttribute('aria-label', `卖掉${件.物}，${p}两`);
-      造('em', '', e, `${p}`);
+      造('em', '', e, `${件.物} ${p}`);
       e.onclick = () => 卖(i);
     }
   }
@@ -95,17 +99,24 @@ async function 开场(): Promise<void> {
     for (const q of 牌们) q.元.remove();
     牌们 = []; 面前 = null;
     const 城 = 城们[我.在];
-    for (const [物, 楼] of Object.entries(城.铺)) {
-      const 元 = 造('button', '牌', 层, `${像(物)}<b>${价(物)}</b>${箭(价(物) / (我.前[物] ?? 价(物)))}`), 做 = () => 买(物);
-      元.setAttribute('aria-label', `买一箱${物}，${价(物)}两`);
-      元.onclick = 做;
-      牌们.push({ 元, 处: () => { const p = 门(楼); return p && [p[0], p[1] + 2.5, p[2]]; }, 近: 3.6, 远: 15, 做, 距: 99 });
+    for (const [楼, 货] of Object.entries(城.铺)) { // 一家铺子一块牌，几样货就挂几行
+      const 元 = 造('div', 货.length > 1 ? '牌 铺 多' : '牌 铺', 层), q: 牌 = { 元, 处: () => { const p = 门(楼); return p && [p[0], p[1] + 2.5, p[2]]; }, 近: 3.6, 远: 15, 做: () => 买(货[q.指 ?? 0]), 距: 99, 行: [] };
+      货.forEach((物, i) => {
+        const 行 = 造('button', '货', 元, `${像(物)}<span>${物}</span><b>${价(物)}</b>${箭(价(物) / (我.前[物] ?? 价(物))) || '<i></i>'}`);
+        行.setAttribute('aria-label', `买一箱${物}，${价(物)}两`);
+        行.onclick = () => { 指(q, i); 买(物); };
+        行.onpointerenter = () => 指(q, i);
+        q.行!.push({ 物, 元: 行 });
+      });
+      指(q, 0); 牌们.push(q);
     }
     { const 元 = 造('button', '牌 小', 层, 像('月')); 元.setAttribute('aria-label', '住一季'); 元.onclick = () => void 歇(); 牌们.push({ 元, 处: () => { const p = 门(城.栈); return p && [p[0], p[1] + 2.4, p[2]]; }, 近: 3.4, 远: 10, 做: () => void 歇(), 距: 99 }); }
     for (const [来, 人] of Object.entries(城.信)) {
       const 闻 = 世.听闻[我.在][来];
       if (!闻) continue;
-      const [物, 差] = 活货(本体).map((k): [string, number] => [k, 闻.价[k] / 世.价[我.在][k]]).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1])))[0];
+      // 只说用得上的：那边贵的，得是这儿买得到的；这儿贵的，得是那边买得到的
+      const 有用 = (k: string) => 闻.价[k] > 世.价[我.在][k] ? 摆着(我.在).includes(k) : !城们[来] || 摆着(来).includes(k), 可说 = 活货(本体).filter(有用);
+      const [物, 差] = (可说.length ? 可说 : 活货(本体)).map((k): [string, number] => [k, 闻.价[k] / 世.价[我.在][k]]).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1])))[0];
       const 旧 = 世.季 - 闻.季, 句 = `${来}的${物}，${差 > 1.6 ? '比这儿贵得多' : 差 > 1 ? '比这儿贵些' : 差 > 0.6 ? '比这儿便宜些' : '便宜得很'}。${旧 >= 6 ? '不过那是一年多前的事了。' : 旧 >= 3 ? '这是我上船前听说的。' : ''}`;
       const 元 = 造('div', '信', 层, `<span>${来}</span>${像(物)}${箭(差) || '<i>＝</i>'}<p>${句}</p>`);
       牌们.push({ 元, 处: () => { const a = app.view.agents.find((q) => q.id === 人); return a?.present ? [a.x, a.y + 2.5, a.z] : null; }, 近: 3.6, 远: 14, 距: 99 });
@@ -144,7 +155,7 @@ async function 开场(): Promise<void> {
   }
   const 涨落话 = (旧: Record<string, number> | undefined): string | null => {
     if (!旧) return null;
-    const [物, 比] = 活货(本体).map((k): [string, number] => [k, 价(k) / 旧[k]]).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1])))[0];
+    const [物, 比] = 摆着(我.在).map((k): [string, number] => [k, 价(k) / (旧[k] ?? 价(k))]).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1])))[0];
     return 比 > 1.7 ? `你走的这阵子，${物}贵了快一倍。` : 比 > 1.2 ? `你走的这阵子，${物}涨了价。` : 比 < 0.6 ? `你走的这阵子，${物}便宜了一半。` : 比 < 0.83 ? `你走的这阵子，${物}跌了价。` : null;
   };
 
@@ -241,6 +252,7 @@ async function 开场(): Promise<void> {
   for (const 名 of ['pointerup', 'pointercancel'] as const) 画布.addEventListener(名, () => { input.stick = null; });
   input.on('q', () => cam.rotate(-1)); input.on('e', () => cam.rotate(1));
   for (const 键 of ['space', 'enter']) input.on(键, () => { if (!忙 && !(document.activeElement instanceof HTMLButtonElement)) 面前?.做?.(); });
+  for (const i of [0, 1, 2, 3]) input.on(`${i + 1}`, () => { const 行 = 面前?.行?.[i]; if (!忙 && 行) { 指(面前!, i); 买(行.物); } }); // 数字键直接买第几样
 
   app.beforeRender.add((dt) => {
     if (!忙 && (走过 += dt * 快) > 时辰[刻][1]) { // 一天走完，就是一季
@@ -261,6 +273,7 @@ async function 开场(): Promise<void> {
         if (!q.做 && q.元.className.startsWith('渡')) ({ x, y } = app.projectWorldToScreen(player.pos.x, player.pos.y + 2.6, player.pos.z)); // 去处的木牌跟在头顶，不挡脸
         const 半 = q.元.offsetWidth / 2 + 6; // 走近了看的牌子不许出屏
         x = Math.max(半, Math.min(innerWidth - 半, x));
+        y = Math.max(q.元.offsetHeight + 6, y);
       }
       y = Math.min(y, 船舱.offsetTop - 8); // 不压在船舱格子上
       q.元.classList.toggle('避', q.距 >= q.近 && 压话(q.元, x, y));

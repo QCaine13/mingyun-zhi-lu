@@ -1,15 +1,26 @@
 // 每座城：用哪张布局，什么货在哪家铺子，带消息的人站在哪。只有画好的城才能去。
 export interface 城型 {
   港: string;
-  /** 货 → 楼的 id */
-  铺: Record<string, string>;
+  /** 楼的 id → 这家卖什么（最多四样，牌子上按这个次序排） */
+  铺: Record<string, string[]>;
   /** 歇一季的客栈 */
   栈: string;
   /** 消息从哪座城来 → 站在码头上的人 */
   信: Record<string, string>;
 }
 export const 城们: Record<string, 城型> = {
-  泉州: { 港: 'fujian', 铺: { 茶: 'chazhuang', 印花棉布: 'buzhan', 粮食: 'mipu', 棉花: 'mianhang' }, 栈: 'kezhan', 信: { 马德拉斯: 'xin-ke', 伦敦: 'xin-yang' } },
-  马德拉斯: { 港: 'coromandel', 铺: { 茶: 'chahang', 印花棉布: 'buhang', 粮食: 'mipu', 棉花: 'mianhang' }, 栈: 'kezhan', 信: { 泉州: 'xin-ke', 伦敦: 'xin-ying', 阿勒颇: 'xin-tuo' } },
-  伦敦: { 港: 'london', 铺: { 茶: 'chahang', 印花棉布: 'buhang', 粮食: 'mipu', 棉花: 'mianhang' }, 栈: 'kezhan', 信: { 泉州: 'xin-ke', 马德拉斯: 'xin-yin', 阿勒颇: 'xin-lie' } },
+  泉州: {
+    港: 'fujian', 栈: 'kezhan', 信: { 马德拉斯: 'xin-ke', 伦敦: 'xin-yang' },
+    铺: { chazhuang: ['茶'], cipu: ['白瓷'], buzhan: ['绸缎', '绣品', '印花棉布', '呢绒'], mianhang: ['棉花', '生丝'], mipu: ['粮食'], dangpu: ['自鸣钟', '水晶杯'], huiguan: ['铜', '黄铜'] },
+  },
+  马德拉斯: {
+    港: 'coromandel', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 伦敦: 'xin-ying', 阿勒颇: 'xin-tuo' },
+    铺: { chahang: ['茶', '白瓷'], buhang: ['印花棉布', '花树帐', '绸缎'], mianhang: ['棉花'], mipu: ['粮食'], huozhan: ['黄铜', '呢绒', '水晶杯', '自鸣钟'], nawab: ['金刚石'] }, // 大颗的石头先归地方官，要到官邸去买
+  },
+  伦敦: {
+    港: 'london', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 马德拉斯: 'xin-yin', 阿勒颇: 'xin-lie' },
+    铺: { chahang: ['茶', '白瓷'], buhang: ['印花棉布', '绸缎', '花树帐'], mianhang: ['棉花', '羊毛'], mipu: ['粮食'], guild: ['呢绒'], exch: ['铜', '黄铜'], bank: ['自鸣钟', '金刚石'], eic: ['绣品', '生丝'], ware1: ['水晶杯', '月桂皂'] },
+  },
 };
+/** 这座城的铺子里摆着的货 */
+export const 摆着 = (城: string): string[] => Object.values(城们[城]?.铺 ?? {}).flat();
