@@ -9,7 +9,7 @@
 // are listed in northernShape.ts, which heights.ts measures too.
 import { type Tint, type V3, box, cylinder, norm } from '../../kit';
 import type { Building, BuildingKind } from '../../layout';
-import { type Gable, NL, crane, gableOf, halfAt, isCrane, northernShape } from '../../northernShape';
+import { type Gable, NL, crane, gableOf, halfAt, isCrane, isMill, mill, northernShape } from '../../northernShape';
 import type { Mass } from '../../shapes';
 import { WHITE, adecal, arcadeFront, asz, band, barrels, bays, crates, crenellate, doorAt, flagpole, flatRoof, mul, pitched, plinth, quoins, shipyardShed, signFace, surf, timberStack, towerPlan, walls, windowAt } from '../common';
 import { type Face, disc, dome, facesOf, fbox, fp, pitchedRoof, ring } from '../geom';
@@ -514,7 +514,49 @@ const kinds: StyleParts['kinds'] = {
 };
 
 // ---------------- towers ----------------
+/** stage, windows, tail pole and the four turning sails of a tower mill */
+function millDress(c: BCtx, t: TowerPlan): void {
+  const k = mill(c.b, t, c.base), { x, z } = k, W = surf(c, PAINTED), R = k.r - 0.03;
+  ring(surf(c, BLUESTONE), x, z, c.base - 0.3, c.base + 0.35, k.foot + 0.09, 16, false, Math.PI / 16);
+  // the stage: a boarded walk round the waist on raking struts, with a white rail
+  cylinder(surf(c, OAK), surf(c, { mat: 'wood', tint: [0.72, 0.58, 0.44] }), x, z, k.stage - 0.12, k.stage, R, 16);
+  ring(W, x, z, k.stage + 0.5, k.stage + 0.57, R - 0.02, 16);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2, X = x + Math.cos(a) * (R - 0.04), Z = z + Math.sin(a) * (R - 0.04);
+    box(W, [X - 0.03, k.stage, Z - 0.03], [X + 0.03, k.stage + 0.56, Z + 0.03]);
+    if (i % 2) box(surf(c, OAK), [x + Math.cos(a) * (k.foot + 0.12) - 0.05, k.stage - 0.6, z + Math.sin(a) * (k.foot + 0.12) - 0.05], [x + Math.cos(a) * (k.foot + 0.12) + 0.05, k.stage - 0.12, z + Math.sin(a) * (k.foot + 0.12) + 0.05]);
+  }
+  for (const [a, f] of [[45, 0.3], [135, 0.3], [70, 0.62], [115, 0.62]] as const) {
+    const q = (a * Math.PI) / 180, r = k.waist + (k.top - k.waist) * f + 0.02, n: V3 = [Math.cos(q), 0, Math.sin(q)];
+    adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), [x + n[0] * r, k.stage + (k.H - k.stage) * f + 0.35, z + n[2] * r], n, 'nl.attic', false, 0.05);
+  }
+  // the door stands in a small brick porch under the stage, because the foot is narrower than the footprint
+  const f = c.doorF, p0 = fp(f, c.doorT - 0.75, 0, 0), p1 = fp(f, c.doorT + 0.75, 0, -(k.r - 0.3));
+  box(surf(c, c.wall), [Math.min(p0[0], p1[0]), c.base - 0.3, Math.min(p0[2], p1[2])], [Math.max(p0[0], p1[0]), k.stage - 0.12, Math.max(p0[2], p1[2])], { v0: c.base });
+  doorAt(c, f, c.doorT, { id: 'nl.door', frame: c.trim, step: BLUESTONE, tint: PAINT[0], pad: 0.08 });
+  // windshaft, then the cross: a stock and a lattice with its cloth on one side of each arm
+  box(surf(c, OAK), [x - 0.1, k.hub - 0.1, z + k.top - 0.2], [x + 0.1, k.hub + 0.1, k.front + 0.02]);
+  c.P.kit.animated({ kind: 'rotate', pivot: [x, k.hub, k.front], axis: [0, 0, 1], frequency: 0.045 }, () => {
+    const wood = surf(c, OAK), pale = surf(c, PAINTED), cloth = surf(c, { mat: 'limewash', tint: [0.98, 0.9, 0.72] });
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + 0.42, u: V3 = [Math.cos(a), Math.sin(a), 0], v: V3 = [-Math.sin(a), Math.cos(a), 0];
+      /** a flat board from l0 to l1 along the arm and s0 to s1 across it, seen from both sides */
+      const slab = (g: typeof wood, l0: number, l1: number, s0: number, s1: number, d: number) => {
+        const P = (l: number, s: number): V3 => [x + u[0] * l + v[0] * s, k.hub + u[1] * l + v[1] * s, k.front + d];
+        g.quadW(P(l0, s0), P(l1, s0), P(l1, s1), P(l0, s1), u, v, l0, s0, [0, 0, 1]);
+        g.quadW(P(l0, s1), P(l1, s1), P(l1, s0), P(l0, s0), u, v, l0, s0, [0, 0, -1]);
+      };
+      slab(wood, 0, k.sail, -0.07, 0.07, 0.08);
+      slab(cloth, 0.62, k.sail - 0.06, 0.07, 0.6, 0.02);
+      slab(pale, 0.62, k.sail, 0.58, 0.65, 0.06);
+      for (let l = 0.62; l <= k.sail; l += (k.sail - 0.66) / 5) slab(pale, l, l + 0.045, -0.2, 0.62, 0.05);
+    }
+    box(wood, [x - 0.17, k.hub - 0.17, k.front - 0.02], [x + 0.17, k.hub + 0.17, k.front + 0.16]);
+  });
+}
+
 function tower(c: BCtx, t: TowerPlan): void {
+  if (isMill(c.b)) { pieces(c); apron(c); millDress(c, t); return; }
   const rect = t.x1 - t.x0 < c.x1 - c.x0 || t.z1 - t.z0 < c.z1 - c.z0;
   if (c.feats.has('crenellated')) {
     // a round brick tower; a long footprint keeps a plain wing behind (or beside) it

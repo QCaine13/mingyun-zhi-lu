@@ -104,7 +104,8 @@ test('3D 门脸招牌按当地人视角起名：非汉字港不出现汉字，�
 test('招牌和店对得上：汉字牌只从店名里取字，英文牌写的货店里真有', () => {
   // 牌上出现这个词，店里就得卖其中一样
   const 该有: Record<string, string[]> = { GRAIN: ['粮食'], SUGAR: ['蔗糖'], SALT: ['海盐'], BRASS: ['黄铜'], GUNS: ['火枪'], WOOLLENS: ['呢绒'], GLASS: ['水晶杯'], TILES: ['花砖'], SILK: ['生丝', '绸缎'], WOOL: ['羊毛', '呢绒'], CARPETS: ['地毯'], IRON: ['铁'], COPPER: ['铜'], ARMS: ['火炮', '火枪', '刀剑'], TIMBER: ['木材'], QUICKSILVER: ['水银'], DYE: ['靛蓝', '胭脂虫红'], SPICE: ['丁香', '乳香'], TEA: ['茶'], TOBACCO: ['烟草'], GOLD: ['金砂'], AMBER: ['琥珀'], CORAL: ['红珊瑚'], IVORY: ['象牙'], JEWELS: ['金刚石', '珍珠', '红珊瑚'], AZULEJO: ['花砖'], SOAP: ['月桂皂'],
-    VINS: ['葡萄酒'], GRAINS: ['粮食'], SUCRE: ['蔗糖'], SEL: ['海盐'], SOIES: ['生丝', '绸缎'], SOIERIES: ['绸缎'], DRAPS: ['呢绒'], ARMES: ['火枪'], FER: ['铁'], FERS: ['铁'], BOIS: ['木材'], VERRES: ['水晶杯'], SAVONS: ['月桂皂'], CARTES: ['地图册'], HORLOGER: ['自鸣钟'], JOAILLIER: ['金刚石', '珍珠'], APOTHICAIRE: ['水银'], DROGUISTE: ['水银'] };
+    VINS: ['葡萄酒'], GRAINS: ['粮食'], SUCRE: ['蔗糖'], SEL: ['海盐'], SOIES: ['生丝', '绸缎'], SOIERIES: ['绸缎'], DRAPS: ['呢绒'], ARMES: ['火枪'], FER: ['铁'], FERS: ['铁'], BOIS: ['木材'], VERRES: ['水晶杯'], SAVONS: ['月桂皂'], CARTES: ['地图册'], HORLOGER: ['自鸣钟'], JOAILLIER: ['金刚石', '珍珠'], APOTHICAIRE: ['水银'], DROGUISTE: ['水银'],
+    WIJN: ['葡萄酒'], GRAAN: ['粮食'], ZOUT: ['海盐'], KOPER: ['铜'], IJZER: ['铁', '铁器'], HOUT: ['木材'], TABAK: ['烟草'], LAKEN: ['呢绒'], TEGELS: ['花砖'], GLAS: ['水晶杯'], DROGIST: ['水银'] };
   for (const [城, 定] of Object.entries(城们)) {
     const L = 载城(定.港);
     for (const b of L.buildings.filter((q) => 要挂(q, 定))) {

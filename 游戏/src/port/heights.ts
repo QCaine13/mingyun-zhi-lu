@@ -19,6 +19,7 @@
 // so the two cannot drift apart silently: a kit change that moves a roof fails that test until the
 // table (or the kit) is fixed.
 import type { Building, StyleId } from './layout.ts';
+import { isMill } from './northernShape.ts';
 import { chineseFacets } from './heightsChinese.ts';
 import { EN, enMasses, enPrepare } from './englishShape.ts';
 import { SHAPES, type Mass, type Shape } from './shapes.ts';
@@ -493,7 +494,8 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     }
   };
   if (tw && (style === 'english' || shape) && tw.crown === 'belfry') {
-    if (shape || b.kind !== 'landmark') box(FP, H);
+    // a tower mill stands well inside its footprint: its pieces are all there is
+    if (!(style === 'northern' && isMill(b)) && (shape || b.kind !== 'landmark')) box(FP, H);
     pieces();
     return { style, base, eave: H, tower: tw, solids: S };
   }

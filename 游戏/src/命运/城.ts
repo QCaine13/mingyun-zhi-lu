@@ -47,7 +47,7 @@ export const 方案: Record<string, 城型> = {
     铺: { liangjiu: ['粮食', '蔗糖', '海盐', '葡萄酒'], sihang: ['生丝', '羊毛', '绸缎', '呢绒', '印花棉布'], qiangpu: ['铁', '铜', '黄铜', '铁器', '火枪', '火炮'], muliao: ['木材'], yaopu: ['水银', '茶'], zhubao: ['金刚石'], yanghuo: ['水晶杯', '白瓷', '花砖', '月桂皂'], zhongbiao: ['自鸣钟'] },
   },
   南特: {
-    港: 'nantes', 栈: 'kezhan', 信: { 巴黎: 'xin-paris', 阿姆斯特丹: 'xin-amsterdam', 加的斯: 'xin-cadiz' },
+    港: 'nantes', 栈: 'kezhan', 信: { 巴黎: 'xin-paris', 阿姆斯特丹: 'xin-amsterdam', 加的斯: 'xin-cadiz', 鹿特丹: 'xin-rotterdam' },
     名产: 'yancang',
     铺: { tangjiu: ['粮食', '葡萄酒', '蔗糖'], yancang: ['海盐'], buhang: ['生丝', '羊毛', '呢绒'], tiejiang: ['铁', '铁器', '黄铜', '火枪'], muliao: ['木材'], yaocai: ['水银', '靛蓝', '丁香', '烟草'], zahuo: ['地图册', '花砖', '水晶杯', '象牙'] },
   },
@@ -63,9 +63,20 @@ export const 方案: Record<string, 城型> = {
     铺: { liangshi: ['粮食'], bushi: ['生丝', '棉花', '羊毛', '绸缎', '印花棉布', '呢绒', '地毯'], tiejiang: ['铁', '铁器', '刀剑'], tuozhan: ['木材'], yingguan: ['水晶杯', '玻璃镜'], zaofang: ['月桂皂'] },
   },
   阿姆斯特丹: {
-    港: 'amsterdam', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 但泽: 'xin-danzig', 里窝那: 'xin-livorno', 埃尔米纳: 'xin-elmina', 巴达维亚: 'xin-batavia', 南特: 'xin-nantes' },
+    港: 'amsterdam', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 但泽: 'xin-danzig', 里窝那: 'xin-livorno', 埃尔米纳: 'xin-elmina', 巴达维亚: 'xin-batavia', 南特: 'xin-nantes', 鹿特丹: 'xin-rotterdam' },
     名产: 'yinfang',
     铺: { 'cang-1': ['粮食', '蔗糖', '葡萄酒'], buhang: ['生丝', '羊毛', '呢绒', '印花棉布'], qiangjiang: ['铁', '铜', '铁器', '火枪'], 'cang-2': ['木材'], xiangliao: ['丁香'], zhubao: ['红珊瑚', '琥珀', '象牙', '金砂', '水晶杯'], yinfang: ['地图册'] },
+  },
+  // 荷兰从阿姆斯特丹往外排：国小路短，几座城挨着，货却不撞——鹿特丹做铜铁和烟草，米德尔堡做酒、盐和公司的靛蓝
+  鹿特丹: {
+    港: 'rotterdam', 栈: 'kezhan', 信: { 阿姆斯特丹: 'xin-amsterdam', 南特: 'xin-nantes', 米德尔堡: 'xin-middelburg' },
+    名产: 'yancao',
+    铺: { liangjiu: ['粮食', '蔗糖', '葡萄酒'], tongtie: ['铁', '铜', '黄铜', '铁器', '火枪'], muliao: ['木材'], yancao: ['烟草'], buran: ['呢绒', '羊毛', '靛蓝', '水银'], yanghuo: ['花砖', '地图册', '水晶杯', '红珊瑚'] },
+  },
+  米德尔堡: {
+    港: 'middelburg', 栈: 'kezhan', 信: { 鹿特丹: 'xin-rotterdam', 里斯本: 'xin-lisbon' },
+    名产: 'gongsi',
+    铺: { jiuyan: ['葡萄酒', '海盐', '粮食', '蔗糖'], gongsi: ['靛蓝'], tiemu: ['铁器', '黄铜', '木材'], yaoyan: ['水银', '烟草'], yanghuo: ['花砖', '水晶杯'] },
   },
   斯德哥尔摩: {
     港: 'stockholm', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 但泽: 'xin-danzig' },
@@ -77,7 +88,7 @@ export const 方案: Record<string, 城型> = {
     铺: { liangcang: ['粮食', '蔗糖', '葡萄酒'], buhang: ['羊毛', '呢绒'], 'cang-1': ['铁', '铜', '铁器'], muchang: ['木材', '焦油'], hupo: ['琥珀', '金砂'], yanghuo: ['地图册', '烟草'] },
   },
   里斯本: {
-    港: 'lisbon', 栈: 'estalagem-corpo-santo', 信: { 伦敦: 'xin-london', 加的斯: 'xin-cadiz', 萨尔瓦多: 'xin-salvador', 布里斯托尔: 'xin-bristol' },
+    港: 'lisbon', 栈: 'estalagem-corpo-santo', 信: { 伦敦: 'xin-london', 加的斯: 'xin-cadiz', 萨尔瓦多: 'xin-salvador', 布里斯托尔: 'xin-bristol', 米德尔堡: 'xin-middelburg' },
     名产: 'loja-especiarias',
     铺: { 'ribeira-velha': ['粮食', '蔗糖', '海盐', '葡萄酒'], 'armazem-cais-2': ['铁', '黄铜', '铁器', '火枪'], 'armazem-cais-1': ['木材', '巴西木'], 'casa-da-india': ['烟草', '水银'], 'loja-ourives': ['金砂', '琥珀'], 'confraria-mercadores': ['水晶杯'], 'loja-especiarias': ['花砖'] },
   },

@@ -20,7 +20,7 @@ const 名 = (d, 表) => { for (const [id, n] of Object.entries(表)) { const b =
 
 改('lisbon', (d) => {
   换人(d); 名(d, { 'loja-especiarias': '花砖坊', 'armazem-cais-1': '木料货栈', 'armazem-cais-2': '铁货栈', 'casa-da-india': '印度商馆·巴西行', 'confraria-mercadores': '洋货铺' });
-  信(d, [['xin-london', '来装酒的伦敦船长', 47, 84, 'en-gentleman'], ['xin-cadiz', '从加的斯来的船主', 53, 85, 'ib-gentleman'], ['xin-salvador', '巴西船队的水手长', 43, 83, 'ib-sailor'], ['xin-bristol', '布里斯托尔来装酒的船长', 63, 84, 'en-sailor']]);
+  信(d, [['xin-london', '来装酒的伦敦船长', 47, 84, 'en-gentleman'], ['xin-cadiz', '从加的斯来的船主', 53, 85, 'ib-gentleman'], ['xin-salvador', '巴西船队的水手长', 43, 83, 'ib-sailor'], ['xin-bristol', '布里斯托尔来装酒的船长', 63, 84, 'en-sailor'], ['xin-middelburg', '米德尔堡来卖靛蓝的船长', 39, 84, 'nl-sailor']]);
   if (!d.notes.startsWith('【1700】')) d.notes = `【1700】这张图原来画的是 1550 年前后的里斯本（下面的英文说明），现在给 1700 年用：街道、教堂、宫殿广场和城堡都还在（1755 年大地震以前），人换成 1700 年的穿着，几间铺子改了行当。\n\n${d.notes}`;
 });
 改('cadiz', (d) => {

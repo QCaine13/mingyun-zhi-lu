@@ -18,7 +18,7 @@ export class 航行 {
 
   constructor(readonly 图: 大海图, readonly 世界: World, 从: string, readonly 到城: string, 季: number, readonly 几季: number, 天气: 天气表, private 事: 船事) {
     this.起季 = 季; this.处 = 泊水(世界, 从); this.终 = 泊水(世界, 到城);
-    this.路 = 找路(世界, this.处, this.终) ?? [this.处, this.终]; this.全长 = 长(this.路); this.快 = 外海速(this.全长, 几季);
+    this.路 = 找路(世界, this.处, this.终) ?? [this.处, this.终]; this.全长 = 长(this.路); this.快 = 外海速(this.全长, 几季); this.走时 = this.全长 < 15 ? 8 : 几季 * 24;
     this.航 = 起航向(this.路);
     const 夏 = Math.cos(((this.月(0.3) - 7) / 6) * Math.PI) >= 0 ? 1 : -1; 图.浪向 = { x: 0.8 * 夏, z: -0.6 * 夏 }; 图.风.x = 0.6 * 夏; 图.风.z = -0.5 * 夏;
     this.设风暴(天气); this.放路船();
@@ -28,6 +28,8 @@ export class 航行 {
   月(进 = this.进()): number { return Math.floor((2 + 3 * ((this.起季 % 4) + 进 * this.几季)) % 12) + 1; }
   /** 走到几成了：只进不退，绕路时天色不会倒流 */
   进(): number { return (this.顶 = Math.max(this.顶, Math.min(1, 1 - this.剩() / this.全长))); }
+  /** 一路上天色走几个钟头：一季走一天；隔壁的港几秒就到，只走半个白天，不让天色一闪而过。开船时定好，路上绕远了也不变 */
+  private readonly 走时: number;
   private readonly 快: number; private 顶 = 0; private 锚: 点 = { x: 0, z: 0 }; private 困 = 0;
   private 剩(): number { let s = 距(this.处, this.路[Math.min(this.段 + 1, this.路.length - 1)]); for (let i = this.段 + 2; i < this.路.length; i++) s += 距(this.路[i], this.路[i - 1]); return s; }
 
@@ -103,8 +105,8 @@ export class 航行 {
     const 季 = Math.min(this.几季 - 1, Math.floor(this.进() * this.几季)); if (季 > this.季) { this.季 = 季; this.事.换季(this.起季 + 季); }
     if ((this.换 += dt) > 0.4) { this.换 = 0; this.遇船(); }
 
-    // 昼夜：一季走一天
-    const 时 = (8.5 + this.进() * this.几季 * 24) % 24, 高 = Math.sin(((时 - 6) / 12) * Math.PI) * 50 + 14, 光 = 0.2 + 0.8 * THREE.MathUtils.smoothstep(高, -26, 22); // 夜短一些，也不黑透
+    // 昼夜
+    const 时 = (8.5 + this.进() * this.走时) % 24, 高 = Math.sin(((时 - 6) / 12) * Math.PI) * 50 + 14, 光 = 0.2 + 0.8 * THREE.MathUtils.smoothstep(高, -26, 22); // 夜短一些，也不黑透
     图.光.setContinuousDaylight({ sunElevationDeg: 高, light: 光, phase: 光 > 0.6 ? 'day' : 光 > 0.24 ? (时 < 12 ? 'dawn' : 'dusk') : 'night' }, 时);
     图.cam.setDistance(22 + 11 * 岸慢, false);
     图.画(dt, 到点(this.处), this.航, Math.min(1, this.速 / 7), this.速);

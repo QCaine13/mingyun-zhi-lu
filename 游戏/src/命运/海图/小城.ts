@@ -62,6 +62,14 @@ export const 城样们: Record<string, 城样> = {
   阿姆斯特丹: { 风格: 'northern', 宽: 22, 深: 16, 高: 15, 比: 0.15, 屋: [
     { x: 1, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 3 }, { x: 7, z: 0, w: 10, d: 7, kind: 'palace', floors: 3, roof: 'hip', roofTile: 'slate', wall: 'stone', variant: 2 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 1 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 4 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 7 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 10 }, { x: 17, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 13 },
   ] },
+  鹿特丹: { 风格: 'northern', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
+    { x: 1, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, floorHeight: 2.7, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['crenellated'], variant: 2, style: 'english' }, { x: 5, z: 0, w: 8, d: 6, kind: 'temple', floors: 1, floorHeight: 4, roof: 'gable', ridge: 'x', roofTile: 'slate', wall: 'brick', variant: 2 },
+    { x: 15, z: 1, w: 4, d: 5, kind: 'warehouse', floors: 3, wall: 'brick', variant: 5 }, { x: 1, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 1 }, { x: 6, z: 10, w: 4, d: 4, kind: 'house', floors: 3, wall: 'brick', variant: 6 }, { x: 11, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 9 }, { x: 16, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 12 },
+  ] },
+  米德尔堡: { 风格: 'northern', 宽: 16, 深: 12, 高: 12, 比: 0.13, 屋: [
+    { x: 1, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.4, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 2 }, { x: 6, z: 0, w: 9, d: 5, kind: 'palace', floors: 2, roof: 'hip', roofTile: 'slate', wall: 'stone', variant: 1 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 5 }, { x: 6, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 0 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 7 },
+  ] },
   斯德哥尔摩: { 风格: 'northern', 宽: 20, 深: 16, 高: 15, 比: 0.14, 屋: [
     { x: 2, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 2 }, { x: 9, z: 1, w: 8, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 1 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 3 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 5 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 7 },
   ] },
@@ -119,6 +127,8 @@ export const 城样们: Record<string, 城样> = {
 export const 站: [string, string, number, number, string][] = [
   ['fujian', '泉州', 118.6, 24.88, '泉州'], ['coromandel', '马德拉斯', 80.27, 13.03, '印度'], ['london', '伦敦', 0.6, 51.66, '伦敦'], ['aleppo', '伊斯肯德伦', 36.17, 36.58, '黎凡特港'],
   ['amsterdam', '阿姆斯特丹', 4.9, 52.38, '阿姆斯特丹'],
+  ['rotterdam', '鹿特丹', 4.48, 51.92, '鹿特丹'],
+  ['middelburg', '米德尔堡', 3.61, 51.5, '米德尔堡'],
   ['bristol', '布里斯托尔', -2.72, 51.5, '布里斯托尔'],
   ['liverpool', '利物浦', -3.03, 53.41, '利物浦'],
   ['paris', '勒阿弗尔', 0.11, 49.49, '勒阿弗尔'],
@@ -145,6 +155,6 @@ export const 站: [string, string, number, number, string][] = [
 ];
 /** 船从哪儿下水：港口本来的经纬。摆件可能为了站稳挪到半岛另一侧，不能拿它找水 */
 export const 泊处 = (id: string): [number, number] => { const q = 站.find((s) => s[0] === id); if (!q) throw new Error(`站 表里没有 ${id}`); return [q[2], q[3]]; };
-/** 海湾太窄、按“近处找宽水”会找到半岛另一边去的，直接写船停在哪：布里斯托尔的船进布里斯托尔湾，不停在英吉利海峡；南特的大船停在卢瓦尔河口 */
-const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17] };
+/** 海湾太窄、按“近处找宽水”会找到半岛另一边去的，直接写船停在哪：布里斯托尔的船进布里斯托尔湾，不停在英吉利海峡；南特的大船停在卢瓦尔河口；阿姆斯特丹的大船在北边特塞尔锚地等风，鹿特丹的停在马斯河口外，米德尔堡的停在瓦尔赫伦岛西南的水道口——照近水找，三座城的船会挤在一起，一出港就到 */
+const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17], amsterdam: [4.5, 52.97], rotterdam: [3.95, 51.97], middelburg: [3.3, 51.4] };
 export const 泊水 = (w: World, id: string): 点 => (湾里[id] ? 点到(湾里[id]) : 近水(w, 泊处(id)));

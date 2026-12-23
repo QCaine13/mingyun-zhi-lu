@@ -286,7 +286,8 @@
   "npcs": [
     { "id": "xin-paris", "label": "巴黎来的钟表商", "x": 22, "z": 40, "facing": "down", "palette": "plum", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-amsterdam", "label": "阿姆斯特丹来的船长", "x": 31, "z": 40, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-cadiz", "label": "加的斯回来的水银商", "x": 11, "z": 38, "facing": "down", "palette": "ochre", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-cadiz", "label": "加的斯回来的水银商", "x": 11, "z": 38, "facing": "down", "palette": "ochre", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-rotterdam", "label": "鹿特丹来买酒的商人", "x": 40, "z": 39, "facing": "down", "palette": "olive", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "fosi", "label": "福斯码头", "tags": ["quay", "work"], "rects": [{ "x": 2, "z": 36, "w": 21, "d": 6 }] },

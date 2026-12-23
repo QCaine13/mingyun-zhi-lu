@@ -64,6 +64,8 @@ const 特色牌: Record<string, Record<string, string>> = {
   利物浦: { kezhan: 'GOLDEN LION', yanliang: 'SALT & GRAIN', zahuo: 'AMBER & TILES' },
   巴黎: { kezhan: 'LA COLOMBE', kafei: 'PROCOPE', jiuguan: 'POMME DE PIN', liangjiu: 'VINS & GRAINS', sihang: 'SOIERIES', qiangpu: 'ARMES & FER', muliao: 'BOIS', yaopu: 'APOTHICAIRE', zhubao: 'JOAILLIER', yanghuo: 'VERRES', zhongbiao: 'HORLOGER', bank: 'CHANGE' },
   南特: { kezhan: 'LA CIGOGNE', jiuguan: "L'ANCRE", tangjiu: 'VINS & SUCRE', yancang: 'SEL', buhang: 'DRAPS', tiejiang: 'FERS', muliao: 'BOIS', yaocai: 'DROGUISTE', zahuo: 'CARTES', chuanchang: 'CHANTIER' },
+  鹿特丹: { kezhan: 'HET ANKER', jiuguan: 'DE BEER', liangjiu: 'WIJN & GRAAN', tongtie: 'KOPER & IJZER', muliao: 'HOUT', yancao: 'TABAK', buran: 'LAKEN', yanghuo: 'TEGELS' },
+  米德尔堡: { kezhan: 'DE ZEEHOND', jiuguan: 'DE TON', jiuyan: 'WIJN & ZOUT', gongsi: 'V.O.C.', tiemu: 'IJZER & HOUT', yaoyan: 'DROGIST', yanghuo: 'GLAS' },
   马赛: { kezhan: 'LE DAUPHIN', jiuguan: 'LA TREILLE', jiuliang: 'VINS', sihang: 'SOIES', nifang: 'DRAPS', tiemu: 'FERS & BOIS', yaocai: 'DROGUISTE', yanghuo: 'SAVONS' },
   阿勒颇: {
     kafei: 'KHAN COFFEE',

@@ -33,6 +33,8 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   布里斯托尔: { plainShops: true }, // the hanging signs come by variant (tea, cotton…) and would not match what these shops sell; the game hangs its own boards
   利物浦: { plainShops: true },
   马赛: { flag: 'flag.marseille', shipFlag: 'flag.fr', plainShops: true }, // no hanging signs: the Italian ones carry the lion of Venice
+  鹿特丹: { flag: 'flag.rotterdam', shipFlag: 'flag.nl', plainShops: true }, // no herring and cloth boards: the game hangs its own
+  米德尔堡: { flag: 'flag.middelburg', shipFlag: 'flag.nl', plainShops: true },
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },

@@ -23,6 +23,8 @@ export const gableForm = (b: Building): GableForm => {
 export const isCrane = (b: Building): boolean => b.kind === 'landmark' && has(b, 'arcade');
 /** a round brick tower: tower proportions + `crenellated` (see common.ts towerPlan) */
 export const isRound = (b: Building): boolean => has(b, 'crenellated') && towerlike(b);
+/** a round tower with `balcony` as well: a brick tower mill with its stage and four turning sails */
+export const isMill = (b: Building): boolean => b.kind === 'landmark' && has(b, 'balcony') && isRound(b);
 const towerlike = (b: Building) => Math.min(b.w, b.d) <= 4 && b.floors >= 4 && b.floors * b.floorHeight >= 2 * Math.min(b.w, b.d);
 
 function prepare(b: Building): Building {
@@ -153,6 +155,13 @@ function towerCrown(out: Mass[], cx: number, cz: number, s: number, y: number, t
   }
 }
 
+/** measurements of the mill, shared with the kit: a straight foot, the stage, a tapering body, the boarded cap */
+export function mill(b: Building, tw: { x0: number; x1: number; z0: number; z1: number; side: number }, base: number) {
+  const H = base + b.floors * b.floorHeight, r = tw.side / 2, x = (tw.x0 + tw.x1) / 2, z = (tw.z0 + tw.z1) / 2;
+  const stage = base + (H - base) * 0.36, top = r * 0.56, hub = H + r * 0.22;
+  return { H, r, x, z, stage, foot: r * 0.8, waist: r * 0.76, top, hub, front: z + top + 0.42, sail: hub - stage - 0.95 };
+}
+
 /** measurements of the crane, shared with the kit */
 export function crane(b: Building, base: number) {
   const H = base + b.floors * b.floorHeight, z1 = b.z + b.d;
@@ -191,7 +200,15 @@ function masses(b0: Building, ch: { ornament: number }, tw: Square | null, base:
 
   if (tw) {
     const x = (tw.x0 + tw.x1) / 2, z = (tw.z0 + tw.z1) / 2, s = tw.side;
-    if (!has(b, 'crenellated')) towerCrown(out, x, z, s, H, !ch.ornament);
+    if (isMill(b)) {
+      const k = mill(b, tw, base), at = { x: k.x, z: k.z, seg: 16 };
+      out.push({ t: 'drum', ...at, r0: k.foot + 0.06, r1: k.foot, y0: base - 0.3, y1: k.stage, role: 'turret' });
+      out.push({ t: 'drum', ...at, r0: k.r - 0.03, r1: k.r - 0.03, y0: k.stage - 0.12, y1: k.stage, role: 'measure' });
+      out.push({ t: 'drum', ...at, r0: k.waist, r1: k.top, y0: k.stage, y1: H, role: 'turret' });
+      out.push({ t: 'drum', ...at, r0: k.top + 0.14, r1: k.top + 0.14, y0: H - 0.05, y1: H + 0.14, role: 'trim' });
+      out.push({ t: 'drum', ...at, r0: k.top + 0.1, r1: k.top * 0.62, y0: H + 0.14, y1: H + 0.14 + k.r * 0.42, role: 'tar' });
+      out.push({ t: 'drum', ...at, r0: k.top * 0.62, r1: 0, y0: H + 0.14 + k.r * 0.42, y1: H + 0.14 + k.r * 0.68, role: 'tar' });
+    } else if (!has(b, 'crenellated')) towerCrown(out, x, z, s, H, !ch.ornament);
     else {
       const r = s / 2;
       out.push({ t: 'drum', x, z, r0: r, r1: r, y0: base - 0.3, y1: H - 0.35, seg: 16, role: 'turret' });

@@ -155,3 +155,14 @@ test('the analysis measures a building in its own style when it overrides the po
     assert.ok(Math.abs(h.top - bt) <= TOP_TOL, `${style} override top ${h.top} vs built ${bt}`);
   }
 });
+
+test('the northern tower mill: the height model measures its stage, body and cap, not a solid block', () => {
+  const bad: string[] = [];
+  for (const [floors, floorHeight] of [[4, 2.4], [5, 2.6]])
+    for (const variant of [0, 1, 2, 3]) {
+      const { L, b } = one('northern', { kind: 'landmark', roof: 'flat', wall: 'brick', w: 4, d: 4, floors, floorHeight, features: ['crenellated', 'balcony'], variant });
+      const e = compare(L, b);
+      if (e) bad.push(e);
+    }
+  assert.deepEqual(bad, []);
+});
