@@ -151,6 +151,11 @@ export class Character {
     return this.sheet.texelsPerUnit;
   }
 
+  /** 0..1 through the walk cycle (two footfalls per cycle); footstep sounds follow it */
+  get stepPhase(): number {
+    return this.walkPhase;
+  }
+
   private setFrame(col: number, row: number) {
     const uv = frameUV(col, row, this.sheet.cols, this.sheet.rows);
     this.tex.repeat.set(uv.repeatX, uv.repeatY);

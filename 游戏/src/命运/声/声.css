@@ -1,0 +1,17 @@
+/* 声音的小钮：在“地图”左边；进了屋挪进屋里的顶栏 */
+.层 .声钮 { position: absolute; right: 124px; top: 88px; pointer-events: auto; padding: 5px; background: #f3e6c6; border: 2px solid #4a2c18; box-shadow: 0 2px 0 #4a2c18, 0 0 0 1px #d9c08a inset; }
+.层 .声钮 img { width: 28px; height: 28px; }
+.声钮:hover, .声钮:focus-visible { background: #fff6dc; outline: none; }
+.声钮.静 img { opacity: .35; }
+.声钮.静::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 3px; background: #b3301c; rotate: -45deg; }
+.声面 { position: fixed; z-index: 9; display: grid; gap: 9px; padding: 12px 14px; pointer-events: auto; background: #f3e6c6; border: 2px solid #4a2c18; box-shadow: 0 3px 0 #4a2c18, 0 0 0 1px #d9c08a inset; color: #2a1a10; font: 600 16px/1.2 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; user-select: none; -webkit-user-select: none; }
+.声面[hidden] { display: none; }
+.声面 label { display: flex; align-items: center; gap: 11px; }
+.声面 input { width: 132px; height: 26px; margin: 0; accent-color: #b3482c; touch-action: none; }
+.声面.静 label { opacity: .5; }
+.声面 button { font: inherit; border: 0; cursor: pointer; padding: 7px 10px; background: #6b4322; color: #fff4d8; }
+.声面 button:hover, .声面 button:focus-visible { background: #85552d; outline: none; }
+.室顶右 .声钮 { position: relative; padding: 3px 5px; line-height: 0; }
+.声钮 img { image-rendering: pixelated; }
+.室顶右 .声钮 img { width: 26px; height: 26px; }
+@media (max-width: 560px), (max-height: 460px) { .层 .声钮 { right: 112px; top: 70px; } }

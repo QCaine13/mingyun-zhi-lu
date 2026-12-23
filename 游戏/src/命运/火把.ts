@@ -34,6 +34,8 @@ export class 火把 {
     this.板.visible = false; this.光.name = '火把'; this.板.name = '火把';
     场.add(this.光, this.板);
   }
+  /** 火苗多旺 0..1，给声音用 */
+  get 旺度(): number { return this.旺; }
   /** 灯: 街灯现在多亮（0 白天，1 夜里）；黄昏和清晨看得清路，不点。离灯: 最近的街灯有多远，走到灯下火把就收着点，免得照得发白 */
   更(dt: number, 人: Character, 角: number, 灯: number, 离灯: number): void {
     const 要 = THREE.MathUtils.smoothstep(灯, 0.66, 0.95);
