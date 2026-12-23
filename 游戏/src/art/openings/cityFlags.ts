@@ -24,6 +24,8 @@ export const cityFlags: Openings = {
   'flag.rotterdam': flag((_x, y) => (y > 4 && y < 9 ? WHITE : GREEN)),
   // Middelburg: the gold castle of its arms on red
   'flag.middelburg': flag((x, y) => { const d = Math.abs(x - 11.5); return (y > 6 && y < 12 && d < 6 && !(y > 8 && d < 1)) || (y > 3 && y < 7 && (d < 1.6 || (d > 3.6 && d < 6))) ? GOLD : RED; }),
+  // Barcelona: St George's cross and the red and gold bars, quartered
+  'flag.barcelona': flag((x, y) => { const a = x < 12, b = y < 7; return a === b ? ((a ? x > 4 && x < 7 : x > 16 && x < 19) || (b ? y === 3 : y === 10) ? RED : WHITE) : Math.floor((a ? x : x - 12) / 1.7) % 2 ? RED : GOLD; }),
   // Danzig: red, two white crosses under a crown near the hoist
   'flag.danzig': flag((x, y) => (cross(x, y, 6, 11) || cross(x, y, 6, 7) ? WHITE : (y === 4 && x > 3 && x < 9) || (y === 3 && x % 2 === 0 && x > 3 && x < 9) ? GOLD : RED)),
 };

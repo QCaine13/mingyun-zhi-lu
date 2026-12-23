@@ -79,8 +79,25 @@ export const 城样们: Record<string, 城样> = {
   里斯本: { 风格: 'iberian', 宽: 22, 深: 16, 高: 14, 比: 0.15, 屋: [
     { x: 1, z: 0, w: 7, d: 6, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 11, z: 1, w: 7, d: 7, kind: 'temple', floors: 3, wall: 'stone', features: ['belltower'], variant: 3 }, { x: 1, z: 10, w: 5, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 1 }, { x: 7, z: 10, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 6 }, { x: 13, z: 11, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 4 }, { x: 18, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 9 },
   ] },
+  波尔图: { 风格: 'iberian', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
+    { x: 2, z: 0, w: 7, d: 7, kind: 'temple', floors: 2, floorHeight: 3, wall: 'stone', features: ['belltower'], variant: 1 }, { x: 12, z: 1, w: 6, d: 5, kind: 'palace', floors: 2, roof: 'hip', wall: 'stone', variant: 2 },
+    { x: 0, z: 10, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 0 }, { x: 4, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'stone', variant: 5 }, { x: 8, z: 10, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 9 }, { x: 15, z: 10, w: 5, d: 5, kind: 'warehouse', floors: 1, wall: 'stone', variant: 3 },
+  ] },
+  // 马德拉岛窄，摆件小一号，不然半座城泡在海里
+  丰沙尔: { 风格: 'iberian', 宽: 12, 深: 7, 高: 8, 比: 0.125, 屋: [
+    { x: 0, z: 0, w: 4, d: 4, kind: 'temple', floors: 1, floorHeight: 3.2, wall: 'whitewash', features: ['belltower'], variant: 0 }, { x: 7, z: 0, w: 5, d: 3, kind: 'landmark', floors: 2, floorHeight: 2, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', features: ['crenellated'], variant: 1 },
+    { x: 4, z: 4, w: 3, d: 3, kind: 'house', floors: 1, wall: 'whitewash', variant: 3 }, { x: 9, z: 4, w: 3, d: 3, kind: 'house', floors: 1, wall: 'plaster', variant: 2 },
+  ] },
   加的斯: { 风格: 'iberian', 宽: 18, 深: 14, 高: 13, 比: 0.14, 屋: [
     { x: 2, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'terracotta', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 7, z: 0, w: 7, d: 7, kind: 'temple', floors: 2, wall: 'stone', variant: 4 }, { x: 0, z: 9, w: 4, d: 4, kind: 'house', floors: 3, wall: 'whitewash', variant: 2 }, { x: 5, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 7 }, { x: 10, z: 9, w: 3, d: 4, kind: 'house', floors: 3, wall: 'whitewash', variant: 10 }, { x: 14, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 12 },
+  ] },
+  马拉加: { 风格: 'iberian', 宽: 18, 深: 13, 高: 12, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 5, kind: 'landmark', floors: 2, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'adobe', features: ['crenellated'], variant: 1 }, { x: 10, z: 0, w: 7, d: 7, kind: 'temple', floors: 2, floorHeight: 3, wall: 'stone', variant: 2 },
+    { x: 0, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 4 }, { x: 7, z: 9, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 9 }, { x: 13, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 2 },
+  ] },
+  巴塞罗那: { 风格: 'iberian', 宽: 16, 深: 12, 高: 11, 比: 0.13, 屋: [
+    { x: 1, z: 0, w: 7, d: 6, kind: 'temple', floors: 2, floorHeight: 2.8, wall: 'stone', features: ['belltower'], variant: 1 }, { x: 11, z: 1, w: 4, d: 4, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'stone', variant: 5 }, { x: 6, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 2 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'stone', variant: 8 },
   ] },
   里窝那: { 风格: 'italian', 宽: 18, 深: 14, 高: 12, 比: 0.14, 屋: [
     { x: 1, z: 1, w: 6, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 2 }, { x: 9, z: 0, w: 6, d: 7, kind: 'temple', floors: 2, wall: 'plaster', variant: 3 }, { x: 0, z: 9, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 1 }, { x: 6, z: 9, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 5 }, { x: 12, z: 9, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 8 },
@@ -137,7 +154,11 @@ export const 站: [string, string, number, number, string][] = [
   ['stockholm', '斯德哥尔摩', 18.07, 59.33, '斯德哥尔摩'],
   ['danzig', '但泽', 18.68, 54.38, '但泽'],
   ['lisbon', '里斯本', -9.15, 38.71, '里斯本'],
+  ['porto', '波尔图', -8.62, 41.15, '波尔图'],
+  ['funchal-1700', '丰沙尔', -16.91, 32.66, '丰沙尔'],
   ['cadiz', '加的斯', -6.29, 36.53, '加的斯'],
+  ['malaga', '马拉加', -4.42, 36.73, '马拉加'],
+  ['barcelona', '巴塞罗那', 2.17, 41.39, '巴塞罗那'],
   ['livorno', '里窝那', 10.29, 43.55, '里窝那'],
   ['venice', '威尼斯', 12.4, 45.42, '威尼斯'],
   ['constantinople', '特内多斯', 26.02, 39.83, '奥斯曼港'],

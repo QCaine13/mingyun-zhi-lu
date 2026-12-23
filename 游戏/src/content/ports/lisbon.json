@@ -855,7 +855,9 @@
     { "id": "xin-cadiz", "label": "从加的斯来的船主", "x": 53, "z": 85, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-salvador", "label": "巴西船队的水手长", "x": 43, "z": 83, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-bristol", "label": "布里斯托尔来装酒的船长", "x": 64, "z": 84, "facing": "down", "palette": "teal", "archetype": "en-sailor", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-middelburg", "label": "米德尔堡来卖靛蓝的船长", "x": 39, "z": 84, "facing": "down", "palette": "teal", "archetype": "nl-sailor", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-middelburg", "label": "米德尔堡来卖靛蓝的船长", "x": 39, "z": 84, "facing": "down", "palette": "teal", "archetype": "nl-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-porto", "label": "波尔图来的船主", "x": 31, "z": 84, "facing": "down", "palette": "teal", "archetype": "ib-townsman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-funchal", "label": "丰沙尔来的酒商", "x": 76, "z": 84, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "ribeira-quay", "label": "里贝拉码头", "tags": ["quay", "work"], "rects": [{ "x": 22, "z": 80, "w": 66, "d": 6 }] },

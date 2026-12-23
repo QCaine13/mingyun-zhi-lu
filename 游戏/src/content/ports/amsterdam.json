@@ -496,7 +496,8 @@
     { "id": "xin-elmina", "label": "埃尔米纳来的金砂商人", "x": 58, "z": 50, "facing": "down", "palette": "olive", "archetype": "wa-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-batavia", "label": "巴达维亚回来的公司商务员", "x": 21, "z": 49, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-rotterdam", "label": "鹿特丹来的烟草商", "x": 71, "z": 48, "facing": "down", "palette": "teal", "archetype": "nl-townsman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-nantes", "label": "南特来的糖商", "x": 37, "z": 50, "facing": "down", "palette": "plum", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-nantes", "label": "南特来的糖商", "x": 37, "z": 50, "facing": "down", "palette": "plum", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-malaga", "label": "马拉加来的酒商", "x": 46, "z": 52, "facing": "down", "palette": "olive", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou-xi", "label": "西码头", "tags": ["quay", "work"], "rects": [{ "x": 1, "z": 48, "w": 25, "d": 5 }] },

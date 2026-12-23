@@ -788,7 +788,8 @@
   ],
   "npcs": [
     { "id": "xin-lisbon", "label": "里斯本来的船长", "x": 31, "z": 53, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-elmina", "label": "埃尔米纳来的商人", "x": 40, "z": 51, "facing": "down", "palette": "ochre", "archetype": "wa-merchant", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-elmina", "label": "埃尔米纳来的商人", "x": 40, "z": 51, "facing": "down", "palette": "ochre", "archetype": "wa-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-funchal", "label": "丰沙尔来的酒船船长", "x": 38, "z": 54, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "下城码头", "tags": ["quay", "work"], "rects": [{ "x": 12, "z": 50, "w": 20, "d": 4 }, { "x": 40, "z": 50, "w": 30, "d": 4 }] },

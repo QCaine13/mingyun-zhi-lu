@@ -849,7 +849,8 @@ export function 散列(s: string): number {
   return h;
 }
 
-export function 辨功能(kind: string, _有货 = false): 功能型 {
+export function 辨功能(kind: string, 有货 = false, 名 = ''): 功能型 {
+  if (kind === 'market' && !有货 && /船[坞厂]/.test(名)) return '船厂'; // 石拱船坞借集市的拱廊来画，里头还是船匠
   switch (kind) {
     case 'tavern':
       return '酒馆';

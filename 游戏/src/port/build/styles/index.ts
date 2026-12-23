@@ -35,6 +35,10 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   马赛: { flag: 'flag.marseille', shipFlag: 'flag.fr', plainShops: true }, // no hanging signs: the Italian ones carry the lion of Venice
   鹿特丹: { flag: 'flag.rotterdam', shipFlag: 'flag.nl', plainShops: true }, // no herring and cloth boards: the game hangs its own
   米德尔堡: { flag: 'flag.middelburg', shipFlag: 'flag.nl', plainShops: true },
+  波尔图: { plainShops: true }, // the game hangs its own boards
+  丰沙尔: { plainShops: true, wildTrees: ['olive', 'broadleaf', 'banana', 'broadleaf', 'olive', 'pine'] }, // a green Atlantic island
+  马拉加: { plainShops: true },
+  巴塞罗那: { flag: 'flag.barcelona', shipFlag: 'flag.ib', plainShops: true },
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },

@@ -63,7 +63,7 @@ const 灰 = { roof: 'hip', wall: 'plaster', floorHeight: 2.2 }, 白 = { ...灰, 
 
 // ---------------- 人 ----------------
 城.泊(27, 32).生(27.5, 25.5);
-城.信('xin-cadiz', '加的斯来的船主', 33, 24, 人.加的斯商, { palette: 'ochre' }).信('xin-aleppo', '阿勒颇来的丝商', 25, 23, 人.阿勒颇商, { palette: 'plum' });
+城.信('xin-cadiz', '加的斯来的船主', 33, 24, 人.加的斯商, { palette: 'ochre' }).信('xin-aleppo', '阿勒颇来的丝商', 25, 23, 人.阿勒颇商, { palette: 'plum' }).信('xin-barcelona', '巴塞罗那来的塔坦船长', 30, 26, 人.加的斯商, { palette: 'teal' });
 城.块('matou', '老港码头', ['quay', 'work'], [[9, 22, 43, 5]])
   .块('pujie', '铺子街', ['street', 'market'], [[8, 19, 45, 3]])
   .块('poshang', '坡上老城', ['street', 'residential'], [[12, 6, 40, 5]])

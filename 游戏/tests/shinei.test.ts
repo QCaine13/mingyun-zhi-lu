@@ -41,7 +41,7 @@ const 造推演 = (
   城,
   楼,
   港风格,
-  功能: 辨功能(楼.kind, 货架.length > 0),
+  功能: 辨功能(楼.kind, 货架.length > 0, 楼.name),
   货架,
   时辰: 'day',
   本体: 本体原,
@@ -254,4 +254,11 @@ test('泉州、伦敦与阿勒颇配置的所有室内背景与立绘 WebP 资�
   验('interiors/npcs/vanderbeek.webp');
   验('interiors/npcs/marco.webp');
   验('interiors/npcs/hassan.webp');
+});
+
+test('石拱船坞借集市的拱廊画，进去见到的还是船匠；卖货的集市照旧是商铺', () => {
+  assert.equal(辨功能('market', false, '王家船坞'), '船厂');
+  assert.equal(辨功能('market', false, '旧船厂'), '船厂');
+  assert.equal(辨功能('market', true, '船坞市'), '商铺');
+  assert.equal(辨功能('market', false, '糖市'), '商铺');
 });

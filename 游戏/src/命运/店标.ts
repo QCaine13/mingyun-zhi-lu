@@ -15,6 +15,7 @@ export const 店图 = (b: { id: string; kind: string; name?: string }, 城: 城�
   if (名.includes('咖啡') && b.kind === 'tavern') return '咖啡';
   if (/茶/.test(名) && b.kind === 'tavern') return '茶';
   if (名.includes('骡')) return null; // 没有骡子的图，别拿骆驼顶
+  if (b.kind === 'market' && /船[坞厂]/.test(名)) return 类图.shipyard ?? null; // 石拱船坞
   return 类图[b.kind] ?? null;
 };
 
@@ -66,6 +67,10 @@ const 特色牌: Record<string, Record<string, string>> = {
   南特: { kezhan: 'LA CIGOGNE', jiuguan: "L'ANCRE", tangjiu: 'VINS & SUCRE', yancang: 'SEL', buhang: 'DRAPS', tiejiang: 'FERS', muliao: 'BOIS', yaocai: 'DROGUISTE', zahuo: 'CARTES', chuanchang: 'CHANTIER' },
   鹿特丹: { kezhan: 'HET ANKER', jiuguan: 'DE BEER', liangjiu: 'WIJN & GRAAN', tongtie: 'KOPER & IJZER', muliao: 'HOUT', yancao: 'TABAK', buran: 'LAKEN', yanghuo: 'TEGELS' },
   米德尔堡: { kezhan: 'DE ZEEHOND', jiuguan: 'DE TON', jiuyan: 'WIJN & ZOUT', gongsi: 'V.O.C.', tiemu: 'IJZER & HOUT', yaoyan: 'DROGIST', yanghuo: 'GLAS' },
+  波尔图: { kezhan: 'A GAIVOTA', jiuguan: 'O BARRIL', jiuku: 'VINHOS', tangliang: 'TRIGO & SAL', tiemu: 'FERRO', buhang: 'PANOS', chuantai: 'ESTALEIRO', yaoyan: 'TABACO', yanghuo: 'AZULEJOS' },
+  丰沙尔: { kezhan: 'O DRAGOEIRO', jiuguan: 'A PIPA', jiucang: 'VINHOS', liangtang: 'TRIGO & SAL', chuanju: 'FERRAGENS', yancao: 'TABACO', yanghuo: 'AZULEJOS' },
+  马拉加: { kezhan: 'LA GRANADA', jiuguan: 'LA PARRA', sihang: 'SEDAS', buzhuang: 'TELAS', jiuliang: 'VINOS & PASAS', tiemu: 'HIERRO', chuanchang: 'ATARAZANAS', yaoyan: 'BOTICA', yanghuo: 'AZULEJOS' },
+  巴塞罗那: { kezhan: 'EL DRAC', jiuguan: 'LA BOTA', qiangpu: 'ARMES', tiemu: 'FERRO & FUSTA', 'chuanwu-1': 'DRASSANES', 'chuanwu-2': 'CALAFATS', buhang: 'DRAPS', jiuliang: 'VI & BLAT', yaoyan: 'APOTECARI' },
   马赛: { kezhan: 'LE DAUPHIN', jiuguan: 'LA TREILLE', jiuliang: 'VINS', sihang: 'SOIES', nifang: 'DRAPS', tiemu: 'FERS & BOIS', yaocai: 'DROGUISTE', yanghuo: 'SAVONS' },
   阿勒颇: {
     kafei: 'KHAN COFFEE',

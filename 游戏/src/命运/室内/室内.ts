@@ -140,7 +140,7 @@ export class 室内层 {
     if (this.在屋 || this.忙) return;
     this.忙 = true;
     const 风格 = 规风格(楼.style, 规风格(港风格));
-    const 功能 = 辨功能(楼.kind, 货架.length > 0);
+    const 功能 = 辨功能(楼.kind, 货架.length > 0, 楼.name);
     const 推: 推演境 = {
       城,
       楼,
