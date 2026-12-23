@@ -8,7 +8,7 @@ import { 泊处 } from '../src/命运/海图/小城.ts';
 import { 点到, 是海, 近水, 到点, 距 } from '../src/命运/海图/航线.ts';
 import { 步路 } from '../src/命运/地图/步路.ts';
 import { 店处 } from '../src/命运/地图/店处.ts';
-import { 店图, 要挂 } from '../src/命运/店标.ts';
+import { 店图, 牌文, 要挂 } from '../src/命运/店标.ts';
 import { 时辰, 坐到, 可坐, 季有几天 } from '../src/命运/时日.ts';
 import { 构室 } from '../src/命运/室内/人物.ts';
 import { 规风格, 辨功能 } from '../src/命运/室内/主题.ts';
@@ -77,4 +77,40 @@ test('每座城都有地方住一季、也能消磨时光；掌柜说自家行�
     }
   }
   assert.ok(Object.values(行当).every((q) => 有图(q.图)));
+});
+
+test('3D 门脸招牌按当地人视角起名：非汉字港不出现汉字，重点港有特色，普通港简洁', () => {
+  const 华人店 = new Set(['huaren', 'balian', 'cihang', 'tangren']);
+  for (const [城, 定] of Object.entries(城们)) {
+    const L = 载城(定.港), 店 = L.buildings.filter((b) => 要挂(b, 定));
+    for (const b of 店) {
+      const 风 = b.style ?? L.style;
+      const 签 = 牌文(b, 城, 定, 风);
+      assert.ok(签.文.length > 0 && 签.文.length <= 16, `${城}/${b.id} 招牌文案长度异常：${签.文}`);
+      const 允许汉字 = ((风 === 'chinese' || 风 === 'japanese') && b.id !== 'chudao') || 华人店.has(b.id);
+      if (!允许汉字) assert.ok(!/[\u4e00-\u9fff]/.test(签.文), `${城}/${b.id} 非汉字港招牌不应含汉字：${签.文}`);
+    }
+  }
+  assert.equal(牌文({ id: 'coffee', kind: 'tavern', name: '爱德华咖啡馆' }, '伦敦', 城们['伦敦'], 'english').文, "LLOYD'S");
+  assert.equal(牌文({ id: 'kezhan', kind: 'inn', name: '天鹅客栈' }, '伦敦', 城们['伦敦'], 'english').文, 'THE SWAN');
+  assert.equal(牌文({ id: 'kafei', kind: 'tavern', name: '咖啡馆' }, '阿勒颇', 城们['阿勒颇'], 'arabian').文, 'KHAN COFFEE');
+  assert.equal(牌文({ id: 'kezhan', kind: 'inn', name: '驼队客栈' }, '阿勒颇', 城们['阿勒颇'], 'arabian').文, 'CARAVAN KHAN');
+  assert.equal(牌文({ id: 'kafeiguan', kind: 'tavern', name: '咖啡馆' }, '摩卡', 城们['摩卡'], 'arabian').文, 'MOCHA COFFEE');
+  assert.equal(牌文({ id: 'kezhan', kind: 'inn', name: '白狮客栈' }, '威尼斯', 城们['威尼斯'], 'italian').文, 'WHITE LION');
+  assert.equal(牌文({ id: 'kafei', kind: 'tavern', name: '咖啡铺' }, '马斯喀特', 城们['马斯喀特'], 'arabian').文, 'COFFEE');
+  assert.equal(牌文({ id: 'chudao', kind: 'shop', name: '出岛荷兰仓' }, '长崎', 城们['长崎'], 'japanese').文, 'DEJIMA');
+});
+
+test('招牌和店对得上：汉字牌只从店名里取字，英文牌写的货店里真有', () => {
+  // 牌上出现这个词，店里就得卖其中一样
+  const 该有: Record<string, string[]> = { GRAIN: ['粮食'], SUGAR: ['蔗糖'], SILK: ['生丝', '绸缎'], WOOL: ['羊毛', '呢绒'], CARPETS: ['地毯'], IRON: ['铁'], COPPER: ['铜'], ARMS: ['火炮', '火枪', '刀剑'], TIMBER: ['木材'], QUICKSILVER: ['水银'], DYE: ['靛蓝', '胭脂虫红'], SPICE: ['丁香', '乳香'], TEA: ['茶'], TOBACCO: ['烟草'], GOLD: ['金砂'], AMBER: ['琥珀'], CORAL: ['红珊瑚'], IVORY: ['象牙'], JEWELS: ['金刚石', '珍珠', '红珊瑚'], AZULEJO: ['花砖'], SOAP: ['月桂皂'] };
+  for (const [城, 定] of Object.entries(城们)) {
+    const L = 载城(定.港);
+    for (const b of L.buildings.filter((q) => 要挂(q, 定))) {
+      const { 文, 汉 } = 牌文(b, 城, 定, b.style ?? L.style), 货 = 定.铺[b.id];
+      if (汉) assert.ok([...文].every((字) => b.name!.includes(字)), `${城}/${b.id} 叫“${b.name}”，牌上却写“${文}”`);
+      if (货 && !汉) for (const 词 of 文.split(/[^A-Z]+/)) if (该有[词]) assert.ok(该有[词].some((q) => 货.includes(q)), `${城} ${b.name} 牌上写 ${文}，店里只有${货.join('、')}`);
+      if (/SHIPYARD|BANK/.test(文)) assert.ok(/船|修船|滩|naus/i.test(b.name!) || /庄|银/.test(b.name!), `${城} 的${b.name}不是${文}`);
+    }
+  }
 });

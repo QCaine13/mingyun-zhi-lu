@@ -1,13 +1,13 @@
-// 门脸上的招牌：每家铺子、货栈、客栈、酒馆、钱庄、船厂都挂一块写着店名的匾。
-// 匾是真挂在楼上的（跟着楼一起让开、一起进夜色），样子随地方变；左边的图案说明它做哪一行。
+// 门脸上的招牌：大号象形图标徽章为主，点缀简短的当地文字（非汉字港用古典英文/拉丁词）。
+// 匾是真挂在楼上的（跟着楼一起让开、一起进夜色），样子随地方变。
 import * as THREE from 'three';
 import type { App } from '../game/app';
 import type { Building } from '../port/layout';
 import { buildingBase, doorCell } from '../port/layout';
 import { CAMERA_PITCH_DEG } from '../render/camera';
 import { applyOcclusion } from '../render/occlusion';
-import type { 城型 } from './城';
-import { 店图, 要挂 } from './店标';
+import { 城们, type 城型 } from './城';
+import { 店图, 牌文, 要挂 } from './店标';
 import { 图 } from './物件';
 
 type 色 = { 底: string; 纹: string; 边: string; 字: string };
@@ -24,29 +24,107 @@ const 匾色: Record<string, 色> = {
   sahel: { 底: '#7d4f2c', 纹: '#8d5c35', 边: '#3a2314', 字: '#fff0d2' },
   swahili: { 底: '#7d4f2c', 纹: '#8d5c35', 边: '#3a2314', 字: '#fff0d2' },
 };
-const 细 = 56, 匾高 = 0.82; // 一格多少像素；匾有多高
+const 细 = 64, 匾高 = 0.88; // 一格多少像素；匾有多高
 
 const 图片 = new Map<string, Promise<HTMLImageElement>>();
 const 取图 = (名: string) => { let p = 图片.get(名); if (!p) 图片.set(名, (p = new Promise((成, 败) => { const i = new Image(); i.onload = () => 成(i); i.onerror = 败; i.src = 图(名); }))); return p; };
 
-function 画匾(名: string, 案: string | null, 名产: boolean, 风: string, 宽限: number): { 布: HTMLCanvasElement; 宽: number; 补: ((t: THREE.Texture) => void) | null } {
-  const c = 匾色[风] ?? 匾色.english, 字宽 = 0.5, 内 = 名.length * 字宽 + (案 ? 0.66 : 0) + (名产 ? 0.4 : 0), 宽 = Math.min(宽限, 内 + 0.36), 缩 = Math.min(1, (宽 - 0.3) / 内);
-  const 布 = document.createElement('canvas'); 布.width = Math.round(宽 * 细); 布.height = Math.round(匾高 * 细);
+function 画星徽(g: CanvasRenderingContext2D, cx: number, cy: number, r: number): void {
+  g.save();
+  g.fillStyle = '#a82c1a';
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#f2c968'; g.lineWidth = 2;
+  g.stroke();
+  g.fillStyle = '#ffe9a8';
+  g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rad = i % 2 === 0 ? r * 0.62 : r * 0.28;
+    const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+    if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+  }
+  g.closePath(); g.fill();
+  g.restore();
+}
+
+function 画匾(
+  文: string,
+  是汉: boolean,
+  案: string | null,
+  名产: boolean,
+  风: string,
+  宽限: number,
+): { 布: HTMLCanvasElement; 宽: number; 补: ((t: THREE.Texture) => void) | null } {
+  const c = 匾色[风] ?? 匾色.english;
+  const 图标区 = 案 ? 0.84 : 0;
+  const 徽区 = 名产 ? 0.44 : 0;
+  // 按文字估算自然宽度（英文紧凑衬线体；汉字 2–3 字经典宋体）
+  const 估字宽 = 是汉 ? 文.length * 0.42 : Math.max(0.7, 文.length * 0.145);
+  const 宽 = Math.min(Math.min(宽限, 2.55), Math.max(1.55, 图标区 + 估字宽 + 徽区 + 0.36));
+  const 布 = document.createElement('canvas');
+  布.width = Math.round(宽 * 细);
+  布.height = Math.round(匾高 * 细);
   const g = 布.getContext('2d')!, W = 布.width, H = 布.height;
+
+  // 木板底纹与鎏金边框铆钉
   g.fillStyle = c.底; g.fillRect(0, 0, W, H);
-  g.fillStyle = c.纹; for (let y = 6; y < H; y += 9) g.fillRect(0, y, W, 3); // 木纹
-  g.fillStyle = c.边; g.fillRect(0, 0, W, 4); g.fillRect(0, H - 4, W, 4); g.fillRect(0, 0, 4, H); g.fillRect(W - 4, 0, 4, H);
-  for (const [x, y] of [[4, 4], [W - 8, 4], [4, H - 8], [W - 8, H - 8]]) g.fillRect(x, y, 4, 4);
-  let x = (W - 内 * 缩 * 细) / 2; const 案处 = x;
-  if (案) x += 0.66 * 缩 * 细;
-  g.fillStyle = c.字; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${Math.round(字宽 * 细 * 缩 * 1.02)}px "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif`;
-  for (const 字 of 名) { g.fillText(字, x + 字宽 * 细 * 缩 / 2, H / 2 + 1); x += 字宽 * 细 * 缩; }
-  if (名产) { const w = 0.32 * 细 * 缩, h = H - 16; x += 0.06 * 细 * 缩; g.fillStyle = '#b3301c'; g.fillRect(x, 8, w, h); g.fillStyle = '#fff0d0'; g.font = `700 ${Math.round(w * 0.86)}px "Songti SC", "Noto Serif CJK SC", serif`; g.fillText('名', x + w / 2, 8 + h * 0.28); g.fillText('产', x + w / 2, 8 + h * 0.74); }
-  const 补 = 案 ? (t: THREE.Texture) => void 取图(案).then((i) => {
-    const s = 0.6 * 细 * 缩, y = (H - s) / 2;
-    g.fillStyle = '#f3e6c6'; g.fillRect(案处 - 2, y - 1, s + 2, s + 2);
-    g.imageSmoothingEnabled = false; g.drawImage(i, 案处 - 1, y, s, s); t.needsUpdate = true;
-  }, () => {}) : null;
+  g.fillStyle = c.纹; for (let y = 6; y < H; y += 9) g.fillRect(0, y, W, 3);
+  g.fillStyle = c.边;
+  g.fillRect(0, 0, W, 4); g.fillRect(0, H - 4, W, 4);
+  g.fillRect(0, 0, 4, H); g.fillRect(W - 4, 0, 4, H);
+  for (const [x, y] of [[6, 6], [W - 10, 6], [6, H - 10], [W - 10, H - 10]]) g.fillRect(x, y, 4, 4);
+
+  const 边留 = 10;
+  const 图框Size = 案 ? Math.round(H * 0.78) : 0;
+  const 图X = 边留 + 2;
+  const 图Y = Math.round((H - 图框Size) / 2);
+  const 右端 = W - 边留 - (名产 ? Math.round(0.46 * 细) : 0);
+  const 文左 = 案 ? 图X + 图框Size + 8 : 边留;
+  const 文宽 = Math.max(16, 右端 - 文左);
+
+  // 先画象形图标暖米色内框，突出主视觉
+  if (案) {
+    g.fillStyle = '#f6ebd0';
+    g.fillRect(图X, 图Y, 图框Size, 图框Size);
+    g.strokeStyle = c.边;
+    g.lineWidth = 2;
+    g.strokeRect(图X + 1, 图Y + 1, 图框Size - 2, 图框Size - 2);
+  }
+
+  // 文字点缀：英文用紧凑古典衬线体（支持自动缩小避免溢出），汉字用宋体
+  g.fillStyle = c.字;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  let 字号 = 是汉 ? Math.round(H * 0.46) : Math.round(H * 0.34);
+  const 字体 = (s: number) =>
+    是汉
+      ? `900 ${s}px "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif`
+      : `700 ${s}px Georgia, "Times New Roman", serif`;
+  g.font = 字体(字号);
+  while (字号 > 11 && g.measureText(文).width > 文宽 - 6) {
+    字号 -= 1;
+    g.font = 字体(字号);
+  }
+  g.fillText(文, 文左 + 文宽 / 2, H / 2 + 1);
+
+  if (名产) {
+    画星徽(g, W - 边留 - Math.round(0.19 * 细), H / 2, Math.round(H * 0.19));
+  }
+
+  const 补 = 案
+    ? (t: THREE.Texture) =>
+        void 取图(案).then(
+          (i) => {
+            const 内 = Math.round(图框Size * 0.84);
+            const ox = 图X + Math.round((图框Size - 内) / 2);
+            const oy = 图Y + Math.round((图框Size - 内) / 2);
+            g.imageSmoothingEnabled = false;
+            g.drawImage(i, ox, oy, 内, 内);
+            t.needsUpdate = true;
+          },
+          () => {},
+        )
+    : null;
   return { 布, 宽, 补 };
 }
 
@@ -68,13 +146,15 @@ export class 招牌 {
   /** 站在店门前也看不清匾的店（树冠、船帆、前排的楼挡着）：这些店远处也要报店名 */
   readonly 挡着 = new Set<string>();
   /** 换了城、改了布局就重挂 */
-  挂(城: 城型): void {
+  挂(城: 城型, 城名?: string): void {
     this.拆();
+    const 名 = 城名 ?? Object.entries(城们).find(([, v]) => v === 城 || v.港 === 城.港)?.[0] ?? '';
     const { view, layout: L } = this.app, 盒 = view.port.occlusion.boxes, 遮 = view.port.occlusion.uniforms;
     const 要 = L.buildings.filter((b) => 要挂(b, 城)).map((b) => {
       const 底 = buildingBase(L, b);
       const 风 = b.style ?? L.style, 心 = b.door === 'south' ? doorCell(b).x + 0.5 : b.x + b.w / 2;
-      const 牌 = 画匾(b.name!, 店图(b, 城), b.id === 城.名产, 风, Math.max(2.4, b.w + 0.1));
+      const { 文, 汉 } = 牌文(b, 名, 城, 风);
+      const 牌 = 画匾(文, 汉, 店图(b, 城), b.id === 城.名产, 风, Math.max(2.2, b.w + 0.1));
       const x = Math.max(b.x + 牌.宽 / 2 - 0.05, Math.min(b.x + b.w - 牌.宽 / 2 + 0.05, 心)); // 匾别伸出山墙
       return { b, 底, 风, 牌, x, 下: 底 + 2.42, 前: b.z + b.d, 号: 楼号(盒, b) };
     });
