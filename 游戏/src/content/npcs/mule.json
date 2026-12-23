@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "mule",
+  "label": "骡子",
+  "kind": "animal",
+  "speed": 0.9,
+  "pause": [6, 20],
+  "carries": [],
+  "height": [1.6, 2.2],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "背着驮鞍和两只皮箱的骡子，走山路上墨西哥城全靠它。"
+}

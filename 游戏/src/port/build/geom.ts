@@ -1,6 +1,6 @@
 // Style-agnostic architectural geometry: wall faces, arches (round / pointed / horseshoe /
 // segmental), pitched roofs, domes, merlons. All world-unit UVs (16 texels per unit).
-import { type Geo, type V3, box, norm, type BoxOpts } from '../kit';
+import { type Geo, type UV, type V3, box, norm, type BoxOpts } from '../kit';
 import type { Side } from '../layout';
 
 const Y: V3 = [0, 1, 0];
@@ -289,6 +289,20 @@ export function ring(g: Geo, cx: number, cz: number, y0: number, y1: number, r: 
     const f: V3 = inward ? [-Math.cos(am), 0, -Math.sin(am)] : [Math.cos(am), 0, Math.sin(am)];
     g.quad(p0, p1, [p1[0], y1, p1[2]], [p0[0], y1, p0[2]], [[u0, y0], [u1, y0], [u1, y1], [u0, y1]], f, [0.8, 0.8, 1, 1]);
   }
+}
+
+/** A block of a round parapet: the ring between radii ri and ro over the angles a0..a1, y0 to y1 (a full turn = the parapet itself). */
+export function arcBlock(g: Geo, cx: number, cz: number, y0: number, y1: number, ri: number, ro: number, a0: number, a1: number, seg = 1): void {
+  const P = (a: number, y: number, r: number): V3 => [cx + Math.cos(a) * r, y, cz + Math.sin(a) * r];
+  for (let i = 0; i < seg; i++) {
+    const a = a0 + ((a1 - a0) * i) / seg, b = a0 + ((a1 - a0) * (i + 1)) / seg, m = (a + b) / 2, n: V3 = [Math.cos(m), 0, Math.sin(m)];
+    const uv = (r: number): [UV, UV, UV, UV] => [[a * r, y0], [b * r, y0], [b * r, y1], [a * r, y1]];
+    g.quad(P(a, y0, ro), P(b, y0, ro), P(b, y1, ro), P(a, y1, ro), uv(ro), n, [1, 1, 1, 1]);
+    g.quad(P(a, y0, ri), P(b, y0, ri), P(b, y1, ri), P(a, y1, ri), uv(ri), [-n[0], 0, -n[2]], [0.8, 0.8, 1, 1]);
+    g.quad(P(a, y1, ro), P(b, y1, ro), P(b, y1, ri), P(a, y1, ri), [[a * ro, 0], [b * ro, 0], [b * ro, ro - ri], [a * ro, ro - ri]], Y, [1, 1, 1, 1]);
+  }
+  if (a1 - a0 > Math.PI * 2 - 1e-3) return;
+  for (const [a, s] of [[a0, 1], [a1, -1]] as const) g.quad(P(a, y0, ri), P(a, y0, ro), P(a, y1, ro), P(a, y1, ri), [[ri, y0], [ro, y0], [ro, y1], [ri, y1]], [Math.sin(a) * s, 0, -Math.cos(a) * s], [1, 1, 1, 1]);
 }
 
 /** Flat polygon disc (cap) of a prism. */

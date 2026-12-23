@@ -84,7 +84,7 @@ const 顶 = (x, w, d, f, variant, o = {}) => 城.楼(`zhai-${++号}`, null, 'hou
 宅(2, 63, 4, 4, 2, 0); 宅(2, 75, 4, 4, 2, 6);
 // 码头
 靠(3, 'chuanfang', '船棚', 'shipyard', 2, 7, 4, 1, { floorHeight: 2.6, variant: 3 });
-靠(3, 'huozhan', '货栈', 'warehouse', 34, 6, 4, 1, { floorHeight: 2.6, variant: 1 });
+靠(3, 'huozhan', '木料货栈', 'warehouse', 34, 6, 4, 1, { floorHeight: 2.6, variant: 1 });
 靠(3, 'liangshi', '粮码头', 'market', 49, 6, 4, 1, { floorHeight: 2.8, variant: 1 });
 靠(3, 'haiguan', '海关', 'harbor', 71, 6, 4, 1, { wall: 'plaster', floorHeight: 2.7, variant: 2 });
 

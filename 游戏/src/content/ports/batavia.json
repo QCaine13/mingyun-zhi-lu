@@ -169,8 +169,8 @@
     { "id": "hua-2", "kind": "house", "style": "chinese", "x": 70, "z": 28, "w": 4, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "brick", "door": "south", "litWindows": true, "variant": 12 },
     { "id": "yushi", "name": "鱼市", "kind": "market", "x": 25, "z": 40, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.1, "roof": "hip", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["arcade"], "variant": 1 },
     { "id": "gangwu", "name": "港务所", "kind": "harbor", "x": 43, "z": 40, "w": 5, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true },
-    { "id": "cang-2", "name": "公司货仓", "kind": "warehouse", "x": 51, "z": 40, "w": 4, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "gable", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 2 },
-    { "id": "chuanchang", "name": "船厂铺", "kind": "shipyard", "x": 63, "z": 39, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 }
+    { "id": "cang-2", "name": "公司木料仓", "kind": "warehouse", "x": 51, "z": 40, "w": 4, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "gable", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 2 },
+    { "id": "chuanchang", "name": "船厂铁铺", "kind": "shipyard", "x": 63, "z": 39, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 }
   ],
   "props": [
     { "id": "gongsi-1", "label": "要回荷兰的公司大船", "type": "boat", "x": 21, "z": 62, "length": 20, "beam": 6, "heading": "x", "kind": "indiaman" },

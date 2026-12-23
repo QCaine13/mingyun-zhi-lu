@@ -272,7 +272,8 @@ function masses(b0: Building, ch: { ornament: number }, tw: Square | null, base:
     for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) {
       out.push({ t: 'drum', x, z, r0: r, r1: r, y0: base - 0.3, y1: y, seg: 12, role: 'turret' });
       out.push({ t: 'drum', x, z, r0: r + 0.12, r1: r + 0.12, y0: y, y1: y + 0.16, seg: 12, role: 'trim' });
-      out.push({ t: 'drum', x, z, r0: r + 0.18, r1: 0, y0: y + 0.16, y1: y + 0.16 + r * 2, seg: 12, role: 'roof' });
+      // roof tile `plastered`: open gun platforms, as on the forts of the Guinea coast
+      if (b.roofTile !== 'plastered') out.push({ t: 'drum', x, z, r0: r + 0.18, r1: 0, y0: y + 0.16, y1: y + 0.16 + r * 2, seg: 12, role: 'roof' });
     }
   }
   return out;

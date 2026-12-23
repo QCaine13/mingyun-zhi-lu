@@ -59,8 +59,8 @@ const 白 = { wall: 'whitewash', roofTile: 'terracotta', floorHeight: 2.1 }, 四
 // 海口一排：都是一层
 城.楼('yushi', '鱼市', 'market', 25, 40, 6, 4, 1, { ...四坡, features: ['arcade'], variant: 1 });
 城.楼('gangwu', '港务所', 'harbor', 43, 40, 5, 4, 1, { ...四坡, floorHeight: 2.4, variant: 0 });
-城.楼('cang-2', '公司货仓', 'warehouse', 51, 40, 4, 4, 1, { ...白, floorHeight: 2.6, variant: 2 });
-城.楼('chuanchang', '船厂铺', 'shipyard', 63, 39, 8, 4, 1, { wall: 'timber', roofTile: 'terracotta', variant: 1 });
+城.楼('cang-2', '公司木料仓', 'warehouse', 51, 40, 4, 4, 1, { ...白, floorHeight: 2.6, variant: 2 });
+城.楼('chuanchang', '船厂铁铺', 'shipyard', 63, 39, 8, 4, 1, { wall: 'timber', roofTile: 'terracotta', variant: 1 });
 
 // ---------------- 船 ----------------
 城.船('gongsi-1', 21, 62, 20, 6, 'indiaman', { label: '要回荷兰的公司大船' }).船('gongsi-2', 65, 62, 18, 5.6, 'indiaman', { label: '从长崎回来的公司船' });

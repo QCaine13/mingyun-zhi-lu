@@ -195,8 +195,8 @@
     { "id": "nan-2", "kind": "house", "x": 70, "z": 25, "w": 3, "d": 3, "floors": 1, "roof": "flat", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 9 },
     { "id": "shuiguan", "name": "税关", "kind": "harbor", "x": 40, "z": 36, "w": 7, "d": 4, "floors": 1, "roof": "flat", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 10 },
     { "id": "rangong", "name": "染工家", "kind": "house", "x": 48, "z": 35, "w": 4, "d": 4, "floors": 1, "roof": "flat", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 11 },
-    { "id": "huozhan", "name": "货栈", "kind": "warehouse", "x": 55, "z": 36, "w": 5, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 12 },
-    { "id": "chuanwu", "name": "帕西船坞铺", "kind": "shipyard", "x": 63, "z": 36, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "stone", "door": "south", "litWindows": true, "variant": 13 }
+    { "id": "huozhan", "name": "木料货栈", "kind": "warehouse", "x": 55, "z": 36, "w": 5, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 12 },
+    { "id": "chuanwu", "name": "帕西船坞铁铺", "kind": "shipyard", "x": 63, "z": 36, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "stone", "door": "south", "litWindows": true, "variant": 13 }
   ],
   "props": [
     { "id": "chaosheng", "label": "去吉达的朝圣船", "type": "boat", "x": 14, "z": 59, "length": 20, "beam": 6, "heading": "x", "kind": "nau" },

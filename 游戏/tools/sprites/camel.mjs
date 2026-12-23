@@ -1,21 +1,11 @@
 // 从零画一头驮货的单峰骆驼：四个朝向，一帧站着、八帧走路（同侧的腿一起迈）。
 // 用法：node tools/sprites/camel.mjs  → 写出 public/sprites/npc/camel.png/.json
-import { readFileSync, writeFileSync } from 'node:fs';
-import { deflateSync, crc32 } from 'node:zlib';
+import { hex, ramp, 画兽 } from './shou.mjs';
 
-const DIR = new URL('../../public/sprites/npc/', import.meta.url), W = 104, H = 84, 底 = 4, 地 = H - 底 - 1, 列 = 9;
-const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)), ramp = (...s) => s.map(hex);
 const 毛 = ramp('#4d3420', '#70502f', '#957043', '#b78f5b', '#d2ae78', '#e6cb98'), 暗 = ramp('#33220f', '#4a3219', '#644626', '#7c5a34'), 毯 = ramp('#4a1512', '#7a2119', '#a83324', '#c9533a'), 包 = ramp('#5b4a30', '#83704c', '#ab9668', '#cdb988', '#e2d3a8');
-const 绳 = hex('#4a3320'), 黑 = hex('#1d140e'), 金 = hex('#d9a83c'), 蓝 = hex('#2f4f78'), 边 = hex('#2a1a10');
-const out = new Uint8Array(W * 列 * H * 4 * 4), 全宽 = W * 列;
+const 绳 = hex('#4a3320'), 黑 = hex('#1d140e'), 金 = hex('#d9a83c'), 蓝 = hex('#2f4f78');
 
-for (const [行, 向] of ['down', 'left', 'right', 'up'].entries()) for (let 帧 = 0; 帧 < 列; 帧++) {
-  const 格 = new Map(), 放 = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x > 0 && x < W - 1 && y > 0 && y <= 地) 格.set(y * W + x, c); };
-  const 阶 = (r, v, x, y) => r[Math.max(0, Math.min(r.length - 1, Math.floor(v * r.length + ((Math.round(x) + Math.round(y)) & 1 ? 0.18 : -0.18))))];
-  const 圆 = (cx, cy, rx, ry, r, 亮 = 0) => { for (let y = Math.ceil(cy - ry); y <= cy + ry; y++) for (let x = Math.ceil(cx - rx); x <= cx + rx; x++) { const u = (x - cx) / rx, v = (y - cy) / ry; if (u * u + v * v <= 1) 放(x, y, 阶(r, 0.58 + 亮 - v * 0.34 - u * 0.14, x, y)); } };
-  const 肢 = (点, 粗, r, 亮 = 0) => { for (let i = 1; i < 点.length; i++) { const [a, b] = [点[i - 1], 点[i]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 2); for (let k = 0; k <= n; k++) { const t = k / n, w = 粗[i - 1] + (粗[i] - 粗[i - 1]) * t, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; for (let j = -w; j <= w; j += 0.5) 放(x + j, y, 阶(r, 0.6 + 亮 - (j / (w || 1)) * 0.2, x + j, y)); } } };
-  const 走 = 帧 > 0, 相 = ((帧 - 1) / 8) * Math.PI * 2, 颠 = 走 ? Math.round(Math.abs(Math.sin(相)) * 1.2) : 0;
-  const 步 = (p) => 走 ? { 摆: Math.cos(相 + p) * 7, 抬: Math.max(0, Math.sin(相 + p)) * 5 } : { 摆: 0, 抬: 0 };
+画兽({ 名: 'camel', W: 104, H: 84, 身高: 72, 画({ 放, 阶, 圆, 肢, 步, 颠, 走, 相, 地 }, 向) {
   if (向 === 'left' || 向 === 'right') { // 先朝右画，朝左再翻过来
     const 腿 = (x, 前, p, r, 亮) => { const { 摆, 抬 } = 步(p), 膝 = [x + 摆 * 0.45 + (前 ? 1.5 : -2), 61 - 抬 * 0.5], 脚 = [x + 摆, 地 - 抬]; 肢([[x, 44 + 颠], 膝, [脚[0], 脚[1] - 2]], [前 ? 4.4 : 5.4, 2.6, 2], r, 亮); 圆(膝[0], 膝[1], 3, 2.6, r, 亮); for (let j = -3; j <= 4; j++) { 放(脚[0] + j, 脚[1], r[0]); 放(脚[0] + j * 0.8, 脚[1] - 1, r[1]); 放(脚[0] + j * 0.7, 脚[1] - 2, r[1]); } };
     腿(36, false, Math.PI, 暗, 0); 腿(63, true, Math.PI, 暗, 0);
@@ -46,13 +36,4 @@ for (const [行, 向] of ['down', 'left', 'right', 'up'].entries()) for (let 帧
       for (let x = 50; x < 55; x++) 放(x, 23 + 颠, 暗[0]); for (let x = 48; x < 57; x++) 放(x, 17 + 颠, 毯[2]);
     } else { 肢([[52, 36 + 颠], [52 + (走 ? Math.round(Math.sin(相)) : 0), 50 + 颠]], [1.4, 1], 暗); 圆(52 + (走 ? Math.round(Math.sin(相)) : 0), 52 + 颠, 1.8, 3, 暗); }
   }
-  const 描 = new Map(格); for (const i of 格.keys()) for (const d of [1, -1, W, -W]) if (!格.has(i + d) && (i + d) / W < 地 + 1 && i + d > 0) 描.set(i + d, 边);
-  for (const [i, c] of 描) { const y = Math.floor(i / W), x = 向 === 'left' ? W - 1 - (i % W) : i % W, o = ((行 * H + y) * 全宽 + 帧 * W + x) * 4; out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; out[o + 3] = 255; }
-}
-
-const h = H * 4, raw = Buffer.alloc(h * (全宽 * 4 + 1)); for (let y = 0; y < h; y++) Buffer.from(out.buffer, y * 全宽 * 4, 全宽 * 4).copy(raw, y * (全宽 * 4 + 1) + 1);
-const chunk = (t, d) => { const b = Buffer.alloc(12 + d.length); b.writeUInt32BE(d.length); b.write(t, 4, 'latin1'); d.copy(b, 8); b.writeUInt32BE(crc32(b.subarray(4, 8 + d.length)), 8 + d.length); return b; };
-const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(全宽); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
-writeFileSync(new URL('camel.png', DIR), Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]));
-const { source: _s, qa: _q, ...样 } = JSON.parse(readFileSync(new URL('dog.json', DIR))), 色 = new Set(); for (let i = 0; i < out.length; i += 4) if (out[i + 3]) 色.add((out[i] << 16) | (out[i + 1] << 8) | out[i + 2]);
-writeFileSync(new URL('camel.json', DIR), JSON.stringify({ ...样, name: 'camel', image: 'camel.png', frameWidth: W, frameHeight: H, fps: { down: 7, left: 7, right: 7, up: 7 }, baseline: 底, anchorX: W / 2, figureHeight: 72, paletteSize: 色.size, generator: 'tools/sprites/camel.mjs' }, null, 2) + '\n');
+} });

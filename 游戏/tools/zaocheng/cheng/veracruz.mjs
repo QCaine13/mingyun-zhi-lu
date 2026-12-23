@@ -10,7 +10,7 @@ const 人 = {
 const 城 = 开城({
   id: 'veracruz', 名: '韦拉克鲁斯', 样式: 'iberian', 宽: 74, 深: 66, 底: 6, 地: 's', 边: { south: 'water' },
   说明:
-    '1700 年前后的韦拉克鲁斯，新西班牙唯一准许和西班牙通商的大西洋口岸（合成布局，凭一般知识）。图的南 = 真实的东北，也就是海；北边的城门 = 真实的西南，去墨西哥城的路。为了好玩改过的地方：圣胡安·德·乌鲁阿堡真实在离岸一公里左右的礁石上，只能坐船去，这里挪近了，加了一道能走的浅滩石堤；船队的大船拴在堡墙铜环上，这里贴着堡的北墙停；临海那一面城墙没有画，免得挡住街；城墙和棱堡只画了一圈里的几座；骡队场真实多在城外，这里放进了陆门里面。圣方济各修道院、堂区教堂、市政厅的相对位置只是大概。海边棕榈叶棚屋借用斯瓦希里样式。没有骡子、秃鹫和仙人掌的图，只用骡夫、驮包、饮水井和灌木似的矮橄榄代替。',
+    '1700 年前后的韦拉克鲁斯，新西班牙唯一准许和西班牙通商的大西洋口岸（合成布局，凭一般知识）。图的南 = 真实的东北，也就是海；北边的城门 = 真实的西南，去墨西哥城的路。为了好玩改过的地方：圣胡安·德·乌鲁阿堡真实在离岸一公里左右的礁石上，只能坐船去，这里挪近了，加了一道能走的浅滩石堤；船队的大船拴在堡墙铜环上，这里贴着堡的北墙停；临海那一面城墙没有画，免得挡住街；城墙和棱堡只画了一圈里的几座；骡队场真实多在城外，这里放进了陆门里面。圣方济各修道院、堂区教堂、市政厅的相对位置只是大概。海边棕榈叶棚屋借用斯瓦希里样式。没有秃鹫和仙人掌的图，用灌木似的矮橄榄代替。',
 });
 
 // ---------------- 地 ----------------
@@ -67,7 +67,7 @@ const 白 = { roof: 'flat', roofTile: 'plastered', wall: 'whitewash', floorHeigh
 // 铺子街
 城.楼('yanzhi', '胭脂行', 'shop', 11, 23, 6, 4, 1, { ...白, features: ['sign', 'arcade'], variant: 10 });
 城.楼('zahuo', '大帆船货铺', 'shop', 18, 23, 5, 4, 1, { ...白, features: ['sign', 'arcade'], variant: 5 });
-城.楼('tangyan', '糖烟铺', 'shop', 24, 23, 5, 4, 1, { ...白, features: ['sign', 'arcade'], variant: 11 });
+城.楼('tangyan', '烟草铺', 'shop', 24, 23, 5, 4, 1, { ...白, features: ['sign', 'arcade'], variant: 11 });
 城.楼('shuiyin', '王家水银仓', 'warehouse', 37, 23, 6, 4, 1, { ...石, floorHeight: 2.9, variant: 0 });
 城.楼('yinku', '王家银锭库房', 'bank', 45, 23, 7, 4, 1, { ...石, features: ['crenellated'], floorHeight: 3, variant: 4 });
 城.楼('dong-1', null, 'house', 54, 23, 4, 4, 1, { ...白, variant: 4 }).楼('dong-2', null, 'house', 59, 23, 4, 4, 1, { ...白, variant: 11 });
@@ -125,12 +125,13 @@ const 挂 = (type, id, building, t, h) => 城.props.push({ id, type, attach: { b
 // ---------------- 人 ----------------
 城.泊(32, 51, '登船出航（大船在堡墙下）').生(32.5, 43.5);
 城.信('xin-cadiz', '加的斯船队的代理商', 35, 42, 人.绅).信('xin-havana', '哈瓦那来的领航员', 28, 43, 人.水手);
+城.信('luo-you', '等着上路的骡子', 48, 11, 'mule', { facing: 'right' }).信('luo-zuo', '刚卸下银箱的骡子', 56, 13, 'mule', { facing: 'left' });
 城.块('matou', '石码头', ['quay', 'work'], [[15, 41, 37, 4]])
   .块('haibian', '海关前的临海街', ['street', 'market'], [[13, 37, 39, 3]])
   .块('guangchang', '大广场', ['plaza', 'market'], [[20, 11, 23, 11]])
   .块('jiaotangqian', '教堂门前', ['plaza', 'religious'], [[25, 11, 8, 3]])
   .块('puzijie', '铺子街', ['street', 'market'], [[11, 28, 52, 4]])
-  .块('yinjie', '银库门前', ['official', 'military'], [[38, 28, 14, 2]])
+  .块('yinjie', '银库门前', ['official', 'military'], [[38, 28, 14, 2]]).块('yinjiebian', '银库街边', ['street'], [[38, 29, 14, 2]]) // 绅士在街边聊，不堵卫兵守着的门
   .块('luodui', '骡队场', ['work', 'market'], [[45, 8, 18, 14]])
   .块('lumenqian', '陆门里', ['gate', 'military'], [[55, 1, 3, 7]])
   .块('xiyuan', '修道院门前', ['street', 'religious'], [[10, 10, 9, 4], [16, 14, 4, 4]])
@@ -147,9 +148,10 @@ const 逛 = (zone) => ({ when: '*', do: 'wander', zone }), 聊 = (zone) => [{ wh
   .群('fan', 人.贩, 'guangchang', 数(2, 6, 4, 0), 干('guangchang')).群('fan-2', 人.贩, 'puzijie', 数(1, 4, 2, 0), 干('puzijie')).群('fan-3', 人.贩, 'haibian', 数(1, 2, 1, 0), 干('haibian'))
   .群('min', 人.民, 'guangchang', 数(1, 5, 4, 0)).群('min-2', 人.民, 'puzijie', 数(1, 3, 2, 0)).群('min-3', 人.民, 'dadao', 数(0, 2, 2, 0)).群('fu', 人.妇, 'guangchang', 数(1, 4, 3, 0)).群('fu-2', 人.妇, 'puzijie', 数(1, 3, 2, 0)).群('fu-3', 人.妇, 'xiyuan', 数(1, 2, 1, 0))
   .群('hai', 人.孩, 'guangchang', 数(0, 2, 1, 0)).群('hai-2', 人.孩, 'shatan-xi', 数(0, 2, 1, 0)).群('yufu', 人.民, 'shatan-xi', 数(1, 2, 1, 0), 干('shatan-xi')).群('yufu-2', 人.民, 'shatan-dong', 数(1, 2, 1, 0), 干('shatan-dong'))
-  .群('shen', 人.绅, 'yinjie', 数(0, 3, 1, 0), 聊('yinjie')).群('shen-2', 人.绅, 'guangchang', 数(0, 2, 2, 0)).群('jiaoshi', 人.教士, 'jiaotangqian', 数(1, 2, 1, 0)).群('jiaoshi-2', 人.教士, 'xiyuan', 数(1, 2, 1, 0))
+  .群('shen', 人.绅, 'yinjiebian', 数(0, 3, 1, 0), 聊('yinjiebian')).群('shen-2', 人.绅, 'guangchang', 数(0, 2, 2, 0)).群('jiaoshi', 人.教士, 'jiaotangqian', 数(1, 2, 1, 0)).群('jiaoshi-2', 人.教士, 'xiyuan', 数(1, 2, 1, 0))
   .群('bing', 人.兵, 'yinjie', 数(1, 2, 2, 2), 干('yinjie')).群('bing-2', 人.兵, 'lumenqian', 数(1, 1, 1, 1), 干('lumenqian')).群('bing-3', 人.兵, 'baotai', 数(1, 3, 1, 1), [{ when: '*', do: 'patrol', zone: 'baotai' }]).群('gengfu', 人.兵, 'puzijie', 数(0, 0, 1, 1), [{ when: '*', do: 'patrol', zone: 'puzijie' }])
-  .群('gou', 'dog', 'luodui', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'shatan-dong', 数(0, 1, 1, 0)).群('gezi', 'pigeon', 'guangchang', 数(1, 3, 1, 0)).群('ou', 'gull', 'matou', 数(2, 2, 1, 0)).群('ou-2', 'gull', 'shatan-xi', 数(1, 2, 0, 0));
+  .群('gou', 'dog', 'luodui', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'shatan-dong', 数(0, 1, 1, 0)).群('gezi', 'pigeon', 'guangchang', 数(1, 3, 1, 0)).群('ou', 'gull', 'matou', 数(2, 2, 1, 0)).群('ou-2', 'gull', 'shatan-xi', 数(1, 2, 0, 0))
+  .群('luozi', 'mule', 'luodui', 数(1, 2, 2, 1)).群('luozi-2', 'mule', 'lumenqian', 数(1, 1, 1, 0));
 // 炮口伸在堡台石栏的垛口里
 城.摆多('cannon', [[52, 61], [54, 61], [58, 61], [60, 61], [62, 61]]);
 城.写();

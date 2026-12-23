@@ -157,7 +157,7 @@
     { "id": "zhi-3", "name": "织工家", "kind": "house", "x": 16, "z": 20, "w": 4, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true },
     { "id": "zhi-4", "name": "织工家", "kind": "house", "x": 23, "z": 20, "w": 3, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "adobe", "door": "south", "litWindows": true, "variant": 5 },
     { "id": "buhang", "name": "花布行", "kind": "shop", "x": 39, "z": 20, "w": 5, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "features": ["sign"], "variant": 10 },
-    { "id": "mianhang", "name": "棉花行", "kind": "warehouse", "x": 46, "z": 20, "w": 4, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 15 },
+    { "id": "mianhang", "name": "木料货栈", "kind": "warehouse", "x": 46, "z": 20, "w": 4, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 15 },
     { "id": "zhi-5", "kind": "house", "x": 57, "z": 20, "w": 3, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 4 },
     { "id": "zhi-6", "kind": "house", "x": 62, "z": 20, "w": 3, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "adobe", "door": "south", "litWindows": true, "variant": 9 },
     { "id": "mipu", "name": "粮行", "kind": "market", "x": 8, "z": 35, "w": 6, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 14 },
@@ -166,7 +166,7 @@
     { "id": "shuiguan", "name": "税关", "kind": "harbor", "x": 39, "z": 35, "w": 5, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 13 },
     { "id": "huozhan", "name": "洋行货栈", "kind": "warehouse", "x": 46, "z": 34, "w": 5, "d": 5, "floors": 2, "roof": "flat", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["arcade"], "variant": 2 },
     { "id": "kezhan", "name": "驿舍", "kind": "inn", "x": 54, "z": 35, "w": 5, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "features": ["arcade"], "variant": 7 },
-    { "id": "chuan", "name": "修船棚", "kind": "shipyard", "x": 60, "z": 36, "w": 7, "d": 5, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "stone", "door": "south", "litWindows": true, "variant": 12 }
+    { "id": "chuan", "name": "修船铁棚", "kind": "shipyard", "x": 60, "z": 36, "w": 7, "d": 5, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "stone", "door": "south", "litWindows": true, "variant": 12 }
   ],
   "props": [
     { "type": "temple-tank", "x": 20, "z": 5 },

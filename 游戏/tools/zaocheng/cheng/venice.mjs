@@ -44,7 +44,7 @@ const 瓦 = { roof: 'hip' }, 铅 = { roofTile: 'plastered' };
 城.楼('tushuguan', '圣马可图书馆', 'guild', 18, 20, 7, 4, 2, { roof: 'flat', wall: 'stone', floorHeight: 2.3, features: ['arcade'], variant: 2 });
 城.楼('dongfang', '土耳其商馆', 'guild', 0, 25, 8, 5, 2, { ...瓦, wall: 'whitewash', floorHeight: 2.3, features: ['arcade'], variant: 6 });
 城.楼('liangcang', '粮仓', 'warehouse', 19, 31, 6, 4, 1, { ...瓦, wall: 'brick', floorHeight: 2.6, variant: 2 });
-城.楼('bingchang', '兵工厂铺子', 'shipyard', 64, 27, 9, 4, 1, { wall: 'brick', floorHeight: 2.9, variant: 2 });
+城.楼('bingchang', '兵工厂铁铺', 'shipyard', 64, 27, 9, 4, 1, { wall: 'brick', floorHeight: 2.9, variant: 2 });
 [62, 73].forEach((x, i) => 城.楼(`bingta-${i + 1}`, '兵工厂塔门', 'landmark', x, 29, 2, 2, 3, { roof: 'flat', wall: 'brick', floorHeight: 2.4, features: ['crenellated'], variant: 2 }));
 
 城.楼('jiuguan', '希腊酒馆', 'tavern', 51, 26, 5, 4, 1, { ...瓦, features: ['sign'], variant: 3 });

@@ -94,7 +94,7 @@ export const STYLE_HEIGHTS = {
     belltower: 'minaret 1.8 (1.5) at a front corner to max(roof, parapet) + 4.2, lantern + 1.35, pointed dome r 0.3 side',
     chimney: 'wind-catcher 0.75 at the back corner to max(parapet, ridge) + 1.8',
     flatExtra: 'ornament: roof room (menzah) to walls + 1.9, + small dome or + 0.35',
-    kinds: 'temple: square drum + pointed dome r max(0.7, 0.3 short side) at the north end; landmark: 1x1 corner towers to parapet + 1.4; palace: crenellated',
+    kinds: 'temple: square drum + pointed dome r max(0.7, 0.3 short side) at the north end; landmark: 1x1 corner towers to parapet + 1.4, a square tower of roof tile "plastered" is the round gun tower (DRUM); palace: crenellated',
   },
   swahili: {
     pitch: 0.46,
@@ -139,7 +139,7 @@ export const STYLE_HEIGHTS = {
     tower: { crown: 'spire', belfryParapet: 0, belfryCoping: 0, bartizan: 'square' },
     belltower: 'bell / drum frame beside the door, outside the footprint',
     chimney: 'ridge hood (ridge + 0.25 + 0.52 x 1.05)',
-    flatExtra: '"flat" = low thatched hip, pitch 0.55, eaves 0.4',
+    flatExtra: '"flat" = low thatched hip, pitch 0.55, eaves 0.4; with roof tile "plastered" = a real flat earth roof (TERRACE): parapet 0.32, corners + 0.14, some variants a roof chamber + 1.65',
     kinds:
       'round houses (one-storey house / bank / landmark, square <= 4): cone apex = eave - 0.25 + 1.05 x (half the short side + 0.28); open shelters (market, guild, landmark) roofed on posts; palace = stake compound 1.9 + great house (hip on one floor) + round huts; shrine (temple, not gable / shed) = mat screen 1.4 + round hut; crenellated = stakes on the wall line, outside the footprint',
   },
@@ -355,6 +355,20 @@ export function solidCellTop(s: Solid, x: number, z: number): number {
   }
 }
 
+// ---------------- shapes a kit builds only for some designer choices (the kits read these too) ----------------
+/** sahel: `flat` + roof tile `plastered` = the Gold Coast town house, a real flat earth roof behind a low parapet; any other `flat` stays a low thatched hip */
+export const sahelTerrace = (b: Pick<Building, 'kind' | 'roof' | 'roofTile'>): boolean =>
+  b.roof === 'flat' && b.roofTile === 'plastered' && !['market', 'guild', 'landmark', 'palace', 'temple', 'shipyard'].includes(b.kind);
+/** sahel terrace: parapet, the lumps at its corners, merlons (`crenellated`), the roof chamber some variants have */
+export const TERRACE = { parapet: 0.32, strip: 0.2, corner: 0.14, merlon: 0.3, chamber: { w: 1.9, d: 1.5, h: 1.45, lip: 0.2 } } as const;
+export const terraceChamber = (b: Pick<Building, 'variant' | 'w' | 'd' | 'features'>): boolean => {
+  const v = b.variant & 15;
+  return b.w >= 4 && b.d >= 3 && !b.features.includes('crenellated') && (((v >> 1) & 1) ^ ((v >> 3) & 1)) === 1;
+};
+/** arabian: a tower-proportioned square `landmark` with `crenellated` + roof tile `plastered` = the round gun tower of the Omani forts */
+export const arabianDrum = (b: Pick<Building, 'kind' | 'roofTile' | 'w' | 'd'>): boolean => b.kind === 'landmark' && b.roofTile === 'plastered' && b.w === b.d;
+export const DRUM = { taper: 0.9, parapet: 0.55, merlon: 0.38, thick: 0.28 } as const;
+
 // ---------------- the kit pipeline in solids ----------------
 /** variant bits (mirrors variantChoices in src/port/build/seed.ts) */
 function variantChoices(variant: number) {
@@ -484,7 +498,15 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
   }
   if (tw) {
     const square = tw.square;
-    if (tw.crown === 'battlements') {
+    if (tw.crown === 'battlements' && style === 'arabian' && arabianDrum(b)) {
+      // arabian.ts drumTower: a sunk gun platform inside a round parapet with merlons
+      disc(cx, cz, (W / 2) * DRUM.taper, H, 20);
+      const y = H + DRUM.parapet + DRUM.merlon, t = 0.4;
+      box({ x0, x1, z0, z1: z0 + t }, y);
+      box({ x0, x1, z0: z1 - t, z1 }, y);
+      box({ x0, x1: x0 + t, z0, z1 }, y);
+      box({ x0: x1 - t, x1, z0, z1 }, y);
+    } else if (tw.crown === 'battlements') {
       box({ x0: x0 - 0.3, x1: x1 + 0.3, z0: z0 - 0.3, z1: z1 + 0.3 }, H + 0.75);
       for (const [x, z] of [[x0, z1], [x1, z1], [x0, z0], [x1, z0]] as const) {
         if (T.tower.bartizan === 'square') box(sq(x, z, 0.36), H + 1.0);
@@ -680,6 +702,17 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
       } else pitched(b.roof === 'gable' ? 'gable' : 'hip', T.pitch, T.over);
       return;
     }
+    if (sahelTerrace(b)) {
+      flatRoof(TERRACE.parapet, 0, TERRACE.strip);
+      for (const [x, z] of [[x0, z0], [x1 - 0.36, z0], [x0, z1 - 0.36], [x1 - 0.36, z1 - 0.36]]) box({ x0: x, x1: x + 0.36, z0: z, z1: z + 0.36 }, H + TERRACE.parapet + TERRACE.corner);
+      roofTop = H + TERRACE.parapet + TERRACE.corner;
+      if (terraceChamber(b)) {
+        const c = TERRACE.chamber, rx = ch.tint % 2 === 1 ? x1 - c.w - 0.15 : x0 + 0.15;
+        roofTop = H + c.h + c.lip;
+        box({ x0: rx, x1: rx + c.w, z0: z0 + 0.1, z1: z0 + 0.1 + c.d }, roofTop);
+      }
+      return;
+    }
     const o = crenel ? -0.2 : T.over;
     if (b.roof === 'gable' || b.roof === 'hip') pitched(b.roof, T.pitch, o);
     else if (b.roof === 'shed') pitched('shed', T.shed.pitch, o);
@@ -747,6 +780,7 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     }
   }
   if (crenel && !shrine && style !== 'sahel') crenellate(T.crenel.parapet, T.crenel.merlon);
+  else if (crenel && style === 'sahel' && sahelTerrace(b)) crenellate(0, TERRACE.merlon);
   if (feats.has('chimney') && !shrine) {
     const R = ridge as Ridge | null;
     if (style === 'sahel') {

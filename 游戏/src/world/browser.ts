@@ -59,3 +59,11 @@ export async function loadBrowserFineTile(directory: URL, index: FineIndex, id: 
   }, true, signal) : undefined;
   return decodeFineTile(index, id, bytes);
 }
+
+/** Just the land/sea mask and the relief bands (about 280 KB stored), for drawing a flat chart. */
+export async function loadBrowserChart(directory: URL, signal?: AbortSignal): Promise<Pick<World, 'grid' | 'mask' | 'relief'>> {
+  const { grid, layers } = parseManifest(await (await response(directory, 'manifest.json', signal)).text());
+  const [mask, relief] = await Promise.all(['mask', 'relief'].map((name) => verifiedAsset(directory, layers[name].file, layers[name], true, signal)));
+  if (mask.length !== grid.width * grid.height || relief.length !== mask.length) throw new Error('Invalid chart layers');
+  return { grid, mask, relief };
+}

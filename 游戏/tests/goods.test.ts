@@ -23,12 +23,12 @@ test('每种活货至少有一座城买得到', () => {
   for (const 物 of 货) assert.ok(有.has(物) !== 自己跑.has(物), 物);
 });
 
-test('铺子都在真的楼里，一家最多四样，一座城里不重样', () => {
+test('铺子都在真的楼里，一家最多七样，一座城里不重样', () => {
   for (const [城, 定] of Object.entries(城们)) {
     const 楼 = new Set((JSON.parse(readFileSync(new URL(`../src/content/ports/${定.港}.json`, import.meta.url), 'utf8')) as { buildings: { id: string }[] }).buildings.map((b) => b.id));
     for (const [id, 卖] of Object.entries(定.铺)) {
       assert.ok(楼.has(id), `${城} ${id}`);
-      assert.ok(卖.length >= 1 && 卖.length <= 4, `${城} ${id}`);
+      assert.ok(卖.length >= 1 && 卖.length <= 7, `${城} ${id}`);
       for (const 物 of 卖) assert.ok(货.includes(物), `${城} ${物}`);
     }
     assert.equal(new Set(摆着(城)).size, 摆着(城).length, 城);

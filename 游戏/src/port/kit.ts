@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { TEXELS_PER_UNIT } from '../art/density.ts';
 
 export type V3 = readonly [number, number, number];
-type UV = readonly [number, number];
+export type UV = readonly [number, number];
 
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

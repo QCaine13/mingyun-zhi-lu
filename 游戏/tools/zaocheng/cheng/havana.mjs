@@ -61,7 +61,7 @@ const 台 = { features: ['balcony'] };
 城.楼('fangjige', '圣方济各堂', 'temple', 61, 21, 7, 7, 1, { ...白(0), floorHeight: 4.2, features: ['belltower'] });
 城.一排('san', 24, [[70, 4, 4, 1, 茅(1)]]);
 // 水边
-城.楼('chuanchang', '王家船厂铺', 'shipyard', 3, 26, 8, 4, 1, { wall: 'timber', variant: 0 });
+城.楼('chuanchang', '王家船厂铁铺', 'shipyard', 3, 26, 8, 4, 1, { wall: 'timber', variant: 0 });
 城.楼('tangcang', '糖仓', 'warehouse', 21, 29, 6, 4, 1, { ...白(4), roof: 'flat', roofTile: 'plastered', door: 'north' });
 城.楼('haiguan', '海关', 'harbor', 52, 25, 6, 4, 1, { ...灰(4), roof: 'flat', floorHeight: 3.1 });
 // 东岬：烟叶棚、茅屋、皇家军队堡
@@ -162,7 +162,8 @@ const 搬 = (from, to, item, zone) => [{ when: 'day', do: 'carry', from, to, ite
   .群('hai', 'ib-child', 'guangchang', 数(0, 2, 1, 0)).群('hai-2', 'br-child', 'beijie', 数(0, 2, 1, 0)).群('hai-3', 'br-child', 'yantian', 数(0, 1, 0, 0))
   .群('shang', 'ib-gentleman', 'guangchang', 数(0, 2, 2, 0)).群('guan', 'ib-gentleman', 'xiaoguang', 数(0, 2, 1, 0)).群('xiushi', 'ib-friar', 'jiaotangqian', 数(1, 2, 1, 0)).群('xiushi-2', 'ib-friar', 'xiaoguang', 数(1, 1, 0, 0))
   .群('bing', 'watchman', 'junmen', 数(1, 1, 1, 1), 巡('junmen')).群('bing-2', 'watchman', 'moluo', 数(1, 2, 1, 1), 巡('moluo')).群('bing-3', 'watchman', 'fuqian', 数(0, 1, 1, 1), 巡('fuqian')).群('gengfu', 'watchman', 'zhongjie', 数(0, 0, 0, 1), 巡('zhongjie'))
-  .群('gou', 'dog', 'nanjie', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'beijie', 数(0, 1, 1, 0)).群('gezi', 'pigeon', 'jiaotangqian', 数(1, 3, 1, 0)).群('ou', 'gull', 'matou', 数(1, 3, 1, 0));
+  .群('gou', 'dog', 'nanjie', 数(1, 2, 1, 1)).群('gou-2', 'dog', 'beijie', 数(0, 1, 1, 0)).群('gezi', 'pigeon', 'jiaotangqian', 数(1, 3, 1, 0)).群('ou', 'gull', 'matou', 数(1, 3, 1, 0))
+  .群('luozi', 'mule', 'nanjie', 数(1, 1, 1, 0)).群('luozi-2', 'mule', 'chuanchangtan', 数(0, 1, 1, 0));
 } else 城.泊(37, 46).生(37.5, 37.5);
 // 两岸的炮守着水道，军队堡前的朝外海
 城.摆多('cannon', [[30, 61, { rot: 90 }], [44, 62, { rot: 270 }], [52, 66]]);

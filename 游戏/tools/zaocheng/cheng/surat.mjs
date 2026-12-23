@@ -61,8 +61,8 @@ const 堡 = { style: 'northern', wall: 'stone', features: ['crenellated'] };
 // 河边
 城.楼('shuiguan', '税关', 'harbor', 40, 36, 7, 4, 1, { ...平, wall: 'whitewash' });
 城.楼('rangong', '染工家', 'house', 48, 35, 4, 4, 1, { ...平, wall: 'plaster' });
-城.楼('huozhan', '货栈', 'warehouse', 55, 36, 5, 4, 1, { wall: 'plaster' });
-城.楼('chuanwu', '帕西船坞铺', 'shipyard', 63, 36, 8, 4, 1, { wall: 'stone' });
+城.楼('huozhan', '木料货栈', 'warehouse', 55, 36, 5, 4, 1, { wall: 'plaster' });
+城.楼('chuanwu', '帕西船坞铁铺', 'shipyard', 63, 36, 8, 4, 1, { wall: 'stone' });
 
 // ---------------- 船 ----------------
 城.船('chaosheng', 14, 59, 20, 6, 'nau', { label: '去吉达的朝圣船' });

@@ -54,8 +54,8 @@ const 矮 = { floorHeight: 2 }; // 两层但层高小，看着还是窄高，挡
 城.一排('dong', 19, [[60, 3, 4, 2, { variant: 0 }], [63, 3, 4, 1, { variant: 7, floorHeight: 2.6 }], [67, 3, 4, 2, { variant: 6, roofTile: 'glazed' }], [70, 3, 4, 1, { variant: 13, floorHeight: 2.6 }]], { wall: 'brick', ...矮 });
 // 第三排：后墙直接立在水里
 城.楼('buhang', '呢绒行', 'shop', 3, 31, 5, 4, 2, { wall: 'brick', features: ['sign'], ...矮, variant: 5 });
-城.楼('xiangliao', '公司仓库', 'warehouse', 12, 42, 6, 4, 2, { wall: 'brick', floorHeight: 2, variant: 1 });
-城.楼('qiangjiang', '枪匠铺', 'shop', 20, 31, 4, 4, 1, { wall: 'timber', features: ['sign', 'chimney'], variant: 1 });
+城.楼('xiangliao', '公司香料仓', 'warehouse', 12, 42, 6, 4, 2, { wall: 'brick', floorHeight: 2, variant: 1 });
+城.楼('qiangjiang', '枪铁铺', 'shop', 20, 31, 4, 4, 1, { wall: 'timber', features: ['sign', 'chimney'], variant: 1 });
 城.楼('kezhan', '三只鲱鱼客栈', 'inn', 36, 33, 5, 4, 2, { wall: 'whitewash', features: ['sign'], ...矮, variant: 2 });
 城.楼('zhong-2', null, 'house', 45, 33, 4, 4, 2, { wall: 'brick', ...矮, variant: 11 });
 城.一排('nan', 31, [[60, 3, 4, 1, { variant: 14, floorHeight: 2.6 }], [63, 3, 4, 1, { variant: 4, wall: 'plaster', floorHeight: 2.6 }], [71, 4, 4, 1, { variant: 7, wall: 'timber' }]], { wall: 'brick', ...矮 });
@@ -63,7 +63,7 @@ const 矮 = { floorHeight: 2 }; // 两层但层高小，看着还是窄高，挡
 // 港口前
 城.楼('chuanpeng', '船棚', 'shipyard', 2, 43, 6, 4, 1, { wall: 'timber', floorHeight: 2.2, variant: 1 });
 城.楼('gangwu', '港务所', 'harbor', 46, 42, 4, 4, 1, { roof: 'hip', wall: 'brick', variant: 0 });
-城.楼('cang-1', '谷仓', 'warehouse', 60, 42, 4, 4, 1, { wall: 'brick', variant: 2 });
+城.楼('cang-1', '粮酒仓', 'warehouse', 60, 42, 4, 4, 1, { wall: 'brick', variant: 2 });
 城.楼('gang-1', null, 'house', 40, 42, 3, 4, 1, { wall: 'plaster', variant: 5 });
 城.楼('gang-2', null, 'house', 64, 42, 3, 4, 1, { wall: 'brick', variant: 6 });
 城.楼('gang-3', null, 'house', 20, 43, 3, 4, 1, { wall: 'brick', variant: 0 });

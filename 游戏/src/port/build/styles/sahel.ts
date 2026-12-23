@@ -23,14 +23,20 @@
 //   thatch houses, palm cloth hung inside, round or rectangular houses round small courts — mostly
 //   later periods); Bullom settlements of 150 to about 1000 people in Fernandes.
 //
+// `flat` with roof tile `plastered` is another house altogether: the town house of the Gold Coast
+// (Elmina, c. 1700; from general knowledge), rubble stone or beaten earth, square, with a real flat
+// roof of beaten earth on logs that people dry food on, reached by a ladder. No lime cornice, no
+// carved door: that is the Swahili coast, on the other side of the continent.
+//
 // TRUE heights (for the analysis): pitched thatch rises PITCH = 1.05 per unit of half-span, eaves
 // project 0.4; shed 0.8; "flat" is a low thatched hip at 0.55; "dome" and round houses are cones:
 // apex = eave + 1.05 x (roof radius = half the short side + 0.4); crenellated = a crown of sharpened
 // stakes 0.7 above the wall top; open shelters (market, guild, landmark) have no walls under the roof.
 import * as THREE from 'three';
 import { box, cylinder, type Geo, type Tint } from '../../kit';
+import { TERRACE, sahelTerrace, terraceChamber } from '../../heights';
 import type { Building, BuildingKind } from '../../layout';
-import { WHITE, adecal, battlements, bays, doorAt, flagpole, hangingSign, mul, pitched, shaftSlits, spire, surf, timberStack, wallDecal, walls, windowAt } from '../common';
+import { WHITE, adecal, battlements, bays, crenellate, doorAt, flatRoof, flagpole, hangingSign, mul, pitched, shaftSlits, spire, surf, timberStack, wallDecal, walls, windowAt } from '../common';
 import { type Face, bx, disc, fbox, fp, ring } from '../geom';
 import type { MatKey } from '../materials';
 import type { BCtx, Part, PortCtx, StyleKit, StyleParts, Surface, TowerPlan } from '../types';
@@ -65,7 +71,9 @@ const isOpen = (c: BCtx) => c.b.kind === 'market' || c.b.kind === 'guild' || c.b
 const isRound = (c: BCtx) => (c.b.kind === 'house' || c.b.kind === 'bank' || c.b.kind === 'landmark') && c.floors === 1 && c.x1 - c.x0 === c.z1 - c.z0 && c.x1 - c.x0 <= 4 && c.b.roof !== 'shed' && c.b.roof !== 'flat';
 /** the compound kinds build themselves */
 const isCompound = (c: BCtx) => c.b.kind === 'palace' || isShrine(c);
-const isRaised = (c: BCtx) => c.b.kind === 'warehouse' || (c.b.kind === 'bank' && !isRound(c));
+/** the flat-roofed stone or earth town house */
+const isTerrace = (c: BCtx) => sahelTerrace(c.b);
+const isRaised = (c: BCtx) => !isTerrace(c) && (c.b.kind === 'warehouse' || (c.b.kind === 'bank' && !isRound(c)));
 
 // ---------------- helpers ----------------
 function pole(K: BCtx['K'], x: number, z: number, y0: number, y1: number, r = 0.06): void {
@@ -160,6 +168,72 @@ function gateway(c: BCtx, f: Face, t: number, h: number): void {
 /** Clay pots by a wall or in a yard. */
 const pots = (c: BCtx, x: number, z: number, seed: number) => jars(c.P, x, z, c.base, seed, [0.9, 0.62, 0.48]);
 
+// ---------------- the flat-roofed town house ----------------
+/** trodden earth and a little lime: pale, but not the white of a lime terrace */
+const DECK: Surface = { mat: 'daub', tint: [1.06, 0.94, 0.76] };
+/** height a thatched shade starts from: under the logs of the first floor, not on the parapet */
+const shadeY = (c: BCtx) => (isTerrace(c) ? c.base + Math.min(c.fh - 0.2, 2.25) : c.H + 0.02);
+
+function terraceShell(c: BCtx): void {
+  walls(c, c.H);
+  const foot = surf(c, { mat: c.wall.mat, tint: mul(c.wall.tint, 0.72) });
+  box(foot, [c.x0 - 0.05, c.base - 0.3, c.z0 - 0.05], [c.x1 + 0.05, c.base + 0.34, c.z1 + 0.05], { v0: c.base });
+  // earth walls are thicker at the corners below; stone ones have bigger stones there
+  const W = surf(c, c.wall), stone = c.b.wall === 'stone';
+  for (const [x, z] of [[c.x0, c.z1], [c.x1, c.z1]] as const) {
+    const s = x === c.x0 ? 1 : -1;
+    if (stone) for (let y = c.base + 0.36, i = 0; y < c.H - 0.3; y += 0.36, i++) bx(surf(c, { mat: 'coralRag', tint: mul(c.wall.tint, i % 2 ? 1.16 : 1.04) }), [x - s * 0.035, y, z + 0.035], [x + s * (i % 2 ? 0.34 : 0.2), y + 0.3, z - (i % 2 ? 0.2 : 0.34)], { v0: y });
+    else for (const [h, o] of [[0.5, 0.13], [0.8, 0.07]] as const) bx(W, [x - s * o, c.base - 0.3, z + o], [x + s * 0.42, c.base + (c.H - c.base) * h, z - 0.42], { v0: c.base });
+  }
+  // the ends of the floor and roof logs
+  for (const f of [c.F.south, c.F.east, c.F.west]) for (let k = 1; k <= c.floors; k++) {
+    const y = c.base + k * c.fh - (k === c.floors ? 0.16 : 0.08);
+    for (const t of bays(f.len, 0.62, 0.3)) fbox(surf(c, POLE), f, t - 0.06, t + 0.06, y - 0.06, y + 0.06, 0, 0.2);
+  }
+}
+
+/** The roof: a sunk earth deck behind a hand-shaped parapet, spouts, a ladder, food drying on mats, on some a little chamber. */
+function terraceRoof(c: BCtx): void {
+  const T = TERRACE, W = surf(c, c.wall), y = c.H, lip = y + T.parapet;
+  flatRoof(c, DECK, c.wall, null, T.parapet, T.strip);
+  for (const [x, z] of [[c.x0, c.z0], [c.x1 - 0.36, c.z0], [c.x0, c.z1 - 0.36], [c.x1 - 0.36, c.z1 - 0.36]] as const) box(W, [x - 0.05, lip - 0.05, z - 0.05], [x + 0.41, lip + T.corner, z + 0.41], { v0: c.base });
+  c.roofTop = Math.max(c.roofTop, lip + T.corner);
+  for (const t of [0.75, c.front.len - 0.75]) fbox(surf(c, POLE), c.front, t - 0.07, t + 0.07, y + 0.02, y + 0.12, -0.1, 0.4);
+  const east = c.ch.tint % 2 === 1, room = terraceChamber(c.b), C = T.chamber;
+  if (room) {
+    const x0 = east ? c.x1 - C.w - 0.15 : c.x0 + 0.15, z0 = c.z0 + 0.1, z1 = z0 + C.d;
+    box(W, [x0, y, z0], [x0 + C.w, y + C.h, z1], { v0: c.base });
+    box(W, [x0 - 0.05, y + C.h - 0.05, z0 - 0.05], [x0 + C.w + 0.05, y + C.h + C.lip, z1 + 0.05], { v0: c.base });
+    box(surf(c, DECK), [x0 + 0.14, y + C.h + C.lip - 0.02, z0 + 0.14], [x0 + C.w - 0.14, y + C.h + C.lip + 0.01, z1 - 0.14]);
+    for (const t of [0.35, 0.95, 1.55]) box(surf(c, POLE), [x0 + t - 0.05, y + C.h - 0.2, z1], [x0 + t + 0.05, y + C.h - 0.1, z1 + 0.16]);
+    adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), [x0 + C.w / 2, y + 0.75, z1], [0, 0, 1], 'sa.win');
+    c.roofTop = Math.max(c.roofTop, y + C.h + C.lip);
+  }
+  // mats with peppers, millet and fish drying; kept clear of the chamber
+  const goods: Tint[] = [[1.35, 0.36, 0.22], [1.3, 0.98, 0.42], [0.86, 0.8, 0.74], [1.2, 0.7, 0.34]];
+  const zc = Math.min(c.z1 - 0.95, (c.z0 + c.z1) / 2 + (room ? 0.7 : 0)), span = c.x1 - c.x0;
+  const mix = c.b.x * 7 + c.b.z * 3;
+  for (const [i, k] of (span >= 5 ? [0.24, 0.52, 0.78] : [0.3, 0.7]).entries()) {
+    if ((i + mix) % 3 === 2) continue;
+    const x = c.x0 + span * k, z = zc + (i % 2 ? 0.12 : -0.08);
+    box(surf(c, MAT), [x - 0.52, y, z - 0.38], [x + 0.52, y + 0.03, z + 0.38]);
+    box(surf(c, { mat: 'daub', tint: goods[(i + mix) % 4] }), [x - 0.4, y + 0.03, z - 0.27], [x + 0.4, y + 0.07, z + 0.27]);
+  }
+  pots(c, east ? c.x0 + 0.6 : c.x1 - 0.6, c.z0 + 0.6, c.b.variant + 31);
+  // the ladder up from the lane, on a side with nothing built against it
+  for (const [f, x] of [[c.F.east, c.x1], [c.F.west, c.x0 - 1]] as const) {
+    const zz = Math.floor((c.z0 + c.z1) / 2);
+    if (c.P.buildingAt(x, zz) || c.P.buildingAt(x, zz - 1) || c.P.cell(x, zz) === 'water' || c.floors > 1) continue;
+    const mid = f.len / 2, L = surf(c, POLE), N = 7, hh = lip + 0.45 - c.base;
+    for (let i = 0; i < N; i++) {
+      const a = i / N, b = (i + 1) / N, d = 0.62 - 0.5 * (a + b) / 2;
+      for (const s of [-0.2, 0.2]) fbox(L, f, mid + s - 0.035, mid + s + 0.035, c.base + hh * a, c.base + hh * b, d - 0.05, d + 0.05);
+      if (i) fbox(L, f, mid - 0.2, mid + 0.2, c.base + hh * a - 0.03, c.base + hh * a + 0.03, 0.62 - 0.5 * a - 0.03, 0.62 - 0.5 * a + 0.03);
+    }
+    break;
+  }
+}
+
 // ---------------- shell ----------------
 const shell: Part = (c) => {
   if (c.b.kind === 'shipyard') {
@@ -170,6 +244,7 @@ const shell: Part = (c) => {
     return;
   }
   if (isCompound(c) || isRound(c) || isOpen(c)) return;
+  if (isTerrace(c)) return terraceShell(c);
   if (isRaised(c)) {
     // a storehouse on stilts, out of the damp and the rats' reach
     const lift = 0.7;
@@ -278,9 +353,10 @@ const roof: StyleParts['roof'] = {
     if (roundOrOpen(c, 'hip')) return;
     rectRoof(c, 'shed', SHED);
   },
-  // no flat roofs on this coast: a low thatched hip
+  // villages have no flat roofs: a low thatched hip, unless the town house is asked for
   flat: (c) => {
     if (roundOrOpen(c, 'hip')) return;
+    if (isTerrace(c)) return terraceRoof(c);
     rectRoof(c, 'hip', LOW);
   },
   // no domes: a cone over the footprint's inscribed circle (round houses get it anyway)
@@ -298,7 +374,7 @@ const roof: StyleParts['roof'] = {
 const features: StyleParts['features'] = {
   arcade: (c) => {
     if (isCompound(c) || isRound(c) || isOpen(c)) return;
-    shade(c, c.front, 0.1, c.front.len - 0.1, c.H + 0.02, 1.0, 0.42);
+    shade(c, c.front, 0.1, c.front.len - 0.1, shadeY(c), 1.0, 0.42);
   },
   balcony: (c) => {
     if (c.floors < 2 || isCompound(c) || isRound(c) || isOpen(c)) return;
@@ -328,6 +404,7 @@ const features: StyleParts['features'] = {
   },
   crenellated: (c) => {
     if (isCompound(c) || isRound(c) || isOpen(c)) return;
+    if (isTerrace(c)) return crenellate(c, c.wall, 'rounded', 0, TERRACE.merlon, 0.4);
     // a crown of sharpened stakes round the wall top
     for (const f of Object.values(c.F)) fenceRun(c, { ...f, a: fp(f, 0, 0, 0.1) } as Face, 0, f.len, c.H - c.base + 0.45, STAKES);
     c.roofTop = Math.max(c.roofTop, c.H + 0.7);
@@ -424,7 +501,7 @@ function chapelDress(c: BCtx): void {
 const kinds: StyleParts['kinds'] = {
   house: (c) => {
     if (isRound(c)) return;
-    if (c.ch.rhythm && c.floors === 1 && !c.feats.has('arcade')) shade(c, c.front, 0.15, c.front.len - 0.15, c.H + 0.02, 0.85, 0.36);
+    if (c.ch.rhythm && c.floors === 1 && !isTerrace(c) && !c.feats.has('arcade')) shade(c, c.front, 0.15, c.front.len - 0.15, c.H + 0.02, 0.85, 0.36);
   },
   warehouse: (c) => {
     const p = fp(c.front, c.front.len - 0.5, 0, 0.5);
@@ -441,7 +518,7 @@ const kinds: StyleParts['kinds'] = {
   },
   tavern: (c) => {
     // a palm-wine house: a shade in front, pots by the door
-    if (!c.feats.has('arcade')) shade(c, c.front, 0.15, c.front.len - 0.15, c.H + 0.02, 0.95, 0.4);
+    if (!c.feats.has('arcade')) shade(c, c.front, 0.15, c.front.len - 0.15, shadeY(c), 0.95, 0.4);
     const p = fp(c.front, Math.min(c.front.len - 0.4, c.doorT + 1.4), 0, 0.5);
     pots(c, p[0], p[2], 7);
   },
@@ -465,13 +542,13 @@ const kinds: StyleParts['kinds'] = {
     else flagpole(c, c.x0 + 0.6, c.z1 - 0.6, c.H, 2.6, 'flag.sa', POLE);
   },
   inn: (c) => {
-    if (!c.feats.has('arcade')) shade(c, c.front, 0.1, c.front.len - 0.1, c.H + 0.02, 1.0, 0.42);
+    if (!c.feats.has('arcade')) shade(c, c.front, 0.1, c.front.len - 0.1, shadeY(c), 1.0, 0.42);
   },
   bank: (c) => {
     if (isRound(c)) wallDecal(c, c.front, c.front.len / 2, c.base + 1.6, 'sa.paint', 0.05);
   },
   shop: (c) => {
-    if (!c.feats.has('arcade')) shade(c, c.front, 0.15, c.front.len - 0.15, c.H + 0.02, 0.9, 0.38);
+    if (!c.feats.has('arcade')) shade(c, c.front, 0.15, c.front.len - 0.15, shadeY(c), 0.9, 0.38);
   },
   guild: (c) => {
     // the palaver house: the chief's stool and a mat in the middle, a drum
@@ -567,6 +644,19 @@ function tower(c: BCtx, t: TowerPlan): void {
 
 const parts: StyleParts = {
   surfaces(b: Building, ch) {
+    if (sahelTerrace(b)) {
+      // beaten earth in courses, washed or bare; stone is the coast's brown rubble in earth mortar
+      const earth = (tint: Tint): Surface => ({ mat: 'adobe', tint });
+      const wall: Record<Building['wall'], Surface> = {
+        stone: { mat: 'coralRag', tint: ([[0.84, 0.68, 0.5], [0.78, 0.66, 0.53], [0.88, 0.7, 0.5], [0.76, 0.64, 0.5]] as Tint[])[ch.tint] },
+        adobe: earth(([[0.86, 0.86, 0.8], [0.94, 0.88, 0.8], [0.8, 0.82, 0.76], [0.92, 0.94, 0.9]] as Tint[])[ch.tint]),
+        brick: earth([0.96, 0.74, 0.62]),
+        timber: earth([0.76, 0.74, 0.68]),
+        plaster: { mat: 'daub', tint: ([[1.12, 1.0, 0.84], [1.1, 0.92, 0.72], [1.06, 1.0, 0.9], [1.14, 0.96, 0.76]] as Tint[])[ch.tint] },
+        whitewash: { mat: 'daub', tint: KAOLIN },
+      };
+      return { wall: wall[b.wall], trim: POLE };
+    }
     switch (b.wall) {
       case 'plaster':
         return { wall: { mat: 'daub', tint: [GREY, RED_EARTH, GREY, MUD][ch.tint] }, trim: POLE };

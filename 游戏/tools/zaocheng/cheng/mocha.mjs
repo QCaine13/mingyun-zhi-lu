@@ -37,8 +37,8 @@ const 棚 = { style: 'swahili', wall: 'adobe', roof: 'gable' };
 城.楼('liangshi', '粮市', 'market', 11, 24, 6, 4, 1, { ...白, variant: 5 });
 城.楼('kezhan', '海门客栈', 'inn', 20, 25, 7, 4, 1, { ...白, features: ['sign', 'arcade'], variant: 10 });
 城.楼('kafei', '咖啡大仓', 'market', 34, 25, 8, 4, 1, { ...白, features: ['arcade'], variant: 0 });
-城.楼('cang-1', '咖啡仓', 'warehouse', 44, 25, 4, 4, 1, { ...白, variant: 4 });
-城.楼('cang-2', '咖啡仓', 'warehouse', 50, 25, 4, 4, 1, { ...白, variant: 5 });
+城.楼('cang-1', '咖啡西仓', 'warehouse', 44, 25, 4, 4, 1, { ...白, variant: 4 });
+城.楼('cang-2', '咖啡东仓', 'warehouse', 50, 25, 4, 4, 1, { ...白, variant: 5 });
 // 海墙外：背贴着墙
 const 炮 = { ...白, features: ['crenellated'] };
 城.楼('paotai-xi', '西炮台', 'landmark', 1, 39, 4, 4, 1, { ...炮, floorHeight: 3.2 }).楼('paotai-dong', '东炮台', 'landmark', 51, 38, 5, 5, 1, { ...炮, floorHeight: 3.2 });

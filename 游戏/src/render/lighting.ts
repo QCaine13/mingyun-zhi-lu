@@ -378,8 +378,10 @@ export class Lighting {
     this.sunShadowDirty = true;
   }
 
-  setTime(name: TimeName, instant = false): void {
+  /** `seconds`: how long the sky takes to change over (default 1.6; the game lets it creep) */
+  setTime(name: TimeName, instant = false, seconds = 1.6): void {
     this.timeName = name;
+    this.duration = seconds;
     this.from = new LightState().lerpStates(this.state, this.state, 0);
     if (instant) this.from = LightState.from(PRESETS[name]);
     this.to = LightState.from(PRESETS[name]);

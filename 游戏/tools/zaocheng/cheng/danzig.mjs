@@ -52,10 +52,10 @@ const 窄楼 = (前缀, z, 们, d = 4) => 们.forEach(([x, w, 层, variant, o], 
 // 三排
 窄楼('nan', 36, [[47, 5, 2, 5]]);
 砖楼('kezhan', '吊门客栈', 'inn', 58, 31, 6, 4, 2, 8, { roof: 'hip', features: ['sign'] });
-砖楼('jiuhang', '酒行', 'tavern', 67, 31, 4, 4, 2, 10, { features: ['sign'] });
+砖楼('jiuhang', '吊门酒馆', 'tavern', 67, 31, 4, 4, 2, 10, { features: ['sign'] });
 // 粮仓岛：一排大粮仓背靠窄河
-[[2, 5, 3, 6], [7, 5, 3, 5], [20, 4, 3, 1], [24, 4, 3, 10]].forEach(([x, w, 层, v], i) => 砖楼(`cang-${i + 1}`, '粮仓', 'warehouse', x, 34, w, 4, 层, v));
-砖楼('liangcang', '大粮仓', 'warehouse', 14, 34, 5, 4, 4, 0, { features: ['sign'] });
+[[2, 5, 3, 6], [7, 5, 3, 5], [20, 4, 3, 1], [24, 4, 3, 10]].forEach(([x, w, 层, v], i) => 砖楼(`cang-${i + 1}`, ['铁货仓', '天鹅粮仓', '雄鹿粮仓', '灰雁粮仓'][i], 'warehouse', x, 34, w, 4, 层, v));
+砖楼('liangcang', '粮酒大仓', 'warehouse', 14, 34, 5, 4, 4, 0, { features: ['sign'] });
 // 河边
 砖楼('diaomen', '大木吊门', 'landmark', 45, 46, 8, 5, 4, 1, { roofTile: 'slate', floorHeight: 2.8, features: ['arcade'] });
 城.楼('diaocang', '吊门后的缆绳仓', 'warehouse', 47, 42, 5, 4, 1, { door: 'east', wall: 'timber', roof: 'shed', variant: 1, floorHeight: 2.2 });

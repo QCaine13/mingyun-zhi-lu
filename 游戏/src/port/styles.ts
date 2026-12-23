@@ -382,6 +382,8 @@ export const TREE_VARIANTS = [
   { id: 10, label: '猴面包树' },
   { id: 11, label: '芭蕉丛' },
   { id: 12, label: '槟榔树' },
+  { id: 13, label: '樱树' },
+  { id: 14, label: '红枫' },
 ] as const;
 
 /** NPC sprite palettes (names match src/art/placeholderCharacter.ts PALETTES). */

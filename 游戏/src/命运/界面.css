@@ -36,6 +36,20 @@
 .牌.多.选 .指, .牌 .货:focus-visible { background: #fff6dc; box-shadow: 0 0 0 2px #e0a93a inset; outline: none; }
 .牌 .缺 { opacity: .5; }
 
+/* 门脸上已经挂着写店名的匾：远处不再叠一块牌子；走近了，牌子上头写店名和它卖什么 */
+.层 .牌.有匾:not(.近) { opacity: 0; }
+.层 :is(.背面 .牌.有匾, .牌.有匾.挡).见:not(.近), .层.背面 .牌.有匾.见:not(.近) { opacity: .86; }
+.牌.铺 strong { display: none; }
+.牌.铺.近 strong, .背面 .牌.铺:not(.近) strong, .牌.铺.挡:not(.近) strong { display: block; padding: 4px 12px; background: #6b4322; color: #fff4d8; font-size: 18px; letter-spacing: .06em; text-align: center; white-space: nowrap; }
+.牌.铺 strong small { display: none; margin-left: 9px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #f0d6a4; }
+.牌.铺.近 strong small { display: inline; }
+.背面 .牌.铺:not(.近) .货, .牌.铺.挡:not(.近) .货 { display: none; }
+.牌.铺.近 { display: grid; }
+.牌.很多.近 { grid-template-columns: 1fr 1fr; }
+.牌.很多.近 strong, .牌.很多.近::after { grid-column: 1 / -1; }
+.牌.很多.近 .货:nth-child(odd) { border-left: 1px solid #c9ab74; }
+.牌.小:not(.近) img { display: none; }
+
 .信 { display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 0 6px; padding: 4px 10px; border-radius: 9px; background: #fffaf0; font-size: 14px; }
 .信 img { width: 24px; height: 24px; }
 .信 p { display: none; margin: 0; grid-column: 1 / -1; font-size: 16px; line-height: 1.5; width: max-content; max-width: 14em; padding: 2px 0 3px; }
@@ -56,6 +70,17 @@
 
 /* 正好压在话上的牌子，等话说完再出来 */
 .层 .避.避 { opacity: 0; }
+
+/* 室内：隐藏室外牌子、常驻船舱与时地，由室内顶栏接管 */
+.层.室内 .牌, .层.室内 .信, .层.室内 .渡, .层.室内 .船舱, .层.室内 .时地 { display: none; }
+.牌.入 { font-size: 15px; gap: 6px; padding: 2px 9px; opacity: 0; }
+.牌.入.见 { opacity: .78; }
+.牌.入.近 { opacity: 1; font-size: 19px; padding: 5px 14px; }
+.牌.入 small, .牌 .进标 { display: none; font-size: 12px; color: #7a4b24; font-weight: 700; }
+.牌.近 .进标, .牌.入.近 small { display: inline-block; }
+.牌.铺.近::after { content: "进入"; display: block; text-align: center; font-size: 12px; letter-spacing: .16em; color: #fff4d8; background: #6b4322; padding: 2px 6px; }
+.牌.小.近 { gap: 6px; padding: 4px 10px 4px 5px; font-size: 17px; }
+.牌.小.近::after { content: "进入"; font-size: 13px; color: #6b4322; }
 
 /* 海上：只剩城的名牌、舱里的货 */
 .海上 .牌, .海上 .信, .海上 .渡 { display: none; }
@@ -87,6 +112,7 @@
 .话 { position: absolute; left: 50%; top: 15%; transform: translateX(-50%); max-width: min(30em, 84vw); padding: 9px 22px; background: #1b120cd0; color: #fff1d6; font-size: 20px; line-height: 1.5; text-align: center; opacity: 0; transition: opacity .5s; }
 .话.亮 { opacity: 1; }
 .幕 { position: fixed; inset: 0; z-index: 10; background: #0d0a09; color: #f0deb8; display: grid; place-items: center; transition: opacity .85s; font: 500 28px/1.6 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .16em; }
+.幕.速 { transition: opacity .24s; }
 .幕.开 { opacity: 0; pointer-events: none; }
 
 @media (max-width: 560px), (max-height: 460px) {
@@ -97,6 +123,10 @@
   .银 img { width: 24px; height: 24px; }
   .牌.近 { font-size: 22px; }
   .牌.铺.近 { font-size: 19px; }
+  .牌.很多.近 { max-width: calc(100vw - 16px); }
+  .牌.很多.近 .货 { grid-template-columns: 30px 1fr auto 20px; padding: 2px 5px; gap: 5px; }
+  .牌.很多.近 .货 img { width: 30px; height: 30px; }
+  .牌.铺.近 .货 span { font-size: 15px; white-space: nowrap; }
   .时地 b { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .层 *, .幕 { transition: none; } }

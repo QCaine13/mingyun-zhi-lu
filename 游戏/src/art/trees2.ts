@@ -7,7 +7,7 @@ import { Pix, type Ramp, clamp01, hex, pick, ramp, rng } from './pixel';
 import { BARK, LEAF, type Blob, canopy, outline, trunk } from './trees';
 const softOutline = (p: Pix) => p.outline((c) => [c[0] * 0.8, c[1] * 0.82, c[2] * 0.8]);
 
-export const TREE2_ATLAS_W = 704;
+export const TREE2_ATLAS_W = 832;
 export const TREE2_ATLAS_H = 128;
 
 const FROND = ramp('#33461f', '#4a6428', '#628233', '#7c9e3d', '#98b84b', '#b5cf5e');
@@ -289,6 +289,48 @@ function bamboo(): Pix {
   softOutline(p);
   return p;
 }
+const CHERRY_BARK = ramp('#241a1b', '#392a29', '#523d39', '#6c534b', '#856a5f');
+const BLOSSOM = ramp('#9a6076', '#bd7f92', '#d79fac', '#e8bcc4', '#f3d5d8', '#fbeae9');
+const MAPLE = ramp('#3d1014', '#5f1a18', '#84291d', '#a83c22', '#c8562b', '#e07c3c');
+
+/** A branch as a tapering line of bark. */
+function branch(p: Pix, x0: number, y0: number, x1: number, y1: number, w: number, pal: Ramp): void {
+  const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, ww = Math.max(1, Math.round(w * (1 - t * 0.7))), x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * 2);
+    for (let k = 0; k < ww; k++) p.put(x + k, y, pal[k === 0 ? 3 : k === ww - 1 ? 1 : 2]);
+  }
+}
+
+/** Mountain cherry in flower: dark forked trunk, wide loose clouds of pale pink with the boughs showing through, petals dropping. */
+function sakura(): Pix {
+  const p = new Pix(72, 72), r = rng(171), out = p.outline.bind(p);
+  canopy(p, [{ x: 36, y: 20, r: 17, ry: 12 }, { x: 18, y: 28, r: 13, ry: 9 }, { x: 54, y: 27, r: 13, ry: 9 }, { x: 26, y: 13, r: 12, ry: 8 }, { x: 47, y: 14, r: 12, ry: 8 }, { x: 11, y: 35, r: 8, ry: 5 }, { x: 62, y: 34, r: 8, ry: 5 }], BLOSSOM, 171, 0.6);
+  // gaps between the clouds, then the boughs over them
+  for (const [gx, gy] of [[29, 27], [45, 25], [21, 21], [51, 21]] as const) for (let k = 0; k < 7; k++) p.put(gx + Math.floor(r() * 6) - 3, gy + Math.floor(r() * 3) - 1, BLOSSOM[0]);
+  out((c) => [c[0] * 0.68, c[1] * 0.58, c[2] * 0.66]);
+  for (let y = 40; y < 72; y++) { const w = y > 68 ? 6 : 4, x0 = 34 + Math.round(Math.sin(y * 0.22) * 1.2) - (y > 68 ? 1 : 0); for (let k = 0; k < w; k++) p.put(x0 + k, y, CHERRY_BARK[y % 5 === 0 && k < w - 1 ? 1 : k === 0 ? 4 : k === w - 1 ? 0 : 2]); }
+  for (const [x, y, w] of [[17, 29, 3], [55, 28, 3], [28, 16, 3], [45, 17, 3]] as const) branch(p, 35, 43, x, y, w, CHERRY_BARK);
+  for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()); const x = Math.round(36 + Math.cos(a) * d * 26), y = Math.round(24 + Math.sin(a) * d * 12); if (p.alpha(x, y)) { p.put(x, y, BLOSSOM[5]); p.put(x + 1, y, BLOSSOM[4]); } }
+  for (const [x, y] of [[14, 46], [23, 52], [51, 47], [60, 55], [46, 60], [27, 63]] as const) p.put(x, y, BLOSSOM[4]);
+  return p;
+}
+
+/** Japanese maple, one of the garden kinds that are red all year: low, several thin stems, flat layers of small leaves. */
+function maple(): Pix {
+  const p = new Pix(52, 56), r = rng(172);
+  const tiers: Blob[] = [{ x: 26, y: 11, r: 13, ry: 6 }, { x: 14, y: 20, r: 12, ry: 6 }, { x: 38, y: 19, r: 12, ry: 6 }, { x: 26, y: 26, r: 15, ry: 6 }, { x: 10, y: 31, r: 8, ry: 4 }, { x: 43, y: 30, r: 7, ry: 4 }];
+  for (const [x1, y1, w] of [[13, 22, 3], [39, 21, 3], [26, 14, 3]] as const) branch(p, 25, 54, x1, y1, w, CHERRY_BARK);
+  for (const [i, t] of tiers.entries()) {
+    const layer = new Pix(52, 56);
+    canopy(layer, [t], MAPLE, 172 + i * 7, 0.8);
+    outline(layer);
+    for (let y = 0; y < 56; y++) for (let x = 0; x < 52; x++) if (layer.alpha(x, y)) p.put(x, y, layer.get(x, y));
+  }
+  for (let i = 0; i < 40; i++) { const t = tiers[Math.floor(r() * tiers.length)], x = Math.round(t.x + (r() - 0.6) * t.r * 1.3), y = Math.round(t.y - r() * (t.ry ?? t.r) * 0.7); if (p.alpha(x, y)) p.put(x, y, MAPLE[5]); }
+  for (let y = 48; y < 56; y++) for (let k = 0; k < 4; k++) p.put(24 + k - (y > 53 && k === 0 ? 1 : 0), y, CHERRY_BARK[k === 0 ? 3 : k === 3 ? 0 : 2]);
+  return p;
+}
 const BARK_GREY2 = ramp('#2e2a25', '#443e36', '#5c5448', '#776d5d', '#918674');
 
 const SPRITES2: [string, () => Pix, [number, number]][] = [
@@ -301,6 +343,8 @@ const SPRITES2: [string, () => Pix, [number, number]][] = [
   ['areca', areca, [32, 112]],
   ['banyan', banyan, [128, 104]],
   ['bamboo', bamboo, [48, 88]],
+  ['sakura', sakura, [72, 72]],
+  ['maple', maple, [52, 56]],
 ];
 
 export interface TreeRect2 {

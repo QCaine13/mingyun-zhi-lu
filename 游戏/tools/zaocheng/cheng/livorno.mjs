@@ -56,15 +56,15 @@ const 堡 = { roof: 'flat', wall: 'brick', features: ['crenellated'], floorHeigh
 楼('sihang', '丝行', 'shop', 23, 23, 5, 4, 2, { variant: 5, features: ['balcony'] });
 楼('zahuo', '杂货行', 'shop', 38, 23, 5, 4, 2, { variant: 14 });
 // 码头前一排
-楼('jiuku', '酒窖', 'warehouse', 21, 34, 6, 5, 1, { wall: 'brick', variant: 11, floorHeight: 2.8 });
+楼('jiuku', '铁货仓', 'warehouse', 21, 34, 6, 5, 1, { wall: 'brick', variant: 11, floorHeight: 2.8 });
 楼('kezhan', '四国客栈', 'inn', 42, 34, 6, 4, 2, { variant: 1, features: ['balcony'] });
 // 新威尼斯：运河北岸的仓库，水门直接开在水上（人走的门朝北；朝水的那面样式自己会画一道水门）
-楼('shuicang-1', '临水仓库', 'warehouse', 51, 15, 5, 5, 2, { door: 'north', wall: 'brick' });
-楼('shuicang-2', '临水仓库', 'warehouse', 58, 15, 5, 5, 1, { door: 'north', wall: 'plaster', variant: 5 });
-楼('shuicang-3', '临水仓库', 'warehouse', 65, 15, 5, 5, 1, { door: 'north', wall: 'stone' });
+楼('shuicang-1', '临水西仓', 'warehouse', 51, 15, 5, 5, 2, { door: 'north', wall: 'brick' });
+楼('shuicang-2', '临水中仓', 'warehouse', 58, 15, 5, 5, 1, { door: 'north', wall: 'plaster', variant: 5 });
+楼('shuicang-3', '临水东仓', 'warehouse', 65, 15, 5, 5, 1, { door: 'north', wall: 'stone' });
 // 运河南岸
 楼('he-2', null, 'house', 66, 27, 4, 3, 1, { wall: 'whitewash' });
-楼('muliao', '船料行', 'warehouse', 57, 36, 6, 4, 1, { wall: 'timber', variant: 0, floorHeight: 2.8 });
+楼('muliao', '木料行', 'warehouse', 57, 36, 6, 4, 1, { wall: 'timber', variant: 0, floorHeight: 2.8 });
 
 // ---------------- 船 ----------------
 城.船('shang-1', 19, 58, 18, 5.2, 'fluyt', { label: '荷兰来的运粮船' });

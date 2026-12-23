@@ -13,13 +13,18 @@ declare module '*/经济.mjs' {
   export function 活货(本体: 本体型): string[];
 }
 interface 本体型 {
+  开始年: number;
   天气: Record<string, { 范围: [number, number, number, number]; 月: number[]; 常见: number }>;
-  物: Record<string, { 级?: string; 不远运?: boolean }>;
-  路: Record<string, { 连着: string[]; 走: string; 几季: number; 不搭客?: boolean }>;
-  事: Record<string, { 落在: string; 减产?: Record<string, number>; 减口?: number; 毁存货?: number; 阻断?: number }>;
+  地: Record<string, { 板块: string; 位置: [number, number]; 人口: number; 学识: number; 增长: number; 出产: Record<string, number>; 掌握: string[]; 有?: string[] }>;
+  技术: Record<string, { 做: string; 用: Record<string, number>; 顶几人: number; 难学: number; 要先会?: string[]; 要有?: string[] }>;
+  物: Record<string, { 类?: string; 级?: string; 不远运?: boolean; 缺不得?: boolean; 出自?: string; 出自谁手?: string; 渴望?: { 谁: string; 缘由: string }; 引发?: string; 伤痛?: string }>;
+  路: Record<string, { 连着: string[]; 走: string; 几季: number; 运力?: number; 不搭客?: boolean }>;
+  事: Record<string, { 落在: string; 减产?: Record<string, number>; 减口?: number; 毁存货?: number; 阻断?: number; 几季?: number }>;
 }
 interface 世型 {
   季: number;
+  人口: Record<string, number>;
+  掌握: Record<string, string[]>;
   价: Record<string, Record<string, number>>;
   常价: Record<string, Record<string, number>>;
   存货: Record<string, Record<string, number>>;

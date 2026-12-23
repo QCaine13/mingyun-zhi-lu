@@ -363,7 +363,7 @@
     { "id": "zhai-16", "kind": "house", "x": 63, "z": 36, "w": 4, "d": 4, "floors": 2, "floorHeight": 2.5, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true },
     { "id": "zhai-17", "kind": "house", "x": 75, "z": 36, "w": 4, "d": 4, "floors": 2, "floorHeight": 2.5, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 6 },
     { "id": "chuanfang", "name": "船棚", "kind": "shipyard", "x": 2, "z": 49, "w": 7, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 3 },
-    { "id": "huozhan", "name": "货栈", "kind": "warehouse", "x": 34, "z": 49, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 },
+    { "id": "huozhan", "name": "木料货栈", "kind": "warehouse", "x": 34, "z": 49, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 },
     { "id": "liangshi", "name": "粮码头", "kind": "market", "x": 49, "z": 49, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.8, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 1 },
     { "id": "haiguan", "name": "海关", "kind": "harbor", "x": 71, "z": 47, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.7, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 2 }
   ],

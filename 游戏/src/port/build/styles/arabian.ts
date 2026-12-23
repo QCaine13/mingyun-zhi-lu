@@ -35,7 +35,9 @@ import {
   battlements,
   shaftSlits,
 } from '../common';
-import { type Face, bx, dome, fbox, fp, fquad, merlons, ring } from '../geom';
+import { type Face, arcBlock, bx, disc, dome, fbox, fp, fquad, merlons, ring } from '../geom';
+import { DRUM, arabianDrum } from '../../heights';
+import { frustum } from '../massDraw';
 import type { MatKey } from '../materials';
 import type { BCtx, Part, PortCtx, StyleKit, StyleParts, Surface, TowerPlan } from '../types';
 import { treeOf } from '../types';
@@ -464,12 +466,58 @@ function well(P: PortCtx, cx: number, cz: number, h: number): void {
 
 // ---------------- towers ----------------
 /**
+ * The round gun tower of the Omani coast forts (Muscat's Jalali and Mirani; from general knowledge):
+ * a thick drum leaning in a little, no roof but a sunk platform for the guns, a round parapet with
+ * blunt merlons, few openings. Big ones carry guns and the flag.
+ */
+function drumTower(c: BCtx): void {
+  const x = (c.x0 + c.x1) / 2, z = (c.z0 + c.z1) / 2, r = (c.x1 - c.x0) / 2, top = r * DRUM.taper, H = c.H;
+  const W = surf(c, c.wall), dark = surf(c, { mat: c.wall.mat, tint: mul(c.wall.tint, 0.8) }), at = (y: number) => r + ((top - r) * (y - c.base + 0.3)) / (H - c.base + 0.3);
+  const seg = 20, TURN = Math.PI * 2, A = Math.PI / seg;
+  // the four corners the round foot leaves bare
+  box(dark, [c.x0, c.base - 0.3, c.z0], [c.x1, c.base + 0.04, c.z1], { v0: c.base });
+  frustum(dark, { x, z, y0: c.base - 0.3, y1: c.base + 0.4, r0: r + 0.1, r1: r + 0.03, seg });
+  frustum(W, { x, z, y0: c.base - 0.3, y1: H, r0: r, r1: top, seg });
+  // a roll moulding where the parapet starts
+  arcBlock(surf(c, c.trim), x, z, H - 0.22, H - 0.06, top - 0.1, top + 0.13, A, A + TURN, seg);
+  disc(surf(c, { mat: 'screed', tint: [0.92, 0.86, 0.76] }), x, z, H + 0.02, top, seg, A);
+  const ro = top + 0.05, ri = ro - DRUM.thick, y = H + DRUM.parapet;
+  arcBlock(W, x, z, H - 0.06, y, ri, ro, A, A + TURN, seg);
+  // blunt merlons, one of them never right over the door so a gun can look out there
+  const n = Math.max(8, Math.round((TURN * ro) / 0.82)), step = TURN / n;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI / 2 + (i + 0.5) * step;
+    arcBlock(W, x, z, y, y + DRUM.merlon * 0.62, ri, ro, a - step * 0.33, a + step * 0.33, 1);
+    arcBlock(W, x, z, y + DRUM.merlon * 0.62, y + DRUM.merlon, ri + 0.04, ro - 0.04, a - step * 0.2, a + step * 0.2, 1);
+  }
+  // loopholes low down, wider gun openings under the moulding; all in the seen half
+  for (const [k, deg] of [[0.42, 28], [0.42, 152], [0.55, 90], [0.8, 58], [0.8, 122], [0.8, 0], [0.8, 180]] as const) {
+    const yy = c.base + (H - c.base) * k, a = (deg * Math.PI) / 180, v: [number, number, number] = [Math.cos(a), 0, Math.sin(a)], rr = at(yy) * Math.cos(Math.PI / seg) + 0.03;
+    adecal(c.K(c.b.litWindows && k < 0.6 ? 'openLit' : 'open'), [x + v[0] * rr, yy, z + v[2] * rr], v, 'ar.slit', false, 0.05);
+  }
+  // the door sits in a flat plastered block, so it does not float in front of the curve
+  const f = c.doorF, hw = 0.68, h = Math.min(2.0, c.fh + 0.3);
+  fbox(surf(c, STUCCO), f, c.doorT - hw, c.doorT + hw, c.base - 0.3, c.base + h, -0.55, 0.02);
+  doorAt(c, f, c.doorT, { id: 'ar.door', frame: STUCCO, tint: DOOR[c.ch.accent], pad: 0.08 });
+  if (r >= 1.5) for (const [dx, dz] of [[0, 1], [1, 0], [-1, 0]] as const) {
+    // guns run out between the merlons, low enough to show only their muzzles from the street
+    const I = c.K('iron', [0.55, 0.55, 0.6]), a = ri - 0.45, b = ro + 0.42, yy = y + 0.1;
+    bx(I, [x + dx * a - (dz ? 0.09 : 0), yy - 0.09, z + dz * a - (dx ? 0.09 : 0)], [x + dx * b + (dz ? 0.09 : 0), yy + 0.09, z + dz * b + (dx ? 0.09 : 0)]);
+    bx(surf(c, TIMBER), [x + dx * (a - 0.1) - (dz ? 0.2 : 0), H, z + dz * (a - 0.1) - (dx ? 0.2 : 0)], [x + dx * (ri - 0.05) + (dz ? 0.2 : 0), yy - 0.09, z + dz * (ri - 0.05) + (dx ? 0.2 : 0)]);
+  }
+  c.parapetTop = y;
+  c.roofTop = Math.max(c.roofTop, y + DRUM.merlon);
+  if (r >= 2) flagpole(c, x, z, H, 3.4, c.P.port.flag, TIMBER);
+}
+
+/**
  * Tower-proportioned building (common.ts towerPlan): a plain shaft with slits and blind-arch panels,
  * crowned by a minaret top (corbelled gallery with stepped merlons, lantern stage, pointed dome,
  * jamur) for `belltower`, or a projecting stepped-merlon parapet with square corner turrets for
  * `crenellated`. The designer's roof choice is ignored here.
  */
 function tower(c: BCtx, t: TowerPlan): void {
+  if (t.crown === 'battlements' && arabianDrum(c.b)) return drumTower(c);
   walls(c, c.H);
   plinth(c, 0.2, { mat: c.wall.mat, tint: mul(c.wall.tint, 0.78) }, 0.04);
   doorAt(c, c.doorF, c.doorT, { id: 'ar.door', frame: STUCCO, tint: DOOR[c.ch.accent], pad: 0.08 });

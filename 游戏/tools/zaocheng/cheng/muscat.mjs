@@ -8,7 +8,7 @@ const 宽 = 70, 深 = 64;
 const 城 = 开城({
   id: 'muscat', 名: '马斯喀特', 样式: 'arabian', 宽, 深, 底: 场级, 地: 'e', 边: { south: 'water' },
   说明:
-    '1700 年前后的马斯喀特，阿曼伊玛目的海港（合成布局，凭一般知识）。图的南 = 真实的北，也就是湾口；所以图的西 = 真实的东：西边岩顶是贾拉里堡，东边岩顶是米拉尼堡，两座都是葡萄牙人留下、1650 年起归阿曼人的。为了好玩挪过、缩过的：真实的石山高得多，这里最高不到九格，堡垒的岩顶四格；湾口收窄了；椰枣园和水渠真实里要出城往内陆走，这里放在西门外；伊玛目平时住在内陆，港里的宫楼画得比实际气派；清真寺照当地习惯不立高塔。城墙只画了西门两边一小段，别处靠山。样式借用：堡垒和瞭望塔的圆塔用北欧样式（真的塔是平顶炮台，没有这种锥顶和格子窗），棕榈叶棚屋用斯瓦希里样式的茅草屋，阿曼战船用欧洲式的 nau，三角帆船用 pattamar 和 mtepe 代替。没有岩石地面，用卵石地代替。',
+    '1700 年前后的马斯喀特，阿曼伊玛目的海港（合成布局，凭一般知识）。图的南 = 真实的北，也就是湾口；所以图的西 = 真实的东：西边岩顶是贾拉里堡，东边岩顶是米拉尼堡，两座都是葡萄牙人留下、1650 年起归阿曼人的。为了好玩挪过、缩过的：真实的石山高得多，这里最高不到九格，堡垒的岩顶四格；湾口收窄了；椰枣园和水渠真实里要出城往内陆走，这里放在西门外；伊玛目平时住在内陆，港里的宫楼画得比实际气派；清真寺照当地习惯不立高塔。城墙只画了西门两边一小段，别处靠山。圆塔是平顶炮台，垛口和炮位的样子凭一般知识。样式借用：棕榈叶棚屋用斯瓦希里样式的茅草屋，阿曼战船用欧洲式的 nau，三角帆船用 pattamar 和 mtepe 代替。没有岩石地面，用卵石地代替。',
 });
 
 // ---------------- 地 ----------------
@@ -51,8 +51,8 @@ for (let i = 0; i < 3; i++) {
 const 平 = { roof: 'flat', roofTile: 'plastered' };
 const 土 = { ...平, wall: 'adobe' }, 灰 = { ...平, wall: 'plaster' }, 白 = { ...平, wall: 'whitewash' }, 石 = { ...平, wall: 'stone' };
 const 台 = ['balcony'], 垛 = ['balcony', 'crenellated'], 铺面 = ['sign', 'arcade'];
-// 两座堡垒：北欧样式的石头圆塔，中间一段带垛口的石墙楼
-const 塔 = { style: 'northern', wall: 'stone', roof: 'flat', roofTile: 'slate', features: ['crenellated'] };
+// 两座堡垒：平顶的石头圆塔（landmark + crenellated + plastered + 方底四层以上），中间一段带垛口的石墙楼
+const 塔 = { wall: 'stone', roof: 'flat', roofTile: 'plastered', features: ['crenellated'] };
 城.楼('xibao-da', '贾拉里堡大圆塔', 'landmark', 1, 36, 4, 4, 4, { ...塔, floorHeight: 2 }).楼('xibao', '贾拉里堡', 'landmark', 5, 37, 4, 3, 1, { ...石, features: ['crenellated'], floorHeight: 3.6 }).楼('xibao-xiao', '贾拉里堡小圆塔', 'landmark', 9, 37, 3, 3, 4, { ...塔, floorHeight: 1.6 });
 城.楼('dongbao-da', '米拉尼堡大圆塔', 'landmark', 66, 36, 4, 4, 4, { ...塔, floorHeight: 2 }).楼('dongbao', '米拉尼堡', 'landmark', 63, 37, 3, 3, 1, { ...石, features: ['crenellated'], floorHeight: 3.6 }).楼('dongbao-xiao', '米拉尼堡小圆塔', 'landmark', 60, 37, 3, 3, 4, { ...塔, floorHeight: 1.6 });
 // 山顶的两座瞭望塔：先把塔脚下铲平，门口也留一块
@@ -74,7 +74,7 @@ const 塔 = { style: 'northern', wall: 'stone', roof: 'flat', roofTile: 'slate',
 // 海边
 城.楼('shuiguan', '税关', 'harbor', 18, 35, 5, 4, 1, 白);
 城.楼('cang', '枣子仓', 'warehouse', 37, 35, 5, 4, 1, { ...土, variant: 4 });
-城.楼('chuanchang', '船木场', 'shipyard', 46, 33, 7, 4, 1, { wall: 'timber', roof: 'gable' });
+城.楼('chuanchang', '船料铁铺', 'shipyard', 46, 33, 7, 4, 1, { wall: 'timber', roof: 'gable' });
 const 棚 = { style: 'swahili', wall: 'adobe', roof: 'gable' };
 城.楼('peng-1', null, 'house', 53, 34, 4, 3, 1, 棚).楼('peng-3', null, 'house', 12, 18, 4, 3, 1, 棚);
 

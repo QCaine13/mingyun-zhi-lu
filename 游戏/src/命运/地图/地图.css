@@ -1,0 +1,77 @@
+.开图 { position: absolute; right: 22px; top: 88px; display: flex; align-items: center; gap: 7px; pointer-events: auto; padding: 5px 12px 5px 7px !important; background: #f3e6c6 !important; border: 2px solid #4a2c18 !important; box-shadow: 0 2px 0 #4a2c18, 0 0 0 1px #d9c08a inset; font-size: 16px !important; }
+.层 .开图 img { width: 28px; height: 28px; }
+.开图:hover, .开图:focus-visible { background: #fff6dc !important; outline: none; }
+.层.室内 .开图 { display: none; }
+
+.指路 { position: absolute; left: 0; top: 0; display: none; align-items: center; gap: 7px; padding: 3px 11px; background: #b3482c; color: #fff4dc; border: 2px solid #4a2c18; font-size: 16px; white-space: nowrap; will-change: transform; z-index: 2; }
+.指路.见 { display: flex; }
+.指路 i { font: 700 15px/1 system-ui, sans-serif; font-style: normal; }
+.室内 .指路, .海上 .指路 { display: none; }
+.渡 button.旗 { background: #b3482c; }
+
+.图层 { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: #0d0a09b8; color: #2f1d12; font: 600 16px/1.35 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; user-select: none; -webkit-user-select: none; }
+.图层[hidden], .图层 [hidden] { display: none !important; }
+.图层 img { image-rendering: pixelated; display: block; }
+.图层 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; }
+.图框 { display: flex; flex-direction: column; width: min(1500px, 96vw); height: min(960px, 94vh); height: min(960px, 94dvh); background: #ecdcb4; border: 3px solid #4a2c18; box-shadow: 0 0 0 2px #c79b45 inset, 0 14px 40px #000a; padding: 12px; box-sizing: border-box; }
+.图头 { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 9px; }
+.图层 .图签 { padding: 6px 20px; font-size: 19px; background: #d3bb87; border: 2px solid #4a2c18; }
+.图层 .图签[aria-pressed="true"] { background: #6b4322; color: #fff4d8; }
+.图层 .图合 { margin-left: auto; padding: 6px 18px; background: #6b4322; color: #fff4d8; border: 2px solid #4a2c18; }
+.图层 button:focus-visible { outline: 3px solid #e0a93a; outline-offset: 1px; }
+.图身 { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 290px; gap: 12px; }
+.图面 { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: grid; place-items: center; }
+[data-page="海"] .图面 { border: 2px solid #4a2c18; background: #dcc793; }
+.图边 { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #8a6238 #dcc793; min-height: 0; padding-right: 4px; }
+.图边 h2 { margin: 0; font-size: 28px; } .图边 h3 { margin: 14px 0 6px; font-size: 16px; color: #7a4b24; border-bottom: 1px solid #b99a62; } .图边 h3 small { margin-left: 8px; font-weight: 500; font-size: 13px; }
+.图话 { margin: 2px 0 8px; font-weight: 500; font-size: 15px; color: #5a3f28; }
+.图等 { margin: 0; font-size: 20px; }
+
+.城纸 { position: relative; box-shadow: 0 0 0 2px #4a2c18; }
+.城纸 canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.路层 { pointer-events: none; }
+.店标, .地名, .来客, .我标 { position: absolute; transform: translate(-50%, -50%); }
+.图层 .店标 { display: grid; justify-items: center; z-index: 1; }
+.店标 img { width: 24px; height: 24px; padding: 2px; background: #f8ecce; border: 2px solid #4a2c18; }
+.店标 span, .地名, .来客 span { font-size: 13px; line-height: 1.15; white-space: nowrap; padding: 0 3px; text-shadow: 0 0 3px #f8ecce, 0 0 3px #f8ecce, 0 1px 2px #f8ecce, 0 -1px 2px #f8ecce; }
+.店标 span { background: #f8ecced9; }
+.地名 { font-weight: 500; font-size: 12px; color: #33425a; }
+.店标:hover, .店标:focus-visible { z-index: 5; } .店标:hover img { background: #fff; }
+.店标.码头 img { background: #cfe3d8; }
+.店标.旗 { z-index: 4; } .店标.旗 img { background: #b3301c; border-color: #fff3d6; box-shadow: 0 0 0 2px #b3301c; } .店标.旗 span { background: #b3301c; color: #fff4dc; text-shadow: none; }
+.来客 { z-index: 2; display: grid; justify-items: center; pointer-events: none; } .来客 i { font: 700 13px/12px system-ui, sans-serif; background: #fffaf0; border: 2px solid #4a2c18; border-radius: 8px; padding: 0 5px 3px; } .来客 span { font-size: 12px; font-weight: 500; }
+.我标 { z-index: 6; pointer-events: none; width: 26px; height: 26px; } .我标::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #fff3d6; background: #b3301c55; box-shadow: 0 0 0 2px #b3301c; animation: 我标 1.6s infinite; }
+.我标 i { position: absolute; inset: 4px; background: #fff3d6; clip-path: polygon(50% 100%, 12% 8%, 50% 30%, 88% 8%); } .我标.up i { rotate: 180deg; } .我标.left i { rotate: 90deg; } .我标.right i { rotate: -90deg; }
+@keyframes 我标 { 50% { scale: 1.25; } }
+
+.名册 { display: grid; gap: 4px; }
+.图层 .册行 { display: grid; grid-template-columns: 34px 1fr; gap: 0 8px; align-items: center; text-align: left; padding: 5px 8px; background: #f8ecce; border: 2px solid #b99a62; }
+.册行 > img { width: 32px; height: 32px; grid-row: 1 / 3; } .册行 b { font-size: 17px; } .册行 small { display: flex; flex-wrap: wrap; gap: 1px 3px; font-size: 13px; font-weight: 500; color: #6a4d31; } .册行 small img { width: 20px; height: 20px; }
+.册行:hover { background: #fffaf0; } .图层 .册行.旗 { background: #b3482c; border-color: #4a2c18; color: #fff4dc; } .册行.旗 small { color: #ffe3b3; }
+
+.海纸 { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } .海纸:active { cursor: grabbing; }
+.图层 .城标 { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.城标 i { position: absolute; left: -7px; top: -7px; width: 10px; height: 10px; background: #f6e9c8; border: 2px solid #4a2c18; } .城标::before { content: ""; position: absolute; inset: -15px; }
+.城标 span { position: absolute; white-space: nowrap; font-size: 15px; line-height: 20px; padding: 0 5px; background: #f8ecced0; border: 1px solid #4a2c1880; }
+.城标.右 span, .城标.无名 span { left: 9px; top: -11px; } .城标.左 span { right: 9px; top: -11px; } .城标.上 span { left: 0; bottom: 10px; transform: translateX(-50%); } .城标.下 span { left: 0; top: 10px; transform: translateX(-50%); }
+.城标.无名 span { display: none; } .城标.无名:hover span, .城标.无名:focus-visible span { display: block; } .城标:hover, .城标:focus-visible { z-index: 4; }
+.城标.到过 i { background: #4a2c18; } .城标.在 { z-index: 3; } .城标.在 i { background: #b3301c; border-color: #fff3d6; box-shadow: 0 0 0 2px #b3301c; rotate: 45deg; } .城标.在 span { background: #6b4322; color: #fff4d8; }
+.城标.选 { z-index: 3; } .城标.选 span { outline: 2px solid #b3301c; } .城标.旗 span { background: #b3301c; color: #fff4dc; } .城标.旗 span::before { content: "⚑ "; }
+.船标 { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5; filter: drop-shadow(0 0 2px #fff3d6) drop-shadow(0 0 2px #fff3d6); } .船标 img { width: 48px; height: 48px; }
+.图钮 { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; z-index: 6; } .图层 .图钮 button { width: 42px; height: 42px; font-size: 21px; background: #f3e6c6; border: 2px solid #4a2c18; }
+.货列 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px 2px; } .货列 span { display: grid; justify-items: center; padding: 3px 0; } .货列 img { width: 32px; height: 32px; } .货列 small { font-size: 12px; font-weight: 500; } .货列 .名 { background: #f8ecce; box-shadow: 0 0 0 2px #b3301c inset; }
+.闻列 p { display: flex; align-items: center; gap: 8px; margin: 3px 0; } .闻列 img { width: 28px; height: 28px; } .闻列 span { margin-left: auto; font: inherit; font-size: 15px; letter-spacing: 0; }
+.程 { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; margin: 0 0 12px; } .程 span { color: #b3301c; font-size: 12px; letter-spacing: 1px; }
+.图层 .插旗 { width: 100%; padding: 9px; background: #b3482c; color: #fff4dc; border: 2px solid #4a2c18; font-size: 17px; }
+.去列 { display: grid; gap: 4px; } .图层 .去列 button { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #f8ecce; border: 2px solid #b99a62; } .去列 small { color: #b3301c; font-size: 12px; } .去列 .断 b { text-decoration: line-through; }
+
+@media (max-width: 860px) {
+  .图框 { width: 100vw; height: 100vh; height: 100dvh; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); border-width: 0; }
+  .图身 { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .图层 .图签, .图层 .图合 { font-size: 17px; padding: 8px 13px; }
+  .店标 span, .地名, .来客 span { display: none; } .店标.旗 span { display: block; }
+  .店标 img { width: 20px; height: 20px; padding: 1px; }
+}
+@media (max-width: 560px), (max-height: 460px) { .开图 { right: 12px; top: 70px; } }
+@media (max-height: 460px) and (min-width: 600px) { .图身 { grid-template-columns: 1fr 240px; grid-template-rows: none; } }
+@media (prefers-reduced-motion: reduce) { .我标::before { animation: none; } }

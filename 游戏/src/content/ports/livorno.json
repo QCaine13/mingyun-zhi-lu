@@ -172,13 +172,13 @@
     { "id": "yaohang", "name": "药行", "kind": "shop", "x": 15, "z": 23, "w": 5, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 11 },
     { "id": "sihang", "name": "丝行", "kind": "shop", "x": 23, "z": 23, "w": 5, "d": 4, "floors": 2, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "features": ["balcony"], "variant": 5 },
     { "id": "zahuo", "name": "杂货行", "kind": "shop", "x": 38, "z": 23, "w": 5, "d": 4, "floors": 2, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 14 },
-    { "id": "jiuku", "name": "酒窖", "kind": "warehouse", "x": 21, "z": 34, "w": 6, "d": 5, "floors": 1, "floorHeight": 2.8, "roof": "hip", "roofTile": "terracotta", "wall": "brick", "door": "south", "litWindows": true, "variant": 11 },
+    { "id": "jiuku", "name": "铁货仓", "kind": "warehouse", "x": 21, "z": 34, "w": 6, "d": 5, "floors": 1, "floorHeight": 2.8, "roof": "hip", "roofTile": "terracotta", "wall": "brick", "door": "south", "litWindows": true, "variant": 11 },
     { "id": "kezhan", "name": "四国客栈", "kind": "inn", "x": 42, "z": 34, "w": 6, "d": 4, "floors": 2, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "features": ["balcony"], "variant": 1 },
-    { "id": "shuicang-1", "name": "临水仓库", "kind": "warehouse", "x": 51, "z": 15, "w": 5, "d": 5, "floors": 2, "roof": "hip", "roofTile": "terracotta", "wall": "brick", "door": "north", "litWindows": true, "variant": 5 },
-    { "id": "shuicang-2", "name": "临水仓库", "kind": "warehouse", "x": 58, "z": 15, "w": 5, "d": 5, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "north", "litWindows": true, "variant": 5 },
-    { "id": "shuicang-3", "name": "临水仓库", "kind": "warehouse", "x": 65, "z": 15, "w": 5, "d": 5, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "stone", "door": "north", "litWindows": true, "variant": 11 },
+    { "id": "shuicang-1", "name": "临水西仓", "kind": "warehouse", "x": 51, "z": 15, "w": 5, "d": 5, "floors": 2, "roof": "hip", "roofTile": "terracotta", "wall": "brick", "door": "north", "litWindows": true, "variant": 5 },
+    { "id": "shuicang-2", "name": "临水中仓", "kind": "warehouse", "x": 58, "z": 15, "w": 5, "d": 5, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "north", "litWindows": true, "variant": 5 },
+    { "id": "shuicang-3", "name": "临水东仓", "kind": "warehouse", "x": 65, "z": 15, "w": 5, "d": 5, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "stone", "door": "north", "litWindows": true, "variant": 11 },
     { "id": "he-2", "kind": "house", "x": 66, "z": 27, "w": 4, "d": 3, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 4 },
-    { "id": "muliao", "name": "船料行", "kind": "warehouse", "x": 57, "z": 36, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.8, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true }
+    { "id": "muliao", "name": "木料行", "kind": "warehouse", "x": 57, "z": 36, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.8, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true }
   ],
   "props": [
     { "id": "shang-1", "label": "荷兰来的运粮船", "type": "boat", "x": 19, "z": 58, "length": 18, "beam": 5.2, "heading": "x", "kind": "fluyt" },

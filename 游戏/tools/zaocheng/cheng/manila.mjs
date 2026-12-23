@@ -54,11 +54,11 @@ const 木楼 = { wall: 'timber', roof: 'hip', features: ['balcony'], floorHeight
 楼('xiudaoyuan', '圣奥古斯丁修道院', 'temple', 69, 0, 4, 8, 2, { wall: 'plaster', floorHeight: 2.6, features: ['belltower'], variant: 2 });
 // 墙城：桥头大街北面，下层石头上层木头的楼
 楼('zhenzhu', '珍珠行', 'shop', 45, 21, 5, 4, 1, { roof: 'hip', wall: 'stone', features: ['sign'], floorHeight: 2.6 });
-楼('zahuo', '洋货铺', 'shop', 52, 21, 5, 4, 2, { ...木楼, features: ['sign', 'balcony'] });
+楼('zahuo', '香料铺', 'shop', 52, 21, 5, 4, 2, { ...木楼, features: ['sign', 'balcony'] });
 楼('kezhan', '大帆船客栈', 'inn', 60, 21, 6, 4, 2, { ...木楼, features: ['sign', 'balcony'] });
 楼('cheng-1', null, 'house', 69, 21, 4, 4, 1, { wall: 'plaster', roof: 'hip', variant: 3 });
 // 墙城：南排
-楼('pihang', '皮行', 'shop', 53, 31, 5, 4, 1, { wall: 'plaster', features: ['sign'] });
+楼('pihang', '皮木行', 'shop', 53, 31, 5, 4, 1, { wall: 'plaster', features: ['sign'] });
 楼('cheng-2', null, 'house', 68, 32, 4, 3, 1, { wall: 'timber', roof: 'hip' });
 楼('liangshi', '米市', 'market', 60, 31, 6, 4, 1, { roof: 'hip', wall: 'whitewash', features: ['arcade'] });
 楼('chengbao', '圣地亚哥堡', 'landmark', 44, 38, 7, 5, 1, { roof: 'flat', wall: 'stone', features: ['crenellated'], floorHeight: 3.6, litWindows: false });
@@ -81,7 +81,7 @@ const 木楼 = { wall: 'timber', roof: 'hip', features: ['balcony'], floorHeight
 楼('ba-8', null, 'house', 11, 32, 4, 4, 1, 华);
 楼('ba-9', '银匠铺', 'shop', 18, 33, 4, 3, 1, { wall: 'timber', roof: 'hip', features: ['sign'] });
 // 水边
-楼('chuanchang', '船厂铺', 'shipyard', 65, 42, 7, 4, 1, { wall: 'timber', floorHeight: 2 });
+楼('chuanchang', '船厂铁铺', 'shipyard', 65, 42, 7, 4, 1, { wall: 'timber', floorHeight: 2 });
 楼('huozhan', '生丝栈房', 'warehouse', 23, 40, 6, 4, 1, { wall: 'stone', floorHeight: 2 });
 楼('peng-1', null, 'house', 1, 40, 3, 3, 1, { ...棚, roof: 'hip' });
 楼('peng-2', null, 'house', 6, 41, 4, 3, 1, 棚);

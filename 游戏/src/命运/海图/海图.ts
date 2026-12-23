@@ -14,7 +14,8 @@ import { 兽图集, 兽宽, 兽高, 树图, 树宽, 树高, 画云, 鱼图, 鱼�
 import { 造山 } from './山.ts';
 import { 云处, 云数, 受云影 } from './云影.ts';
 import { 海面, 风暴处 } from './海.ts';
-import { 船影, 城影, 密, 月补, type 船种 } from './小影.ts';
+import { 船影, 城影, 密, 月补 } from './小影.ts';
+import type { 船种 } from './路船.ts';
 import { 城样们, 站 } from './小城.ts';
 import 位表 from './城位.json';
 

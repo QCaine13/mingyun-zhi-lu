@@ -7,6 +7,7 @@ import { buildShip, type ShipFlavor } from '../../port/build/ships.ts';
 import { buildPort } from '../../port/buildPort.ts';
 import type { BoatProp, PortLayout } from '../../port/layout.ts';
 import type { 城样 } from './小城.ts';
+import type { 船种 } from './路船.ts';
 import { setWindUniform } from '../../render/animation.ts';
 import type { LightState } from '../../render/lighting.ts';
 
@@ -71,12 +72,14 @@ export class 小影 {
 }
 
 // ── 船 ──
-export type 船种 = '福船' | '戎克' | '舢板' | '大帆船' | '三桅船' | '阿拉伯帆船' | '印度帆船' | '缝合船' | '渔船';
 const 船表: Record<船种, { kind: BoatProp['kind']; 味: ShipFlavor; 长: number; 宽: number; 图长: number }> = {
   福船: { kind: 'junk', 味: 'chinese', 长: 16, 宽: 5, 图长: 1.9 }, 戎克: { kind: 'junk', 味: 'chinese', 长: 10, 宽: 3.4, 图长: 1.15 }, 舢板: { kind: 'sampan', 味: 'chinese', 长: 6, 宽: 2, 图长: 0.75 },
   大帆船: { kind: 'nau', 味: 'iberian', 长: 18, 宽: 5.6, 图长: 2 }, 三桅船: { kind: 'caravel', 味: 'iberian', 长: 14, 宽: 4.4, 图长: 1.6 },
   阿拉伯帆船: { kind: 'caravel', 味: 'dhow', 长: 14, 宽: 4.2, 图长: 1.6 }, 印度帆船: { kind: 'pattamar', 味: 'malabar', 长: 13, 宽: 3.8, 图长: 1.45 }, 缝合船: { kind: 'mtepe', 味: 'swahili', 长: 11, 宽: 3.4, 图长: 1.2 }, 渔船: { kind: 'fishing', 味: 'dhow', 长: 8, 宽: 2.6, 图长: 0.9 },
-} as never;
+  // 荷兰、意大利、日本的船自带样子和旗，味只是占位
+  笛形船: { kind: 'fluyt', 味: 'iberian', 长: 16, 宽: 4.6, 图长: 1.75 }, 公司大船: { kind: 'indiaman', 味: 'iberian', 长: 20, 宽: 6, 图长: 2.2 },
+  桨帆船: { kind: 'galley', 味: 'iberian', 长: 20, 宽: 3.2, 图长: 2.1 }, 塔坦船: { kind: 'tartana', 味: 'iberian', 长: 11, 宽: 3.2, 图长: 1.25 }, 弁才船: { kind: 'bezaisen', 味: 'iberian', 长: 14, 宽: 4.6, 图长: 1.6 },
+};
 export class 船影 extends 小影 {
   readonly 图长: number;
   private 模: THREE.Group; private 材: Materials;

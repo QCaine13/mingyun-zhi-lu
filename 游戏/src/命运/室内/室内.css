@@ -1,0 +1,491 @@
+/* 室内场景与独立弹出交互界面：深胡桃木 + 羊皮纸 + 像素背景与立绘 */
+.室 {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  overflow: hidden;
+  background: #140e0a;
+  color: #f4e6c6;
+  font: 500 17px/1.5 "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.室.开 { display: block; }
+
+.室 .背景 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: filter 0.35s ease;
+}
+.室 .背景.插画 {
+  image-rendering: auto;
+}
+.室[data-time="dawn"] .背景.插画 { filter: brightness(0.92) sepia(0.12) saturate(1.08); }
+.室[data-time="day"] .背景.插画 { filter: brightness(1) saturate(1.04); }
+.室[data-time="dusk"] .背景.插画 { filter: brightness(0.84) sepia(0.22) contrast(1.04); }
+.室[data-time="night"] .背景.插画 { filter: brightness(0.68) contrast(1.08) hue-rotate(-6deg); }
+.室 .晕 {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 32%, rgba(12, 8, 6, 0.56) 100%),
+    linear-gradient(to bottom, rgba(16, 10, 7, 0.45) 0%, transparent 18%, transparent 62%, rgba(14, 9, 6, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* 顶栏：建筑匾额、银两船舱、离开 */
+.室顶 {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left));
+  right: max(18px, env(safe-area-inset-right));
+  top: max(14px, env(safe-area-inset-top));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  z-index: 3;
+}
+.室匾 {
+  background: rgba(34, 21, 13, 0.9);
+  border: 2px solid #c99c4a;
+  box-shadow: 0 3px 0 #1b110b, 0 0 0 1px #5c3d22 inset;
+  padding: 6px 16px;
+}
+.室匾 b { display: block; font-size: 22px; letter-spacing: 0.08em; color: #fff2d4; line-height: 1.2; }
+.室匾 span { font-size: 13px; color: #d9be8c; letter-spacing: 0.06em; }
+
+.室顶右 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.室态 {
+  background: rgba(34, 21, 13, 0.88);
+  border: 1.5px solid #8a6436;
+  padding: 5px 12px;
+  font-size: 15px;
+  color: #f6e7c4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.室态 img { width: 22px; height: 22px; image-rendering: pixelated; }
+.室顶 button {
+  background: #4e2f1a;
+  color: #fff2d6;
+  border: 2px solid #c99c4a;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.室顶 button:hover, .室顶 button:focus-visible { background: #6b4125; outline: none; }
+
+/* 人物立绘舞台：左槽常驻主理人/女招待，右槽仅在对话客座 NPC 时滑入 */
+.室舞台 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 132px;
+  top: 72px;
+  padding: 0 clamp(24px, 7vw, 120px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+.室槽 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 1px;
+}
+.室右 {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.室右.有 {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 右上在场人物名单（客座 NPC 默认不占立绘位置，点名单切换至右侧对话） */
+.室名单 {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  top: calc(max(14px, env(safe-area-inset-top)) + 54px);
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 170px;
+  padding: 8px 10px 10px;
+  background: rgba(29, 18, 12, 0.9);
+  border: 2px solid #c99c4a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52), 0 0 0 1px #5e3d21 inset;
+}
+.室名单.开 { display: flex; }
+.室名单题 {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #e6c688;
+  border-bottom: 1px solid rgba(201, 156, 74, 0.45);
+  padding-bottom: 3px;
+  margin-bottom: 2px;
+}
+.室名项 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  background: rgba(68, 42, 24, 0.72);
+  border: 1px solid #8a6436;
+  color: #f6e7c4;
+  font: 500 14px/1.2 "Songti SC", "Noto Serif CJK SC", serif;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.室名项 i { font-style: normal; font-size: 11px; color: #f0be4c; }
+.室名项 .称 {
+  font-style: normal;
+  font-size: 11px;
+  color: #ffdca0;
+  padding: 0 5px;
+  background: rgba(140, 80, 34, 0.62);
+  border-radius: 2px;
+}
+.室名项:hover, .室名项:focus-visible {
+  background: rgba(108, 66, 36, 0.9);
+  border-color: #f0be4c;
+  outline: none;
+}
+.室名项.选 {
+  background: #8c4f24;
+  border-color: #f4ca6c;
+  color: #fff6e0;
+}
+.室人 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+  transform-origin: bottom center;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.室人 img {
+  height: min(56vh, 430px);
+  width: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  animation: 室呼吸 3.8s ease-in-out infinite;
+}
+.室人 img.插画 {
+  height: min(68vh, 520px);
+  image-rendering: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.62));
+}
+.室人.暗 {
+  transform: scale(0.9);
+  filter: brightness(0.7) saturate(0.85);
+  opacity: 0.9;
+}
+.室人.暗:hover { opacity: 1; filter: brightness(0.9); }
+.室人.亮 { transform: scale(1.02); z-index: 2; }
+.室人标 {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 10px;
+  font-size: 13px;
+  background: rgba(34, 21, 13, 0.92);
+  border: 1px solid #966d3c;
+  color: #f4e2bc;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.室人标 .称 {
+  font-style: normal;
+  font-size: 11px;
+  color: #ffdca0;
+  padding: 0 5px;
+  background: rgba(140, 80, 34, 0.55);
+  border-radius: 2px;
+}
+.室人标.重 {
+  border-color: #f0be4c;
+  color: #ffe08a;
+}
+.室人标.重::before { content: "◆"; color: #f0be4c; }
+
+@keyframes 室呼吸 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* 底部对话栏 + 右侧行动按钮 */
+.室底 {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left));
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: stretch;
+  z-index: 4;
+  min-height: 136px;
+  max-height: 190px;
+}
+.室话框 {
+  position: relative;
+  background: rgba(29, 18, 12, 0.93);
+  border: 2px solid #c99c4a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 0 1px #5e3d21 inset;
+  padding: 22px 22px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.室名牌 {
+  position: absolute;
+  left: 16px;
+  top: -19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #613a1f;
+  border: 2px solid #d4a64c;
+  padding: 2px 14px 2px 6px;
+  color: #fff4d8;
+  font-size: 17px;
+  font-weight: 700;
+}
+.室名牌 .称标 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3a2010;
+  background: #f0c975;
+  padding: 1px 7px;
+  border-radius: 2px;
+}
+.室名牌 b { font-size: 17px; font-weight: 700; }
+.室名牌 small { font-size: 12px; font-weight: 500; color: #edd19a; }
+.室名牌.重 { background: #75301f; }
+.室文 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.55;
+  color: #fff3da;
+  min-height: 2.2em;
+}
+.室续 {
+  align-self: flex-end;
+  font-size: 12px;
+  color: #d4b47c;
+  letter-spacing: 0.08em;
+}
+
+.室行 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 150px;
+}
+.室行 button {
+  padding: 8px 16px;
+  background: #f2e4c2;
+  color: #2f1d12;
+  border: 2px solid #4a2c18;
+  box-shadow: 0 2px 0 #26160c, 0 0 0 1px #d7ba82 inset;
+  font: 700 16px/1.2 "Songti SC", "Noto Serif CJK SC", serif;
+  cursor: pointer;
+  text-align: center;
+}
+.室行 button.主 {
+  background: #c78b36;
+  color: #fff6e0;
+  border-color: #3d2210;
+  box-shadow: 0 2px 0 #1f1007, 0 0 0 1px #f2c46d inset;
+}
+.室行 button.退 {
+  background: #4e3220;
+  color: #edd8b0;
+  border-color: #8f683a;
+  box-shadow: 0 2px 0 #1c1008;
+}
+.室行 button:hover, .室行 button:focus-visible { filter: brightness(1.08); outline: none; }
+.室行 button:active { translate: 0 1px; }
+
+/* 独立弹出交互界面 */
+.室窗罩 {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: rgba(12, 8, 5, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.室窗罩.开 { display: flex; }
+.室窗 {
+  width: min(820px, 94vw);
+  max-height: 82vh;
+  overflow-y: auto;
+  background: #f4e8ca;
+  color: #2f1d12;
+  border: 3px solid #4a2c18;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 0 2px #d9bf88 inset;
+  padding: 16px 20px 20px;
+  font: 500 16px/1.45 "Songti SC", "Noto Serif CJK SC", serif;
+}
+.室窗头 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c3a46f;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.室窗头 h3 { margin: 0; font-size: 22px; color: #3d2112; }
+.室窗头 button {
+  padding: 4px 12px;
+  background: #4e301c;
+  color: #fff2d6;
+  border: 1.5px solid #2c190d;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.室买双栏 {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+.室栏题 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #5c3a1f;
+  margin: 0 0 8px;
+}
+.室货项 {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 9px;
+  background: #fff9ea;
+  border: 1.5px solid #cbb180;
+  margin-bottom: 7px;
+}
+.室货项 img { width: 32px; height: 32px; image-rendering: pixelated; }
+.室货项 .名 b { display: block; font-size: 16px; }
+.室货项 .名 small { font-size: 12px; color: #6e5235; }
+.室货项 .价 { text-align: right; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.室货项 .价 .涨 { color: #b3301c; font-size: 12px; margin-left: 3px; }
+.室货项 .价 .跌 { color: #2c6e4a; font-size: 12px; margin-left: 3px; }
+.室货项 button {
+  padding: 5px 11px;
+  background: #8c4f24;
+  color: #fff4de;
+  border: 1.5px solid #4a2c18;
+  font: 700 14px/1 "Songti SC", "Noto Serif CJK SC", serif;
+  cursor: pointer;
+}
+.室货项 button.卖 { background: #2c6648; }
+.室货项 button:disabled { opacity: 0.42; cursor: not-allowed; }
+.室空 {
+  padding: 16px;
+  text-align: center;
+  color: #7c6042;
+  background: rgba(255, 249, 234, 0.55);
+  border: 1px dashed #c4a775;
+}
+
+.室卡表 {
+  display: grid;
+  gap: 9px;
+}
+.室卡 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  background: #fff9ea;
+  border: 2px solid #b89862;
+  color: #2f1d12;
+  font: inherit;
+  cursor: pointer;
+}
+.室卡:hover:not(:disabled), .室卡:focus-visible {
+  background: #fff1cc;
+  border-color: #8f561e;
+  outline: none;
+}
+.室卡:disabled { opacity: 0.46; cursor: not-allowed; }
+.室卡 b { display: block; font-size: 17px; }
+.室卡 small { display: block; font-size: 13px; color: #684c30; margin-top: 2px; }
+.室标 {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-right: 7px;
+  font-size: 12px;
+  background: #6b4322;
+  color: #ffefc8;
+  border-radius: 2px;
+}
+.室价签 {
+  font-weight: 700;
+  font-size: 18px;
+  color: #8c341e;
+  white-space: nowrap;
+}
+.室投宿 {
+  text-align: center;
+  padding: 12px 10px 6px;
+}
+.室投宿 p { margin: 0 0 14px; font-size: 18px; }
+.室投宿按钮 { display: flex; justify-content: center; gap: 12px; }
+.室投宿按钮 button {
+  padding: 8px 22px;
+  font: 700 16px/1.2 "Songti SC", "Noto Serif CJK SC", serif;
+  border: 2px solid #4a2c18;
+  cursor: pointer;
+}
+.室投宿按钮 button.主 { background: #8c4f24; color: #fff4dc; }
+.室投宿按钮 button.次 { background: #e8d8b2; color: #2f1d12; }
+
+@media (max-width: 720px) {
+  .室买双栏 { grid-template-columns: 1fr; }
+  .室底 { grid-template-columns: 1fr; max-height: none; }
+  .室行 { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+  .室行 button { flex: 1 1 42%; font-size: 15px; padding: 7px 10px; }
+  .室舞台 { bottom: 230px; }
+  .室人 img { height: min(44vh, 300px); }
+  .室文 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .室人 img { animation: none; }
+  .室人 { transition: none; }
+}

@@ -3,7 +3,7 @@
   "name": "韦拉克鲁斯",
   "style": "iberian",
   "edges": { "north": "land", "south": "water", "east": "land", "west": "land" },
-  "notes": "1700 年前后的韦拉克鲁斯，新西班牙唯一准许和西班牙通商的大西洋口岸（合成布局，凭一般知识）。图的南 = 真实的东北，也就是海；北边的城门 = 真实的西南，去墨西哥城的路。为了好玩改过的地方：圣胡安·德·乌鲁阿堡真实在离岸一公里左右的礁石上，只能坐船去，这里挪近了，加了一道能走的浅滩石堤；船队的大船拴在堡墙铜环上，这里贴着堡的北墙停；临海那一面城墙没有画，免得挡住街；城墙和棱堡只画了一圈里的几座；骡队场真实多在城外，这里放进了陆门里面。圣方济各修道院、堂区教堂、市政厅的相对位置只是大概。海边棕榈叶棚屋借用斯瓦希里样式。没有骡子、秃鹫和仙人掌的图，只用骡夫、驮包、饮水井和灌木似的矮橄榄代替。",
+  "notes": "1700 年前后的韦拉克鲁斯，新西班牙唯一准许和西班牙通商的大西洋口岸（合成布局，凭一般知识）。图的南 = 真实的东北，也就是海；北边的城门 = 真实的西南，去墨西哥城的路。为了好玩改过的地方：圣胡安·德·乌鲁阿堡真实在离岸一公里左右的礁石上，只能坐船去，这里挪近了，加了一道能走的浅滩石堤；船队的大船拴在堡墙铜环上，这里贴着堡的北墙停；临海那一面城墙没有画，免得挡住街；城墙和棱堡只画了一圈里的几座；骡队场真实多在城外，这里放进了陆门里面。圣方济各修道院、堂区教堂、市政厅的相对位置只是大概。海边棕榈叶棚屋借用斯瓦希里样式。没有秃鹫和仙人掌的图，用灌木似的矮橄榄代替。",
   "width": 74,
   "depth": 66,
   "legend": { "~": "water", "Q": "quay", "c": "cobble", "g": "grass", "s": "sand", "e": "earth", "f": "flagstone", "b": "brickpave" },
@@ -181,7 +181,7 @@
     { "id": "xi-2", "kind": "house", "x": 19, "z": 1, "w": 4, "d": 5, "floors": 2, "floorHeight": 2.5, "roof": "hip", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "features": ["balcony"], "variant": 1 },
     { "id": "yanzhi", "name": "胭脂行", "kind": "shop", "x": 11, "z": 23, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.7, "roof": "flat", "roofTile": "plastered", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["sign", "arcade"], "variant": 10 },
     { "id": "zahuo", "name": "大帆船货铺", "kind": "shop", "x": 18, "z": 23, "w": 5, "d": 4, "floors": 1, "floorHeight": 2.7, "roof": "flat", "roofTile": "plastered", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["sign", "arcade"], "variant": 5 },
-    { "id": "tangyan", "name": "糖烟铺", "kind": "shop", "x": 24, "z": 23, "w": 5, "d": 4, "floors": 1, "floorHeight": 2.7, "roof": "flat", "roofTile": "plastered", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["sign", "arcade"], "variant": 11 },
+    { "id": "tangyan", "name": "烟草铺", "kind": "shop", "x": 24, "z": 23, "w": 5, "d": 4, "floors": 1, "floorHeight": 2.7, "roof": "flat", "roofTile": "plastered", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["sign", "arcade"], "variant": 11 },
     { "id": "shuiyin", "name": "王家水银仓", "kind": "warehouse", "x": 37, "z": 23, "w": 6, "d": 4, "floors": 1, "floorHeight": 2.9, "roof": "flat", "roofTile": "plastered", "wall": "stone", "door": "south", "litWindows": true },
     { "id": "yinku", "name": "王家银锭库房", "kind": "bank", "x": 45, "z": 23, "w": 7, "d": 4, "floors": 1, "floorHeight": 3, "roof": "flat", "roofTile": "plastered", "wall": "stone", "door": "south", "litWindows": true, "features": ["crenellated"], "variant": 4 },
     { "id": "dong-1", "kind": "house", "x": 54, "z": 23, "w": 4, "d": 4, "floors": 1, "floorHeight": 2.7, "roof": "flat", "roofTile": "plastered", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 4 },
@@ -583,7 +583,9 @@
   ],
   "npcs": [
     { "id": "xin-cadiz", "label": "加的斯船队的代理商", "x": 35, "z": 42, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-havana", "label": "哈瓦那来的领航员", "x": 28, "z": 43, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-havana", "label": "哈瓦那来的领航员", "x": 28, "z": 43, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "luo-you", "label": "等着上路的骡子", "x": 48, "z": 11, "facing": "right", "palette": "teal", "archetype": "mule", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "luo-zuo", "label": "刚卸下银箱的骡子", "x": 56, "z": 13, "facing": "left", "palette": "teal", "archetype": "mule", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "石码头", "tags": ["quay", "work"], "rects": [{ "x": 15, "z": 41, "w": 37, "d": 4 }] },
@@ -592,6 +594,7 @@
     { "id": "jiaotangqian", "label": "教堂门前", "tags": ["plaza", "religious"], "rects": [{ "x": 25, "z": 11, "w": 8, "d": 3 }] },
     { "id": "puzijie", "label": "铺子街", "tags": ["street", "market"], "rects": [{ "x": 11, "z": 28, "w": 52, "d": 4 }] },
     { "id": "yinjie", "label": "银库门前", "tags": ["official", "military"], "rects": [{ "x": 38, "z": 28, "w": 14, "d": 2 }] },
+    { "id": "yinjiebian", "label": "银库街边", "tags": ["street"], "rects": [{ "x": 38, "z": 29, "w": 14, "d": 2 }] },
     { "id": "luodui", "label": "骡队场", "tags": ["work", "market"], "rects": [{ "x": 45, "z": 8, "w": 18, "d": 14 }] },
     { "id": "lumenqian", "label": "陆门里", "tags": ["gate", "military"], "rects": [{ "x": 55, "z": 1, "w": 3, "d": 7 }] },
     { "id": "xiyuan", "label": "修道院门前", "tags": ["street", "religious"], "rects": [{ "x": 10, "z": 10, "w": 9, "d": 4 }, { "x": 16, "z": 14, "w": 4, "d": 4 }] },
@@ -661,7 +664,7 @@
     { "id": "hai-2", "archetype": "mx-child", "zone": "shatan-xi", "count": { "dawn": 0, "day": 2, "dusk": 1, "night": 0 }, "seed": 19 },
     { "id": "yufu", "archetype": "mx-townsman", "zone": "shatan-xi", "count": { "dawn": 1, "day": 2, "dusk": 1, "night": 0 }, "seed": 20, "routineOverride": [{ "when": "*", "do": "work", "zone": "shatan-xi" }] },
     { "id": "yufu-2", "archetype": "mx-townsman", "zone": "shatan-dong", "count": { "dawn": 1, "day": 2, "dusk": 1, "night": 0 }, "seed": 21, "routineOverride": [{ "when": "*", "do": "work", "zone": "shatan-dong" }] },
-    { "id": "shen", "archetype": "ib-gentleman", "zone": "yinjie", "count": { "dawn": 0, "day": 3, "dusk": 1, "night": 0 }, "seed": 22, "routineOverride": [{ "when": "day", "do": "talk", "zone": "yinjie", "pause": [8, 16] }, { "when": "*", "do": "wander", "zone": "yinjie" }] },
+    { "id": "shen", "archetype": "ib-gentleman", "zone": "yinjiebian", "count": { "dawn": 0, "day": 3, "dusk": 1, "night": 0 }, "seed": 22, "routineOverride": [{ "when": "day", "do": "talk", "zone": "yinjiebian", "pause": [8, 16] }, { "when": "*", "do": "wander", "zone": "yinjiebian" }] },
     { "id": "shen-2", "archetype": "ib-gentleman", "zone": "guangchang", "count": { "dawn": 0, "day": 2, "dusk": 2, "night": 0 }, "seed": 23 },
     { "id": "jiaoshi", "archetype": "ib-friar", "zone": "jiaotangqian", "count": { "dawn": 1, "day": 2, "dusk": 1, "night": 0 }, "seed": 24 },
     { "id": "jiaoshi-2", "archetype": "ib-friar", "zone": "xiyuan", "count": { "dawn": 1, "day": 2, "dusk": 1, "night": 0 }, "seed": 25 },
@@ -673,7 +676,9 @@
     { "id": "gou-2", "archetype": "dog", "zone": "shatan-dong", "count": { "dawn": 0, "day": 1, "dusk": 1, "night": 0 }, "seed": 31 },
     { "id": "gezi", "archetype": "pigeon", "zone": "guangchang", "count": { "dawn": 1, "day": 3, "dusk": 1, "night": 0 }, "seed": 32 },
     { "id": "ou", "archetype": "gull", "zone": "matou", "count": { "dawn": 2, "day": 2, "dusk": 1, "night": 0 }, "seed": 33 },
-    { "id": "ou-2", "archetype": "gull", "zone": "shatan-xi", "count": { "dawn": 1, "day": 2, "dusk": 0, "night": 0 }, "seed": 34 }
+    { "id": "ou-2", "archetype": "gull", "zone": "shatan-xi", "count": { "dawn": 1, "day": 2, "dusk": 0, "night": 0 }, "seed": 34 },
+    { "id": "luozi", "archetype": "mule", "zone": "luodui", "count": { "dawn": 1, "day": 2, "dusk": 2, "night": 1 }, "seed": 35 },
+    { "id": "luozi-2", "archetype": "mule", "zone": "lumenqian", "count": { "dawn": 1, "day": 1, "dusk": 1, "night": 0 }, "seed": 36 }
   ],
   "spawn": { "x": 32.5, "z": 43.5 }
 }

@@ -227,7 +227,7 @@
     { "id": "yindihang", "name": "船队货栈", "kind": "warehouse", "style": "italian", "x": 42, "z": 24, "w": 7, "d": 4, "floors": 2, "floorHeight": 2, "roof": "hip", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 1 },
     { "id": "fangjige", "name": "圣方济各堂", "kind": "temple", "x": 61, "z": 21, "w": 7, "d": 7, "floors": 1, "floorHeight": 4.2, "roof": "gable", "roofTile": "terracotta", "wall": "whitewash", "door": "south", "litWindows": true, "features": ["belltower"] },
     { "id": "san-1", "kind": "house", "style": "indian", "x": 70, "z": 24, "w": 4, "d": 4, "floors": 1, "roof": "hip", "roofTile": "terracotta", "wall": "adobe", "door": "south", "litWindows": true, "variant": 1 },
-    { "id": "chuanchang", "name": "王家船厂铺", "kind": "shipyard", "x": 3, "z": 26, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true },
+    { "id": "chuanchang", "name": "王家船厂铁铺", "kind": "shipyard", "x": 3, "z": 26, "w": 8, "d": 4, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true },
     { "id": "tangcang", "name": "糖仓", "kind": "warehouse", "x": 21, "z": 29, "w": 6, "d": 4, "floors": 1, "roof": "flat", "roofTile": "plastered", "wall": "whitewash", "door": "north", "litWindows": true, "variant": 4 },
     { "id": "haiguan", "name": "海关", "kind": "harbor", "x": 52, "z": 25, "w": 6, "d": 4, "floors": 1, "floorHeight": 3.1, "roof": "flat", "roofTile": "terracotta", "wall": "plaster", "door": "south", "litWindows": true, "variant": 4 },
     { "id": "yanpeng-1", "name": "烟叶晾棚", "kind": "house", "style": "indian", "x": 70, "z": 37, "w": 5, "d": 5, "floors": 1, "roof": "gable", "roofTile": "terracotta", "wall": "timber", "door": "south", "litWindows": true, "variant": 2 },
@@ -676,7 +676,9 @@
     { "id": "gou", "archetype": "dog", "zone": "nanjie", "count": { "dawn": 1, "day": 2, "dusk": 1, "night": 1 }, "seed": 32 },
     { "id": "gou-2", "archetype": "dog", "zone": "beijie", "count": { "dawn": 0, "day": 1, "dusk": 1, "night": 0 }, "seed": 33 },
     { "id": "gezi", "archetype": "pigeon", "zone": "jiaotangqian", "count": { "dawn": 1, "day": 3, "dusk": 1, "night": 0 }, "seed": 34 },
-    { "id": "ou", "archetype": "gull", "zone": "matou", "count": { "dawn": 1, "day": 3, "dusk": 1, "night": 0 }, "seed": 35 }
+    { "id": "ou", "archetype": "gull", "zone": "matou", "count": { "dawn": 1, "day": 3, "dusk": 1, "night": 0 }, "seed": 35 },
+    { "id": "luozi", "archetype": "mule", "zone": "nanjie", "count": { "dawn": 1, "day": 1, "dusk": 1, "night": 0 }, "seed": 36 },
+    { "id": "luozi-2", "archetype": "mule", "zone": "chuanchangtan", "count": { "dawn": 0, "day": 1, "dusk": 1, "night": 0 }, "seed": 37 }
   ],
   "spawn": { "x": 37.5, "z": 37.5 }
 }

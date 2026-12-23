@@ -114,6 +114,27 @@ for (const style of READY)
     assert.deepEqual(bad.slice(0, 15), [], `${bad.length} of ${n} buildings differ from the kit (fix src/port/heights.ts or tell the kit artist)`);
   });
 
+test('roof tile `plastered` shapes: the Gold Coast flat house, the Omani round gun tower, the open bastions', () => {
+  const bad: string[] = [];
+  const check = (style: string, building: Record<string, unknown>) => {
+    const { L, b } = one(style, { roof: 'flat', roofTile: 'plastered', features: [], variant: 0, ...building });
+    const e = compare(L, b);
+    if (e) bad.push(e);
+    return Math.max(...builtCellTops(L, b).values());
+  };
+  for (const { id: kind } of BUILDING_KINDS)
+    for (const wall of ['stone', 'adobe', 'plaster'])
+      for (const features of [[], ['crenellated'], ['chimney'], ['arcade', 'balcony']])
+        for (const [w, d, floors] of [[5, 4, 1], [4, 3, 2], [3, 6, 1]])
+          for (const variant of [0, 2, 3, 7]) check('sahel', { kind, wall, features, w, d, floors, variant });
+  for (const [w, d, floors, floorHeight] of [[4, 4, 4, 2], [3, 3, 4, 1.6], [2, 2, 4, 1.5], [3, 5, 5, 2]]) check('arabian', { kind: 'landmark', wall: 'stone', features: ['crenellated'], w, d, floors, floorHeight });
+  for (const [w, d] of [[8, 6], [5, 5]]) check('northern', { kind: 'landmark', wall: 'whitewash', features: ['crenellated'], w, d, floors: 2 });
+  assert.deepEqual(bad.slice(0, 15), [], `${bad.length} buildings differ`);
+  // a flat house is much lower than the same one under thatch, and only the tile asks for it
+  const house = { kind: 'house', wall: 'stone', w: 5, d: 4, floors: 1 };
+  assert.ok(check('sahel', house) < check('sahel', { ...house, roofTile: 'terracotta' }));
+});
+
 test('the analysis measures a building in its own style when it overrides the port style', () => {
   // an indian 1-floor gable house (pitch 0.95) and an arabian temple (crowned by a dome) in an iberian port
   for (const [style, building] of [
