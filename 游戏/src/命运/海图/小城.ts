@@ -1,5 +1,7 @@
 // 大地图上的小城摆件：每种风格挑几栋最认得出的房子。宽深高都是城里的格子数，比 = 缩小多少。
 import type { Building } from '../../port/layout.ts';
+import type { World } from '../../world/world.ts';
+import { 点到, 近水, type 点 } from './航线.ts';
 
 type 屋 = Partial<Building> & Pick<Building, 'x' | 'z' | 'w' | 'd'>;
 export interface 城样 { 风格: string; 宽: number; 深: number; 高: number; 比: number; 屋: 屋[] }
@@ -23,6 +25,34 @@ export const 城样们: Record<string, 城样> = {
     { x: 18, z: 1, w: 6, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 },
     { x: 1, z: 12, w: 6, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 1 }, { x: 7, z: 12, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'brick', variant: 6 },
     { x: 14, z: 12, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['belltower'], variant: 1 }, { x: 19, z: 11, w: 4, d: 5, kind: 'house', floors: 2, wall: 'timber', variant: 6 },
+  ] },
+  布里斯托尔: { 风格: 'english', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
+    { x: 1, z: 0, w: 6, d: 8, kind: 'temple', floorHeight: 4, roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 3 },
+    { x: 9, z: 1, w: 5, d: 5, kind: 'house', floors: 3, wall: 'timber', variant: 4 }, { x: 15, z: 2, w: 5, d: 5, kind: 'house', floors: 2, wall: 'brick', variant: 6 },
+    { x: 1, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 1 }, { x: 8, z: 9, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 2 }, { x: 15, z: 10, w: 5, d: 4, kind: 'warehouse', floors: 2, wall: 'brick', variant: 5 },
+  ] },
+  利物浦: { 风格: 'english', 宽: 16, 深: 12, 高: 9, 比: 0.13, 屋: [
+    { x: 9, z: 0, w: 6, d: 5, kind: 'landmark', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 3 },
+    { x: 1, z: 1, w: 4, d: 6, kind: 'temple', floorHeight: 3, roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 1 },
+    { x: 1, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 2 }, { x: 7, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 5 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 7 },
+  ] },
+  // 巴黎的船停在塞纳河口的勒阿弗尔：圆塔城堡、带尖塔的教堂、石头和木架相间的房子
+  勒阿弗尔: { 风格: 'french', 宽: 23, 深: 16, 高: 15, 比: 0.135, 屋: [
+    { x: 2, z: 2, w: 8, d: 6, kind: 'landmark', floors: 2, floorHeight: 3, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['crenellated'], variant: 1 },
+    { x: 13, z: 0, w: 6, d: 8, kind: 'temple', floorHeight: 4.5, roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 1 },
+    { x: 0, z: 11, w: 5, d: 4, kind: 'house', floors: 3, roofTile: 'slate', wall: 'stone', variant: 2 }, { x: 5, z: 11, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 5 },
+    { x: 11, z: 11, w: 6, d: 5, kind: 'harbor', floors: 2, floorHeight: 2.8, roof: 'hip', roofTile: 'slate', wall: 'stone', variant: 3 }, { x: 19, z: 11, w: 4, d: 4, kind: 'house', floors: 3, roofTile: 'slate', wall: 'brick', variant: 6 },
+  ] },
+  南特: { 风格: 'french', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
+    { x: 1, z: 0, w: 8, d: 7, kind: 'temple', floorHeight: 4.5, roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 },
+    { x: 12, z: 2, w: 6, d: 5, kind: 'landmark', floors: 2, floorHeight: 2.8, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['crenellated'], variant: 1 },
+    { x: 1, z: 10, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'stone', variant: 3 }, { x: 8, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 4 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'plaster', variant: 1 },
+  ] },
+  马赛: { 风格: 'italian', 宽: 17, 深: 12, 高: 10, 比: 0.13, 屋: [
+    { x: 0, z: 1, w: 3, d: 3, kind: 'landmark', floors: 4, floorHeight: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 },
+    { x: 11, z: 0, w: 6, d: 5, kind: 'landmark', floors: 2, floorHeight: 2.2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 },
+    { x: 5, z: 0, w: 4, d: 5, kind: 'temple', floorHeight: 3, wall: 'stone', variant: 4 },
+    { x: 1, z: 8, w: 4, d: 4, kind: 'house', floors: 2, roof: 'hip', wall: 'plaster', variant: 1 }, { x: 7, z: 8, w: 4, d: 4, kind: 'house', floors: 2, roof: 'hip', wall: 'whitewash', variant: 4 }, { x: 13, z: 8, w: 4, d: 4, kind: 'house', floors: 1, roof: 'hip', wall: 'plaster', variant: 10 },
   ] },
   黎凡特港: { 风格: 'arabian', 宽: 16, 深: 12, 高: 9, 比: 0.13, 屋: [
     { x: 1, z: 0, w: 5, d: 5, kind: 'temple', roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 2 }, { x: 7, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['belltower'], variant: 2 },
@@ -89,6 +119,11 @@ export const 城样们: Record<string, 城样> = {
 export const 站: [string, string, number, number, string][] = [
   ['fujian', '泉州', 118.6, 24.88, '泉州'], ['coromandel', '马德拉斯', 80.27, 13.03, '印度'], ['london', '伦敦', 0.6, 51.66, '伦敦'], ['aleppo', '伊斯肯德伦', 36.17, 36.58, '黎凡特港'],
   ['amsterdam', '阿姆斯特丹', 4.9, 52.38, '阿姆斯特丹'],
+  ['bristol', '布里斯托尔', -2.72, 51.5, '布里斯托尔'],
+  ['liverpool', '利物浦', -3.03, 53.41, '利物浦'],
+  ['paris', '勒阿弗尔', 0.11, 49.49, '勒阿弗尔'],
+  ['nantes', '南特', -1.55, 47.21, '南特'],
+  ['marseille', '马赛', 5.36, 43.29, '马赛'],
   ['stockholm', '斯德哥尔摩', 18.07, 59.33, '斯德哥尔摩'],
   ['danzig', '但泽', 18.68, 54.38, '但泽'],
   ['lisbon', '里斯本', -9.15, 38.71, '里斯本'],
@@ -110,3 +145,6 @@ export const 站: [string, string, number, number, string][] = [
 ];
 /** 船从哪儿下水：港口本来的经纬。摆件可能为了站稳挪到半岛另一侧，不能拿它找水 */
 export const 泊处 = (id: string): [number, number] => { const q = 站.find((s) => s[0] === id); if (!q) throw new Error(`站 表里没有 ${id}`); return [q[2], q[3]]; };
+/** 海湾太窄、按“近处找宽水”会找到半岛另一边去的，直接写船停在哪：布里斯托尔的船进布里斯托尔湾，不停在英吉利海峡；南特的大船停在卢瓦尔河口 */
+const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17] };
+export const 泊水 = (w: World, id: string): 点 => (湾里[id] ? 点到(湾里[id]) : 近水(w, 泊处(id)));

@@ -4,6 +4,7 @@
 import type { Building } from './layout.ts';
 import type { EnMass } from './englishShape.ts';
 import type { StyleHeights } from './heights.ts';
+import { frenchShape } from './frenchShape.ts';
 import { italianShape } from './italianShape.ts';
 import { japaneseShape } from './japaneseShape.ts';
 import { northernShape } from './northernShape.ts';
@@ -20,4 +21,4 @@ export interface Shape {
   /** everything that stands on (or beside) the plain walls and roof. `tw` is set for tower-proportioned buildings: a belfry tower is its walls (footprint box to the eaves) plus these pieces */
   masses(b: Building, ch: { ornament: number }, tw: Square | null, base: number): Mass[];
 }
-export const SHAPES = { northern: northernShape, italian: italianShape, ottoman: ottomanShape, japanese: japaneseShape } as const satisfies Record<string, Shape>;
+export const SHAPES = { northern: northernShape, italian: italianShape, ottoman: ottomanShape, japanese: japaneseShape, french: frenchShape } as const satisfies Record<string, Shape>;

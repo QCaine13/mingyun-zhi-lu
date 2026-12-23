@@ -1,4 +1,4 @@
-// 室内场景纯逻辑测试：11 地域主题、8 建筑功能、22 港全覆盖、背景覆写优先级、重要 NPC 注册、请客情报、埃尔米纳禁提检查。
+// 室内场景纯逻辑测试：11 地域主题、8 建筑功能、各港全覆盖、背景覆写优先级、重要 NPC 注册、请客情报、埃尔米纳禁提检查。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
@@ -64,12 +64,13 @@ const 可入类 = new Set([
   'inn',
 ]);
 
-test('全部 11 种地域风格都有完整主题与三档饮品菜单', () => {
+test('全部 12 种地域风格都有完整主题与三档饮品菜单', () => {
   const 风格列表: 风格型[] = [
     'chinese',
     'japanese',
     'english',
     'northern',
+    'french',
     'iberian',
     'italian',
     'ottoman',
@@ -94,7 +95,7 @@ test('全部 11 种地域风格都有完整主题与三档饮品菜单', () => {
   assert.equal(辨饮品子类('咖啡馆', 'arabian'), '咖啡');
 });
 
-test('22 座港口所有铺子、客栈与具名公共建筑都能构造完整室内场景', () => {
+test('每座港口所有铺子、客栈与具名公共建筑都能构造完整室内场景', () => {
   let 计数 = 0;
   for (const [城, 定] of Object.entries(城们)) {
     const 港 = JSON.parse(
@@ -210,7 +211,7 @@ test('埃尔米纳室内招呼与话题不提及奴隶贸易', () => {
   }
 });
 
-test('22 座港口都有独立「称呼 + 名字」阵容且不跨港重名', () => {
+test('每座港口都有独立「称呼 + 名字」阵容且不跨港重名', () => {
   const 功能列表: 功能型[] = ['商铺', '酒馆', '客栈', '船厂', '货栈', '钱庄', '官署', '庙堂'];
   const 已见名字 = new Map<string, string>();
   for (const 城 of Object.keys(城们)) {
@@ -226,7 +227,7 @@ test('22 座港口都有独立「称呼 + 名字」阵容且不跨港重名', ()
   }
 });
 
-test('22 座港口酒馆与客栈均由女招待接待', () => {
+test('每座港口酒馆与客栈均由女招待接待', () => {
   for (const 城 of Object.keys(城们)) {
     const 套 = 港套表[城]!;
     for (const f of ['酒馆', '客栈'] as const) {

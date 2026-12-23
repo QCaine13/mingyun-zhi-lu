@@ -24,7 +24,8 @@
     "northern": {},
     "italian": {},
     "ottoman": {},
-    "japanese": {}
+    "japanese": {},
+    "french": {}
   },
   "glyph": "=",
   "notes": "船：独立的船体网格，随浪起伏（src/port/build/ships.ts）。船型 kind 决定默认长宽；船体与帆装按风格包的 shipFlavor 变化。"

@@ -5,6 +5,7 @@
 import { GLYPHS } from './glyphs';
 import { Pix, type RGB, clamp01, hex, pick, ramp } from './pixel';
 import { cityFlags } from './openings/cityFlags';
+import { frenchOpenings } from './openings/french';
 import { italianOpenings } from './openings/italian';
 import { japaneseOpenings } from './openings/japanese';
 import { northernOpenings } from './openings/northern';
@@ -1396,7 +1397,7 @@ def('flag.en', 24, 14, (c, _e, w, h) => {
 });
 
 // The kits after English keep their entries in files of their own (art/openings/).
-const MORE = [northernOpenings, italianOpenings, ottomanOpenings, japaneseOpenings, cityFlags];
+const MORE = [northernOpenings, italianOpenings, ottomanOpenings, japaneseOpenings, cityFlags, frenchOpenings];
 for (const m of MORE) for (const [id, [w, h, draw]] of Object.entries(m)) def(id, w, h, draw);
 
 // ---------- packing ----------
@@ -1416,7 +1417,7 @@ function pack(): Record<string, AtlasRect> {
   // later styles' entries pack after everything before them, each group after the previous one
   const group = (id: string) => (MORE.some((m) => id in m) ? 6 + MORE.findIndex((m) => id in m) : id.startsWith('en.') || id.startsWith('sign.en.') || id === 'flag.en' ? 5 : id.startsWith('cn.') || id === 'flag.cn' ? 4 : id.startsWith('sa.') || id === 'flag.sa' ? 3 : id.startsWith('in.') || id === 'flag.in' ? 2 : id.startsWith('sw.') || id === 'flag.sw' ? 1 : 0);
   const late = (id: string) => group(id) === 1;
-  const ids = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((g) => Object.keys(E).filter((id) => group(id) === g).sort(byH));
+  const ids = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].flatMap((g) => Object.keys(E).filter((id) => group(id) === g).sort(byH));
   void late;
   let x = 1;
   let y = 1;

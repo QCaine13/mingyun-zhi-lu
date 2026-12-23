@@ -18,6 +18,8 @@ export const cityFlags: Openings = {
   }),
   // Stockholm: blue with a yellow cross set towards the hoist
   'flag.stockholm': flag((x, y) => ((x > 6 && x < 10) || (y > 5 && y < 8) ? GOLD : BLUE)),
+  // Marseille: a blue cross on white
+  'flag.marseille': flag((x, y) => ((x > 9 && x < 14) || (y > 4 && y < 9) ? BLUE : WHITE)),
   // Danzig: red, two white crosses under a crown near the hoist
   'flag.danzig': flag((x, y) => (cross(x, y, 6, 11) || cross(x, y, 6, 7) ? WHITE : (y === 4 && x > 3 && x < 9) || (y === 3 && x % 2 === 0 && x > 3 && x < 9) ? GOLD : RED)),
 };

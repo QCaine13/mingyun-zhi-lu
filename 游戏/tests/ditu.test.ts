@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import { loadWorld } from '../tools/world/load.ts';
 import { 城们 } from '../src/命运/城.ts';
 import { 行当, 铺行 } from '../src/命运/行当.ts';
-import { 泊处 } from '../src/命运/海图/小城.ts';
-import { 点到, 是海, 近水, 到点, 距 } from '../src/命运/海图/航线.ts';
+import { 泊水 } from '../src/命运/海图/小城.ts';
+import { 点到, 是海, 到点, 距 } from '../src/命运/海图/航线.ts';
 import { 步路 } from '../src/命运/地图/步路.ts';
 import { 店处 } from '../src/命运/地图/店处.ts';
 import { 店图, 牌文, 要挂 } from '../src/命运/店标.ts';
@@ -32,7 +32,7 @@ test('海图上每条能走的海路都画了线，两头落在自己的港口�
   assert.deepEqual(Object.keys(海线).sort(), 要.map(([名]) => 名).sort(), '海路变了：重跑 node tools/zaocheng/haixian.ts');
   for (const [名, { 连着: [a, b] }] of 要) {
     const 线 = 海线[名];
-    for (const [城, 端] of [[a, 线[0]], [b, 线.at(-1)!]] as const) assert.ok(距(点到(端), 点到(到点(近水(world, 泊处(城们[城].港))))) < 0.2, `${名} 没接到${城}`);
+    for (const [城, 端] of [[a, 线[0]], [b, 线.at(-1)!]] as const) assert.ok(距(点到(端), 点到(到点(泊水(world, 城们[城].港)))) < 0.2, `${名} 没接到${城}`);
     for (let i = 1; i < 线.length; i++) { const p = 点到(线[i - 1]), q = 点到(线[i]), n = Math.ceil(距(p, q)); for (let k = 0; k <= n; k++) assert.ok(是海(world, p.x + ((q.x - p.x) * k) / n, p.z + ((q.z - p.z) * k) / n), `${名} 第 ${i} 段压着陆地`); }
   }
 });
@@ -103,7 +103,8 @@ test('3D 门脸招牌按当地人视角起名：非汉字港不出现汉字，�
 
 test('招牌和店对得上：汉字牌只从店名里取字，英文牌写的货店里真有', () => {
   // 牌上出现这个词，店里就得卖其中一样
-  const 该有: Record<string, string[]> = { GRAIN: ['粮食'], SUGAR: ['蔗糖'], SILK: ['生丝', '绸缎'], WOOL: ['羊毛', '呢绒'], CARPETS: ['地毯'], IRON: ['铁'], COPPER: ['铜'], ARMS: ['火炮', '火枪', '刀剑'], TIMBER: ['木材'], QUICKSILVER: ['水银'], DYE: ['靛蓝', '胭脂虫红'], SPICE: ['丁香', '乳香'], TEA: ['茶'], TOBACCO: ['烟草'], GOLD: ['金砂'], AMBER: ['琥珀'], CORAL: ['红珊瑚'], IVORY: ['象牙'], JEWELS: ['金刚石', '珍珠', '红珊瑚'], AZULEJO: ['花砖'], SOAP: ['月桂皂'] };
+  const 该有: Record<string, string[]> = { GRAIN: ['粮食'], SUGAR: ['蔗糖'], SALT: ['海盐'], BRASS: ['黄铜'], GUNS: ['火枪'], WOOLLENS: ['呢绒'], GLASS: ['水晶杯'], TILES: ['花砖'], SILK: ['生丝', '绸缎'], WOOL: ['羊毛', '呢绒'], CARPETS: ['地毯'], IRON: ['铁'], COPPER: ['铜'], ARMS: ['火炮', '火枪', '刀剑'], TIMBER: ['木材'], QUICKSILVER: ['水银'], DYE: ['靛蓝', '胭脂虫红'], SPICE: ['丁香', '乳香'], TEA: ['茶'], TOBACCO: ['烟草'], GOLD: ['金砂'], AMBER: ['琥珀'], CORAL: ['红珊瑚'], IVORY: ['象牙'], JEWELS: ['金刚石', '珍珠', '红珊瑚'], AZULEJO: ['花砖'], SOAP: ['月桂皂'],
+    VINS: ['葡萄酒'], GRAINS: ['粮食'], SUCRE: ['蔗糖'], SEL: ['海盐'], SOIES: ['生丝', '绸缎'], SOIERIES: ['绸缎'], DRAPS: ['呢绒'], ARMES: ['火枪'], FER: ['铁'], FERS: ['铁'], BOIS: ['木材'], VERRES: ['水晶杯'], SAVONS: ['月桂皂'], CARTES: ['地图册'], HORLOGER: ['自鸣钟'], JOAILLIER: ['金刚石', '珍珠'], APOTHICAIRE: ['水银'], DROGUISTE: ['水银'] };
   for (const [城, 定] of Object.entries(城们)) {
     const L = 载城(定.港);
     for (const b of L.buildings.filter((q) => 要挂(q, 定))) {

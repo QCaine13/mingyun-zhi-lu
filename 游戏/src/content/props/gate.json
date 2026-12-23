@@ -17,7 +17,8 @@
     "northern": {},
     "italian": {},
     "ottoman": {},
-    "japanese": {}
+    "japanese": {},
+    "french": {}
   },
   "glyph": "(",
   "notes": "城门：城墙线上的可通行拱门，两侧火盆（props.ts gateArch，风格包给拱形与装饰）。阿拉伯风格门楼更高、马蹄拱。"

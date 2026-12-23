@@ -5,8 +5,8 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadWorld } from '../world/load.ts';
 import { 方案 } from '../../src/命运/城.ts';
-import { 泊处 } from '../../src/命运/海图/小城.ts';
-import { 找路, 到点, 近水 } from '../../src/命运/海图/航线.ts';
+import { 泊水 } from '../../src/命运/海图/小城.ts';
+import { 找路, 到点 } from '../../src/命运/海图/航线.ts';
 
 const 本体 = ((await import(new URL('../../../世界/经济本体.mjs', import.meta.url).href)) as { default: { 路: Record<string, { 连着: string[]; 走: string; 不搭客?: boolean }> } }).default;
 const 要 = Object.entries(本体.路).filter(([, q]) => q.走 === '海' && !q.不搭客), 份 = process.argv[2]?.split('/').map(Number);
@@ -14,7 +14,7 @@ if (份) {
   const { world } = loadWorld(), 出: Record<string, number[][]> = {};
   for (const [i, [名, { 连着: [a, b] }]] of 要.entries()) {
     if (i % 份[1] !== 份[0]) continue;
-    const 路 = 找路(world, 近水(world, 泊处(方案[a].港)), 近水(world, 泊处(方案[b].港)));
+    const 路 = 找路(world, 泊水(world, 方案[a].港), 泊水(world, 方案[b].港));
     if (!路) throw new Error(`${名} 找不到航线`);
     出[名] = 路.map((p) => 到点(p).map((v) => +v.toFixed(2)));
   }

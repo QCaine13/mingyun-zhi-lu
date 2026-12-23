@@ -118,7 +118,7 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
   // every building / prop / tree is one occluder (its own id + box) for the play-mode cut-away
   for (const b of L.buildings) {
     const flag = ownFlag(L.name, b.id);
-    kit.occluders.scope(() => runBuilding(flag ? { ...P, port: { ...portStyle, flag } } : P, b, styleKit(b.style ?? L.style)));
+    kit.occluders.scope(() => runBuilding(flag ? { ...P, port: { ...portStyle, flag } } : P, b, b.style && b.style !== L.style ? styleKit(b.style) : portStyle));
   }
 
   const group = new THREE.Group();

@@ -5,8 +5,8 @@ import test from 'node:test';
 import { loadFineIndex, loadFineTile, loadWorld } from '../tools/world/load.ts';
 import { tileCoordsOf } from '../src/sea/coords.ts';
 import { 算地, Kind, type 地料 } from '../src/命运/海图/地.ts';
-import { 找路, 到点, 点到, 距, 近水, 长, 躲, 挪, 翻段, 起航向 } from '../src/命运/海图/航线.ts';
-import { 城样们, 泊处, 站 } from '../src/命运/海图/小城.ts';
+import { 找路, 到点, 点到, 距, 长, 躲, 挪, 翻段, 起航向 } from '../src/命运/海图/航线.ts';
+import { 城样们, 泊水, 站 } from '../src/命运/海图/小城.ts';
 
 const { world, manifest } = loadWorld(), idx = loadFineIndex(manifest.fine!), 存 = new Map<string, 地料>();
 const 位: Record<string, [number, number, number]> = JSON.parse(readFileSync(new URL('../src/命运/海图/城位.json', import.meta.url), 'utf8'));
@@ -15,7 +15,7 @@ const 是啥 = (lon: number, lat: number) => { const t = 块(tileCoordsOf([lon, 
 
 test('泉州和马德拉斯之间，来回的航线全程在海上，长短合适', () => {
   for (const [a, b] of [['fujian', 'coromandel'], ['coromandel', 'fujian']]) {
-    const 路 = 找路(world, 近水(world, 泊处(a)), 近水(world, 泊处(b)));
+    const 路 = 找路(world, 泊水(world, a), 泊水(world, b));
     assert.ok(路, '找得到航线');
     assert.ok(长(路) > 380 && 长(路) < 520, `长 ${长(路)}`);
     // 照船的走法走一遍：小岛要躲开，一步都不能踩上陆地
@@ -34,7 +34,7 @@ test('泉州和马德拉斯之间，来回的航线全程在海上，长短合�
 test('伦敦的船绕好望角，不钻北极，一步也不压陆地', () => {
   const 水 = (p: { x: number; z: number }) => { const [lon, lat] = 到点(p); return 是啥(lon, lat) === Kind.Sea; };
   for (const [a, b, 短, 远] of [['london', 'coromandel', 1450, 1620], ['coromandel', 'london', 1450, 1620], ['london', 'fujian', 1850, 2050], ['fujian', 'london', 1850, 2050]] as const) {
-    const 路 = 找路(world, 近水(world, 泊处(a)), 近水(world, 泊处(b)));
+    const 路 = 找路(world, 泊水(world, a), 泊水(world, b));
     assert.ok(路, '找得到航线');
     assert.ok(长(路) > 短 && 长(路) < 远, `${a}→${b} 长 ${长(路)}`);
     const 纬 = 路.map((p) => 到点(p)[1]);
@@ -53,7 +53,7 @@ test('伦敦的船绕好望角，不钻北极，一步也不压陆地', () => {
 test('去阿勒颇的船穿直布罗陀，停在伊斯肯德伦，来回一步也不压陆地', () => {
   const 水 = (p: { x: number; z: number }) => { const [lon, lat] = 到点(p); return 是啥(lon, lat) === Kind.Sea; };
   for (const [a, b] of [['london', 'aleppo'], ['aleppo', 'london']]) {
-    const 路 = 找路(world, 近水(world, 泊处(a)), 近水(world, 泊处(b)));
+    const 路 = 找路(world, 泊水(world, a), 泊水(world, b));
     assert.ok(路, '找得到航线');
     assert.ok(长(路) > 480 && 长(路) < 600, `${a}→${b} 长 ${长(路)}`);
     assert.ok(路.some((p) => { const [x, y] = 到点(p); return x > -6.2 && x < -5 && y > 35.7 && y < 36.3; }), '走直布罗陀');
@@ -85,7 +85,7 @@ test('山、树、兽都在陆地上；赤道有雨林没有雪杉', () => {
 test('往岸上硬撞，船也不会压上陆地', () => {
   const 水 = (p: { x: number; z: number }) => { const [lon, lat] = 到点(p); return 是啥(lon, lat) === Kind.Sea; };
   for (const [id] of 站) for (let k = 0; k < 16; k++) {
-    let 处 = 近水(world, 泊处(id)); if (!水(处)) continue;
+    let 处 = 泊水(world, id); if (!水(处)) continue;
     for (let i = 0; i < 400; i++) { 处 = 挪(处, (k / 16) * Math.PI * 2, 0.12, 水) ?? 处; assert.ok(水(处), `${id} 朝 ${k} 压上了陆地 ${到点(处)}`); }
   }
 });

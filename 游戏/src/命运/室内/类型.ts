@@ -17,6 +17,7 @@ export type 风格型 =
   | 'japanese'
   | 'english'
   | 'northern'
+  | 'french'
   | 'iberian'
   | 'italian'
   | 'ottoman'

@@ -113,7 +113,7 @@ const 挂 = (id, type, building, t, h) => 城.props.push({ id, type, attach: { b
 城.泊(44, 59).生(44.5, 50.5);
 城.信('xin-london', '伦敦来的英国商人', 41, 49, 'en-gentleman').信('xin-danzig', '但泽来的粮商', 48, 48, 'nl-townsman', { palette: 'ochre' })
   .信('xin-livorno', '里窝那来的意大利商人', 34, 13, 'it-gentleman', { palette: 'plum' }).信('xin-elmina', '埃尔米纳来的金砂商人', 58, 50, 'wa-merchant', { palette: 'olive' })
-  .信('xin-batavia', '巴达维亚回来的公司商务员', 21, 49, 'nl-gentleman');
+  .信('xin-batavia', '巴达维亚回来的公司商务员', 21, 49, 'nl-gentleman').信('xin-nantes', '南特来的糖商', 37, 50, 'en-gentleman', { palette: 'plum' });
 城.块('matou-xi', '西码头', ['quay', 'work'], [[1, 48, 25, 5]]).块('matou-zhong', '中码头', ['quay', 'work'], [[34, 48, 7, 5], [48, 48, 3, 5]]).块('matou-dong', '东码头', ['quay', 'work'], [[57, 48, 18, 5]])
   .块('guangchang', '水坝广场', ['plaza', 'market', 'official'], [[26, 8, 10, 10]]).块('jiaoyiqian', '交易所前', ['plaza', 'official'], [[38, 8, 8, 2]]).块('chengqian', '过秤房前', ['plaza', 'work'], [[20, 18, 6, 2]])
   .块('jiaotangqian', '新教堂前', ['plaza', 'religious'], [[11, 9, 9, 4]]).块('xihe', '西水道边', ['street', 'residential'], [[1, 21, 22, 4]]).块('xijie', '呢绒街', ['street', 'market'], [[2, 36, 22, 5]])

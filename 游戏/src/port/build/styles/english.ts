@@ -234,7 +234,7 @@ function cathedralWalls(c: BCtx): void {
 }
 
 /** triangular gable standing on a face, d deep */
-function pediment(c: BCtx, f: Face, t0: number, t1: number, y: number, h: number, d: number, s: Surface): void {
+export function pediment(c: BCtx, f: Face, t0: number, t1: number, y: number, h: number, d: number, s: Surface): void {
   const g = surf(c, s), T = surf(c, roles(c).trim), m = (t0 + t1) / 2;
   g.triW(fp(f, t0, y, d - 0.05), fp(f, t1, y, d - 0.05), fp(f, m, y + h, d - 0.05), f.u, [0, 1, 0], 0, 0, f.n);
   for (const [a, sg] of [[t0, -1], [t1, 1]] as const) {

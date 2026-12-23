@@ -679,7 +679,7 @@ export function 取立绘图(来源: 立绘来源, 表情: 表情型): string {
       return shade(帽, ridge * (0.95 - Math.abs(nx) * 0.15 - ny * 0.1));
     });
     画椭(p, cx, 24, 3.5, 4.5, () => 饰);
-  } else if (戴帽 && (来源.风格 === 'english' || 来源.风格 === 'northern' || 来源.风格 === 'iberian' || 来源.风格 === 'italian')) {
+  } else if (戴帽 && (来源.风格 === 'english' || 来源.风格 === 'northern' || 来源.风格 === 'french' || 来源.风格 === 'iberian' || 来源.风格 === 'italian')) {
     // 三角帽 / 宽檐呢帽
     填矩(p, cx - 28, 26, 56, 6, 帽);
     画椭(p, cx, 21, 21, 12, (_x, _y, nx) => shade(帽, 1.1 - Math.abs(nx) * 0.25));

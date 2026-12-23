@@ -31,6 +31,7 @@ export const STYLES = [
   { id: 'newworld', label: '美洲', ready: false },
   { id: 'english', label: '英格兰·伦敦', ready: true },
   { id: 'italian', label: '意大利', ready: true },
+  { id: 'french', label: '法国', ready: true },
 ] as const;
 
 /** Building function types. `functional` buildings must have a free, reachable door cell. */

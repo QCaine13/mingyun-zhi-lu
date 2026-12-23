@@ -336,7 +336,9 @@
     { "id": "dengfu", "label": "点灯人", "x": 34, "z": 33, "facing": "down", "palette": "teal", "archetype": "en-townsman", "routine": [{ "when": "dusk", "do": "patrol", "pause": [2, 6], "path": [[34, 33], [34, 16], [36, 33], [36, 43]] }, { "when": "*", "do": "absent" }] },
     { "id": "xin-amsterdam", "label": "阿姆斯特丹来的商人", "x": 24, "z": 46, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-stockholm", "label": "运铁来的瑞典船长", "x": 18, "z": 46, "facing": "down", "palette": "teal", "archetype": "nl-sailor", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-lisbon", "label": "里斯本来的酒商", "x": 49, "z": 46, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-lisbon", "label": "里斯本来的酒商", "x": 49, "z": 46, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-bristol", "label": "布里斯托尔来的铜货商", "x": 12, "z": 46, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-paris", "label": "巴黎来的绸缎商", "x": 57, "z": 46, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "码头", "tags": ["quay", "work"], "rects": [{ "x": 12, "z": 45, "w": 62, "d": 5 }] },

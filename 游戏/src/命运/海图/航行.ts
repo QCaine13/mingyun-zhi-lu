@@ -5,7 +5,7 @@ import { 找路, 是海, 点到, 到点, 距, 近水, 长, 躲, 挪, 翻段, 接
 import { hash2 } from '../../sea/coords.ts';
 import type { 大海图 } from './海图.ts';
 import { 海上的船 } from './路船.ts';
-import { 泊处 } from './小城.ts';
+import { 泊水 } from './小城.ts';
 
 export type 天气表 = Record<string, { 范围: [number, number, number, number]; 月: number[]; 常见: number }>;
 
@@ -17,7 +17,7 @@ export class 航行 {
   private 暴点: 点 | null = null; private 报过 = false; private 淋 = 0; private 丢过 = false; private 季 = 0; private 换 = 0; private 重算 = 0;
 
   constructor(readonly 图: 大海图, readonly 世界: World, 从: string, readonly 到城: string, 季: number, readonly 几季: number, 天气: 天气表, private 事: 船事) {
-    this.起季 = 季; this.处 = 近水(世界, 泊处(从)); this.终 = 近水(世界, 泊处(到城));
+    this.起季 = 季; this.处 = 泊水(世界, 从); this.终 = 泊水(世界, 到城);
     this.路 = 找路(世界, this.处, this.终) ?? [this.处, this.终]; this.全长 = 长(this.路); this.快 = 外海速(this.全长, 几季);
     this.航 = 起航向(this.路);
     const 夏 = Math.cos(((this.月(0.3) - 7) / 6) * Math.PI) >= 0 ? 1 : -1; 图.浪向 = { x: 0.8 * 夏, z: -0.6 * 夏 }; 图.风.x = 0.6 * 夏; 图.风.z = -0.5 * 夏;

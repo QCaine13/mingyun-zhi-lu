@@ -5,6 +5,7 @@ import type { StyleKit } from '../types';
 import { arabian } from './arabian';
 import { chinese } from './chinese';
 import { english } from './english';
+import { french } from './french';
 import { iberian } from './iberian';
 import { indian } from './indian';
 import { italian } from './italian';
@@ -14,7 +15,7 @@ import { ottoman } from './ottoman';
 import { sahel } from './sahel';
 import { swahili } from './swahili';
 
-const KITS: Partial<Record<StyleId, StyleKit>> = { iberian, arabian, swahili, indian, sahel, chinese, english, northern, italian, ottoman, japanese };
+const KITS: Partial<Record<StyleId, StyleKit>> = { iberian, arabian, swahili, indian, sahel, chinese, english, northern, italian, ottoman, japanese, french };
 
 export const FALLBACK_STYLE: StyleId = 'iberian';
 
@@ -25,10 +26,13 @@ export function styleKit(id: StyleId): StyleKit {
 const TROPICS: StyleKit['wildTrees'] = ['coconut', 'broadleaf', 'coconut', 'banana', 'broadleaf', 'coconut'];
 const BALTIC: StyleKit['wildTrees'] = ['pine', 'poplar', 'pine', 'broadleaf', 'pine', 'poplar'];
 /** Cities that borrow a kit from another country but have their own flag (art/openings/cityFlags.ts) or countryside, by port name (the part before a `·`). */
-const CITY: Record<string, { flag?: string } & Partial<Pick<StyleKit, 'wildTrees' | 'country' | 'shipFlag'>>> = {
+const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<StyleKit, 'wildTrees' | 'country' | 'shipFlag'>>> = {
   里窝那: { flag: 'flag.livorno' },
   斯德哥尔摩: { flag: 'flag.stockholm', wildTrees: BALTIC },
   但泽: { flag: 'flag.danzig', wildTrees: BALTIC },
+  布里斯托尔: { plainShops: true }, // the hanging signs come by variant (tea, cotton…) and would not match what these shops sell; the game hangs its own boards
+  利物浦: { plainShops: true },
+  马赛: { flag: 'flag.marseille', shipFlag: 'flag.fr', plainShops: true }, // no hanging signs: the Italian ones carry the lion of Venice
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },
@@ -42,12 +46,15 @@ const CITY: Record<string, { flag?: string } & Partial<Pick<StyleKit, 'wildTrees
 export function portKit(L: { name: string; style: StyleId }): StyleKit {
   const kit = styleKit(L.style);
   const own = CITY[L.name.split('·')[0]];
-  return own ? { ...kit, ...own, ...(own.flag ? { shipFlag: own.flag } : {}) } : kit;
+  if (!own) return kit;
+  const parts = own.plainShops ? { ...kit.parts, kindFeatures: Object.fromEntries(Object.entries(kit.parts.kindFeatures).map(([k, fs]) => [k, fs.filter((f) => f !== 'sign')])) } : kit.parts;
+  return { ...kit, ...own, parts, ...(own.flag ? { shipFlag: own.shipFlag ?? own.flag } : {}) };
 }
 
 /** Single buildings and ships that fly somebody else's flag: the Dutch flag platform on Dejima, the Dutch forts at Elmina, a visitor among the home ships. Port name -> building or prop id -> flag. */
 const OWN_FLAG: Record<string, Record<string, string>> = {
   长崎: { qitai: 'flag.nl' },
+  南特: { 'da-1': 'flag.nl' },
   埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' },
   但泽: { liangchuan: 'flag.nl', 'hai-1': 'flag.nl' },
   斯德哥尔摩: { ying: 'flag.en', danze: 'flag.danzig' },

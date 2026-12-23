@@ -853,7 +853,8 @@
     { "id": "mestre-ribeira", "label": "造船厂师傅", "x": 12, "z": 75, "facing": "down", "palette": "ochre", "archetype": "shipwright", "routine": [{ "when": "dawn", "do": "goto", "target": "door:ribeira-das-naus" }, { "when": "day", "do": "wander", "zone": "ribeira-das-naus", "pause": [4, 10] }, { "when": "dusk", "do": "goto", "target": "door:tercenas", "then": "enter" }, { "when": "night", "do": "absent" }] },
     { "id": "xin-london", "label": "来装酒的伦敦船长", "x": 47, "z": 85, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-cadiz", "label": "从加的斯来的船主", "x": 53, "z": 85, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-salvador", "label": "巴西船队的水手长", "x": 43, "z": 83, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-salvador", "label": "巴西船队的水手长", "x": 43, "z": 83, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-bristol", "label": "布里斯托尔来装酒的船长", "x": 64, "z": 84, "facing": "down", "palette": "teal", "archetype": "en-sailor", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "ribeira-quay", "label": "里贝拉码头", "tags": ["quay", "work"], "rects": [{ "x": 22, "z": 80, "w": 66, "d": 6 }] },

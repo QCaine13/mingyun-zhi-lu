@@ -19,7 +19,8 @@
     "northern": {},
     "italian": {},
     "ottoman": { "tints": { "goods": ["#f0e4cc", "#e8d8b8"] } },
-    "japanese": { "tints": { "goods": ["#c9a86a", "#b8925a"] } }
+    "japanese": { "tints": { "goods": ["#c9a86a", "#b8925a"] } },
+    "french": {}
   },
   "budget": { "triangles": 60 },
   "notes": "码头货堆：粮袋、羊毛包、捆绳的麻袋、小木箱叠成一堆（按位置种子取样）。挡路，不挡视线。"

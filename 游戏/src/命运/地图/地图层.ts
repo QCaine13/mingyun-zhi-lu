@@ -105,7 +105,7 @@ export class 地图层 {
     const 已 = new Set(店.map((b) => b.id));
     for (const b of 名楼) if (!已.has(b.id)) 放(造('span', '地名', 纸, b.name), b.x + b.w / 2, b.z + b.d / 2);
     const 泊 = L.spots.find((s) => s.kind === 'berth');
-    if (泊?.x !== undefined && 泊.z !== undefined) { 记('码头', 放(造('button', '店标 码头', 纸, `${像(城.外港 ? '驼' : '船')}<span>${城.外港 ? '驼队' : '上船'}</span>`), 泊.x + 0.5, 泊.z + 0.5) as HTMLButtonElement); 上册('码头', 城.外港 ? '驼' : '船', 城.外港 ? '驼队出发处' : '上船的地方', '去别的城'); }
+    if (泊?.x !== undefined && 泊.z !== undefined) { 记('码头', 放(造('button', '店标 码头', 纸, `${像(城.外港?.驼 ? '驼' : '船')}<span>${城.外港?.驼 ? '驼队' : '上船'}</span>`), 泊.x + 0.5, 泊.z + 0.5) as HTMLButtonElement); 上册('码头', 城.外港?.驼 ? '驼' : '船', 城.外港?.驼 ? '驼队出发处' : '上船的地方', '去别的城'); }
     for (const [来, id] of Object.entries(城.信)) { const a = 世.听闻[我.在][来] && app.view.agents.find((q) => q.id === id); if (a && a.present) 放(造('span', '来客', 纸, `<i>…</i><span>${来}</span>`), a.x, a.z); }
     放(造('div', `我标 ${人.facing}`, 纸, '<i></i>'), 人.pos.x, 人.pos.z).setAttribute('aria-label', '你在这里');
     亮();
@@ -172,11 +172,11 @@ export class 地图层 {
     // 城：点总在，名字挤在一起时先让要紧的写
     const 占: [number, number, number, number][] = [], 近城 = new Set(Object.keys(线们).filter((名) => 本体.路[名].连着.includes(在)).flatMap((名) => 本体.路[名].连着));
     const 要紧 = (名: string) => 名 === 在 ? 0 : 名 === this.选 || 名 === 船?.去 ? 1 : 名 === this.主.我.往 ? 2 : 近城.has(名) ? 3 : this.到过(名) ? 4 : 5;
+    for (const 名 of this.城牌.keys()) { const [lon, lat] = 泊处(城们[名].港); 占.push([X(lon) - 7, Y(lat) - 7, 14, 14]); } // 所有的点先占好位，名字不许压在别的城上
     for (const 名 of [...this.城牌.keys()].sort((a, b) => 要紧(a) - 要紧(b))) {
       const e = this.城牌.get(名)!, [lon, lat] = 泊处(城们[名].港), x = X(lon), y = Y(lat), 宽 = 名.length * 15 + 12, 见 = x > -20 && y > -20 && x < W + 20 && y < H + 20;
       e.hidden = !见; if (!见) continue;
       let 摆 = ''; for (const [向, a, b] of [['右', x + 8, y - 11], ['左', x - 8 - 宽, y - 11], ['上', x - 宽 / 2, y - 32], ['下', x - 宽 / 2, y + 10]] as const) if (!占.some(([p, q, r, s]) => a < p + r && a + 宽 > p && b < q + s && b + 22 > q)) { 摆 = 向; 占.push([a, b, 宽, 22]); break; }
-      占.push([x - 7, y - 7, 14, 14]);
       e.className = `城标 ${摆 || '无名'}${名 === 在 && !船 ? ' 在' : ''}${this.到过(名) ? ' 到过' : ''}${名 === this.选 ? ' 选' : ''}${名 === this.主.我.往 ? ' 旗' : ''}`;
       e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; e.setAttribute('aria-label', `${名}${名 === 在 && !船 ? '，你在这里' : this.到过(名) ? '，去过' : ''}`);
     }

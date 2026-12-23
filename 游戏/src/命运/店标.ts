@@ -60,6 +60,11 @@ const 特色牌: Record<string, Record<string, string>> = {
     customs: 'CUSTOMS',
     tower: 'ARMOURY',
   },
+  布里斯托尔: { kezhan: 'THE KESTREL', tangliang: 'SUGAR HOUSE', tongfang: 'BRASS', buhang: 'WOOLLENS', qiangpu: 'IRON & GUNS', yanghuo: 'GLASS & TILES' },
+  利物浦: { kezhan: 'GOLDEN LION', yanliang: 'SALT & GRAIN', zahuo: 'AMBER & TILES' },
+  巴黎: { kezhan: 'LA COLOMBE', kafei: 'PROCOPE', jiuguan: 'POMME DE PIN', liangjiu: 'VINS & GRAINS', sihang: 'SOIERIES', qiangpu: 'ARMES & FER', muliao: 'BOIS', yaopu: 'APOTHICAIRE', zhubao: 'JOAILLIER', yanghuo: 'VERRES', zhongbiao: 'HORLOGER', bank: 'CHANGE' },
+  南特: { kezhan: 'LA CIGOGNE', jiuguan: "L'ANCRE", tangjiu: 'VINS & SUCRE', yancang: 'SEL', buhang: 'DRAPS', tiejiang: 'FERS', muliao: 'BOIS', yaocai: 'DROGUISTE', zahuo: 'CARTES', chuanchang: 'CHANTIER' },
+  马赛: { kezhan: 'LE DAUPHIN', jiuguan: 'LA TREILLE', jiuliang: 'VINS', sihang: 'SOIES', nifang: 'DRAPS', tiemu: 'FERS & BOIS', yaocai: 'DROGUISTE', yanghuo: 'SAVONS' },
   阿勒颇: {
     kafei: 'KHAN COFFEE',
     kezhan: 'CARAVAN KHAN',
