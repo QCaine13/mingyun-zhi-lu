@@ -3,7 +3,7 @@
 import { hex } from '../pixel';
 import type { Openings } from './italian';
 
-const RED = ['#b23228', '#a02a22'], WHITE = ['#ece8dc', '#dcd6c6'], BLUE = ['#2f5f94', '#28527f'], GOLD = ['#e0b544', '#c99a35'], GREEN = ['#2f7a4c', '#28693f'];
+const RED = ['#b23228', '#a02a22'], WHITE = ['#ece8dc', '#dcd6c6'], BLUE = ['#2f5f94', '#28527f'], GOLD = ['#e0b544', '#c99a35'], GREEN = ['#2f7a4c', '#28693f'], BLACK = ['#2a2a2e', '#222226'];
 /** a flag from a picker: which cloth at (x, y); a slight weave as in the older flags */
 const flag = (at: (x: number, y: number) => string[]): Openings[string] => [24, 14, (c, _e, w, h) => {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) c.set(x, y, hex(at(x, y)[(x + y) % 5 === 0 ? 1 : 0]));
@@ -28,6 +28,10 @@ export const cityFlags: Openings = {
   'flag.barcelona': flag((x, y) => { const a = x < 12, b = y < 7; return a === b ? ((a ? x > 4 && x < 7 : x > 16 && x < 19) || (b ? y === 3 : y === 10) ? RED : WHITE) : Math.floor((a ? x : x - 12) / 1.7) % 2 ? RED : GOLD; }),
   // Genoa: St George's red cross on white, thicker than Marseille's
   'flag.genoa': flag((x, y) => ((x > 9 && x < 14) || (y > 4 && y < 9) ? RED : WHITE)),
+  // Denmark and Norway: red with a white cross set towards the hoist
+  'flag.denmark': flag((x, y) => ((x > 6 && x < 10) || (y > 5 && y < 8) ? WHITE : RED)),
+  // Ducal Prussia: a black eagle on white
+  'flag.prussia': flag((x, y) => { const d = Math.abs(x - 11.5); return (d < 1.6 && y > 1 && y < 12) || (y > 2 && y < 8 && d < 7 && d > 1.6 && y > 1.2 + d * 0.35 && !(y > 5 && Math.floor(d) % 2 === 0)) || (y > 9 && y < 12 && d < 3.6) ? BLACK : WHITE; }),
   // Danzig: red, two white crosses under a crown near the hoist
   'flag.danzig': flag((x, y) => (cross(x, y, 6, 11) || cross(x, y, 6, 7) ? WHITE : (y === 4 && x > 3 && x < 9) || (y === 3 && x % 2 === 0 && x > 3 && x < 9) ? GOLD : RED)),
 };

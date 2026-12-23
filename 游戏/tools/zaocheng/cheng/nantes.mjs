@@ -73,7 +73,7 @@ const 石 = { wall: 'stone', roofTile: 'slate', floorHeight: 2.2 }, 灰 = { ...�
 
 // ---------------- 人 ----------------
 城.泊(19, 48).生(19.5, 40.5);
-城.信('xin-paris', '巴黎来的钟表商', 26 - 4, 40, 人.商, { palette: 'plum' }).信('xin-amsterdam', '阿姆斯特丹来的船长', 31, 40, 人.荷兰商).信('xin-cadiz', '加的斯回来的水银商', 11, 38, 人.加的斯商, { palette: 'ochre' }).信('xin-rotterdam', '鹿特丹来买酒的商人', 40, 39, 'nl-gentleman', { palette: 'olive' });
+城.信('xin-paris', '巴黎来的钟表商', 26 - 4, 40, 人.商, { palette: 'plum' }).信('xin-amsterdam', '阿姆斯特丹来的船长', 31, 40, 人.荷兰商).信('xin-cadiz', '加的斯回来的水银商', 11, 38, 人.加的斯商, { palette: 'ochre' }).信('xin-rotterdam', '鹿特丹来买酒的商人', 40, 39, 'nl-gentleman', { palette: 'olive' }).信('xin-copenhagen', '哥本哈根来买酒的船长', 46, 40, 'nl-sailor', { palette: 'teal' });
 城.块('fosi', '福斯码头', ['quay', 'work'], [[2, 36, 21, 6]])
   .块('dongan', '老城码头', ['quay', 'work'], [[29, 36, 33, 6]])
   .块('bufei', '布费广场', ['plaza', 'market'], [[30, 21, 26, 8]])

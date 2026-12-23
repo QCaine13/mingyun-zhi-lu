@@ -129,7 +129,7 @@ const 火 = (id, building, t, h = 2) => 城.props.push({ id, type: 'wall-torch',
 
 // ---------------- 人 ----------------
 城.泊(29, 57).生(29.5, 48.5);
-城.信('xin-london', '来买铁的伦敦商人', 24, 45, 人.英商).信('xin-danzig', '但泽来的粮船船长', 48, 45, 人.水手);
+城.信('xin-london', '来买铁的伦敦商人', 24, 45, 人.英商).信('xin-danzig', '但泽来的粮船船长', 48, 45, 人.水手).信('xin-riga', '里加来的皮货商', 40, 46, 'nl-gentleman', { palette: 'olive' });
 城.块('matou', '长码头', ['quay', 'work'], [[17, 45, 37, 5]])
   .块('jiaoyouchang', '焦油场', ['work', 'shipyard'], [[6, 39, 10, 10]])
   .块('tieyuan', '铁秤院', ['work', 'market'], [[56, 40, 10, 9]])

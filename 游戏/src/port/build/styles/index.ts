@@ -30,6 +30,11 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   里窝那: { flag: 'flag.livorno' },
   斯德哥尔摩: { flag: 'flag.stockholm', wildTrees: BALTIC },
   但泽: { flag: 'flag.danzig', wildTrees: BALTIC },
+  哥德堡: { flag: 'flag.stockholm', wildTrees: BALTIC, plainShops: true },
+  里加: { flag: 'flag.stockholm', wildTrees: BALTIC, plainShops: true }, // Swedish until 1710
+  柯尼斯堡: { flag: 'flag.prussia', wildTrees: BALTIC, plainShops: true },
+  哥本哈根: { flag: 'flag.denmark', wildTrees: ['broadleaf', 'poplar', 'broadleaf', 'broadleaf', 'pine', 'poplar'], plainShops: true }, // beech country
+  卑尔根: { flag: 'flag.denmark', wildTrees: ['pine', 'pine', 'broadleaf', 'pine', 'pine', 'poplar'], plainShops: true },
   布里斯托尔: { plainShops: true }, // the hanging signs come by variant (tea, cotton…) and would not match what these shops sell; the game hangs its own boards
   利物浦: { plainShops: true },
   马赛: { flag: 'flag.marseille', shipFlag: 'flag.fr', plainShops: true }, // no hanging signs: the Italian ones carry the lion of Venice
@@ -43,6 +48,8 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   那不勒斯: { flag: 'flag.ib', plainShops: true }, // ruled by a Spanish viceroy in 1700
   扎达尔: { plainShops: true }, // Venice's, so the lion on the flag is right
   科孚: { plainShops: true, wildTrees: ['olive', 'olive', 'broadleaf', 'olive', 'pine', 'olive'] }, // Venice had the hills planted with olives
+  士麦那: { plainShops: true, wildTrees: ['olive', 'pine', 'olive', 'broadleaf', 'olive', 'poplar'] }, // olives and figs all round the gulf
+  萨洛尼卡: { plainShops: true, wildTrees: ['broadleaf', 'poplar', 'olive', 'broadleaf', 'pine', 'olive'] }, // mulberries for the silkworms
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },
@@ -68,9 +75,14 @@ const OWN_FLAG: Record<string, Record<string, string>> = {
   埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' },
   但泽: { liangchuan: 'flag.nl', 'hai-1': 'flag.nl' },
   斯德哥尔摩: { ying: 'flag.en', danze: 'flag.danzig' },
+  哥德堡: { ying: 'flag.en' },
+  里加: { he: 'flag.nl', 'he-1': 'flag.nl' },
+  柯尼斯堡: { 'he-1': 'flag.nl', dan: 'flag.denmark' },
   里窝那: { 'shang-1': 'flag.nl' },
   热那亚: { 'da-1': 'flag.ib' },
   科孚: { 'tu-1': 'flag.ot' },
+  士麦那: { heling: 'flag.nl', yingling: 'flag.en', faling: 'flag.fr', 'he-1': 'flag.nl', 'ying-1': 'flag.en', 'yi-1': 'flag.livorno' },
+  萨洛尼卡: { 'wei-1': 'flag.it' },
   苏拉特: { yingchuan: 'flag.en' },
   摩卡: { sulate: 'flag.in' },
 };

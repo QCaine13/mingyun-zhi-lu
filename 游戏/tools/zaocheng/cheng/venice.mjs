@@ -87,7 +87,7 @@ const 绳 = (id, 甲, 乙, h = 3.6) => 城.props.push({ id, type: 'laundry-line'
 
 // ---------------- 人 ----------------
 城.泊(34, 48).生(35, 39.5);
-城.信('xin-constantinople', '君士坦丁堡来的商人', 28, 37, 人.土商).信('xin-aleppo', '阿勒颇来的丝商', 42, 37, 人.叙商).信('xin-zadar', '扎达尔来的盐船船主', 48, 38, 'it-sailor', { palette: 'olive' });
+城.信('xin-constantinople', '君士坦丁堡来的商人', 28, 37, 人.土商).信('xin-aleppo', '阿勒颇来的丝商', 42, 37, 人.叙商).信('xin-zadar', '扎达尔来的盐船船主', 48, 38, 'it-sailor', { palette: 'olive' }).信('xin-salonica', '萨洛尼卡来的烟叶商', 34, 38, 人.土商, { palette: 'ochre' });
 城.块('matou', '石柱码头', ['quay', 'work'], [[18, 36, 12, 5], [40, 35, 16, 6]])
   .块('ximatou', '商馆码头', ['quay', 'work', 'market'], [[2, 31, 11, 10]])
   .块('dongmatou', '兵工厂前', ['shipyard', 'work'], [[62, 32, 13, 9]])

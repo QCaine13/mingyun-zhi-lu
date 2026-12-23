@@ -85,6 +85,11 @@ const 特色牌: Record<string, Record<string, string>> = {
     tiejiang: 'FORGE',
     yingguan: 'LEVANT CO.',
   },
+  哥本哈根: { kezhan: 'SVANEN', jiuguan: 'ANKERET', liangtang: 'KORN & SUKKER', buhang: 'KLÆDE', tongtie: 'KOBBER & JERN', paochang: 'KANONER', muliao: 'TØMMER', hupo: 'RAV', yancao: 'TOBAK', jiaoyi: 'GLAS & URE' },
+  卑尔根: { kezhan: 'TORSKEN', jiuguan: 'SYV FJELDE', liangyan: 'KORN & SALT', buyan: 'KLÆDE', tieqi: 'JERNKRAM', pimu: 'SKIND & TRÆ', yancao: 'TOBAK' },
+  哥德堡: { kezhan: 'SILLEN', jiuguan: 'SJÖMANNEN', liangyan: 'SÄD & SALT', buhang: 'KLÄDE', tiecang: 'JÄRN', muliao: 'TRÄ & TJÄRA', zahuo: 'GLAS' },
+  里加: { kezhan: 'ZUM KATER', jiuguan: 'ZUM MAST', liangcang: 'ROGGEN & SALZ', buhang: 'WOLLE & TUCH', tiepu: 'EISEN', pimu: 'HOLZ & FELLE' },
+  柯尼斯堡: { kezhan: '7 BRÜCKEN', jiuguan: 'ZUM RABEN', liangcang: 'ROGGEN', buhang: 'WOLLE & TUCH', tietong: 'KUPFER & EISEN', muliao: 'HOLZ', hupo: 'BERNSTEIN' },
   阿姆斯特丹: {
     kezhan: '3 HERRINGS',
     jiuguan: 'HARBOR ALE',
@@ -120,6 +125,8 @@ const 特色牌: Record<string, Record<string, string>> = {
     zhupao: 'TOPHANE',
     aiji: 'BAZAAR',
   },
+  士麦那: { kezhan: 'VEZIR KHAN', kafeiguan: 'OLIVE COFFEE', sihang: 'RAW SILK', buhang: 'WOOLLENS', liangguo: 'GRAIN & FIGS', tiejiang: 'COPPER', yancao: 'TOBACCO', shangguan: 'FRANK STREET' },
+  萨洛尼卡: { kezhan: 'TOWER KHAN', kafeiguan: 'MULBERRY', cunni: 'WOOLLENS', maohang: 'WOOL & SILK', liangshi: 'GRAIN & WINE', yancang: 'TOBACCO', zahuo: 'BEZISTAN' },
   摩卡: {
     kafeiguan: 'MOCHA COFFEE',
     kafei: 'MOCHA BEAN',

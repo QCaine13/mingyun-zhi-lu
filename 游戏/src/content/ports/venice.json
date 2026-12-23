@@ -396,7 +396,8 @@
   "npcs": [
     { "id": "xin-constantinople", "label": "君士坦丁堡来的商人", "x": 28, "z": 37, "facing": "down", "palette": "teal", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-aleppo", "label": "阿勒颇来的丝商", "x": 42, "z": 37, "facing": "down", "palette": "teal", "archetype": "sy-merchant", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-zadar", "label": "扎达尔来的盐船船主", "x": 48, "z": 38, "facing": "down", "palette": "olive", "archetype": "it-sailor", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-zadar", "label": "扎达尔来的盐船船主", "x": 48, "z": 38, "facing": "down", "palette": "olive", "archetype": "it-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-salonica", "label": "萨洛尼卡来的烟叶商", "x": 34, "z": 38, "facing": "down", "palette": "ochre", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "石柱码头", "tags": ["quay", "work"], "rects": [{ "x": 18, "z": 36, "w": 12, "d": 5 }, { "x": 40, "z": 35, "w": 16, "d": 6 }] },

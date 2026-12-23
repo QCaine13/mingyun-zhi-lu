@@ -73,8 +73,28 @@ export const 城样们: Record<string, 城样> = {
   斯德哥尔摩: { 风格: 'northern', 宽: 20, 深: 16, 高: 15, 比: 0.14, 屋: [
     { x: 2, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 2 }, { x: 9, z: 1, w: 8, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 1 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 3 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 5 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 7 },
   ] },
+  哥德堡: { 风格: 'northern', 宽: 18, 深: 13, 高: 12, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 4, d: 4, kind: 'landmark', floors: 3, floorHeight: 2.8, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 7, z: 0, w: 8, d: 6, kind: 'temple', floors: 1, floorHeight: 4.2, roofTile: 'plastered', wall: 'brick', features: ['belltower'], variant: 3 },
+    { x: 0, z: 9, w: 4, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 4 }, { x: 5, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 2 }, { x: 10, z: 9, w: 4, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 8 }, { x: 14, z: 9, w: 4, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 12 },
+  ] },
+  里加: { 风格: 'northern', 宽: 16, 深: 12, 高: 17, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 6, kind: 'temple', floors: 1, floorHeight: 4, wall: 'brick', variant: 2 }, { x: 8, z: 1, w: 3, d: 3, kind: 'landmark', floors: 6, floorHeight: 2.8, roof: 'flat', roofTile: 'plastered', wall: 'brick', features: ['belltower'], variant: 0 }, { x: 12, z: 2, w: 4, d: 4, kind: 'landmark', floors: 2, floorHeight: 2.8, roof: 'flat', roofTile: 'terracotta', wall: 'brick', features: ['crenellated'], variant: 2 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'plaster', variant: 5 }, { x: 6, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 0 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'plaster', variant: 8 },
+  ] },
   但泽: { 风格: 'northern', 宽: 20, 深: 16, 高: 15, 比: 0.14, 屋: [
     { x: 1, z: 0, w: 8, d: 9, kind: 'temple', floors: 2, floorHeight: 3, wall: 'brick', features: ['belltower'], variant: 3 }, { x: 12, z: 2, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 6 }, { x: 1, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 2 }, { x: 5, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 5 }, { x: 9, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 8 }, { x: 13, z: 11, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 11 },
+  ] },
+  柯尼斯堡: { 风格: 'northern', 宽: 18, 深: 14, 高: 16, 比: 0.13, 屋: [
+    { x: 0, z: 1, w: 10, d: 5, kind: 'palace', floors: 2, floorHeight: 2.5, roof: 'gable', roofTile: 'terracotta', wall: 'brick', variant: 1 }, { x: 11, z: 0, w: 3, d: 3, kind: 'landmark', floors: 6, floorHeight: 2.5, roof: 'flat', roofTile: 'terracotta', wall: 'brick', features: ['belltower'], variant: 2 },
+    { x: 0, z: 10, w: 4, d: 4, kind: 'warehouse', floors: 2, wall: 'timber', variant: 3 }, { x: 4, z: 10, w: 4, d: 4, kind: 'warehouse', floors: 2, wall: 'timber', variant: 4 }, { x: 9, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 2 }, { x: 14, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'brick', variant: 9 },
+  ] },
+  哥本哈根: { 风格: 'northern', 宽: 20, 深: 15, 高: 15, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 11, d: 5, kind: 'guild', floors: 1, floorHeight: 3.2, roof: 'hip', roofTile: 'plastered', wall: 'brick', variant: 0 }, { x: 12, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'plaster', features: ['belltower'], variant: 1 }, { x: 16, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, floorHeight: 2.6, roof: 'flat', roofTile: 'slate', wall: 'brick', variant: 3 },
+    { x: 0, z: 10, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 7 }, { x: 4, z: 10, w: 4, d: 4, kind: 'house', floors: 3, wall: 'brick', variant: 1 }, { x: 8, z: 10, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 14 }, { x: 15, z: 10, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 5 },
+  ] },
+  卑尔根: { 风格: 'northern', 宽: 16, 深: 12, 高: 11, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 6, d: 5, kind: 'landmark', floors: 3, floorHeight: 2.4, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['crenellated'], variant: 2 }, { x: 9, z: 0, w: 6, d: 5, kind: 'temple', floors: 1, floorHeight: 3.6, roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 1 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 1 }, { x: 4, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 5 }, { x: 8, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 9 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 3 },
   ] },
   里斯本: { 风格: 'iberian', 宽: 22, 深: 16, 高: 14, 比: 0.15, 屋: [
     { x: 1, z: 0, w: 7, d: 6, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 11, z: 1, w: 7, d: 7, kind: 'temple', floors: 3, wall: 'stone', features: ['belltower'], variant: 3 }, { x: 1, z: 10, w: 5, d: 5, kind: 'house', floors: 2, wall: 'whitewash', variant: 1 }, { x: 7, z: 10, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 6 }, { x: 13, z: 11, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 4 }, { x: 18, z: 10, w: 4, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 9 },
@@ -125,6 +145,14 @@ export const 城样们: Record<string, 城样> = {
   奥斯曼港: { 风格: 'ottoman', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
     { x: 5, z: 0, w: 9, d: 8, kind: 'temple', floors: 2, roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 1, z: 3, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 16, z: 3, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 6 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 11 },
   ] },
+  士麦那: { 风格: 'ottoman', 宽: 18, 深: 13, 高: 12, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 5, kind: 'landmark', floors: 2, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 9, z: 0, w: 8, d: 7, kind: 'temple', floors: 2, floorHeight: 2.6, roof: 'dome', roofTile: 'plastered', wall: 'stone', features: ['belltower'], variant: 2 },
+    { x: 0, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 2 }, { x: 6, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 1 }, { x: 12, z: 9, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 3 },
+  ] },
+  萨洛尼卡: { 风格: 'ottoman', 宽: 16, 深: 12, 高: 14, 比: 0.12, 屋: [
+    { x: 11, z: 2, w: 5, d: 5, kind: 'landmark', floors: 4, floorHeight: 2.6, roof: 'hip', roofTile: 'slate', wall: 'stone', variant: 1 }, { x: 1, z: 0, w: 7, d: 6, kind: 'temple', floors: 2, floorHeight: 2.6, roof: 'dome', roofTile: 'terracotta', wall: 'brick', features: ['belltower'], variant: 1 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 0 }, { x: 6, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'plaster', variant: 2 },
+  ] },
   摩卡: { 风格: 'arabian', 宽: 18, 深: 13, 高: 11, 比: 0.13, 屋: [
     { x: 2, z: 0, w: 6, d: 6, kind: 'temple', roof: 'dome', roofTile: 'plastered', wall: 'whitewash', variant: 1 }, { x: 10, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', features: ['belltower'], variant: 1 }, { x: 0, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 1, roof: 'flat', roofTile: 'plastered' }, { x: 6, z: 8, w: 5, d: 4, kind: 'house', floors: 3, wall: 'whitewash', variant: 5, roof: 'flat', roofTile: 'plastered' }, { x: 12, z: 8, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 9, roof: 'flat', roofTile: 'plastered' },
   ] },
@@ -169,7 +197,12 @@ export const 站: [string, string, number, number, string][] = [
   ['nantes', '南特', -1.55, 47.21, '南特'],
   ['marseille', '马赛', 5.36, 43.29, '马赛'],
   ['stockholm', '斯德哥尔摩', 18.07, 59.33, '斯德哥尔摩'],
+  ['gothenburg', '哥德堡', 11.93, 57.7, '哥德堡'],
+  ['riga', '里加', 24.1, 56.96, '里加'],
   ['danzig', '但泽', 18.68, 54.38, '但泽'],
+  ['konigsberg', '柯尼斯堡', 20.5, 54.71, '柯尼斯堡'],
+  ['copenhagen', '哥本哈根', 12.58, 55.68, '哥本哈根'],
+  ['bergen', '卑尔根', 5.32, 60.39, '卑尔根'],
   ['lisbon', '里斯本', -9.15, 38.71, '里斯本'],
   ['porto', '波尔图', -8.62, 41.15, '波尔图'],
   ['funchal-1700', '丰沙尔', -16.91, 32.66, '丰沙尔'],
@@ -183,6 +216,8 @@ export const 站: [string, string, number, number, string][] = [
   ['zadar', '扎达尔', 15.22, 44.12, '扎达尔'],
   ['corfu', '科孚', 19.92, 39.63, '科孚'],
   ['constantinople', '特内多斯', 26.02, 39.83, '奥斯曼港'],
+  ['smyrna', '士麦那', 27.13, 38.43, '士麦那'],
+  ['salonica', '萨洛尼卡', 22.94, 40.63, '萨洛尼卡'],
   ['mocha', '摩卡', 43.25, 13.32, '摩卡'],
   ['muscat', '马斯喀特', 58.59, 23.62, '马斯喀特'],
   ['surat', '苏拉特', 72.7, 21.1, '苏拉特'],

@@ -669,7 +669,9 @@
     { "id": "xin-corfu", "label": "科孚来的船主", "x": 24, "z": 56, "facing": "down", "palette": "olive", "archetype": "it-sailor", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-venice", "label": "威尼斯来的商人", "x": 30, "z": 56, "facing": "down", "palette": "plum", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-aleppo", "label": "阿勒颇来的丝绸商", "x": 48, "z": 56, "facing": "down", "palette": "teal", "archetype": "sy-merchant", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-mocha", "label": "摩卡来的咖啡商人", "x": 54, "z": 56, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-mocha", "label": "摩卡来的咖啡商人", "x": 54, "z": 56, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-smyrna", "label": "士麦那来的丝绸商", "x": 20, "z": 56, "facing": "down", "palette": "plum", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-salonica", "label": "萨洛尼卡来交粗呢的布商", "x": 45, "z": 54, "facing": "down", "palette": "ochre", "archetype": "ot-townsman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "金角湾码头", "tags": ["quay", "work"], "rects": [{ "x": 24, "z": 54, "w": 36, "d": 5 }] },
