@@ -39,6 +39,10 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   丰沙尔: { plainShops: true, wildTrees: ['olive', 'broadleaf', 'banana', 'broadleaf', 'olive', 'pine'] }, // a green Atlantic island
   马拉加: { plainShops: true },
   巴塞罗那: { flag: 'flag.barcelona', shipFlag: 'flag.ib', plainShops: true },
+  热那亚: { flag: 'flag.genoa', plainShops: true, wildTrees: ['pine', 'olive', 'pine', 'broadleaf', 'olive', 'pine'] }, // steep wooded hills behind the town
+  那不勒斯: { flag: 'flag.ib', plainShops: true }, // ruled by a Spanish viceroy in 1700
+  扎达尔: { plainShops: true }, // Venice's, so the lion on the flag is right
+  科孚: { plainShops: true, wildTrees: ['olive', 'olive', 'broadleaf', 'olive', 'pine', 'olive'] }, // Venice had the hills planted with olives
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },
@@ -65,6 +69,8 @@ const OWN_FLAG: Record<string, Record<string, string>> = {
   但泽: { liangchuan: 'flag.nl', 'hai-1': 'flag.nl' },
   斯德哥尔摩: { ying: 'flag.en', danze: 'flag.danzig' },
   里窝那: { 'shang-1': 'flag.nl' },
+  热那亚: { 'da-1': 'flag.ib' },
+  科孚: { 'tu-1': 'flag.ot' },
   苏拉特: { yingchuan: 'flag.en' },
   摩卡: { sulate: 'flag.in' },
 };

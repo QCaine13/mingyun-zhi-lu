@@ -1,6 +1,7 @@
 // 运行：node --test 世界/走势.test.mjs   许多局、每局八十年，看价格会不会失控
 import test from 'node:test';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import 本体 from './经济本体.mjs';
@@ -13,7 +14,7 @@ function 走(o, 种子们) {
 }
 const 太平 = structuredClone(本体); for (const 事 of Object.values(太平.事)) 事.几率 = 0; for (const 技 of Object.values(太平.技术)) delete 技.兴起;
 // 一百局拆给几个线程一起跑，种子一个不少
-const 分头走 = async (太平年, 种子们, 份 = 6) => {
+const 分头走 = async (太平年, 种子们, 份 = Math.min(12, Math.max(4, availableParallelism() - 4))) => {
   const 果 = await Promise.all(Array.from({ length: 份 }, (_, i) => new Promise((成, 败) => new Worker(fileURLToPath(import.meta.url), { workerData: { 太平年, 种子们: 种子们.filter((_, k) => k % 份 === i) } }).once('message', 成).once('error', 败))));
   const 每季 = new Float64Array(果.reduce((和, q) => 和 + q.每季.length, 0)), 最高 = {}; let 到 = 0; for (const q of 果) { 每季.set(q.每季, 到); 到 += q.每季.length; for (const [级, 价] of Object.entries(q.最高)) 最高[级] = Math.max(最高[级] ?? 0, 价); }
   return { 每季, 低: Math.min(...果.map((q) => q.低)), 最高 };

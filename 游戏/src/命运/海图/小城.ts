@@ -102,8 +102,25 @@ export const 城样们: Record<string, 城样> = {
   里窝那: { 风格: 'italian', 宽: 18, 深: 14, 高: 12, 比: 0.14, 屋: [
     { x: 1, z: 1, w: 6, d: 6, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 2 }, { x: 9, z: 0, w: 6, d: 7, kind: 'temple', floors: 2, wall: 'plaster', variant: 3 }, { x: 0, z: 9, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 1 }, { x: 6, z: 9, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 5 }, { x: 12, z: 9, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 8 },
   ] },
+  热那亚: { 风格: 'italian', 宽: 18, 深: 13, 高: 15, 比: 0.13, 屋: [
+    { x: 0, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.6, roof: 'flat', wall: 'whitewash', features: ['belltower'], variant: 1 }, { x: 8, z: 0, w: 7, d: 7, kind: 'temple', floors: 1, floorHeight: 5, wall: 'stone', features: ['belltower'], variant: 1 },
+    { x: 1, z: 9, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 4 }, { x: 7, z: 9, w: 4, d: 4, kind: 'house', floors: 4, wall: 'plaster', variant: 1 }, { x: 13, z: 9, w: 5, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 10 },
+  ] },
+  那不勒斯: { 风格: 'italian', 宽: 16, 深: 12, 高: 13, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 6, kind: 'landmark', style: 'northern', floors: 3, floorHeight: 2.4, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 9, z: 0, w: 6, d: 6, kind: 'temple', floors: 2, floorHeight: 2.6, roof: 'dome', wall: 'plaster', variant: 1 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 5 }, { x: 6, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 14 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 3, wall: 'plaster', variant: 0 },
+  ] },
   威尼斯: { 风格: 'italian', 宽: 22, 深: 16, 高: 17, 比: 0.11, 屋: [
     { x: 1, z: 3, w: 4, d: 4, kind: 'landmark', floors: 6, roof: 'flat', roofTile: 'terracotta', wall: 'brick', features: ['belltower'], variant: 1 }, { x: 7, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 16, z: 1, w: 6, d: 7, kind: 'palace', floors: 2, wall: 'plaster', features: ['arcade'], variant: 2 }, { x: 1, z: 11, w: 5, d: 5, kind: 'house', floors: 2, wall: 'plaster', variant: 1 }, { x: 8, z: 11, w: 5, d: 5, kind: 'house', floors: 3, wall: 'plaster', variant: 5 }, { x: 15, z: 11, w: 5, d: 5, kind: 'house', floors: 2, wall: 'brick', variant: 9 },
+  ] },
+  扎达尔: { 风格: 'italian', 宽: 17, 深: 12, 高: 11, 比: 0.13, 屋: [
+    { x: 1, z: 1, w: 5, d: 5, kind: 'landmark', style: 'ottoman', floors: 2, floorHeight: 2.8, roof: 'dome', wall: 'stone', variant: 1 }, { x: 8, z: 0, w: 6, d: 6, kind: 'temple', floors: 1, floorHeight: 4.6, wall: 'stone', variant: 2 },
+    { x: 0, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'stone', variant: 2 }, { x: 6, z: 8, w: 4, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 6 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 9 },
+  ] },
+  // 科孚岛细长，摆件小一号，不然会摆到海峡对岸去
+  科孚: { 风格: 'italian', 宽: 12, 深: 7, 高: 8, 比: 0.12, 屋: [
+    { x: 0, z: 0, w: 5, d: 3, kind: 'landmark', floors: 2, floorHeight: 2.4, roof: 'flat', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 7, z: 0, w: 5, d: 3, kind: 'temple', floors: 1, floorHeight: 3, wall: 'plaster', features: ['belltower'], variant: 1 },
+    { x: 1, z: 4, w: 4, d: 3, kind: 'house', floors: 2, wall: 'plaster', variant: 6 }, { x: 7, z: 4, w: 4, d: 3, kind: 'house', floors: 1, wall: 'plaster', variant: 9 },
   ] },
   奥斯曼港: { 风格: 'ottoman', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
     { x: 5, z: 0, w: 9, d: 8, kind: 'temple', floors: 2, roof: 'dome', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 1, z: 3, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 16, z: 3, w: 3, d: 3, kind: 'landmark', floors: 5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 2 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 6 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 11 },
@@ -160,7 +177,11 @@ export const 站: [string, string, number, number, string][] = [
   ['malaga', '马拉加', -4.42, 36.73, '马拉加'],
   ['barcelona', '巴塞罗那', 2.17, 41.39, '巴塞罗那'],
   ['livorno', '里窝那', 10.29, 43.55, '里窝那'],
+  ['genoa', '热那亚', 8.92, 44.41, '热那亚'],
+  ['naples', '那不勒斯', 14.26, 40.84, '那不勒斯'],
   ['venice', '威尼斯', 12.4, 45.42, '威尼斯'],
+  ['zadar', '扎达尔', 15.22, 44.12, '扎达尔'],
+  ['corfu', '科孚', 19.92, 39.63, '科孚'],
   ['constantinople', '特内多斯', 26.02, 39.83, '奥斯曼港'],
   ['mocha', '摩卡', 43.25, 13.32, '摩卡'],
   ['muscat', '马斯喀特', 58.59, 23.62, '马斯喀特'],

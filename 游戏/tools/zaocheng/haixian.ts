@@ -16,7 +16,8 @@ if (份) {
     if (i % 份[1] !== 份[0]) continue;
     const 路 = 找路(world, 泊水(world, 方案[a].港), 泊水(world, 方案[b].港));
     if (!路) throw new Error(`${名} 找不到航线`);
-    出[名] = 路.map((p) => 到点(p).map((v) => +v.toFixed(2)));
+    // 四舍五入后挨着的两点可能变成同一点，只留一个
+    出[名] = 路.map((p) => 到点(p).map((v) => +v.toFixed(2))).filter((p, i, 们) => !i || p.join() !== 们[i - 1].join());
   }
   process.stdout.write(JSON.stringify(出));
 } else {

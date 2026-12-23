@@ -467,7 +467,8 @@
     { "id": "xin-havana", "label": "哈瓦那回来的船长", "x": 59, "z": 52, "facing": "down", "palette": "teal", "archetype": "ib-townsman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-nantes", "label": "南特来的船长", "x": 54, "z": 53, "facing": "down", "palette": "teal", "archetype": "nl-sailor", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-marseille", "label": "马赛来的呢绒商", "x": 49, "z": 52, "facing": "down", "palette": "teal", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-malaga", "label": "马拉加来的丝商", "x": 44, "z": 53, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-malaga", "label": "马拉加来的丝商", "x": 44, "z": 53, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-genoa", "label": "热那亚来的绸缎商", "x": 39, "z": 52, "facing": "down", "palette": "teal", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "muelle", "label": "南岸码头", "tags": ["quay", "work"], "rects": [{ "x": 13, "z": 50, "w": 59, "d": 6 }] },

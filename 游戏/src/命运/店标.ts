@@ -72,6 +72,10 @@ const 特色牌: Record<string, Record<string, string>> = {
   马拉加: { kezhan: 'LA GRANADA', jiuguan: 'LA PARRA', sihang: 'SEDAS', buzhuang: 'TELAS', jiuliang: 'VINOS & PASAS', tiemu: 'HIERRO', chuanchang: 'ATARAZANAS', yaoyan: 'BOTICA', yanghuo: 'AZULEJOS' },
   巴塞罗那: { kezhan: 'EL DRAC', jiuguan: 'LA BOTA', qiangpu: 'ARMES', tiemu: 'FERRO & FUSTA', 'chuanwu-1': 'DRASSANES', 'chuanwu-2': 'CALAFATS', buhang: 'DRAPS', jiuliang: 'VI & BLAT', yaoyan: 'APOTECARI' },
   马赛: { kezhan: 'LE DAUPHIN', jiuguan: 'LA TREILLE', jiuliang: 'VINS', sihang: 'SOIES', nifang: 'DRAPS', tiemu: 'FERS & BOIS', yaocai: 'DROGUISTE', yanghuo: 'SAVONS' },
+  热那亚: { kezhan: 'LA LANTERNA', jiuguan: 'IL POLPO', rongfang: 'VELLUTI', buhang: 'SETE & PANNI', jiuliang: 'VINI & GRANO', tiemu: 'FERRO', yaohang: 'SPEZIALE', shanhu: 'CORALLI' },
+  那不勒斯: { kezhan: 'LA SIRENA', jiuguan: 'IL FIASCO', sihang: 'SETE', buhang: 'PANNI', jiuliang: 'VINI & GRANO', tiemu: 'FERRAMENTA', zahuo: 'CORALLI' },
+  扎达尔: { kezhan: 'CINQUE POZZI', jiuguan: 'IL FICO', yancang: 'SALE', jiuliang: 'VINI & GRANO', buhang: 'LANE & PANNI', daopu: 'SPADE' },
+  科孚: { kezhan: "L'OLIVO", jiuguan: 'LA SPIANATA', jiucang: 'VINI', liangyan: 'GRANO & SALE', zahuo: 'PANNI' },
   阿勒颇: {
     kafei: 'KHAN COFFEE',
     kezhan: 'CARAVAN KHAN',

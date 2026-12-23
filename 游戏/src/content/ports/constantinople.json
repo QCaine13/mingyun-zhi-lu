@@ -666,6 +666,7 @@
   ],
   "npcs": [
     { "id": "xin-livorno", "label": "里窝那来的珊瑚商人", "x": 33, "z": 55, "facing": "down", "palette": "teal", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-corfu", "label": "科孚来的船主", "x": 24, "z": 56, "facing": "down", "palette": "olive", "archetype": "it-sailor", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-venice", "label": "威尼斯来的商人", "x": 30, "z": 56, "facing": "down", "palette": "plum", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-aleppo", "label": "阿勒颇来的丝绸商", "x": 48, "z": 56, "facing": "down", "palette": "teal", "archetype": "sy-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-mocha", "label": "摩卡来的咖啡商人", "x": 54, "z": 56, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] }

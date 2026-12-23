@@ -104,9 +104,9 @@ export const 方案: Record<string, 城型> = {
     铺: { jiucang: ['葡萄酒'], liangtang: ['粮食', '蔗糖', '海盐'], chuanju: ['木材', '巴西木', '铁器'], yancao: ['烟草'], yanghuo: ['花砖', '水晶杯', '呢绒'] },
   },
   加的斯: {
-    港: 'cadiz', 栈: 'taberna', 信: { 里斯本: 'xin-lisbon', 里窝那: 'xin-livorno', 韦拉克鲁斯: 'xin-veracruz', 哈瓦那: 'xin-havana', 南特: 'xin-nantes', 马赛: 'xin-marseille', 马拉加: 'xin-malaga' },
+    港: 'cadiz', 栈: 'taberna', 信: { 里斯本: 'xin-lisbon', 里窝那: 'xin-livorno', 韦拉克鲁斯: 'xin-veracruz', 哈瓦那: 'xin-havana', 南特: 'xin-nantes', 马赛: 'xin-marseille', 马拉加: 'xin-malaga', 热那亚: 'xin-genoa' },
     名产: 'almacen-2',
-    铺: { lonja: ['粮食', '蔗糖', '海盐', '葡萄酒'], tienda: ['铁', '铁器'], 'almacen-1': ['木材'], aduana: ['胭脂虫红', '靛蓝', '烟草'], 'almacen-2': ['水银'], banco: ['红珊瑚'], consulado: ['花砖', '生丝'] },
+    铺: { lonja: ['粮食', '蔗糖', '海盐', '葡萄酒'], tienda: ['铁', '铁器'], 'almacen-1': ['木材'], aduana: ['胭脂虫红', '靛蓝', '烟草'], 'almacen-2': ['水银'], banco: ['红珊瑚'], consulado: ['花砖', '生丝', '绸缎'] },
   },
   // 西班牙从加的斯沿地中海岸往外排：马拉加卖格拉纳达的丝和自己的酒，巴塞罗那卖山里打的枪
   马拉加: {
@@ -120,16 +120,38 @@ export const 方案: Record<string, 城型> = {
     铺: { qiangpu: ['火枪'], tiemu: ['铁', '铁器', '木材'], buhang: ['呢绒', '羊毛', '生丝'], jiuliang: ['粮食', '葡萄酒', '海盐'], yaoyan: ['水银', '烟草'] },
   },
   里窝那: {
-    港: 'livorno', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 阿姆斯特丹: 'xin-amsterdam', 君士坦丁堡: 'xin-constantinople' },
-    铺: { liangshi: ['粮食', '海盐', '葡萄酒'], sihang: ['生丝', '羊毛', '绸缎', '地毯'], jiuku: ['铁', '铁器'], muliao: ['木材'], yaohang: ['水银'], shanhu: ['红珊瑚'], zahuo: ['地图册'] },
+    港: 'livorno', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 阿姆斯特丹: 'xin-amsterdam', 君士坦丁堡: 'xin-constantinople', 热那亚: 'xin-genoa', 那不勒斯: 'xin-naples' },
+    铺: { liangshi: ['粮食', '海盐', '葡萄酒'], sihang: ['生丝', '羊毛', '绸缎', '地毯', '呢绒'], jiuku: ['铁', '铁器'], muliao: ['木材'], yaohang: ['水银'], shanhu: ['红珊瑚'], zahuo: ['地图册'] },
+  },
+  // 意大利诸邦从里窝那往外排：那不勒斯把丝运上来，热那亚织成天鹅绒，再卖给加的斯
+  热那亚: {
+    港: 'genoa', 栈: 'kezhan', 信: { 里窝那: 'xin-livorno', 加的斯: 'xin-cadiz', 那不勒斯: 'xin-naples' },
+    名产: 'rongfang',
+    铺: { rongfang: ['绸缎'], buhang: ['生丝', '呢绒'], jiuliang: ['粮食', '葡萄酒', '海盐'], tiemu: ['铁器', '铁', '木材'], yaohang: ['胭脂虫红', '水银'], shanhu: ['红珊瑚'] },
+  },
+  那不勒斯: {
+    港: 'naples', 栈: 'kezhan', 信: { 里窝那: 'xin-livorno', 热那亚: 'xin-genoa', 科孚: 'xin-corfu' },
+    名产: 'sihang',
+    铺: { sihang: ['生丝'], buhang: ['呢绒', '绸缎', '羊毛'], jiuliang: ['粮食', '葡萄酒', '海盐'], tiemu: ['铁器', '木材'], zahuo: ['红珊瑚', '烟草'] },
   },
   威尼斯: {
-    港: 'venice', 栈: 'kezhan', 信: { 君士坦丁堡: 'xin-constantinople', 阿勒颇: 'xin-aleppo' },
+    港: 'venice', 栈: 'kezhan', 信: { 君士坦丁堡: 'xin-constantinople', 阿勒颇: 'xin-aleppo', 扎达尔: 'xin-zadar' },
     名产: 'jingfang',
-    铺: { liangcang: ['粮食'], sihang: ['生丝', '羊毛', '绸缎', '地毯'], bingchang: ['铁', '铜', '铁器', '木材'], dongfang: ['月桂皂'], jingfang: ['玻璃镜'] },
+    铺: { liangcang: ['粮食', '海盐', '葡萄酒'], sihang: ['生丝', '羊毛', '绸缎', '地毯'], bingchang: ['铁', '铜', '铁器', '刀剑', '木材'], dongfang: ['月桂皂'], jingfang: ['玻璃镜'] },
+  },
+  // 威尼斯沿亚得里亚海往外排：扎达尔的盐四份里三份归威尼斯，科孚是船去东方的最后一站
+  扎达尔: {
+    港: 'zadar', 栈: 'kezhan', 信: { 威尼斯: 'xin-venice', 科孚: 'xin-corfu' },
+    名产: 'yancang',
+    铺: { yancang: ['海盐'], jiuliang: ['粮食', '葡萄酒', '烟草'], buhang: ['羊毛', '呢绒', '绸缎'], daopu: ['刀剑', '铁器', '木材'] },
+  },
+  科孚: {
+    港: 'corfu', 栈: 'kezhan', 信: { 扎达尔: 'xin-zadar', 那不勒斯: 'xin-naples', 君士坦丁堡: 'xin-constantinople' },
+    名产: 'jiucang',
+    铺: { jiucang: ['葡萄酒'], liangyan: ['粮食', '海盐', '烟草'], zahuo: ['羊毛', '呢绒', '地毯', '铁器', '刀剑'] },
   },
   君士坦丁堡: {
-    港: 'constantinople', 栈: 'kezhan', 信: { 里窝那: 'xin-livorno', 威尼斯: 'xin-venice', 阿勒颇: 'xin-aleppo', 摩卡: 'xin-mocha' },
+    港: 'constantinople', 栈: 'kezhan', 信: { 里窝那: 'xin-livorno', 威尼斯: 'xin-venice', 阿勒颇: 'xin-aleppo', 摩卡: 'xin-mocha', 科孚: 'xin-corfu' },
     外港: { 名: '特内多斯', 进城: '换小船等南风，过了达达尼尔，进金角湾。', 出城: '坐小船出金角湾，到特内多斯上大船。' },
     名产: 'ditan',
     铺: { liangshi: ['粮食', '葡萄酒'], maohang: ['生丝', '羊毛', '绸缎'], ditan: ['地毯'], tiejiang: ['铁', '铜', '铁器', '火枪', '火炮'], huozhan: ['木材'], aiji: ['咖啡'], zahuo: ['玻璃镜', '月桂皂', '红珊瑚'] },
