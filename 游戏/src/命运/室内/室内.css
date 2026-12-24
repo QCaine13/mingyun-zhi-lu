@@ -61,8 +61,9 @@
 .室.开:not([data-time="day"]) .插画 .晃1 { animation: 灯晃 2.9s ease-in-out -1.3s infinite; }
 .室.开:not([data-time="day"]) .插画 .晃2 { animation: 灯晃 4.6s ease-in-out -2.2s infinite; }
 /* 人也站在同一片光里（用 .室 前缀压过下面的默认投影） */
-.室[data-time="night"] .室人 img { filter: brightness(0.86) sepia(0.14) saturate(0.95) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6)); }
-.室[data-time="dusk"] .室人 img { filter: brightness(0.9) sepia(0.1) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)); }
+.室[data-time="dawn"] .室人 img { filter: brightness(0.92) saturate(0.96) drop-shadow(0 10px 20px rgba(12, 10, 18, 0.52)); }
+.室[data-time="night"] .室人 img { filter: brightness(0.84) sepia(0.15) saturate(0.94) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65)); }
+.室[data-time="dusk"] .室人 img { filter: brightness(0.89) sepia(0.12) saturate(1.02) drop-shadow(0 10px 20px rgba(18, 8, 4, 0.58)); }
 @keyframes 灯晃 {
   0%, 100% { opacity: var(--亮); }
   18% { opacity: calc(var(--亮) * 0.9); }
@@ -166,6 +167,7 @@
   min-width: 1px;
 }
 .室右 {
+  margin-right: min(9vw, 130px); /* 让开右上的名单 */
   opacity: 0;
   transform: translateX(28px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -246,15 +248,19 @@
   padding: 0;
 }
 .室人 img {
-  height: min(56vh, 430px);
+  height: min(56vh, 436px);
   width: auto;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  image-rendering: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0) 100%);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.56));
   animation: 室呼吸 3.8s ease-in-out infinite;
 }
 .室人 img.插画 {
   height: min(68vh, 520px);
   image-rendering: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 92%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 92%, rgba(0, 0, 0, 0) 100%);
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.62));
 }
 .室人.暗 {
@@ -287,11 +293,6 @@
   background: rgba(140, 80, 34, 0.55);
   border-radius: 2px;
 }
-.室人标.重 {
-  border-color: #f0be4c;
-  color: #ffe08a;
-}
-.室人标.重::before { content: "◆"; color: #f0be4c; }
 
 @keyframes 室呼吸 {
   0%, 100% { transform: translateY(0); }
@@ -378,6 +379,11 @@
   font: 700 16px/1.2 "Songti SC", "Noto Serif CJK SC", serif;
   cursor: pointer;
   text-align: center;
+}
+@media (min-width: 721px) {
+  /* 客栈有五个按钮，排紧些，别把离开挤出画面 */
+  .室行:has(> :nth-child(5)) { gap: 5px; }
+  .室行:has(> :nth-child(5)) button { padding: 5px 16px; }
 }
 .室行 button.主 {
   background: #c78b36;
@@ -552,6 +558,9 @@
   .室行 { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .室行 button { flex: 1 1 42%; font-size: 15px; padding: 7px 10px; }
   .室舞台 { bottom: 230px; }
+  .室右 { margin-right: 0; }
+  .室名牌 { white-space: nowrap; } /* 长名字别折行压住第一句话 */
+  .室名牌 small { display: none; }
   .室人 img { height: min(44vh, 300px); }
   .室人 img.插画 { height: min(42vh, 340px); }
   .室文 { font-size: 17px; }

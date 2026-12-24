@@ -246,9 +246,8 @@ export class 室内层 {
     图元.alt = 人.名;
     图元.draggable = false;
     按.appendChild(图元);
-    if (人.重要) {
-      造('span', '室人标 重', 按, `<em class="称">${人.称呼}</em>${人.名字}`);
-    } else if (this.客序 !== null) {
+    // 右边的客人名单上有名字，头顶不再挂牌，免得和名单叠在一起
+    if (序 === 0 && this.客序 !== null) {
       造('span', '室人标', 按, `<em class="称">${人.称呼}</em>${人.名字}`);
     }
     按.onclick = () => {

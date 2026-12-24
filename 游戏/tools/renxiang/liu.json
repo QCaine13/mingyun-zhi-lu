@@ -1,0 +1,15 @@
+{
+  "ottoman__npc-guild": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "nordic__npc-temple": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+  "nordic__npc-inn": [0],
+  "nordic__npc-shop": [0],
+  "french__npc-tavern": [0],
+  "french__npc-inn": [0, 1],
+  "dutch__npc-tavern": [0],
+  "dutch__npc-inn": [0, 1, 2, 3, 4, 5],
+  "nordic__npc-tavern": [0, 1],
+  "italian__npc-tavern": [5],
+  "ottoman__npc-tavern": [0],
+  "japanese__npc-temple": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+  "japanese__npc-inn": [2]
+}

@@ -302,13 +302,24 @@ export function 解析图册立绘(境: 推演境, 主行?: 行名): string | nu
   if (!目标 || 人像已画(目标)) return 目标;
   const 职 = /^interiors\/npcs\/trade\/[a-z]+-([a-z]+)\.webp$/.exec(目标)?.[1];
   const 区 = 城图册[境.城]!.区;
-  const 本地 = 是华人飞地(境.城, 境.楼.id, 境.楼.name || '') ? 'fujian' : 本地人像[区];
+  const 华人 = 是华人飞地(境.城, 境.楼.id, 境.楼.name || '') || (区 === 'seasia' && 目标.includes('/trade/ea-'));
+  const 本地 = 华人 ? 'fujian' : 本地人像[区];
   if (!职 || !本地) return null;
   // 摩卡、马斯喀特的账房是印度来的巴尼亚人，不用阿勒颇人的脸
   if (职 === 'banker' && 区 === 'arabian') return null;
   const 角 = 职 === 'blacksmith' ? 'shipyard' : 职 === 'banker' || 职 === 'jeweler' ? 'guild' : 'shop';
   return `interiors/${本地}/npc-${角}.webp`;
 }
+
+/** 一个人管几间屋，或是华人在外乡开铺，按行当分会分错脸的，在这里指定 */
+const 指定画像: Record<string, string> = {
+  '巴达维亚/tanghang': 'interiors/npcs/trade/ea-grain.webp',
+  '马尼拉/ba-7': 'interiors/npcs/trade/ea-cloth.webp',
+  '马尼拉/ba-9': 'interiors/npcs/trade/ea-cloth.webp',
+  '斯德哥尔摩/zhupao': 'interiors/nordic/npc-guild.webp',
+  '但泽/diaocang': 'interiors/npcs/trade/eu-grain.webp',
+  '韦拉克鲁斯/shuiyin': 'interiors/npcs/trade/eu-warehouse.webp',
+};
 
 function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   const 城定 = 城图册[境.城];
@@ -318,7 +329,11 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   const id = 境.楼.id;
 
   // 1. 跨文化飞地人物优先
+  const 指定 = 指定画像[`${境.城}/${id}`];
+  if (指定) return 指定;
   if (是东正教(境.城, 名)) return 'interiors/italian/npc-orthodox.webp';
+  if (/犹太会堂/.test(名)) return 'interiors/italian/npc-rabbi.webp';
+  if (境.城 === '长崎' && /佛寺/.test(名)) return 'interiors/japanese/npc-monk.webp';
   if (是华人飞地(境.城, id, 名)) {
     if (境.功能 === '庙堂') return 'interiors/fujian/npc-temple.webp';
     if (境.功能 === '酒馆') return 'interiors/fujian/npc-tavern.webp';
@@ -330,8 +345,9 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   if (境.城 === '巴达维亚' && id === 'jiaotang') return 'interiors/dutch/npc-temple.webp';
   if (境.城 === '威尼斯' && id === 'dongfang') return 'interiors/ottoman/npc-guild.webp';
   if (/英国商馆|英国领事馆/.test(名)) return 'interiors/london/npc-guild.webp';
-  if (/荷兰商馆|荷兰领事馆|荷兰商站/.test(名)) return 'interiors/dutch/npc-guild.webp';
-  if (/法国领事馆/.test(名)) return 'interiors/french/npc-guild.webp';
+  // 别处的荷兰、法国馆舍里管事的是当地人，用当地的脸；巴达维亚的官和船匠才是荷兰人
+  if (境.城 === '巴达维亚' && 境.功能 === '官署') return 'interiors/dutch/npc-guild.webp';
+  if (境.城 === '巴达维亚' && 境.功能 === '船厂') return 'interiors/dutch/npc-shipyard.webp';
   if (/清真寺/.test(名)) {
     if (区 === 'arabian' || 区 === 'aleppo') return 'interiors/aleppo/npc-temple.webp';
     return 'interiors/ottoman/npc-temple.webp';
@@ -387,8 +403,20 @@ export const 已画人像: ReadonlySet<string> = new Set([
   ...['fujian', 'london', 'aleppo'].flatMap((区) =>
     ['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/${区}/npc-${角}.webp`),
   ),
-  'interiors/japanese/npc-tavern.webp',
-  ...['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan'].map((名) => `interiors/npcs/${名}.webp`),
+  ...['tavern', 'inn', 'guild', 'temple', 'monk'].map((角) => `interiors/japanese/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild'].map((角) => `interiors/indian/npc-${角}.webp`),
+  ...['tavern', 'inn', 'temple'].map((角) => `interiors/french/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'guild'].map((角) => `interiors/dutch/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'guild', 'temple'].map((角) => `interiors/nordic/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/iberian/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'temple', 'rabbi'].map((角) => `interiors/italian/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'guild', 'temple'].map((角) => `interiors/ottoman/npc-${角}.webp`),
+  'interiors/americas/npc-temple.webp',
+  'interiors/sahel/npc-shop.webp',
+  ...['eu-grain', 'eu-blacksmith', 'eu-warehouse', 'eu-curios', 'eu-apothecary', 'eu-jeweler', 'eu-banker', 'orient-grain'].map(
+    (行) => `interiors/npcs/trade/${行}.webp`,
+  ),
+  ...['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan', 'kwame', 'catalina', 'sigurd', 'yoshio'].map((名) => `interiors/npcs/${名}.webp`),
 ]);
 
 export const 人像已画 = (址: string): boolean => 已画人像.has(址);
