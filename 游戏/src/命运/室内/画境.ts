@@ -1,29 +1,12 @@
 // 室内背景（320×180）与 NPC 半身立绘（96×128）像素绘制引擎（复用 PixCore，支持外部图片直通）
 import { PixCore, clamp01, hex, pick, rng, type RGB, type Ramp } from '../../art/pixcore.ts';
 import { 地域主题 } from './主题.ts';
+import { 画女像 } from './女像.ts';
+import { INK, mix, mkRamp, shade, 描边, 填矩, 画椭 } from './像素笔.ts';
 import type { 背景来源, 表情型, 风格型, 时辰型, 立绘来源 } from './类型.ts';
 
 const 背景缓存 = new Map<string, string>();
 const 立绘缓存 = new Map<string, string>();
-
-const INK = hex('#19110c');
-
-const mix = (a: RGB, b: RGB, t: number): RGB => {
-  const k = clamp01(t);
-  return [
-    Math.round(a[0] + (b[0] - a[0]) * k),
-    Math.round(a[1] + (b[1] - a[1]) * k),
-    Math.round(a[2] + (b[2] - a[2]) * k),
-  ];
-};
-
-const shade = (c: RGB, k: number): RGB => [
-  Math.max(0, Math.min(255, Math.round(c[0] * k))),
-  Math.max(0, Math.min(255, Math.round(c[1] * k))),
-  Math.max(0, Math.min(255, Math.round(c[2] * k))),
-];
-
-const mkRamp = (cs: readonly string[]): Ramp => cs.map(hex);
 
 function toUrl(p: PixCore): string {
   const c = document.createElement('canvas');
@@ -36,36 +19,11 @@ function toUrl(p: PixCore): string {
   return c.toDataURL();
 }
 
-function 填矩(p: PixCore, x0: number, y0: number, w: number, h: number, c: RGB, a = 255): void {
-  const xi = Math.max(0, Math.floor(x0));
-  const yi = Math.max(0, Math.floor(y0));
-  const xe = Math.min(p.w, Math.floor(x0 + w));
-  const ye = Math.min(p.h, Math.floor(y0 + h));
-  for (let y = yi; y < ye; y++) for (let x = xi; x < xe; x++) p.put(x, y, c, a);
-}
-
 function 填梯(p: PixCore, x0: number, y0: number, w: number, h: number, r: Ramp, v0: number, v1: number, band = 0.45): void {
   for (let y = y0; y < y0 + h; y++) {
     const t = h <= 1 ? 0 : (y - y0) / (h - 1);
     const v = v0 + (v1 - v0) * t;
     for (let x = x0; x < x0 + w; x++) p.put(x, y, pick(r, v, x, y, band));
-  }
-}
-
-function 画椭(p: PixCore, cx: number, cy: number, rx: number, ry: number, fn: (x: number, y: number, nx: number, ny: number) => RGB | null): void {
-  const x0 = Math.max(0, Math.floor(cx - rx - 1));
-  const x1 = Math.min(p.w - 1, Math.ceil(cx + rx + 1));
-  const y0 = Math.max(0, Math.floor(cy - ry - 1));
-  const y1 = Math.min(p.h - 1, Math.ceil(cy + ry + 1));
-  for (let y = y0; y <= y1; y++) {
-    for (let x = x0; x <= x1; x++) {
-      const nx = (x - cx) / rx;
-      const ny = (y - cy) / ry;
-      if (nx * nx + ny * ny <= 1) {
-        const c = fn(x, y, nx, ny);
-        if (c) p.put(x, y, c);
-      }
-    }
   }
 }
 
@@ -83,24 +41,6 @@ function 加光晕(p: PixCore, cx: number, cy: number, rad: number, color: RGB, 
       p.put(x, y, mix(p.get(x, y), color, k));
     }
   }
-}
-
-function 描边(p: PixCore, 色: RGB = INK): void {
-  const 边: [number, number][] = [];
-  for (let y = 0; y < p.h; y++) {
-    for (let x = 0; x < p.w; x++) {
-      if (p.alpha(x, y)) continue;
-      if (
-        (x > 0 && p.alpha(x - 1, y)) ||
-        (x + 1 < p.w && p.alpha(x + 1, y)) ||
-        (y > 0 && p.alpha(x, y - 1)) ||
-        (y + 1 < p.h && p.alpha(x, y + 1))
-      ) {
-        边.push([x, y]);
-      }
-    }
-  }
-  for (const [x, y] of 边) p.put(x, y, 色);
 }
 
 const 时辰天光: Record<时辰型, { 顶: RGB; 底: RGB; 室内压: number; 暖: number }> = {
@@ -541,9 +481,15 @@ export function 取立绘图(来源: 立绘来源, 表情: 表情型): string {
   if (来源.方式 === '图片') {
     return 来源.表情图?.[表情] ?? 来源.址;
   }
-  const 键 = `${来源.风格}|${来源.身份}|${来源.种子}|${表情}`;
+  const 键 = `${来源.风格}|${来源.身份}|${来源.女 ? '女' : ''}|${来源.种子}|${表情}`;
   const 存 = 立绘缓存.get(键);
   if (存) return 存;
+
+  if (来源.女) {
+    const url = toUrl(画女像(来源.风格, 来源.身份, 来源.种子, 表情));
+    立绘缓存.set(键, url);
+    return url;
+  }
 
   const p = new PixCore(96, 128);
   const 题 = 地域主题[来源.风格];

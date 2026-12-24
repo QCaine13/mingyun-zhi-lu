@@ -49,10 +49,11 @@ export type 屋顶型 = '梁椽' | '拱顶' | '平梁';
 
 export type 背景来源 =
   | { 方式: '生成'; 风格: 风格型; 功能: 功能型; 子类?: 饮品子类; 货类?: string[]; 种子: number }
-  | { 方式: '图片'; 址: string; 位置?: string };
+  /** 角度：同城两家铺子用同一张画时，第二家左右反过来、第三家凑近看 */
+  | { 方式: '图片'; 址: string; 角度?: 1 | 2 };
 
 export type 立绘来源 =
-  | { 方式: '像素'; 风格: 风格型; 身份: 身份型; 种子: number }
+  | { 方式: '像素'; 风格: 风格型; 身份: 身份型; 种子: number; 女?: boolean }
   | { 方式: '图片'; 址: string; 表情图?: Partial<Record<表情型, string>> };
 
 export interface 话题项 {

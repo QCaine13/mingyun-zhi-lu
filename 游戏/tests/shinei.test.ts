@@ -1,9 +1,12 @@
 // 室内场景纯逻辑测试：11 地域主题、8 建筑功能、各港全覆盖、背景覆写优先级、重要 NPC 注册、请客情报、埃尔米纳禁提检查。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { 城们 } from '../src/命运/城.ts';
-import { 港套表 } from '../src/命运/室内/港套.ts';
+import { 异乡人, 港套表 } from '../src/命运/室内/港套.ts';
+import { 城图册, 已画人像, 换角度, 收集图册资源 } from '../src/命运/室内/图册.ts';
+import { 取灯位, 有灯的画 } from '../src/命运/室内/灯位.ts';
+import { 画女像 } from '../src/命运/室内/女像.ts';
 import {
   地域主题,
   辨功能,
@@ -19,6 +22,7 @@ import {
   注册重要人物,
   移除重要人物,
   重置重要人物,
+  待画重要人物,
 } from '../src/命运/室内/人物.ts';
 import type { 功能型, 风格型, 推演境, 室本体, 室世态 } from '../src/命运/室内/类型.ts';
 
@@ -127,7 +131,7 @@ test('每座港口所有铺子、客栈与具名公共建筑都能构造完整�
   assert.ok(计数 > 200, `可进入建筑数量应大于 200，实际 ${计数}`);
 });
 
-test('三级背景覆写优先级：手动覆写(城/楼id > 城:功能 > 风格:功能) > 港套插画 > 默认生成', () => {
+test('三级背景覆写优先级：手动覆写(城/楼id > 城:功能 > 风格:功能) > 图册插画 > 港套插画 > 默认生成', () => {
   清除背景覆写();
   const 泉州推 = 造推演('泉州', { id: 'jiulou', kind: 'tavern', name: '醉仙楼' }, 'chinese', []);
   assert.deepEqual(解析背景(泉州推), { 方式: '图片', 址: 'interiors/fujian/tavern.webp' });
@@ -147,7 +151,10 @@ test('三级背景覆写优先级：手动覆写(城/楼id > 城:功能 > 风格
   assert.deepEqual(解析背景(泉州推), { 方式: '图片', 址: 'interiors/fujian/tavern.webp' });
 
   const 长崎推 = 造推演('长崎', { id: 'jiuwu', kind: 'tavern', name: '居酒屋' }, 'japanese', []);
-  assert.equal(解析背景(长崎推).方式, '生成');
+  assert.deepEqual(解析背景(长崎推), { 方式: '图片', 址: 'interiors/japanese/tavern.webp' });
+
+  const 未知推 = 造推演('无名小岛', { id: 'jiuwu', kind: 'tavern', name: '小酒棚' }, 'japanese', []);
+  assert.equal(解析背景(未知推).方式, '生成');
 });
 
 test('重要 NPC 支持动态注册、图片立绘与移除', () => {
@@ -249,11 +256,131 @@ test('泉州、伦敦与阿勒颇配置的所有室内背景与立绘 WebP 资�
     for (const bg of Object.values(套.楼背景 ?? {})) if (bg) 验(bg);
     for (const 人 of Object.values(套.角色)) if (人.立绘) 验(人.立绘);
   }
-  验('interiors/npcs/chen-sanye.webp');
-  验('interiors/npcs/lorenzo.webp');
-  验('interiors/npcs/vanderbeek.webp');
-  验('interiors/npcs/marco.webp');
-  验('interiors/npcs/hassan.webp');
+  for (const npc of ['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan']) 验(`interiors/npcs/${npc}.webp`);
+});
+
+/** 走遍 44 城每一扇能进的门 */
+function 走遍各门(看: (城: string, b: { id: string; name?: string }, 室: ReturnType<typeof 构室>) => void) {
+  for (const [城, 定] of Object.entries(城们)) {
+    const 港 = JSON.parse(
+      readFileSync(new URL(`../src/content/ports/${定.港}.json`, import.meta.url), 'utf8'),
+    ) as { style?: string; buildings: { id: string; kind: string; name?: string; style?: string }[] };
+    const 港风格 = 规风格(港.style);
+    const 重要楼 = new Set([...Object.keys(定.铺), 定.栈]);
+    for (const b of 港.buildings) {
+      if (!重要楼.has(b.id) && !(b.name && 可入类.has(b.kind))) continue;
+      看(城, b, 构室(造推演(城, { id: b.id, kind: b.kind, name: b.name ?? '', style: b.style }, 港风格, 定.铺[b.id] ?? [])));
+    }
+  }
+}
+
+test('全部 44 城所有可进入建筑都有手绘背景，用到的图都真实存在', () => {
+  const 验文件 = new Set<string>(收集图册资源());
+  走遍各门((城, b, 室) => {
+    assert.equal(室.背景.方式, '图片', `${城}/${b.id} (${b.name}) 背景应为图片`);
+    if (室.背景.方式 === '图片') 验文件.add(室.背景.址);
+    for (const 人 of 室.人物们) if (人.立绘.方式 === '图片') 验文件.add(人.立绘.址);
+  });
+  for (const rel of 验文件) {
+    const st = statSync(new URL(`../public/${rel}`, import.meta.url));
+    assert.ok(st.size > 5000, `${rel} 文件缺失或过小 (${st.size})`);
+  }
+});
+
+test('掌柜的脸合当地：没有本地画像就用像素像，不借别处的人；同屋不会有两张一样的脸', () => {
+  const 准用: Record<string, string> = { fujian: 'fujian', london: 'london', aleppo: 'aleppo', arabian: 'aleppo', japanese: 'japanese' };
+  const 遇到的外乡脸 = new Set<string>();
+  走遍各门((城, b, 室) => {
+    const 主 = 室.人物们[0]!.立绘;
+    if (主.方式 === '图片') {
+      const 来自 = 主.址.split('/')[1]!;
+      if (来自 !== 准用[城图册[城]!.区]) {
+        assert.ok(异乡人[`${城}/${b.id}`] || b.id === 'huaren' || b.id === 'balian' || b.id === 'cihang', `${城}/${b.name} 借了 ${来自} 的脸`);
+        遇到的外乡脸.add(`${城}/${b.id}`);
+      }
+    }
+    const 脸 = 室.人物们.flatMap((p) => (p.立绘.方式 === '图片' ? [p.立绘.址] : []));
+    assert.equal(new Set(脸).size, 脸.length, `${城}/${b.name} 有两个人同一张脸`);
+  });
+  assert.ok(遇到的外乡脸.has('巴达维亚/guanyin') && 遇到的外乡脸.has('苏拉特/shangguan'));
+});
+
+test('画好的人像都登记在册，登记的都真有图', () => {
+  const 根 = new URL('../public/interiors/', import.meta.url);
+  const 有 = readdirSync(根, { recursive: true, encoding: 'utf8' })
+    .map((p) => `interiors/${p.replaceAll('\\', '/').normalize('NFC')}`)
+    .filter((p) => p.endsWith('.webp') && (/\/npc-/.test(p) || p.startsWith('interiors/npcs/')));
+  assert.deepEqual(有.sort(), [...已画人像].sort());
+});
+
+test('还没有画像的重要人物不登场；吉雄弥助只在长崎', () => {
+  const 待 = new Set(待画重要人物.map((p) => p.id));
+  for (const p of 待画重要人物) assert.ok(p.立绘.方式 === '图片' && !已画人像.has(p.立绘.址));
+  走遍各门((城, b, 室) => {
+    for (const 人 of 室.人物们) assert.ok(!待.has(人.id), `${城}/${b.name} 不该有 ${人.名}`);
+  });
+  const 吉雄 = 待画重要人物.find((p) => p.id === 'imp-yoshio');
+  if (吉雄) {
+    for (const [城, 在] of [['长崎', true], ['泉州', false], ['巴达维亚', false], ['马尼拉', false]] as const) {
+      assert.equal(吉雄.在哪(造推演(城, { id: 'jiuguan', kind: 'tavern', name: '酒馆' }, 'japanese', [])), 在, 城);
+    }
+  }
+});
+
+test('掌柜名字里没有拿称谓当名字的', () => {
+  走遍各门((城, b, 室) => {
+    const 名 = 室.人物们[0]!.名字;
+    assert.doesNotMatch(名, /掌柜|老爷|先生|船长|师傅|老大|大叔|老兄|老爹/, `${城}/${b.name} 掌柜叫「${名}」`);
+  });
+  const 见 = new Set(Object.values(港套表).flatMap((套) => Object.values(套.角色).map((人) => 人.名字)));
+  for (const [处, 人] of Object.entries(异乡人)) {
+    assert.ok(!见.has(人.名字), `${处} 的「${人.名字}」重名`);
+    见.add(人.名字);
+  }
+});
+
+test('同城不同行当商铺的背景全部彼此区分，本地画像也有行当分流', () => {
+  const 测区分 = (城: string, ids: string[]) => {
+    const 定 = 城们[城]!;
+    const 港 = JSON.parse(readFileSync(new URL(`../src/content/ports/${定.港}.json`, import.meta.url), 'utf8')) as {
+      style?: string;
+      buildings: { id: string; kind: string; name?: string; style?: string }[];
+    };
+    const 港风 = 规风格(港.style);
+    const 背景集 = new Set<string>();
+    const 立绘集 = new Set<string>();
+    for (const id of ids) {
+      const b = 港.buildings.find((x) => x.id === id)!;
+      const 室 = 构室(造推演(城, { id: b.id, kind: b.kind, name: b.name ?? '', style: b.style }, 港风, 定.铺[id] ?? []));
+      assert.equal(室.背景.方式, '图片');
+      assert.equal(室.人物们[0]!.立绘.方式, '图片');
+      背景集.add((室.背景 as { 址: string }).址);
+      立绘集.add((室.人物们[0]!.立绘 as { 址: string }).址);
+    }
+    assert.equal(背景集.size, ids.length, `${城} ${ids.join(',')} 背景应各不相同`);
+    assert.ok(立绘集.size >= 2, `${城} ${ids.join(',')} 立绘应按行当分流（当前 ${立绘集.size}）`);
+  };
+  测区分('泉州', ['mianhang', 'chazhuang', 'mipu', 'cipu']);
+  测区分('伦敦', ['mianhang', 'buhang', 'bank', 'mipu']);
+});
+
+test('跨文化地标建筑匹配专属背景与立绘，没有合适画像的用像素像', () => {
+  const 查 = (城: string, id: string, kind: string, name: string, 港风: 风格型, 期望背景: string, 期望立绘: string | null) => {
+    const 室 = 构室(造推演(城, { id, kind, name }, 港风, 城们[城]?.铺[id] ?? []));
+    assert.equal((室.背景 as { 址: string }).址, 期望背景, `${城}/${name} 背景`);
+    const 像 = 室.人物们[0]!.立绘;
+    assert.equal(像.方式 === '图片' ? 像.址 : null, 期望立绘, `${城}/${name} 立绘`);
+  };
+  查('巴黎', 'kafei', 'tavern', '普罗科普咖啡馆', 'french', 'interiors/french/coffee.webp', null);
+  查('长崎', 'chawu', 'tavern', '望海茶屋', 'japanese', 'interiors/japanese/teahouse.webp', 'interiors/japanese/npc-tavern.webp');
+  查('长崎', 'dera', 'temple', '寺町的佛寺', 'japanese', 'interiors/japanese/buddhist.webp', null);
+  查('长崎', 'jinja', 'temple', '诹访神社', 'japanese', 'interiors/japanese/temple.webp', null);
+  查('科孚', 'jiaotang', 'temple', '圣斯皮里东教堂', 'italian', 'interiors/italian/orthodox.webp', null);
+  查('里窝那', 'huitang', 'temple', '犹太会堂', 'italian', 'interiors/italian/synagogue.webp', null);
+  查('巴达维亚', 'guanyin', 'temple', '观音亭', 'northern', 'interiors/fujian/temple.webp', 'interiors/fujian/npc-temple.webp');
+  查('马尼拉', 'chalou', 'tavern', '丝绸街茶楼', 'iberian', 'interiors/fujian/teahouse.webp', 'interiors/fujian/npc-tavern.webp');
+  查('马德拉斯', 'qing', 'temple', '清真寺', 'indian', 'interiors/ottoman/temple.webp', null);
+  查('马德拉斯', 'miao', 'temple', '湿婆神庙', 'indian', 'interiors/indian/temple.webp', null);
 });
 
 test('石拱船坞借集市的拱廊画，进去见到的还是船匠；卖货的集市照旧是商铺', () => {
@@ -261,4 +388,64 @@ test('石拱船坞借集市的拱廊画，进去见到的还是船匠；卖货�
   assert.equal(辨功能('market', false, '旧船厂'), '船厂');
   assert.equal(辨功能('market', true, '船坞市'), '商铺');
   assert.equal(辨功能('market', false, '糖市'), '商铺');
+});
+
+test('女招待没有本地画像时，像素像也是女子；每个地域五种表情都画得出、各不相同', () => {
+  let 几 = 0;
+  for (const [城, 定] of Object.entries(城们)) {
+    const 港 = JSON.parse(readFileSync(new URL(`../src/content/ports/${定.港}.json`, import.meta.url), 'utf8'));
+    const 楼 = 港.buildings.find((b: { kind: string; name?: string }) => b.kind === 'tavern' && b.name);
+    if (!楼) continue;
+    const 主 = 构室(造推演(城, 楼, 规风格(港.style), [])).人物们[0]!;
+    if (主.立绘.方式 !== '像素') continue;
+    几++;
+    assert.equal(主.立绘.女, true, `${城}/${楼.name} ${主.称呼}`);
+  }
+  assert.ok(几 > 0, '一个像素女招待也没碰上，这条测试就白写了');
+  for (const 风 of Object.keys(地域主题) as 风格型[]) {
+    const 样 = new Set<string>();
+    for (const 情 of ['平常', '笑', '谈', '肃', '微醺'] as const) {
+      const p = 画女像(风, '酒保', 7, 情);
+      let 指 = '', 实 = 0;
+      for (let y = 0; y < 128; y++) for (let x = 0; x < 96; x++) if (p.alpha(x, y)) { 实++; 指 += p.get(x, y).join(); }
+      assert.ok(实 > 96 * 128 * 0.25, `${风}/${情} 画得太空`);
+      样.add(指);
+    }
+    assert.equal(样.size, 5, `${风} 有两种表情一模一样`);
+  }
+});
+
+test('灯位都点在真有的画上，坐标落在画里', () => {
+  for (const 址 of 有灯的画) {
+    assert.ok(statSync(new URL(`../public/${址}`, import.meta.url)).size > 0, 址);
+    for (const d of 取灯位(址)) {
+      assert.ok(d.x > 0 && d.x < 1 && d.y > 0 && d.y < 1, `${址} ${d.x},${d.y}`);
+      assert.ok([1, 2, 3, 4].includes(d.类), `${址} 类 ${d.类}`);
+    }
+  }
+  assert.deepEqual(取灯位('interiors/italian/shipyard.webp'), []);
+});
+
+test('同城几家铺子用同一张画时，看的角度各不相同；角度表里没有多余的行', () => {
+  const 用过 = new Set<string>();
+  for (const [城, 定] of Object.entries(城们)) {
+    const 港 = JSON.parse(readFileSync(new URL(`../src/content/ports/${定.港}.json`, import.meta.url), 'utf8'));
+    const 见 = new Map<string, string>();
+    const 换了: string[] = [];
+    for (const [id, 货] of Object.entries(定.铺)) {
+      const 楼 = 港.buildings.find((b: { id: string }) => b.id === id);
+      if (!楼 || !货.length) continue;
+      const 景 = 构室(造推演(城, 楼, 规风格(港.style), 货)).背景;
+      if (景.方式 !== '图片') continue;
+      const 键 = `${景.址}#${景.角度 ?? 0}`;
+      assert.ok(!见.has(键), `${城} ${楼.name} 与 ${见.get(键)} 一模一样`);
+      见.set(键, 楼.name);
+      if (景.角度) {
+        用过.add(`${城}/${id}`);
+        换了.push(景.址);
+      }
+    }
+    for (const 址 of 换了) assert.ok(见.has(`${址}#0`), `${城} 有铺子换了角度，可没有别家用 ${址}`);
+  }
+  assert.deepEqual(Object.keys(换角度).filter((k) => !用过.has(k)), []);
 });

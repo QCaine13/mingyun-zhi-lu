@@ -2,6 +2,7 @@
 import { 图 } from '../物件';
 import { 构室, 算请客情报 } from './人物';
 import { 取背景图, 取立绘图 } from './画境';
+import { 灯影 } from './灯影';
 import { 辨功能, 规风格 } from './主题';
 import type {
   表情型,
@@ -63,7 +64,9 @@ const 减动 = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class 室内层 {
   private readonly 根: HTMLDivElement;
+  private readonly 背景框: HTMLDivElement;
   private readonly 背景元: HTMLImageElement;
+  private readonly 灯: 灯影;
   private readonly 匾元: HTMLDivElement;
   private readonly 态元: HTMLDivElement;
   private readonly 舞台元: HTMLDivElement;
@@ -95,8 +98,11 @@ export class 室内层 {
     this.根 = 造('div', '室', document.body);
     this.根.setAttribute('role', 'dialog');
     this.根.setAttribute('aria-modal', 'true');
-    this.背景元 = 造('img', '背景', this.根);
+    this.背景框 = 造('div', '背景框', this.根);
+    this.背景元 = 造('img', '背景', this.背景框);
     this.背景元.alt = '';
+    造('div', '夜色', this.背景框);
+    this.灯 = new 灯影(this.背景框);
     造('div', '晕', this.根);
 
     const 顶 = 造('div', '室顶', this.根);
@@ -164,9 +170,7 @@ export class 室内层 {
     await this.宿主.落幕(境.楼名, () => {
       this.在屋 = true;
       this.宿主.进屋态(true);
-      this.背景元.src = 址全(取背景图(境.背景, 境.时辰));
-      this.背景元.classList.toggle('插画', 境.背景.方式 === '图片');
-      this.根.dataset.time = 境.时辰;
+      this.铺背景(境);
       this.根.classList.add('开');
       this.挂键();
       this.画顶栏();
@@ -398,13 +402,21 @@ export class 室内层 {
   }
 
   /** 时辰变了：屋里的光、人和行动都重来一遍 */
+  private 铺背景(境: 室境): void {
+    const 画 = 境.背景.方式 === '图片' ? 境.背景 : null;
+    this.背景元.src = 址全(取背景图(境.背景, 境.时辰));
+    this.背景框.className = `背景框${画 ? ' 插画' : ''}${画?.角度 ? ` 角度${画.角度}` : ''}`;
+    this.背景元.classList.toggle('插画', !!画);
+    this.根.dataset.time = 境.时辰;
+    if (画) void this.灯.点(画.址, this.背景元, 境.时辰);
+    else this.灯.清();
+  }
+
   private 换时辰(时辰: 时辰型, 话: string): void {
     if (!this.在屋 || !this.推演) return;
     this.推演.时辰 = 时辰;
     this.境 = 构室(this.推演);
-    this.背景元.src = 址全(取背景图(this.境.背景, this.境.时辰));
-    this.背景元.classList.toggle('插画', this.境.背景.方式 === '图片');
-    this.根.dataset.time = this.境.时辰;
+    this.铺背景(this.境);
     this.画顶栏();
     this.画行动();
     this.人序 = 0;

@@ -1,0 +1,452 @@
+// 44 城 × 14 文化圈 × 8 行当 室内插画图册与立绘路由表（纯 Node 可导入，零 DOM 依赖）
+import { 铺行, type 行名 } from '../行当.ts';
+import type { 推演境 } from './类型.ts';
+
+export type 文化区 =
+  | 'fujian'
+  | 'japanese'
+  | 'indian'
+  | 'london'
+  | 'french'
+  | 'dutch'
+  | 'nordic'
+  | 'iberian'
+  | 'italian'
+  | 'ottoman'
+  | 'aleppo'
+  | 'arabian'
+  | 'americas'
+  | 'seasia'
+  | 'sahel';
+
+export type 铺风 = 'ea' | 'eu-n' | 'eu-s' | 'isl' | 'ind' | 'amer' | 'sahel';
+export type 商系 = 'ea' | 'eu' | 'orient' | 'sahel';
+
+export interface 城风定 {
+  区: 文化区;
+  铺: 铺风;
+  商: 商系;
+}
+
+export const 城图册: Record<string, 城风定> = {
+  // 东亚
+  泉州: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  长崎: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
+  // 印度
+  马德拉斯: { 区: 'indian', 铺: 'ind', 商: 'orient' },
+  苏拉特: { 区: 'indian', 铺: 'ind', 商: 'orient' },
+  // 英伦
+  伦敦: { 区: 'london', 铺: 'eu-n', 商: 'eu' },
+  布里斯托尔: { 区: 'london', 铺: 'eu-n', 商: 'eu' },
+  利物浦: { 区: 'london', 铺: 'eu-n', 商: 'eu' },
+  // 法兰西（马赛走地中海意式铺风，但官署与人物风格偏南欧法式）
+  巴黎: { 区: 'french', 铺: 'eu-s', 商: 'eu' },
+  南特: { 区: 'french', 铺: 'eu-s', 商: 'eu' },
+  马赛: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  // 荷兰
+  阿姆斯特丹: { 区: 'dutch', 铺: 'eu-n', 商: 'eu' },
+  鹿特丹: { 区: 'dutch', 铺: 'eu-n', 商: 'eu' },
+  米德尔堡: { 区: 'dutch', 铺: 'eu-n', 商: 'eu' },
+  // 北欧 / 波罗的海
+  斯德哥尔摩: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  哥德堡: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  里加: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  但泽: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  柯尼斯堡: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  哥本哈根: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  卑尔根: { 区: 'nordic', 铺: 'eu-n', 商: 'eu' },
+  // 伊比利亚
+  里斯本: { 区: 'iberian', 铺: 'eu-s', 商: 'eu' },
+  波尔图: { 区: 'iberian', 铺: 'eu-s', 商: 'eu' },
+  丰沙尔: { 区: 'iberian', 铺: 'eu-s', 商: 'eu' },
+  加的斯: { 区: 'iberian', 铺: 'eu-s', 商: 'eu' },
+  马拉加: { 区: 'iberian', 铺: 'eu-s', 商: 'eu' },
+  巴塞罗那: { 区: 'iberian', 铺: 'eu-s', 商: 'eu' },
+  // 意大利与亚得里亚海
+  里窝那: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  热那亚: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  那不勒斯: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  威尼斯: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  扎达尔: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  科孚: { 区: 'italian', 铺: 'eu-s', 商: 'eu' },
+  // 奥斯曼
+  君士坦丁堡: { 区: 'ottoman', 铺: 'isl', 商: 'orient' },
+  士麦那: { 区: 'ottoman', 铺: 'isl', 商: 'orient' },
+  萨洛尼卡: { 区: 'ottoman', 铺: 'isl', 商: 'orient' },
+  // 叙利亚与红海-阿曼阿拉伯
+  阿勒颇: { 区: 'aleppo', 铺: 'isl', 商: 'orient' },
+  摩卡: { 区: 'arabian', 铺: 'isl', 商: 'orient' },
+  马斯喀特: { 区: 'arabian', 铺: 'isl', 商: 'orient' },
+  // 南洋
+  巴达维亚: { 区: 'seasia', 铺: 'ind', 商: 'eu' },
+  马尼拉: { 区: 'seasia', 铺: 'ind', 商: 'eu' },
+  // 西非
+  埃尔米纳: { 区: 'sahel', 铺: 'sahel', 商: 'sahel' },
+  // 美洲新大陆
+  萨尔瓦多: { 区: 'americas', 铺: 'amer', 商: 'eu' },
+  哈瓦那: { 区: 'americas', 铺: 'amer', 商: 'eu' },
+  韦拉克鲁斯: { 区: 'americas', 铺: 'amer', 商: 'eu' },
+};
+
+const 行键表: Record<行名, 'liang' | 'bu' | 'tie' | 'huo' | 'xiang' | 'chayan' | 'zhubao' | 'baihuo'> = {
+  粮行: 'liang',
+  布行: 'bu',
+  铁铺: 'tie',
+  货栈: 'huo',
+  香药行: 'xiang',
+  茶烟行: 'chayan',
+  珠宝行: 'zhubao',
+  百货行: 'baihuo',
+};
+
+const 通用铺系: Record<铺风, 'ea' | 'eu-n' | 'eu-s' | 'isl' | 'ind' | 'amer'> = {
+  ea: 'ea',
+  'eu-n': 'eu-n',
+  'eu-s': 'eu-s',
+  isl: 'isl',
+  ind: 'ind',
+  amer: 'amer',
+  sahel: 'ind',
+};
+
+const 美洲已有行 = new Set(['liang', 'tie', 'xiang', 'chayan', 'zhubao']);
+
+function 行铺背景(铺: 铺风, 行: 行名, 城: string, 楼id: string): string {
+  // 保留泉州茶庄与阿勒颇布市等精品原图
+  if (城 === '泉州' && 楼id === 'chazhuang') return 'interiors/fujian/shop.webp';
+  if (城 === '阿勒颇' && (楼id === 'bushi' || 楼id === 'sichou')) return 'interiors/aleppo/shop.webp';
+  if (城 === '伦敦' && 行 === '布行' && 楼id === 'buhang') return 'interiors/london/shop.webp';
+
+  if (铺 === 'sahel') {
+    if (行 === '珠宝行') return 'interiors/sahel/shop-gold.webp';
+    if (行 === '铁铺') return 'interiors/sahel/shop-forge.webp';
+    return 'interiors/sahel/shop-market.webp';
+  }
+  const 键 = 行键表[行];
+  if (铺 === 'amer') {
+    const 系 = 美洲已有行.has(键) ? 'amer' : 'eu-s';
+    return `interiors/shops/${系}/${键}.webp`;
+  }
+  return `interiors/shops/${通用铺系[铺]}/${键}.webp`;
+}
+
+function 猜行(境: 推演境): 行名 | undefined {
+  if (境.货架.length > 0) return 铺行(境.货架)[0];
+  const 名 = 境.楼.name || '';
+  if (/铁|铜|枪|炮|刀|锻/.test(名)) return '铁铺';
+  if (/粮|米|糖|盐|酒|鱼|果/.test(名)) return '粮行';
+  if (/丝|绸|布|呢|棉|绒|毯|裁缝/.test(名)) return '布行';
+  if (/木|焦油|煤|皮|绳|缆/.test(名)) return '货栈';
+  if (/香|药|靛|胭脂|水银|皂/.test(名)) return '香药行';
+  if (/茶|咖啡|烟/.test(名)) return '茶烟行';
+  if (/珠|宝|金|银|珊瑚|琥珀|象牙/.test(名)) return '珠宝行';
+  if (/瓷|漆|镜|钟|玻璃|花砖|洋货|杂货/.test(名)) return '百货行';
+  return undefined;
+}
+
+function 是东正教(城: string, 名: string): boolean {
+  return (城 === '科孚' && /教堂/.test(名)) || /希腊人的圣乔治|圣福蒂尼/.test(名);
+}
+
+function 是华人飞地(城: string, 楼id: string, 名: string): boolean {
+  return (
+    (城 === '巴达维亚' && (楼id === 'guanyin' || 楼id === 'huaren')) ||
+    (城 === '马尼拉' && /八连|丝绸街茶楼/.test(名)) ||
+    (城 === '长崎' && (楼id === 'tangren' || 楼id === 'tushen'))
+  );
+}
+
+function 文化背景(区: 文化区, 种: 'tavern' | 'inn' | 'shipyard' | 'guild' | 'temple' | 'bank'): string {
+  if (区 === 'arabian') {
+    if (种 === 'tavern') return 'interiors/arabian/mocha-coffee.webp';
+    if (种 === 'shipyard') return 'interiors/arabian/omani-shipyard.webp';
+    if (种 === 'bank') return 'interiors/arabian/bank.webp';
+    return `interiors/aleppo/${种}.webp`;
+  }
+  if (区 === 'london' && 种 === 'bank') return 'interiors/london/bank.webp';
+  if (区 === 'fujian' && 种 === 'bank') return 'interiors/fujian/bank.webp';
+  if (种 === 'bank' && (区 === 'nordic' || 区 === 'ottoman' || 区 === 'seasia' || 区 === 'americas' || 区 === 'sahel' || 区 === 'aleppo' || 区 === 'italian')) {
+    if (区 === 'nordic' || 区 === 'seasia') return 'interiors/dutch/bank.webp';
+    if (区 === 'americas') return 'interiors/iberian/bank.webp';
+    if (区 === 'italian') return 'interiors/french/bank.webp';
+    if (区 === 'ottoman' || 区 === 'aleppo') return 'interiors/arabian/bank.webp';
+    if (区 === 'sahel') return 'interiors/sahel/shop-gold.webp';
+  }
+  return `interiors/${区}/${种}.webp`;
+}
+
+function 文化立绘(区: 文化区, 种: 'shop' | 'tavern' | 'inn' | 'shipyard' | 'guild' | 'temple'): string {
+  if (区 === 'arabian') return `interiors/aleppo/npc-${种}.webp`;
+  if (区 === 'seasia' && (种 === 'shipyard' || 种 === 'guild' || 种 === 'temple')) {
+    return `interiors/iberian/npc-${种}.webp`;
+  }
+  return `interiors/${区}/npc-${种}.webp`;
+}
+
+/** 同一座城有几家铺子用同一张画，后几家换个角度看；补了新画就删掉对应的一行 */
+export const 换角度: Record<string, 1 | 2> = {
+  '布里斯托尔/qiangpu': 1,
+  '巴黎/yanghuo': 1,
+  '南特/yancang': 1,
+  '马赛/nifang': 1,
+  '米德尔堡/gongsi': 1,
+  '斯德哥尔摩/tiecheng': 1,
+  '哥本哈根/paochang': 1,
+  '里斯本/loja-especiarias': 1,
+  '波尔图/jiuku': 1,
+  '丰沙尔/jiucang': 1,
+  '加的斯/almacen-2': 1,
+  '马拉加/buzhuang': 1,
+  '巴塞罗那/tiemu': 1,
+  '热那亚/buhang': 1,
+  '那不勒斯/buhang': 1,
+  '扎达尔/jiuliang': 1,
+  '科孚/liangyan': 1,
+  '君士坦丁堡/maohang': 1,
+  '士麦那/buhang': 1,
+  '萨洛尼卡/cunni': 1,
+  '苏拉特/dianlan': 1,
+  '巴达维亚/tanghang': 1,
+  '长崎/tongcang': 1,
+  '埃尔米纳/zahuo': 1,
+  '埃尔米纳/xiangya': 2,
+  '萨尔瓦多/liangshi': 1,
+  '哈瓦那/liangshi': 1,
+  '韦拉克鲁斯/shuiyin': 1,
+};
+
+/** 解析建筑专属手绘背景 WebP 路径；未知虚构测试城返回 null 供回退像素生成 */
+export function 解析图册背景(境: 推演境): string | null {
+  const 原始 = 解析目标背景(境);
+  return 原始 ? 落盘图(原始) : null;
+}
+
+function 解析目标背景(境: 推演境): string | null {
+  const 城定 = 城图册[境.城];
+  if (!城定) return null;
+  const { 区, 铺 } = 城定;
+  const 名 = 境.楼.name || '';
+  const id = 境.楼.id;
+
+  // 1. 跨文化飞地与特殊地标优先匹配
+  if (境.城 === '伦敦' && id === 'coffee') return 'interiors/london/coffee.webp';
+  if (境.城 === '巴黎' && /普罗科普|咖啡/.test(名)) return 'interiors/french/coffee.webp';
+  if (境.城 === '长崎' && /茶屋/.test(名)) return 'interiors/japanese/teahouse.webp';
+  if (境.城 === '长崎' && /佛寺/.test(名)) return 'interiors/japanese/buddhist.webp';
+  if (境.城 === '马尼拉' && /茶楼/.test(名)) return 'interiors/fujian/teahouse.webp';
+  if (境.城 === '巴达维亚' && id === 'guanyin') return 'interiors/fujian/temple.webp';
+  if (境.城 === '长崎' && id === 'tushen') return 'interiors/fujian/temple.webp';
+  if (境.城 === '巴达维亚' && id === 'huaren') return 'interiors/shops/ea/baihuo.webp';
+  if (境.城 === '马尼拉' && id === 'balian') return 'interiors/shops/ea/bu.webp';
+  if (境.城 === '马尼拉' && id === 'cihang') return 'interiors/shops/ea/baihuo.webp';
+  if (境.城 === '马尼拉' && id === 'huiguan') return 'interiors/fujian/guild.webp';
+  if (境.城 === '长崎' && id === 'tangren') return 'interiors/fujian/guild.webp';
+  if (境.城 === '长崎' && (id === 'chudao' || id === 'lan-4')) return 'interiors/shops/eu-n/baihuo.webp';
+  if (境.城 === '巴达维亚' && id === 'jiaotang') return 'interiors/dutch/temple.webp';
+  if (境.城 === '埃尔米纳' && id === 'baolei') return 'interiors/shops/eu-n/bu.webp';
+  if (境.城 === '威尼斯' && id === 'dongfang') return 'interiors/ottoman/guild.webp';
+  if (境.城 === '里窝那' && /犹太会堂/.test(名)) return 'interiors/italian/synagogue.webp';
+  if (是东正教(境.城, 名)) return 'interiors/italian/orthodox.webp';
+  if (/清真寺/.test(名)) {
+    if (区 === 'arabian' || 区 === 'aleppo') return 'interiors/aleppo/temple.webp';
+    return 'interiors/ottoman/temple.webp';
+  }
+  if (/印度庙|湿婆/.test(名)) return 'interiors/indian/temple.webp';
+  if (/英国商馆|英国领事馆/.test(名)) return 'interiors/london/guild.webp';
+  if (/荷兰商馆|荷兰领事馆|荷兰商站/.test(名)) return 'interiors/dutch/guild.webp';
+  if (/法国领事馆/.test(名)) return 'interiors/french/guild.webp';
+  if (/那不勒斯/.test(境.城) && id === 'jiaotang') return 'interiors/iberian/temple.webp';
+
+  // 2. 机构功能与作坊型官署分流
+  if (境.功能 === '钱庄') return 文化背景(区, 'bank');
+  if (境.功能 === '船厂') return 文化背景(区, 'shipyard');
+  if (境.功能 === '酒馆') {
+    if (区 === 'fujian' && /茶/.test(名)) return 'interiors/fujian/teahouse.webp';
+    if (区 === 'arabian' && /咖啡/.test(名)) return 'interiors/arabian/mocha-coffee.webp';
+    return 文化背景(区, 'tavern');
+  }
+  if (境.功能 === '客栈') return 文化背景(区, 'inn');
+  if (境.功能 === '庙堂') return 文化背景(区, 'temple');
+  if (境.功能 === '官署') {
+    if (境.货架.length > 0 && /铁|枪|铸炮|黄铜|铜铁/.test(名)) {
+      return 行铺背景(铺, '铁铺', 境.城, id);
+    }
+    if (境.货架.length > 0 && /烟草|洋货|布业|商馆|印度行/.test(名)) {
+      const h = 猜行(境);
+      if (h) return 行铺背景(铺, h, 境.城, id);
+    }
+    return 文化背景(区, 'guild');
+  }
+
+  // 3. 商铺与货栈按八行当精确路由
+  const 主行 = 猜行(境);
+  if (主行) return 行铺背景(铺, 主行, 境.城, id);
+  if (境.功能 === '货栈') return 行铺背景(铺, '货栈', 境.城, id);
+  return 行铺背景(铺, '百货行', 境.城, id);
+}
+
+/** 本地有画像的几处：行当专像没画出来以前，先用当地自己的机构人像 */
+const 本地人像: Partial<Record<文化区, 'fujian' | 'london' | 'aleppo'>> = {
+  fujian: 'fujian',
+  london: 'london',
+  aleppo: 'aleppo',
+  arabian: 'aleppo',
+};
+
+/**
+ * 解析常驻人物的手绘立绘；没有合当地长相的画像就返回 null，由像素引擎按地区生成。
+ * 宁可用像素像，也不拿别处的人来顶。
+ */
+export function 解析图册立绘(境: 推演境, 主行?: 行名): string | null {
+  const 目标 = 解析目标立绘(境, 主行);
+  if (!目标 || 人像已画(目标)) return 目标;
+  const 职 = /^interiors\/npcs\/trade\/[a-z]+-([a-z]+)\.webp$/.exec(目标)?.[1];
+  const 区 = 城图册[境.城]!.区;
+  const 本地 = 是华人飞地(境.城, 境.楼.id, 境.楼.name || '') ? 'fujian' : 本地人像[区];
+  if (!职 || !本地) return null;
+  // 摩卡、马斯喀特的账房是印度来的巴尼亚人，不用阿勒颇人的脸
+  if (职 === 'banker' && 区 === 'arabian') return null;
+  const 角 = 职 === 'blacksmith' ? 'shipyard' : 职 === 'banker' || 职 === 'jeweler' ? 'guild' : 'shop';
+  return `interiors/${本地}/npc-${角}.webp`;
+}
+
+function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
+  const 城定 = 城图册[境.城];
+  if (!城定) return null;
+  const { 区, 商 } = 城定;
+  const 名 = 境.楼.name || '';
+  const id = 境.楼.id;
+
+  // 1. 跨文化飞地人物优先
+  if (是东正教(境.城, 名)) return 'interiors/italian/npc-orthodox.webp';
+  if (是华人飞地(境.城, id, 名)) {
+    if (境.功能 === '庙堂') return 'interiors/fujian/npc-temple.webp';
+    if (境.功能 === '酒馆') return 'interiors/fujian/npc-tavern.webp';
+    if (境.功能 === '官署') return 'interiors/fujian/npc-guild.webp';
+    return 主行 === '布行' ? 'interiors/npcs/trade/ea-cloth.webp' : 'interiors/fujian/npc-shop.webp';
+  }
+  if (境.城 === '长崎' && (id === 'chudao' || id === 'lan-4')) return 'interiors/dutch/npc-shop.webp';
+  if (境.城 === '埃尔米纳' && id === 'baolei') return 'interiors/dutch/npc-shop.webp';
+  if (境.城 === '巴达维亚' && id === 'jiaotang') return 'interiors/dutch/npc-temple.webp';
+  if (境.城 === '威尼斯' && id === 'dongfang') return 'interiors/ottoman/npc-guild.webp';
+  if (/英国商馆|英国领事馆/.test(名)) return 'interiors/london/npc-guild.webp';
+  if (/荷兰商馆|荷兰领事馆|荷兰商站/.test(名)) return 'interiors/dutch/npc-guild.webp';
+  if (/法国领事馆/.test(名)) return 'interiors/french/npc-guild.webp';
+  if (/清真寺/.test(名)) {
+    if (区 === 'arabian' || 区 === 'aleppo') return 'interiors/aleppo/npc-temple.webp';
+    return 'interiors/ottoman/npc-temple.webp';
+  }
+  if (/印度庙|湿婆/.test(名)) return 'interiors/indian/npc-temple.webp';
+
+  // 2. 西非埃尔米纳专属人物（确保绝不混用欧亚面孔）
+  if (商 === 'sahel') {
+    if (境.功能 === '酒馆') return 'interiors/sahel/npc-tavern.webp';
+    if (境.功能 === '客栈') return 'interiors/sahel/npc-inn.webp';
+    if (境.功能 === '船厂') return 'interiors/sahel/npc-shipyard.webp';
+    if (境.功能 === '官署') return 'interiors/sahel/npc-guild.webp';
+    if (境.功能 === '庙堂') return 'interiors/sahel/npc-temple.webp';
+    if (境.功能 === '钱庄' || 主行 === '珠宝行') return 'interiors/sahel/npc-shop.webp';
+    if (主行 === '铁铺') return 'interiors/sahel/npc-forge.webp';
+    return 'interiors/sahel/npc-market.webp';
+  }
+
+  // 3. 机构角色
+  if (境.功能 === '酒馆') return 文化立绘(区, 'tavern');
+  if (境.功能 === '客栈') return 文化立绘(区, 'inn');
+  if (境.功能 === '船厂') return 文化立绘(区, 'shipyard');
+  if (境.功能 === '庙堂') return 文化立绘(区, 'temple');
+  if (境.功能 === '钱庄') return `interiors/npcs/trade/${商}-banker.webp`;
+  if (境.功能 === '官署') {
+    if (境.货架.length > 0 && /铁|枪|铸炮|黄铜|铜铁/.test(名)) {
+      return `interiors/npcs/trade/${商}-blacksmith.webp`;
+    }
+    return 文化立绘(区, 'guild');
+  }
+
+  // 4. 商铺与货栈按行当配专职掌柜立绘
+  const 行 = 主行 ?? 猜行(境);
+  if (行 === '铁铺') return `interiors/npcs/trade/${商}-blacksmith.webp`;
+  if (行 === '粮行') return `interiors/npcs/trade/${商}-grain.webp`;
+  if (行 === '香药行') return `interiors/npcs/trade/${商}-apothecary.webp`;
+  if (行 === '珠宝行') return `interiors/npcs/trade/${商}-jeweler.webp`;
+  if (行 === '货栈' || (境.功能 === '货栈' && !行)) return `interiors/npcs/trade/${商}-warehouse.webp`;
+  if (行 === '布行' && 商 === 'ea') return 'interiors/npcs/trade/ea-cloth.webp';
+  if (行 === '百货行' && (商 === 'eu' || 商 === 'ea')) return `interiors/npcs/trade/${商}-curios.webp`;
+  return 文化立绘(区, 'shop');
+}
+
+// ── 待补图安全回退映射（二期生图补齐后从本表移除对应项即可） ──
+const 待补映射: Record<string, string> = {
+  // 22 张待补商铺背景 → 同文化/同行当已落盘手绘背景
+  'interiors/shops/ea/chayan.webp': 'interiors/fujian/shop.webp',
+  'interiors/shops/eu-n/chayan.webp': 'interiors/london/coffee.webp',
+  'interiors/shops/eu-n/zhubao.webp': 'interiors/shops/eu-s/zhubao.webp',
+  'interiors/shops/eu-s/bu.webp': 'interiors/shops/eu-n/bu.webp',
+  'interiors/shops/eu-s/xiang.webp': 'interiors/shops/eu-n/xiang.webp',
+  'interiors/shops/eu-s/chayan.webp': 'interiors/french/coffee.webp',
+  'interiors/shops/eu-s/baihuo.webp': 'interiors/shops/eu-n/baihuo.webp',
+  'interiors/shops/isl/bu.webp': 'interiors/aleppo/shop.webp',
+  'interiors/shops/isl/liang.webp': 'interiors/shops/eu-s/liang.webp',
+  'interiors/shops/isl/huo.webp': 'interiors/shops/eu-s/huo.webp',
+  'interiors/shops/isl/xiang.webp': 'interiors/shops/eu-n/xiang.webp',
+  'interiors/shops/isl/chayan.webp': 'interiors/arabian/mocha-coffee.webp',
+  'interiors/shops/isl/baihuo.webp': 'interiors/shops/ind/baihuo.webp',
+  'interiors/shops/ind/liang.webp': 'interiors/shops/amer/liang.webp',
+  'interiors/shops/ind/bu.webp': 'interiors/aleppo/shop.webp',
+  'interiors/shops/ind/huo.webp': 'interiors/shops/ea/huo.webp',
+  'interiors/shops/ind/xiang.webp': 'interiors/shops/ea/xiang.webp',
+  'interiors/shops/ind/chayan.webp': 'interiors/fujian/shop.webp',
+  'interiors/shops/amer/tie.webp': 'interiors/shops/eu-s/tie.webp',
+  'interiors/shops/amer/xiang.webp': 'interiors/shops/eu-n/xiang.webp',
+  'interiors/shops/amer/chayan.webp': 'interiors/americas/tavern.webp',
+  'interiors/shops/amer/zhubao.webp': 'interiors/shops/eu-s/zhubao.webp',
+};
+
+/** 已经画好的人像。每补一张：图放进 public/，路径加到这里，对应的掌柜或重要人物就自动换上、登场 */
+export const 已画人像: ReadonlySet<string> = new Set([
+  ...['fujian', 'london', 'aleppo'].flatMap((区) =>
+    ['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/${区}/npc-${角}.webp`),
+  ),
+  'interiors/japanese/npc-tavern.webp',
+  ...['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan'].map((名) => `interiors/npcs/${名}.webp`),
+]);
+
+export const 人像已画 = (址: string): boolean => 已画人像.has(址);
+
+/** 将尚未生成的背景图路径回退到已落盘的最贴合手绘 WebP（零 404）；人像不走这里 */
+export function 落盘图(址: string): string {
+  return 待补映射[址] ?? 址;
+}
+
+/** 汇总图册可能引用的全部已落盘 WebP 资源路径，供测试全量校验存在性 */
+export function 收集图册资源(): string[] {
+  const 集 = new Set<string>();
+  const 文化目录 = [
+    'japanese', 'indian', 'french', 'dutch', 'nordic',
+    'iberian', 'italian', 'ottoman', 'americas', 'sahel',
+  ];
+  for (const c of 文化目录) {
+    for (const f of ['tavern', 'inn', 'shipyard', 'guild', 'temple']) {
+      集.add(落盘图(`interiors/${c}/${f}.webp`));
+    }
+  }
+  for (const f of ['teahouse', 'buddhist', 'bank']) 集.add(落盘图(`interiors/japanese/${f}.webp`));
+  for (const f of ['bank']) 集.add(落盘图(`interiors/indian/${f}.webp`));
+  for (const f of ['coffee', 'bank']) 集.add(落盘图(`interiors/french/${f}.webp`));
+  for (const f of ['bank']) 集.add(落盘图(`interiors/dutch/${f}.webp`));
+  for (const f of ['bank']) 集.add(落盘图(`interiors/iberian/${f}.webp`));
+  for (const f of ['orthodox', 'synagogue']) 集.add(落盘图(`interiors/italian/${f}.webp`));
+  for (const f of ['mocha-coffee', 'omani-shipyard', 'bank']) 集.add(落盘图(`interiors/arabian/${f}.webp`));
+  for (const f of ['tavern', 'inn', 'shipyard', 'guild', 'temple']) 集.add(落盘图(`interiors/seasia/${f}.webp`));
+  for (const f of ['shop-gold', 'shop-market', 'shop-forge']) 集.add(落盘图(`interiors/sahel/${f}.webp`));
+  for (const f of ['teahouse', 'bank']) 集.add(落盘图(`interiors/fujian/${f}.webp`));
+  集.add(落盘图('interiors/london/bank.webp'));
+  for (const s of ['ea', 'eu-n', 'eu-s', 'isl', 'ind']) {
+    for (const t of ['liang', 'bu', 'tie', 'huo', 'xiang', 'chayan', 'zhubao', 'baihuo']) {
+      集.add(落盘图(`interiors/shops/${s}/${t}.webp`));
+    }
+  }
+  for (const t of ['liang', 'tie', 'xiang', 'chayan', 'zhubao']) 集.add(落盘图(`interiors/shops/amer/${t}.webp`));
+  for (const 像 of 已画人像) 集.add(像);
+  return [...集].sort();
+}
