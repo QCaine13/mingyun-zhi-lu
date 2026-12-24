@@ -307,18 +307,6 @@ const 飞图: Record<string, 帧[]> = { // 鸥：翅膀上、平、下、平
     ['.....................', '.....................', '.....................', '......wwwwwwwww..r...', 'kk..wwwwwwwww.wwwwyy.', '..kkwww.ww.www.......', '.nnw........wwnn.....'],
   ],
 };
-const 海图: Record<string, 帧[]> = {
-  鲸: [
-    ['................................', '................................', '................................', '..........uuuuuuuu..............', '......uuuuuuuuuuuuuuu...........', '...uuuuuuuuuuuuuuuuuuuu.........', '..uuUuuuuuuuuuuuuuuuuukuu.......', '.wwWwwwwWwwwwwWwwwwwwwWwwww.....'],
-    ['..................l...l.........', '...................lwl..........', '...................wl...........', '..........uuuuuuuu.l............', '......uuuuuuuuuuuuuuu...........', '...uuuuuuuuuuuuuuuuuuuu.........', '..uuUuuuuuuuuuuuuuuuuukuu.......', '.wwWwwwwWwwwwwWwwwwwwwWwwww.....'],
-    ['.uu...uu........................', '..uu.uu.........................', '...uuu..........................', '...uu...........................', '...uU...........................', '..uuU...........................', '..uuuU..........................', '.wwWwwww........................'],
-  ],
-  海豚: [
-    ['....................', '....................', '........uuu.........', '......uuuuuuu.......', '....uuuuuuuuuuu.....', '...uuull....uukuu...', '..uull.........uu...', '.wwWw.........wWww..'],
-    ['..........U.........', '.......uuuuuu.......', '.....uuuuuuuuuu.....', '....uuulllllluuku...', '...uull......lluuuu.', '..uu................', '.uu.................', '....................'],
-    ['....................', '....................', '..............U.....', '............uuuu....', '..........uuuuuuu...', '..........uull.uku..', '...............uuu..', '..............wWwWw.'],
-  ],
-};
 function 描(p: 笔, 帧: 帧, x0: number, y0: number): void { 帧.forEach((行, y) => [...行].forEach((c, x) => { if (c !== '.' && c !== ' ') p.put(x0 + x, y0 + y, hex(色[c])); })); }
 
 /** 云：一堆圆叠出的积云，底平顶鼓，四层明暗 */
@@ -355,5 +343,70 @@ export function 兽图集(名: readonly string[]): 图集 {
 }
 export const 鸟宽 = 24, 鸟高 = 10;
 export const 鸟图 = (): 图集 => 拼(['鸥', '鹤'].flatMap((k) => [0, 1, 2, 1].map((i) => { const p = new PixCore(鸟宽, 鸟高); 描(p, 飞图[k][i], k === '鸥' ? 5 : 1, 2); return 勾(p, hex('#3a4250')); })), 鸟宽, 鸟高, 4);
-export const 鱼宽 = 34, 鱼高 = 12;
-export const 鱼图 = (): 图集 => 拼([...海图.鲸, ...海图.海豚].map((f) => { const p = new PixCore(鱼宽, 鱼高); 描(p, f, 1, 鱼高 - 1 - f.length); return p; }), 鱼宽, 鱼高, 3);
+
+// ── 海上漂着的、浮上来的、沉下去的。每样两帧 ──
+export const 物宽 = 40, 物高 = 30;
+export const 物序 = ['沉船', '货箱', '鱼群', '飞鱼', '海龟', '浮冰', '鲸背', '鲸喷', '鲸尾', '豚起', '豚落'] as const;
+const 大鱼: 帧 = ['...WWWW....', '.WWllllW..u', 'WkllllllWuu', '.WWllllW..u', '...WWW.....'], 翅鱼: 帧 = ['....llW.....', '...lWWl.....', '...lWl....u.', '.uUUUUUUuuu.', 'ukUuuuuuu.u.', '..WWWWW.....'];
+const 鲸身 = (p: 笔) => { // 长长的背，头朝右，后头一个小鳍
+  const 皮 = ramp('#16222f', '#27394a', '#3f5870', '#6d889b');
+  for (let x = 3; x < 38; x++) { const t = (x - 3) / 34, 顶 = Math.round(25 - 9.5 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.72)), 0.75)) - (x === 11 || x === 12 ? 2 : x === 10 || x === 13 ? 1 : 0); for (let y = 顶; y < 25; y++) p.put(x, y, 皮[y - 顶 < 1 ? 3 : y - 顶 < 3 ? 2 : (x * 3 + y * 5) % 11 === 0 ? 2 : y > 22 ? 0 : 1]); }
+  p.put(33, 21, hex('#f3efe2')); p.put(34, 21, hex('#0c1219'));
+};
+const 豚身 = (p: 笔, 势: number) => { // 弓着身子跃出水面：背深肚白，尖嘴，背上一片鳍
+  const 皮 = ramp('#33485c', '#54718a', '#86a3b6'), 肚 = hex('#eef4f2');
+  for (let i = 0; i <= 60; i++) { const t = i / 60, x = 6 + t * 27, y = 21 - Math.sin(Math.PI * (0.16 + t * 0.7)) * 11 - 势 * (t - 0.5) * 9, 厚 = 0.6 + 6.2 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.08)), 0.9); for (let k = -厚 / 2; k <= 厚 / 2; k++) p.put(Math.round(x), Math.round(y + k), k > 厚 * 0.14 ? 肚 : 皮[k < -厚 * 0.28 ? 2 : k < 0 ? 1 : 0]); if (t > 0.45 && t < 0.58) for (let k = 0; k < 4 - (t - 0.45) * 26; k++) p.put(Math.round(x) - 1, Math.round(y - 厚 / 2 - k), 皮[0]); if (i === 0) for (const [a, b] of [[-1, -1], [-2, -2], [-3, -3], [-1, 1], [-2, 2], [-3, 2]]) p.put(Math.round(x) + a, Math.round(y) + b, 皮[0]); if (i === 60) { p.put(Math.round(x) + 1, Math.round(y), 皮[1]); p.put(Math.round(x) + 2, Math.round(y), 皮[1]); p.put(Math.round(x) - 3, Math.round(y) - 1, hex('#0c1219')); } }
+};
+const 画物: Record<(typeof 物序)[number], (p: 笔, f: number) => void> = {
+  沉船(p) { // 船身斜插在浅水里，露着船尾、几根肋骨和半截桅杆
+    const 木 = ramp('#2a1d16', '#4a3324', '#6b4b33', '#8d6844');
+    for (let x = 5; x < 24; x++) { const 顶 = 12 + Math.round((x - 5) * 0.55); for (let y = 顶; y < 26; y++) p.put(x, y, 木[(y - 顶) % 4 === 0 ? 0 : x % 7 === 3 ? 1 : 2 - (y > 21 ? 1 : 0)]); p.put(x, 顶, 木[3]); }
+    for (const [x, h] of [[26, 7], [29, 6], [32, 4]]) 线(p, x, 25, x + 1, 25 - h, 木[1], 2);
+    线(p, 17, 19, 25, 2, 木[1], 2); 线(p, 18, 9, 29, 6, 木[2]); // 桅杆和歪了的横桁
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 7 - (i % 3); j++) if ((i * 3 + j) % 5) p.put(20 + i, 9 + j - Math.floor(i / 4), hex(j > 4 ? '#b9ad92' : '#d6cbb0')); // 破帆
+    p.put(9, 17, hex('#1a1614')); p.put(10, 17, hex('#1a1614')); p.put(9, 18, hex('#1a1614')); p.put(10, 18, hex('#1a1614'));
+  },
+  货箱(p, f) {
+    const y = 13 + f; 描(p, ['.kkkkkkkkkk.', 'kttTttttTttk', 'kTbbbbbbbbTk', 'ktTttbtttTtk', 'ktttTtttttTk', 'kTbbbbbbbbTk', 'kBBBBBBBBBBk'], 13, y);
+    for (let x = 9; x < 30; x++) if ((x + f * 2) % 5 < 3) p.put(x, 21 + ((x + f) % 3 === 0 ? 1 : 0), hex('#e8efe9'));
+  },
+  鱼群(p, f) { // 水面一片翻白，几条跃出来
+    for (let i = 0; i < 46; i++) { const a = i * 2.4, R = 3 + (i % 9) * 2, x = Math.round(20 + Math.cos(a) * R), y = Math.round(20 + Math.sin(a) * R * 0.42); if ((i + f) % 3) { p.put(x, y, hex(i % 4 ? '#e8efe9' : '#9cc4d0')); if (i % 2) p.put(x + 1, y, hex('#9cc4d0')); } }
+    for (const [i, [x, y]] of [[2, 14], [12, 7], [23, 11], [29, 17], [15, 18]].entries()) if ((i + f) % 2) { 描(p, 大鱼, x, y); }
+  },
+  飞鱼(p, f) { for (const [i, [x, y]] of [[1, 12], [14, 4], [26, 11], [9, 20]].entries()) { const h = (i + f) % 2 ? 0 : 3; 描(p, 翅鱼, x, y - h + 1); for (let k = 0; k < 5; k++) p.put(x - 1 + k * 3, 28 - (i % 2), hex(k % 2 ? '#e8efe9' : '#9cc4d0')); } },
+  海龟(p, f) {
+    描(p, f ? ['.......mmmm.......', '....mmYmmYmmm.....', '..mmYmmmYmmmmm.ee.', '..mmmmYmmmYmmmeeke', '.eemmmmmmmmmm..ee.', 'ee...ww....ee.....', '...........eee....'] : ['.......mmmm.......', '....mmYmmYmmm.....', 'eemmYmmmYmmmmm.ee.', '.emmmmYmmmYmmmeeke', '...mmmmmmmmmm..ee.', '....eew...ee......', '...ee....ww.......'], 11, 15);
+    for (let x = 8; x < 32; x++) if ((x + f * 3) % 6 < 2) p.put(x, 23, hex('#cfe3e4'));
+  },
+  豚起(p) { 豚身(p, 1); }, 豚落(p) { 豚身(p, -1); },
+  鲸背(p) { 鲸身(p); },
+  鲸喷(p, f) {
+    鲸身(p); const 白 = hex('#f3f8f6'), 淡 = hex('#a9ced9'); // 水柱往两边散开
+    for (let y = 1; y < 15; y++) { const 开 = Math.round((14 - y) * (14 - y) * 0.035); for (const x of [29 - 开, 30 + 开, 29, 30]) if ((y + x + f) % 4) p.put(x, y, y % 3 ? 白 : 淡); if (y < 6) for (let k = -开; k <= 开; k += 2) if ((k + y + f) & 1) p.put(30 + k, y + 1, 淡); }
+  },
+  鲸尾(p) { // 尾巴竖起来，两片叶子往外翻
+    const 皮 = ramp('#16222f', '#27394a', '#3f5870', '#6d889b');
+    for (let y = 9; y < 25; y++) { const w = 1.6 + (y - 9) * 0.22; for (let x = Math.round(20 - w); x <= Math.round(20 + w); x++) p.put(x, y, 皮[x < 20 - w * 0.3 ? 2 : 1]); }
+    for (let i = 0; i < 13; i++) for (const s of [-1, 1]) { const 高 = Math.round(8 - Math.sin((i / 12) * 2.5) * 4.5), 厚 = Math.max(1, Math.round(4.2 - i * 0.28)); for (let k = 0; k < 厚; k++) p.put(20 + s * i, 高 + k, 皮[k === 0 ? 3 : s < 0 ? 2 : 1]); }
+  },
+  浮冰(p) { // 一大一小两块，顶上斜着削平，迎光面白，背光面蓝，水线上一道化出来的凹槽
+    const 冰 = ramp('#5f8fae', '#8fb9cd', '#c3dfe8', '#f6fcfd');
+    for (const [左, 右, 顶左, 顶右, 棱] of [[4, 25, 11, 4, 15], [24, 37, 17, 14, 32]] as const) for (let x = 左; x < 右; x++) {
+      const t = (x - 左) / (右 - 左 - 1), 边 = Math.round(Math.max(0, 0.16 - t) * 36 + Math.max(0, t - 0.8) * 46), 顶 = Math.round(顶左 + (顶右 - 顶左) * Math.min(1, t * 1.35)) + 边 + ([0, 1, 0, 0, 2, 1][x % 6]);
+      const 面 = x < 棱 + Math.round(Math.sin(x * 1.7)); for (let y = 顶; y < 25; y++) { const 缝 = (x * 2 + y * 3) % 23 === 0 || (x - y + 40) % 17 === 0; p.put(x, y, 冰[y > 22 ? 0 : y - 顶 < 2 ? 3 : 面 ? (缝 ? 1 : bayer(x, y) > (y - 顶) / 20 ? 3 : 2) : 缝 ? 0 : 1]); }
+    }
+  },
+};
+const 沫线 = (p: 笔, f: number, 左: number, 右: number, y0: number) => { for (let x = 左; x < 右; x++) { const y = y0 + ((x + f * 2) % 7 < 4 ? 0 : 1); if ((x + f) % 5) p.put(x, y, hex((x + f) % 3 ? '#e8efe9' : '#9cc4d0')); if ((x + f * 3) % 6 < 2) p.put(x, y + 1, hex('#7fb0c4')); } };
+export const 物图 = (): 图集 => 拼(物序.flatMap((k) => [0, 1].map((f) => { const p = new PixCore(物宽, 物高); 画物[k](p, f); if (k === '豚起' || k === '豚落') { const q = 勾(p); for (let i = 0; i < 9; i++) q.put((k === '豚起' ? 4 : 27) + i, 27 - ((i * 5 + f * 3) % 4), hex(i % 2 ? '#e8efe9' : '#9cc4d0')); return q; } if (!['沉船', '浮冰', '鲸背', '鲸喷', '鲸尾'].includes(k)) return p; const q = 勾(p); 沫线(q, f, k === '鲸尾' ? 12 : k === '沉船' ? 2 : 1, k === '鲸尾' ? 29 : k === '沉船' ? 37 : 39, 25); return q; })), 物宽, 物高, 4);
+/** 小岛脚下的沙洲：平铺在水面上，外圈是浅水，中间长草 */
+export function 沙洲图(荒: boolean): 笔 {
+  const n = 84, p = new PixCore(n, n), 沙 = ramp('#b79a63', '#d8bf88', '#ecdcae'), 草 = ramp('#3f6b35', '#558540', '#76a24e');
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const dx = (x + 0.5) / n * 2 - 1, dy = (y + 0.5) / n * 2 - 1, a = Math.atan2(dy, dx), d = Math.hypot(dx, dy) * (1 + 0.07 * Math.sin(a * 3 + 1) + 0.05 * Math.sin(a * 7)), b = bayer(x, y);
+    if (d < (荒 ? 0.42 : 0.6) + b * 0.06) p.put(x, y, 草[b > 0.66 ? 2 : b > 0.25 ? 1 : 0]); else if (d < 0.78) p.put(x, y, 沙[d > 0.73 ? 0 : b > 0.5 ? 2 : 1]);
+    else if (d < 0.84) p.put(x, y, hex('#e8f3ec')); else if (d < 0.99 && b > (d - 0.84) * 6.5) p.put(x, y, hex('#5fb3ac'));
+  }
+  return p;
+}

@@ -19,11 +19,18 @@ export interface 图宿主 {
   app: App; 世: 世型;
   我: { 在: string; 记: Record<string, unknown>; 往?: string };
   取海: () => Promise<Pick<World, 'grid' | 'mask' | 'relief'>>;
-  /** 在海上时：船在哪、船头朝哪、去哪座城 */
-  船: () => { 处: readonly [number, number]; 航: number; 去: string } | null;
+  /** 在海上时：船在哪、船头朝哪、去哪座城（自由航行可以没有）、打算走的路 */
+  船: () => { 处: readonly [number, number]; 航: number; 去: string | null; 前路: [number, number][] } | null;
+  /** 在海上时望得见、听得到的风暴：经度、纬度、半径（度）、强弱 */
+  风暴: () => { 经: number; 纬: number; 半: number; 强: number }[];
+  /** 见过的、听人说起过的岛和沉船 */
+  海上记: () => 海记[];
+  /** 在海上时把船开过去 */
+  驶: (去: { 城: string } | { 点: [number, number] }) => void;
   旗店: () => string | null; 插店: (id: string | null) => void; 插城: (城: string | null) => void;
   开合: (开: boolean) => void;
 }
+export interface 海记 { id: string; 名: string; 种: '岛' | '沉船'; 经: number; 纬: number; /** 还没亲眼见过 */ 听说: boolean; /** 捞空了 */ 空: boolean }
 const 造 = <K extends keyof HTMLElementTagNameMap>(名: K, 类: string, 爹: HTMLElement, 内 = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(名); e.className = 类; e.innerHTML = 内; if (e instanceof HTMLButtonElement) e.type = 'button'; 爹.appendChild(e); return e; };
 const 像 = (名: string) => `<img src="${图(名)}" alt="" draggable="false">`;
 const 线们 = 海线 as unknown as Record<string, [number, number][]>;
@@ -33,7 +40,7 @@ export class 地图层 {
   private 页: '城' | '海' = '城'; 开着 = false;
   private 底: HTMLCanvasElement | null = null; // 海图的底，画一次
   private 纸: HTMLCanvasElement | null = null; private 城牌 = new Map<string, HTMLButtonElement>();
-  private 心: [number, number] = [0, 0]; private 倍 = 10; private 选 = ''; private 次 = 0; private 前焦: Element | null = null;
+  private 心: [number, number] = [0, 0]; private 倍 = 10; private 选 = ''; private 选点: { 经: number; 纬: number; 记?: 海记 } | null = null; private 次 = 0; private 前焦: Element | null = null;
 
   constructor(private 主: 图宿主) {
     this.根 = 造('div', '图层', document.body); this.根.hidden = true;
@@ -60,7 +67,7 @@ export class 地图层 {
     this.开着 = true; this.前焦 = document.activeElement; this.根.hidden = false; this.主.开合(true);
     const 船 = this.主.船();
     this.签城.hidden = !!船; this.签城.textContent = `${this.主.我.在}城图`;
-    this.选 = 船?.去 ?? this.主.我.往 ?? this.主.我.在;
+    this.选 = 船?.去 ?? this.主.我.往 ?? this.主.我.在; this.选点 = null;
     this.心 = 船 ? [船.处[0], 船.处[1]] : [...泊处(城们[this.主.我.在].港)];
     this.倍 = 0; this.翻(船 ? '海' : '城'); (船 ? this.签海 : this.签城).focus();
   }
@@ -120,22 +127,29 @@ export class 地图层 {
       if (次 !== this.次) return; this.面.replaceChildren();
     }
     const 纸 = (this.纸 = 造('canvas', '海纸', this.面)); this.城牌.clear();
-    for (const 名 of Object.keys(城们)) { const e = 造('button', '城标', this.面, `<i></i><span>${名}</span>`); e.onclick = () => { this.选 = 名; this.描(); this.写边(); }; this.城牌.set(名, e); }
+    for (const 名 of Object.keys(城们)) { const e = 造('button', '城标', this.面, `<i></i><span>${名}</span>`); e.onclick = () => { this.选 = 名; this.选点 = null; this.描(); this.写边(); }; this.城牌.set(名, e); }
     造('div', '船标', this.面, 像('船'));
     const 钮 = 造('div', '图钮', this.面), 按 = (字: string, 说: string, 做: () => void) => { const b = 造('button', '', 钮, 字); b.setAttribute('aria-label', 说); b.onclick = 做; };
     按('＋', '放大', () => this.缩(1.5)); 按('－', '缩小', () => this.缩(1 / 1.5)); 按('◎', '回到我这里', () => { const 船 = this.主.船(); this.心 = 船 ? [...船.处] as [number, number] : [...泊处(城们[this.主.我.在].港)]; this.描(); });
-    if (!this.倍) this.倍 = Math.max(this.最小(), this.面.clientWidth / 95);
+    if (!this.倍) this.倍 = Math.max(this.最小(), this.面.clientWidth / (this.主.船() ? 46 : 95)); // 在海上看近些：风暴、岛和前头的路都看得清
     const 指 = new Map<number, [number, number]>();
-    纸.onpointerdown = (e) => { 纸.setPointerCapture(e.pointerId); 指.set(e.pointerId, [e.clientX, e.clientY]); };
+    let 按处: [number, number] | null = null; // 没拖动就是点了一下
+    纸.onpointerdown = (e) => { 纸.setPointerCapture(e.pointerId); 指.set(e.pointerId, [e.clientX, e.clientY]); 按处 = 指.size === 1 ? [e.clientX, e.clientY] : null; };
     纸.onpointermove = (e) => {
-      const 旧 = 指.get(e.pointerId); if (!旧) return;
+      const 旧 = 指.get(e.pointerId); if (!旧) return; if (按处 && Math.hypot(e.clientX - 按处[0], e.clientY - 按处[1]) < 6) return; 按处 = null;
       const 另 = [...指].find(([k]) => k !== e.pointerId)?.[1], 新: [number, number] = [e.clientX, e.clientY];
       if (另) { const r = 纸.getBoundingClientRect(); this.缩(Math.hypot(新[0] - 另[0], 新[1] - 另[1]) / Math.max(1, Math.hypot(旧[0] - 另[0], 旧[1] - 另[1])), (新[0] + 另[0]) / 2 - r.left, (新[1] + 另[1]) / 2 - r.top); }
       else { this.心 = [this.心[0] - (新[0] - 旧[0]) / this.倍, this.心[1] + (新[1] - 旧[1]) / this.倍]; this.描(); }
       指.set(e.pointerId, 新);
     };
-    纸.onpointerup = 纸.onpointercancel = (e) => { 指.delete(e.pointerId); };
+    纸.onpointerup = 纸.onpointercancel = (e) => { 指.delete(e.pointerId); if (按处 && e.type === 'pointerup') { const r = 纸.getBoundingClientRect(); this.点海(e.clientX - r.left, e.clientY - r.top); } 按处 = null; };
     this.面.onwheel = (e) => { if (this.页 !== '海') return; e.preventDefault(); const r = 纸.getBoundingClientRect(); this.缩(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top); };
+    this.描(); this.写边();
+  }
+  /** 点了海图上一处：近旁有岛或沉船就算点它，在海上时别处也能点 */
+  private 点海(x: number, y: number): void {
+    const k = this.倍, W = this.面.clientWidth, H = this.面.clientHeight, 近 = this.主.海上记().map((q) => ({ q, d: Math.hypot(W / 2 + (q.经 - this.心[0]) * k - x, H / 2 - (q.纬 - this.心[1]) * k - y) })).sort((a, b) => a.d - b.d)[0];
+    if (近 && 近.d < 18) this.选点 = { 经: 近.q.经, 纬: 近.q.纬, 记: 近.q }; else if (this.主.船()) this.选点 = { 经: this.心[0] + (x - W / 2) / k, 纬: this.心[1] - (y - H / 2) / k }; else return;
     this.描(); this.写边();
   }
   private 最小 = () => Math.min(this.面.clientWidth / (界.东 - 界.西), this.面.clientHeight / (界.北 - 界.南));
@@ -158,7 +172,7 @@ export class 地图层 {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     for (const [名, lon, lat, 大] of 海名) { const px = 大 * k; if (px < 11 || px > 120) continue; g.font = `600 ${px}px "Songti SC", "Noto Serif CJK SC", serif`; g.fillStyle = '#35605f80'; [...名].forEach((字, i) => g.fillText(字, X(lon) + (i - (名.length - 1) / 2) * px * 1.5, Y(lat))); }
     // 航线：从这儿能走的画深，别处的画浅；选中一座城，把要走的那几段描红
-    const 船 = this.主.船(), 在 = this.主.我.在, 程 = 船 ? null : 找程(在, this.选, (名) => this.断(名)), 红 = new Set(船 ? Object.keys(线们).filter((名) => 本体.路[名].连着.includes(在) && 本体.路[名].连着.includes(船.去)) : 程?.map((q) => q.路));
+    const 船 = this.主.船(), 在 = this.主.我.在, 程 = 船 ? null : 找程(在, this.选, (名) => this.断(名)), 红 = new Set(程?.map((q) => q.路));
     const 画线 = (名: string, 色: string, 宽: number, 虚: number[]) => { g.strokeStyle = 色; g.lineWidth = 宽; g.setLineDash(虚); g.lineJoin = g.lineCap = 'round'; g.beginPath(); 线们[名].forEach(([a, b], i) => (i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)))); g.stroke(); };
     const 序 = Object.keys(线们).sort((a, b) => Number(红.has(a)) - Number(红.has(b)));
     for (const 名 of 序) {
@@ -169,6 +183,20 @@ export class 地图层 {
       if (断) { g.strokeStyle = '#fff3d6'; g.lineWidth = 7; for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke(); g.strokeStyle = '#8a1c10'; g.lineWidth = 3.5; } }
       else { const n = 本体.路[名].几季, w = n * 11 + 8; g.fillStyle = '#4a2c18'; g.fillRect(x - w / 2 - 2, y - 10, w + 4, 20); g.fillStyle = '#f6e9c8'; g.fillRect(x - w / 2, y - 8, w, 16); g.fillStyle = '#b3301c'; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(x + (i - (n - 1) / 2) * 11, y, 3.6, 0, 7); g.fill(); } }
     }
+    g.setLineDash([]);
+    if (船 && 船.前路.length > 1) for (const 移 of [-360, 0, 360]) for (const [色, 宽, 虚] of [['#fff3d6', 6, []], ['#b3301c', 3, [9, 6]]] as const) { g.strokeStyle = 色; g.lineWidth = 宽; g.setLineDash([...虚]); g.lineJoin = g.lineCap = 'round'; g.beginPath(); 船.前路.forEach(([a, b], i) => (i ? g.lineTo(X(a + 移), Y(b)) : g.moveTo(X(a + 移), Y(b)))); g.stroke(); }
+    g.setLineDash([]);
+    for (const q of this.主.风暴()) for (const 移 of [-360, 0, 360]) { // 风暴：一圈圈墨线打着旋
+      const x = X(q.经 + 移), y = Y(q.纬), 半 = q.半 * k; if (x < -半 || x > W + 半) continue; const 旋 = q.纬 >= 0 ? 1 : -1;
+      g.fillStyle = `rgba(38,50,66,${(0.16 + 0.24 * q.强).toFixed(2)})`; g.beginPath(); g.arc(x, y, 半, 0, 7); g.fill(); g.strokeStyle = '#26323ecc'; g.lineWidth = 2;
+      for (let a = 0; a < 3; a++) { g.beginPath(); for (let t = 0; t <= 24; t++) { const u = t / 24, 角 = (a / 3) * 6.283 - 旋 * u * 4.2, R = 半 * (0.1 + 0.86 * u); g[t ? 'lineTo' : 'moveTo'](x + Math.cos(角) * R, y + Math.sin(角) * R); } g.stroke(); }
+    }
+    g.textBaseline = 'middle'; g.textAlign = 'left';
+    for (const q of this.主.海上记()) { const x = X(q.经), y = Y(q.纬), 选 = this.选点?.记?.id === q.id; if (x < -80 || y < -20 || x > W + 20 || y > H + 20) continue;
+      g.globalAlpha = q.空 ? 0.45 : 1; g.lineWidth = 2.5; g.strokeStyle = q.种 === '岛' ? '#4a2c18' : '#26323e'; g.fillStyle = q.听说 ? '#f6e9c8' : '#6d7d3a';
+      if (q.种 === '岛') { g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.fill(); g.lineWidth = 1.8; g.stroke(); } else { g.beginPath(); g.moveTo(x - 5, y - 5); g.lineTo(x + 5, y + 5); g.moveTo(x + 5, y - 5); g.lineTo(x - 5, y + 5); g.stroke(); }
+      if (k > 9 || 选) { g.font = '600 13px "Songti SC", "Noto Serif CJK SC", serif'; g.lineWidth = 3.5; g.strokeStyle = '#f3e6c6'; g.strokeText(q.名, x + 9, y); g.fillStyle = 选 ? '#b3301c' : '#2f1d12'; g.fillText(q.名, x + 9, y); } g.globalAlpha = 1; }
+    if (this.选点) { const x = X(this.选点.经), y = Y(this.选点.纬); g.strokeStyle = '#fff3d6'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke(); g.strokeStyle = '#b3301c'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke(); }
     // 城：点总在，名字挤在一起时先让要紧的写
     const 占: [number, number, number, number][] = [], 近城 = new Set(Object.keys(线们).filter((名) => 本体.路[名].连着.includes(在)).flatMap((名) => 本体.路[名].连着));
     const 要紧 = (名: string) => 名 === 在 ? 0 : 名 === this.选 || 名 === 船?.去 ? 1 : 名 === this.主.我.往 ? 2 : 近城.has(名) ? 3 : this.到过(名) ? 4 : 5;
@@ -186,12 +214,19 @@ export class 地图层 {
   /** 右边的一页：这座城是个什么地方、怎么去、听说了什么 */
   private 写边(): void {
     const 名 = this.选, { 世, 我 } = this.主, 船 = this.主.船(), 边 = this.边; 边.replaceChildren();
+    const 开过去 = (去: { 城: string } | { 点: [number, number] }) => { const b = 造('button', '插旗', 边, '开到这里'); b.onclick = () => { this.合(); this.主.驶(去); }; };
+    if (this.选点) {
+      const q = this.选点, 记 = q.记, 度 = (v: number, 正: string, 负: string) => `${v < 0 ? 负 : 正} ${Math.abs(v).toFixed(0)} 度`;
+      造('h2', '', 边, 记?.名 ?? '海上'); 造('p', '图话', 边, 记 ? (记.空 ? '沉船，已经捞过了。' : 记.听说 ? `听岛上的人说起过，这一带有${记.种 === '岛' ? '座岛' : '条沉船'}。` : 记.种 === '岛' ? '你见过的岛。' : '你见过的沉船。') : `${度(q.纬, '北纬', '南纬')}，${度(q.经, '东经', '西经')}`);
+      if (船) 开过去({ 点: [q.经, q.纬] }); return;
+    }
     const 在这 = 名 === 我.在 && !船, 闻 = 世.听闻[我.在]?.[名], 定 = 城们[名];
     造('h2', '', 边, 名); 造('p', '图话', 边, 在这 ? '你就在这里。' : 船?.去 === 名 ? '船正往这儿开。' : this.到过(名) ? '你去过。' : 闻 ? '还没去过，听人说起过。' : '还没去过。');
     if (this.到过(名) || 闻) {
       造('h3', '', 边, '买得到'); const 列 = 造('div', '货列', 边);
       for (const 物 of 摆着(名)) 造('span', 物 === (定.名产 && 定.铺[定.名产][0]) ? '名' : '', 列, `${像(物)}<small>${物}</small>`);
     }
+    if (船 && 船.去 !== 名) 开过去({ 城: 名 });
     if (!在这 && !船) {
       const 可说 = 闻 ? 活货(本体).filter((k) => 闻.价[k] > 世.价[我.在][k] ? 摆着(我.在).includes(k) : 摆着(名).includes(k)).map((k): [string, number] => [k, 闻.价[k] / 世.价[我.在][k]]).filter(([, 比]) => Math.abs(Math.log(比)) > 0.25).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1]))).slice(0, 4) : [];
       if (闻 && 可说.length) {

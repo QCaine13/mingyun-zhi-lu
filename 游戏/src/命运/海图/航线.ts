@@ -6,7 +6,8 @@ import type { LonLat } from '../../world/grid.ts';
 export type 点 = { x: number; z: number }; // 全球坐标，一单位八分之一度
 export const 点到 = ([lon, lat]: LonLat): 点 => ({ x: (lon + 180) * 8, z: (90 - lat) * 8 });
 export const 到点 = (p: 点): LonLat => [((p.x / 8) % 360 + 360) % 360 - 180, 90 - p.z / 8];
-export const 距 = (a: 点, b: 点) => Math.hypot(a.x - b.x, a.z - b.z);
+/** 地图东西相接，隔着太平洋的 180 度线也按近的那边算 */
+export const 距 = (a: 点, b: 点) => { const d = Math.abs(a.x - b.x) % 2880; return Math.hypot(d > 1440 ? 2880 - d : d, a.z - b.z); };
 
 export const 是海 = (w: World, x: number, z: number) => w.mask[Math.max(0, Math.min(w.grid.height - 1, Math.floor(z))) * w.grid.width + ((Math.floor(x) % w.grid.width) + w.grid.width) % w.grid.width] === SEA;
 /** 大船绕着走的浅滩和碎岛 [西, 南, 东, 北]：航线按八分之一度算，太碎的岛它看不清 */
@@ -35,12 +36,25 @@ export function 近水(w: World, ll: LonLat, 宽 = 1): 点 {
   return p;
 }
 /** 极地的冰海不走船：北纬 66 度以北、南纬 58 度以南不通（不然伦敦去泉州会抄北极近路） */
-const 北界 = (90 - 66) * 8, 南界 = (90 + 58) * 8;
-export function 找路(w: World, 从: 点, 到: 点): 点[] | null {
-  const r = routeBetween(w, 到点(从), 到点(到), { blocked: (e) => e.kind === 'sea' && (e.to[1] < 北界 || e.to[1] > 南界 || (浅滩(e.to) && !浅滩(e.from))) }); if (!r) return null;
-  const 格 = [从, ...r.cells.map((c) => ({ x: c[0] + 0.5, z: c[1] + 0.5 })), 到], 出 = [从];
-  for (let i = 0; i < 格.length - 1;) { let j = Math.min(格.length - 1, i + 90); while (j > i + 1 && !通(w, 格[i], 格[j])) j--; 出.push(格[j]); i = j; }
+export const 北界 = (90 - 66) * 8, 南界 = (90 + 58) * 8;
+/** 要绕着走的圆圈（风暴） */
+export interface 圈 { x: number; z: number; 半径: number }
+const 圈里 = (们: readonly 圈[], x: number, z: number) => { let k = 0; for (const c of 们) { const d = Math.hypot(((((x - c.x + 1440) % 2880) + 2880) % 2880) - 1440, z - c.z) / c.半径; if (d < 1) k = Math.max(k, 1 - d * 0.5); } return k; };
+/** 一段直路会不会从外头扎进圈里。起点已经在圈里的不算：总得让它出来 */
+const 扎进 = (们: readonly 圈[], a: 点, b: 点) => { if (!们.length || 圈里(们, a.x, a.z)) return false; const n = Math.ceil(距(a, b) / 3); for (let i = 1; i <= n; i++) if (圈里(们, a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n) > 0) return true; return false; };
+export function 找路(w: World, 从: 点, 到: 点, 躲圈: readonly 圈[] = []): 点[] | null {
+  const r = routeBetween(w, 到点(从), 到点(到), { blocked: (e) => e.kind === 'sea' && (e.to[1] < 北界 || e.to[1] > 南界 || (浅滩(e.to) && !浅滩(e.from))),
+    ...(躲圈.length ? { edgeCost: (e: { to: readonly [number, number]; distanceNm: number }) => e.distanceNm * (1 + 5 * 圈里(躲圈, e.to[0] + 0.5, e.to[1] + 0.5)), minimumCostPerNm: 1 } : {}) }); if (!r) return null;
+  const 格 = [从, ...r.cells.map((c) => ({ x: c[0] + 0.5, z: c[1] + 0.5 })), { ...到 }], 出 = [从];
+  for (let i = 1; i < 格.length; i++) 格[i].x += Math.round((格[i - 1].x - 格[i].x) / 2880) * 2880; // 过 180 度线时坐标接着往下数，不跳回去
+  for (let i = 0; i < 格.length - 1;) { let j = Math.min(格.length - 1, i + 90); while (j > i + 1 && (!通(w, 格[i], 格[j]) || 扎进(躲圈, 格[i], 格[j]))) j--; 出.push(格[j]); i = j; }
   return 出;
+}
+/** 沿着航线往前看，多远处会撞进圈里；撞不上返回 null */
+export function 前头撞(路: 点[], 段: number, 处: 点, 看远: number, 深: (p: 点, 走了: number) => number): number | null {
+  let 走 = 0, a = 处;
+  for (let i = 段 + 1; i < 路.length && 走 < 看远; i++) { const b = 路[i], L = 距(a, b); for (let d = 0; d < L && 走 + d < 看远; d += 4) if (深({ x: a.x + ((b.x - a.x) * d) / L, z: a.z + ((b.z - a.z) * d) / L }, 走 + d) > 0.3) return 走 + d; 走 += L; a = b; }
+  return null;
 }
 export const 长 = (路: 点[]) => 路.reduce((s, p, i) => s + (i ? 距(p, 路[i - 1]) : 0), 0);
 
