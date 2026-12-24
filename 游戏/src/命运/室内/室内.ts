@@ -3,6 +3,7 @@ import { 图 } from '../物件';
 import { 构室, 算请客情报 } from './人物';
 import { 取背景图, 取立绘图 } from './画境';
 import { 灯影 } from './灯影';
+import type { 答复 } from '../轶闻/轶闻.ts';
 import { 辨功能, 楼风格, 规风格 } from './主题';
 import type {
   表情型,
@@ -26,6 +27,8 @@ export interface 室内宿主 {
   买: (物: string) => { ok: boolean; 话?: string };
   卖: (舱序: number) => { ok: boolean; 话?: string };
   扣银: (两: number) => boolean;
+  /** 话题上写了「办」的那件事：做了，回一句话 */
+  办事: (键: string) => 答复 | null;
   歇一季: () => Promise<string | null>;
   /** 能坐到什么时候，由近到远 */
   可坐: () => { 到: 时辰型; 题: string; 注: string }[];
@@ -478,6 +481,11 @@ export class 室内层 {
       return;
     }
     this.宿主.我.舱.forEach((件, i) => {
+      if (件.托) {
+        const 项 = 造('div', '室货项', 右);
+        项.innerHTML = `<img src="${图(件.物)}" alt=""><div class="名"><b>${件.物}</b><small>替人带的，不卖</small></div>`;
+        return;
+      }
       const 价 = this.宿主.价(境.城, 件.物);
       const 盈 = 价 - 件.本;
       const 项 = 造('div', '室货项', 右);
@@ -513,6 +521,7 @@ export class 室内层 {
   private 画交谈窗(): void {
     const 人 = this.当前人();
     const 表 = 造('div', '室卡表', this.窗元);
+    if (!人.话题.length) 造('div', '室空', 表, '这会儿没有别的话了。');
     for (const 题 of 人.话题) {
       const 键 = `${人.id}:${题.id}`;
       const 聊过 = this.已聊.has(键);
@@ -521,11 +530,22 @@ export class 室内层 {
       造('div', '', 卡, `<b><span class="室标">${题.标}</span>${题.题}</b>${聊过 ? '<small>已听过</small>' : ''}`);
       造('span', '室价签', 卡, '▸');
       卡.onclick = () => {
-        this.已聊.add(键);
         this.关窗();
+        if (题.办) { this.办(题.办); return; }
+        this.已聊.add(键);
         this.说(题.答, 题.表情 ?? '谈');
       };
     }
+  }
+
+  /** 做一件事：屋里的人和能问的话跟着变，说话的人不换 */
+  private 办(键: string): void {
+    const 复 = this.宿主.办事(键), 旧 = this.当前人();
+    if (!复 || !this.推演) return;
+    const 新 = 构室(this.推演), i = 新.人物们.findIndex((q) => q.id === 旧.id);
+    if (i >= 0) { this.境 = 新; if (this.客序 !== null) this.客序 = i; this.人序 = i; }
+    this.画顶栏();
+    this.说(复.答, 复.表情 ?? '谈');
   }
 
   private 画请客窗(): void {

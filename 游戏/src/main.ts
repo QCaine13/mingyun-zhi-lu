@@ -11,6 +11,7 @@ import { 火把 } from './命运/火把';
 import { 招牌 } from './命运/招牌';
 import { 要挂 } from './命运/店标';
 import { 铺行, 行当 } from './命运/行当';
+import { 办事 } from './命运/轶闻/轶闻';
 import { 图 } from './命运/物件';
 import { 地图层 } from './命运/地图/地图层';
 import { 店处 } from './命运/地图/店处';
@@ -27,7 +28,7 @@ import { 靠岸 } from './命运/海图/靠岸';
 import type { World } from './world/world';
 import './命运/界面.css';
 
-interface 我型 { 在: string; 银: number; 舱: { 物: string; 本: number }[]; 记: Record<string, Record<string, number>>; 前: Record<string, number>; 会航?: boolean; /** 海图上插了旗、打算去的城 */ 往?: string; 时?: { 天: number; 刻: number; 过: number };
+interface 我型 { 在: string; 银: number; 舱: { 物: string; 本: number; /** 替人带的，不是货 */ 托?: string }[]; /** 每桩轶闻走到哪一步 */ 事迹?: Record<string, { 步: string; 季: number }>; 记: Record<string, Record<string, number>>; 前: Record<string, number>; 会航?: boolean; /** 海图上插了旗、打算去的城 */ 往?: string; 时?: { 天: number; 刻: number; 过: number };
   /** 正在自由航行：船在哪、第几季出的港 */ 海?: { 处: [number, number]; 航: number; T: number; 时: number; 起: number; 到?: { 点: [number, number]; 港?: string } };
   /** 这一局的天气种子 */ 天种?: number; 会游?: boolean;
   /** 海上见过的、听说过的（听:…），在经纬哪儿 */ 见?: Record<string, [number, number]>; /** 捞过、网过的 */ 用?: string[]; /** 舱面上几网鱼 */ 鱼?: number; /** 岛上哪一样在第几季换过 */ 岛换?: Record<string, number> }
@@ -110,6 +111,7 @@ async function 开场(): Promise<void> {
   };
   const 卖 = (i: number): { ok: boolean; 话?: string } => {
     if (切幕 || (忙 && !在屋) || !我.舱[i]) return { ok: false };
+    if (我.舱[i].托) { 说('这是替人带的，不能卖。', '闷'); return { ok: false, 话: '这是替人带的，不能卖。' }; }
     const { 物 } = 我.舱.splice(i, 1)[0];
     我.银 += 价(物); 世.存货[我.在][物] += 1; 存(); 画舱(); 声.响('卖');
     return { ok: true };
@@ -125,6 +127,7 @@ async function 开场(): Promise<void> {
     for (let i = 0; i < 舱位; i++) {
       const 件 = 我.舱[i], e = 造('button', 件 ? '格' : '格 空', 船舱, 件 ? 像(件.物) : '');
       if (!件) { e.disabled = true; e.setAttribute('aria-label', '空舱'); continue; }
+      if (件.托) { e.setAttribute('aria-label', `${件.物}，替人带的`); 造('em', '', e, 件.物); e.onclick = () => 卖(i); continue; }
       const p = 价(件.物);
       if (p > 件.本) e.classList.add('赚');
       e.setAttribute('aria-label', `卖掉${件.物}，${p}两`);
@@ -243,6 +246,7 @@ async function 开场(): Promise<void> {
     年季文: () => `${年份(本体, 世)}年 ${季话(世.季, 天)}`,
     买, 卖,
     扣银: (两) => { if (我.银 < 两) return false; 我.银 -= 两; return true; },
+    办事: (键) => { const 前 = 我.舱.length, 复 = 办事(键, { 我, 季: 世.季, 仓位: 舱位 }); if (!复) return null; if (我.舱.length !== 前) 声.响(我.舱.length > 前 ? '买' : '卖'); 画舱(); 存(); return 复; },
     歇一季: async () => {
       let 句: string | null = null;
       声.响('季'); await 合幕('住了一季。');
@@ -294,7 +298,7 @@ async function 开场(): Promise<void> {
     const 用掉 = (id: string) => { const 旧 = 我.用 ?? []; 我.用 = [...旧.filter((q) => q.startsWith('沉')), ...旧.filter((q) => !q.startsWith('沉')).slice(-40), id]; };
     const 程: 航行 = new 造航(海图, 世界, 天候们, 册, 港们, 单, {
       说, 换季: (季) => { 显季 = 季; if (!商着) 结到(季); 写时地(); },
-      丢货: () => { const 件 = 我.舱.splice(Math.floor(Math.random() * 我.舱.length), 1)[0]; 画舱(); 写时地(); return 件?.物 ?? null; },
+      丢货: () => { const 货 = 我.舱.filter((q) => !q.托), 件 = 货[Math.floor(Math.random() * 货.length)]; if (件) 我.舱.splice(我.舱.indexOf(件), 1); 画舱(); /* 替人带的捆在铺位底下，浪卷不走 */ 写时地(); return 件?.物 ?? null; },
       用过: (id) => !!我.用?.includes(id),
       见: (q) => {
         if (q.种 === '岛' || q.种 === '沉船') { const 头 = !(q.id in 见); 见[q.id] = 经纬(q); delete 见[`听:${q.id}`]; if (头) { 说(q.种 === '岛' ? `前头有座岛。${q.名}。` : 初见.沉船); return; } }

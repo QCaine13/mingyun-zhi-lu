@@ -53,7 +53,7 @@ export type 背景来源 =
   | { 方式: '图片'; 址: string; 角度?: 1 | 2 };
 
 export type 立绘来源 =
-  | { 方式: '像素'; 风格: 风格型; 身份: 身份型; 种子: number; 女?: boolean }
+  | { 方式: '像素'; 风格: 风格型; 身份: 身份型; 种子: number; 女?: boolean; /** 老：花白头发、皱纹；疤：左眉上一道疤 */ 记号?: '老' | '疤' }
   | { 方式: '图片'; 址: string; 表情图?: Partial<Record<表情型, string>> };
 
 export interface 话题项 {
@@ -62,6 +62,8 @@ export interface 话题项 {
   标: string;
   答: string;
   表情?: 表情型;
+  /** 点下去要做一件事（见 轶闻/）；答话由那件事给 */
+  办?: string;
 }
 
 export interface 请客档 {
@@ -127,8 +129,11 @@ export interface 室世态 {
 export interface 室玩家 {
   在: string;
   银: number;
-  舱: { 物: string; 本: number }[];
+  /** 托：替人带的，不是货，没有价，不能卖；写的是哪一桩轶闻 */
+  舱: { 物: string; 本: number; 托?: string }[];
   前: Record<string, number>;
+  /** 每桩轶闻走到哪一步、哪一季走到的 */
+  事迹?: Record<string, { 步: string; 季: number }>;
 }
 
 export interface 推演境 {

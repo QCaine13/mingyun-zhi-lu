@@ -220,6 +220,13 @@ const 画法: Record<string, (p: Pix) => void> = {
     块(8, 5); 块(2, 13);
     for (let i = 0; i < 7; i++) { p.put(2 + i, 10 - i, hex('#5a4326')); for (const [a, b] of [[-1, -1], [1, 1]]) if (i % 2 === 0) { p.put(2 + i + a, 10 - i + b, hex('#2f6b3a')); p.put(2 + i + a * 2, 10 - i + b, hex('#4f9150')); } }
   },
+  托带的箱子(p) { // 旧木箱，捆着两道麻绳，中间打了结
+    const 木 = ramp('#3a2a1c', '#5a4430', '#7a6044', '#9a7e5c'), 绳 = ramp('#8a7040', '#c8ac6c', '#ecd8a0');
+    for (let y = 6; y < 21; y++) for (let x = 2; x < 22; x++) p.put(x, y, x === 2 || y === 6 ? 木[3] : x > 19 || y > 19 || y === 10 ? 木[0] : pick(木, 0.6 - (y === 15 ? 0.2 : 0), x, y, 0.4));
+    for (const x of [7, 15]) for (let y = 5; y < 22; y++) { p.put(x, y, 绳[2]); p.put(x + 1, y, 绳[y % 3 ? 1 : 0]); }
+    for (let x = 1; x < 23; x++) { p.put(x, 13, 绳[2]); p.put(x, 14, 绳[x % 3 ? 1 : 0]); }
+    for (const [x, y] of [[11, 11], [12, 11], [10, 12], [13, 12], [11, 12], [12, 12], [10, 15], [9, 16], [13, 15], [14, 16], [8, 17]]) p.put(x, y, 绳[2]);
+  },
   银(p) { // 船形银锭
     const 银 = ramp('#59636e', '#87929c', '#b4bdc3', '#dbe0e2', '#f8f9f7');
     for (let y = 6; y < 20; y++) for (let x = 1; x < 23; x++) {

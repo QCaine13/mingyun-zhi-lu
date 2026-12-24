@@ -36,19 +36,19 @@ const 金: RGB = hex('#e0b04a');
 const 暗金: RGB = hex('#a87a2c');
 const cx = 48;
 
-export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 表情: 表情型): PixCore {
+export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 表情: 表情型, 老 = false): PixCore {
   const p = new PixCore(96, 128);
   const 题 = 地域主题[风格];
   const 扮 = 打扮表[风格];
   const rnd = rng(种子);
-  const 主 = hex(扮.色[Math.floor(rnd() * 扮.色.length)]!);
+  const 色 = hex(扮.色[Math.floor(rnd() * 扮.色.length)]!), 主 = 老 ? mix(色, hex('#4a4c50'), 0.72) : 色; // 上了年纪，衣裳素净
   const 衣 = [shade(主, 0.62), 主, mix(主, [255, 240, 215], 0.24)];
   const 肤 = mkRamp(题.肤色);
   const 肤暗 = mix(肤[0]!, 肤[1]!, 0.35);
-  const 底发 = hex(题.发色);
+  const 底发 = 老 ? hex('#a9a69e') : hex(题.发色);
   const 发 = 扮.饰 === '褶帽' || 风格 === 'northern' ? mix(底发, hex('#a85c30'), rnd() * 0.5) : 底发;
   const 发亮 = mix(发, [255, 214, 170], 0.2);
-  const 饰 = hex(题.饰色);
+  const 饰 = 老 ? mix(主, hex('#2c2a2c'), 0.45) : hex(题.饰色);
   const 缠头 = 扮.饰 === '缠布';
   const 蒙头 = 扮.饰 === '披头巾' || 扮.饰 === '纱丽';
   const 巾 = 扮.饰 === '纱丽' ? 衣 : 白布;
@@ -125,7 +125,7 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
       填矩(p, cx - 15 + d, y, 3, 1, 饰);
     }
     填矩(p, cx - 18, 110, 37, 14, 风格 === 'japanese' ? 暗金 : 饰);
-    填矩(p, cx - 18, 116, 37, 2, 风格 === 'japanese' ? 饰 : 金);
+    填矩(p, cx - 18, 116, 37, 2, 老 ? shade(饰, 1.5) : 风格 === 'japanese' ? 饰 : 金);
   } else if (扮.衣 === '长袍') {
     for (let y = 76; y < 128; y++) {
       const 半 = y < 88 ? 9 : 7;
@@ -177,10 +177,10 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
   }
   if (!蒙头) for (const s of [-1, 1]) {
     画椭(p, cx + s * 17, 47, 2.4, 4, () => (s < 0 ? 肤暗 : 肤[1]!));
-    填矩(p, cx + s * 17 - (s < 0 ? 1 : 0), 52, 2, 3, 金); // 耳坠
+    填矩(p, cx + s * 17 - (s < 0 ? 1 : 0), 52, 2, 3, 老 ? 肤暗 : 金); // 耳坠
   }
   // 腮红
-  const 红 = 表情 === '微醺' ? 0.5 : 0.2;
+  const 红 = 表情 === '微醺' ? 0.5 : 老 ? 0.06 : 0.2;
   for (const s of [-1, 1]) 画椭(p, cx + s * 10, 53, 4, 2.4, (x, y) => mix(p.get(x, y), hex('#dc5a4e'), 红));
 
   // 5. 眉眼口鼻
@@ -226,6 +226,15 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
     填矩(p, cx - 2, 58, 5, 1, 唇);
   }
 
+  if (老) { // 额头、眼角、嘴边的皱纹
+    for (const [y, 半] of [[33, 7], [35, 5]] as const) for (let i = -半; i <= 半; i++) if (i % 5) p.put(cx + i, y + (Math.abs(i) > 半 - 2 ? 1 : 0), 肤暗);
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 6; i++) p.put(cx + s * (5 + i), 49 + (i > 1 && i < 5 ? 1 : 0), 肤暗);
+      for (let i = 0; i < 7; i++) p.put(cx + s * (5 + Math.floor(i / 2)), 53 + i, 肤暗);
+      p.put(cx + s * 14, 45, 肤暗); p.put(cx + s * 14, 47, 肤暗);
+    }
+  }
+
   // 6. 前发：中分或斜分，两鬓垂下
   const 分 = 扮.发 === '高髻' || 扮.发 === '岛田' ? 0 : rnd() > 0.5 ? -5 : 5;
   if (!缠头) {
@@ -250,11 +259,11 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
 
   // 7. 头饰
   if (扮.饰 === '簪') {
-    for (let i = 0; i < 22; i++) p.put(cx - 15 + i + 5, 21 - Math.floor(i / 4), 金);
-    画椭(p, cx - 12, 21, 3, 3, () => 饰);
+    for (let i = 0; i < 22; i++) p.put(cx - 15 + i + 5, 21 - Math.floor(i / 4), 老 ? 暗金 : 金);
+    if (!老) { 画椭(p, cx - 12, 21, 3, 3, () => 饰);
     p.put(cx - 12, 21, 金);
     for (let y = 25; y < 33; y += 2) p.put(cx - 13, y, 金);
-    画椭(p, cx + 12, 25, 3, 2.6, () => hex('#e6a0a0'));
+    画椭(p, cx + 12, 25, 3, 2.6, () => hex('#e6a0a0')); }
   } else if (扮.饰 === '梳') {
     填矩(p, cx - 9, 21, 18, 3, hex('#b8452e'));
     填矩(p, cx - 9, 21, 18, 1, 金);

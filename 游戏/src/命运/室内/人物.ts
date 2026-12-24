@@ -3,6 +3,7 @@ import { 地域主题, 散列, 楼风格, 辨饮品子类, 解析背景, 默认�
 import { 取港人 } from './港套.ts';
 import { 解析图册立绘, 人像已画 } from './图册.ts';
 import { 行当, 铺行 } from '../行当.ts';
+import { 轶闻们, type 帮手 } from '../轶闻/轶闻.ts';
 import type {
   身份型,
   功能型,
@@ -551,14 +552,13 @@ export function 重置重要人物(): void {
 }
 
 // ── 请客喝酒/喝茶/喝咖啡：根据实时经济算真实情报 ──
-export function 算请客情报(境: 推演境, 档: 1 | 2 | 3): { 句: string; 表情: '笑' | '谈' | '微醺' } {
+interface 商机 { 到: string; 物: string; 赚比: number; 几季: number; 跳: 1 | 2 }
+
+/** 从这座城出发，直连（远：再加二跳）的买卖，按每季赚头排好 */
+function 算商机(境: 推演境, 远: boolean): 商机[] {
   const 城 = 境.城;
   const 本价 = 境.世.价[城] ?? {};
-  const 常价 = 境.世.常价[城] ?? {};
   const 路们 = 连路(境);
-
-  // 计算直连/二跳的商机列表
-  interface 商机 { 到: string; 物: string; 赚比: number; 几季: number; 跳: 1 | 2 }
   const 商机表: 商机[] = [];
   const 见 = new Set<string>([城]);
   const 可达: { 到: string; 几季: number; 跳: 1 | 2 }[] = [];
@@ -567,15 +567,15 @@ export function 算请客情报(境: 推演境, 档: 1 | 2 | 3): { 句: string; 
     见.add(r.到);
     可达.push({ 到: r.到, 几季: r.几季, 跳: 1 });
   }
-  if (档 === 3) {
+  if (远) {
     for (const r1 of 路们) {
       if (r1.断) continue;
       for (const [, r2] of Object.entries(境.本体.路)) {
         if (!r2.连着.includes(r1.到)) continue;
-        const 远 = r2.连着.find((d) => d !== r1.到)!;
-        if (见.has(远)) continue;
-        见.add(远);
-        可达.push({ 到: 远, 几季: r1.几季 + r2.几季, 跳: 2 });
+        const 那头 = r2.连着.find((d) => d !== r1.到)!;
+        if (见.has(那头)) continue;
+        见.add(那头);
+        可达.push({ 到: 那头, 几季: r1.几季 + r2.几季, 跳: 2 });
       }
     }
   }
@@ -591,7 +591,17 @@ export function 算请客情报(境: 推演境, 档: 1 | 2 | 3): { 句: string; 
       if (赚比 > 1.08) 商机表.push({ 到: 去.到, 物, 赚比, 几季: 去.几季, 跳: 去.跳 });
     }
   }
-  商机表.sort((a, b) => Math.log(b.赚比) / b.几季 - Math.log(a.赚比) / a.几季);
+  return 商机表.sort((a, b) => Math.log(b.赚比) / b.几季 - Math.log(a.赚比) / a.几季);
+}
+
+/** 直连的路里最赚的两样；都不赚就是空的 */
+const 近处肥路 = (表: 商机[]): string => 表.filter((x) => x.跳 === 1).slice(0, 2).map((x) => `「${x.物}」送${x.到}（+${Math.round((x.赚比 - 1) * 100)}%）`).join('；');
+
+export function 算请客情报(境: 推演境, 档: 1 | 2 | 3): { 句: string; 表情: '笑' | '谈' | '微醺' } {
+  const 城 = 境.城;
+  const 本价 = 境.世.价[城] ?? {};
+  const 常价 = 境.世.常价[城] ?? {};
+  const 商机表 = 算商机(境, 档 === 3);
 
   if (档 === 1) {
     const 低估 = Object.keys(本价)
@@ -616,20 +626,10 @@ export function 算请客情报(境: 推演境, 档: 1 | 2 | 3): { 句: string; 
   }
 
   if (档 === 2) {
-    const 挑: 商机[] = [];
-    const 用到 = new Set<string>();
-    for (const x of 商机表) {
-      if (x.跳 !== 1) continue;
-      if (用到.has(`${x.到}:${x.物}`)) continue;
-      用到.add(`${x.到}:${x.物}`);
-      挑.push(x);
-      if (挑.length >= 2) break;
-    }
-    if (!挑.length) {
-      return { 句: '一桌水手碰杯叹气：“眼下周边几条路价差都压平了，兴许得跑远两站才见油水。”', 表情: '微醺' };
-    }
-    const 文 = 挑.map((x) => `「${x.物}」送${x.到}（+${Math.round((x.赚比 - 1) * 100)}%）`).join('；');
-    return { 句: `几杯下肚，水手们凑过来低声说：“这趟最肥的两条路：${文}。别声张！”`, 表情: '微醺' };
+    const 文 = 近处肥路(商机表);
+    return 文
+      ? { 句: `几杯下肚，水手们凑过来低声说：“这趟最肥的两条路：${文}。别声张！”`, 表情: '微醺' }
+      : { 句: '一桌水手碰杯叹气：“眼下周边几条路价差都压平了，兴许得跑远两站才见油水。”', 表情: '微醺' };
   }
 
   // 3 档：三条最肥商路（含二跳）+ 全球战事灾情
@@ -653,6 +653,8 @@ export function 算请客情报(境: 推演境, 档: 1 | 2 | 3): { 句: string; 
   return { 句: `满堂举杯欢呼，消息全涌了过来——${肥句}${局句}`, 表情: '微醺' };
 }
 
+const 帮: 帮手 = { 肥路: (境) => { const 文 = 近处肥路(算商机(境, false)); return 文 ? `眼下最赚的：${文}。` : '眼下近处几条路，都没什么赚头。'; } };
+
 // ── 主入口：构造整间屋子的运行时快照 ──
 export function 构室(境: 推演境): 室境 {
   const 风格 = 楼风格(境.城, 境.楼, 境.港风格);
@@ -674,6 +676,10 @@ export function 构室(境: 推演境): 室境 {
       招呼: 定.招呼(境),
       话题: 定.话题(境),
     });
+  }
+  for (const 闻 of 轶闻们) {
+    人物们[0]!.话题.push(...闻.添话(境, 帮));
+    人物们.push(...闻.客(境, 帮));
   }
 
   const 饮品子类 = 境.功能 === '酒馆' || 境.功能 === '客栈' ? 辨饮品子类(楼名, 风格) : undefined;
