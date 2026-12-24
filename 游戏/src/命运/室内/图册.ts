@@ -183,7 +183,7 @@ function 文化立绘(区: 文化区, 种: 'shop' | 'tavern' | 'inn' | 'shipyard
   return `interiors/${区}/npc-${种}.webp`;
 }
 
-/** 同一座城有几家铺子用同一张画，后几家换个角度看；补了新画就删掉对应的一行 */
+/** 同一座城有几家同行当的铺子共用一张画，后几家换个角度看；给哪家单独画了新图，就删掉它那一行 */
 export const 换角度: Record<string, 1 | 2> = {
   '布里斯托尔/qiangpu': 1,
   '巴黎/yanghuo': 1,
@@ -377,29 +377,9 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
 
 // ── 待补图安全回退映射（二期生图补齐后从本表移除对应项即可） ──
 const 待补映射: Record<string, string> = {
-  // 22 张待补商铺背景 → 同文化/同行当已落盘手绘背景
+  // 这两种铺子现在没有门会用到，先借相近的图
   'interiors/shops/ea/chayan.webp': 'interiors/fujian/shop.webp',
-  'interiors/shops/eu-n/chayan.webp': 'interiors/london/coffee.webp',
-  'interiors/shops/eu-n/zhubao.webp': 'interiors/shops/eu-s/zhubao.webp',
-  'interiors/shops/eu-s/bu.webp': 'interiors/shops/eu-n/bu.webp',
-  'interiors/shops/eu-s/xiang.webp': 'interiors/shops/eu-n/xiang.webp',
-  'interiors/shops/eu-s/chayan.webp': 'interiors/french/coffee.webp',
-  'interiors/shops/eu-s/baihuo.webp': 'interiors/shops/eu-n/baihuo.webp',
-  'interiors/shops/isl/bu.webp': 'interiors/aleppo/shop.webp',
-  'interiors/shops/isl/liang.webp': 'interiors/shops/eu-s/liang.webp',
-  'interiors/shops/isl/huo.webp': 'interiors/shops/eu-s/huo.webp',
-  'interiors/shops/isl/xiang.webp': 'interiors/shops/eu-n/xiang.webp',
-  'interiors/shops/isl/chayan.webp': 'interiors/arabian/mocha-coffee.webp',
-  'interiors/shops/isl/baihuo.webp': 'interiors/shops/ind/baihuo.webp',
-  'interiors/shops/ind/liang.webp': 'interiors/shops/amer/liang.webp',
-  'interiors/shops/ind/bu.webp': 'interiors/aleppo/shop.webp',
-  'interiors/shops/ind/huo.webp': 'interiors/shops/ea/huo.webp',
-  'interiors/shops/ind/xiang.webp': 'interiors/shops/ea/xiang.webp',
-  'interiors/shops/ind/chayan.webp': 'interiors/fujian/shop.webp',
   'interiors/shops/amer/tie.webp': 'interiors/shops/eu-s/tie.webp',
-  'interiors/shops/amer/xiang.webp': 'interiors/shops/eu-n/xiang.webp',
-  'interiors/shops/amer/chayan.webp': 'interiors/americas/tavern.webp',
-  'interiors/shops/amer/zhubao.webp': 'interiors/shops/eu-s/zhubao.webp',
 };
 
 /** 已经画好的人像。每补一张：图放进 public/，路径加到这里，对应的掌柜或重要人物就自动换上、登场 */

@@ -15,6 +15,7 @@ import {
   注册背景覆写,
   清除背景覆写,
   规风格,
+  楼风格,
 } from '../src/命运/室内/主题.ts';
 import {
   构室,
@@ -381,6 +382,22 @@ test('跨文化地标建筑匹配专属背景与立绘，没有合适画像的�
   查('马尼拉', 'chalou', 'tavern', '丝绸街茶楼', 'iberian', 'interiors/fujian/teahouse.webp', 'interiors/fujian/npc-tavern.webp');
   查('马德拉斯', 'qing', 'temple', '清真寺', 'indian', 'interiors/ottoman/temple.webp', null);
   查('马德拉斯', 'miao', 'temple', '湿婆神庙', 'indian', 'interiors/indian/temple.webp', null);
+});
+
+test('苏拉特城堡外形借北欧石堡，进去是本地守备和官署大厅', () => {
+  let 见 = false;
+  走遍各门((城, b, 室) => {
+    if (城 !== '苏拉特' || b.id !== 'chengbao') return;
+    见 = true;
+    assert.equal(室.功能, '官署');
+    assert.equal(室.风格, 'indian');
+    assert.equal(楼风格(城, { id: b.id, style: 'northern' }, 'indian'), 'indian', '开门时先换算一遍，也得还是本地样子');
+    const 像 = 室.人物们[0]!.立绘;
+    assert.ok(像.方式 !== '像素' || 像.风格 === 'indian');
+    assert.match(室.人物们[0]!.称呼, /守备/);
+    assert.equal(室.背景.方式 === '图片' && 室.背景.址, 'interiors/indian/guild.webp');
+  });
+  assert.ok(见);
 });
 
 test('石拱船坞借集市的拱廊画，进去见到的还是船匠；卖货的集市照旧是商铺', () => {

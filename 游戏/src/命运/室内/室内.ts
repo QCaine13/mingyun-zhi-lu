@@ -3,7 +3,7 @@ import { 图 } from '../物件';
 import { 构室, 算请客情报 } from './人物';
 import { 取背景图, 取立绘图 } from './画境';
 import { 灯影 } from './灯影';
-import { 辨功能, 规风格 } from './主题';
+import { 辨功能, 楼风格, 规风格 } from './主题';
 import type {
   表情型,
   室本体,
@@ -145,7 +145,7 @@ export class 室内层 {
   ): Promise<void> {
     if (this.在屋 || this.忙) return;
     this.忙 = true;
-    const 风格 = 规风格(楼.style, 规风格(港风格));
+    const 风格 = 楼风格(城, 楼, 规风格(港风格));
     const 功能 = 辨功能(楼.kind, 货架.length > 0, 楼.name);
     const 推: 推演境 = {
       城,

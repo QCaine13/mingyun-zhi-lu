@@ -841,6 +841,14 @@ export function 规风格(s: string | undefined, 兜底: 风格型 = 'chinese'):
   return s && 风格集.has(s) ? (s as 风格型) : 兜底;
 }
 
+/** 外形借了别处样式、里头还是本地人的楼 */
+const 本地人的楼 = new Set(['苏拉特/chengbao']);
+
+/** 屋里按哪儿的样子来：楼自己写了样式就用它的，没写就随港口 */
+export function 楼风格(城: string, 楼: { id: string; style?: string }, 港风格: 风格型): 风格型 {
+  return 本地人的楼.has(`${城}/${楼.id}`) ? 港风格 : 规风格(楼.style, 港风格);
+}
+
 export function 散列(s: string): number {
   let h = 2166136261 >>> 0;
   for (let i = 0; i < s.length; i++) {
@@ -852,6 +860,7 @@ export function 散列(s: string): number {
 
 export function 辨功能(kind: string, 有货 = false, 名 = ''): 功能型 {
   if (kind === 'market' && !有货 && /船[坞厂]/.test(名)) return '船厂'; // 石拱船坞借集市的拱廊来画，里头还是船匠
+  if (kind === 'warehouse' && !有货 && /城堡/.test(名)) return '官署'; // 苏拉特城堡借货栈的外形，里头是守备，不是仓管
   switch (kind) {
     case 'tavern':
       return '酒馆';
@@ -923,7 +932,7 @@ export function 清除背景覆写(键?: string): void {
 }
 
 export function 解析背景(境: 推演境): 背景来源 {
-  const 风格 = 规风格(境.楼.style, 境.港风格);
+  const 风格 = 楼风格(境.城, 境.楼, 境.港风格);
   const 候选 = [`${境.城}/${境.楼.id}`, `${境.城}:${境.功能}`, `${风格}:${境.功能}`];
   for (const k of 候选) {
     const 命中 = 背景覆写.get(k);
