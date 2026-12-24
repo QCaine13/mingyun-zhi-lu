@@ -108,7 +108,7 @@ test('招牌和店对得上：汉字牌只从店名里取字，英文牌写的�
     WIJN: ['葡萄酒'], GRAAN: ['粮食'], ZOUT: ['海盐'], KOPER: ['铜'], IJZER: ['铁', '铁器'], HOUT: ['木材'], TABAK: ['烟草'], LAKEN: ['呢绒'], TEGELS: ['花砖'], GLAS: ['水晶杯'], DROGIST: ['水银'],
     VINHOS: ['葡萄酒'], VINOS: ['葡萄酒'], VI: ['葡萄酒'], TRIGO: ['粮食'], BLAT: ['粮食'], SAL: ['海盐'], FERRO: ['铁'], HIERRO: ['铁'], FERRAGENS: ['铁器'], FUSTA: ['木材'], PANOS: ['呢绒'], TELAS: ['绸缎', '呢绒'], SEDAS: ['生丝', '绸缎'], TABACO: ['烟草'], AZULEJOS: ['花砖'], BOTICA: ['水银'], APOTECARI: ['水银'],
     VINI: ['葡萄酒'], GRANO: ['粮食'], SALE: ['海盐'], SETE: ['生丝'], VELLUTI: ['绸缎'], PANNI: ['呢绒'], LANE: ['羊毛'], SPADE: ['刀剑'], FERRAMENTA: ['铁器'], CORALLI: ['红珊瑚'], SPEZIALE: ['水银'],
-    KORN: ['粮食'], SUKKER: ['蔗糖'], SALT: ['海盐'], KLÆDE: ['呢绒'], KOBBER: ['铜'], JERN: ['铁'], JERNKRAM: ['铁器'], KANONER: ['火炮'], TØMMER: ['木材'], SKIND: ['鹿皮'], RAV: ['琥珀'], TOBAK: ['烟草'], GLAS: ['水晶杯'], URE: ['自鸣钟'],
+    KORN: ['粮食'], SUKKER: ['蔗糖'], KLÆDE: ['呢绒'], KOBBER: ['铜'], JERN: ['铁'], JERNKRAM: ['铁器'], KANONER: ['火炮'], TØMMER: ['木材'], SKIND: ['鹿皮'], RAV: ['琥珀'], TOBAK: ['烟草'], URE: ['自鸣钟'],
     SÄD: ['粮食'], KLÄDE: ['呢绒'], JÄRN: ['铁'], TRÄ: ['木材'], TJÄRA: ['焦油'], ROGGEN: ['粮食'], SALZ: ['海盐'], WOLLE: ['羊毛'], TUCH: ['呢绒'], EISEN: ['铁'], KUPFER: ['铜'], HOLZ: ['木材'], FELLE: ['鹿皮'], BERNSTEIN: ['琥珀'] };
   for (const [城, 定] of Object.entries(城们)) {
     const L = 载城(定.港);

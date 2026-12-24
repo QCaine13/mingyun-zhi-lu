@@ -4,7 +4,7 @@
 // REAL SHEETS are discovered, not listed: every public/sprites/npc/<archetype>.json (+ image) and
 // <archetype>-<n>.json (another look of the archetype) in the hero's format (src/spriteSheet.ts
 // SheetMeta; the cell size is whatever the sheet declares - people 64x76, animals smaller). They are
-// loaded by loadCrowdSheets, shelf-packed below the placeholder block, and reloaded live in the dev
+// loaded by loadCrowdSheets, packed around the placeholder block (packShelves.ts), and reloaded live in the dev
 // server when the folder changes. An archetype with no valid sheet keeps the placeholder art.
 // DETERMINISM: an agent's look = pickLook(agent.look, number of looks of its archetype), looks in
 // look-number order. The same set of sheets always gives the same picture for a seed; adding or
@@ -29,6 +29,7 @@ import bundledIndex from '../game/npcSheets.json';
 import '../npc/defs/bundled.ts'; // archetype files registered before discovery reads npcArchetypes()
 import { npcArchetypes } from '../port/styles.ts';
 import { carryAnchors, measureSheetFrames, normalizeSheetMeta, parseNpcSheetName, pickLook, type SheetMeta } from '../spriteSheet.ts';
+import { packSquare } from './packShelves.ts';
 
 export const CELL_W = 24;
 export const CELL_H = 32;
@@ -189,8 +190,6 @@ export interface CellRect {
 
 const PLACEHOLDER_W = ATLAS_COLS * CELL_W;
 const PLACEHOLDER_H = ATLAS_ROWS * CELL_H;
-/** widest atlas row before the shelf packer starts a new row (texels) */
-const ATLAS_MAX_W = 2048;
 
 /** Atlas cell of a placeholder frame / item (cell coordinates from frameCell / itemCell). */
 export function placeholderRect(cell: [number, number]): CellRect {
@@ -289,36 +288,24 @@ export function loadCrowdSheets(base = '/sprites/npc/'): Promise<void> {
       }
     }
     if (gen !== generation) return;
-    // shelf packing below the placeholder block (deterministic: sheets in name order)
-    let x = 0;
-    let y = PLACEHOLDER_H;
-    let shelf = 0;
-    let w = PLACEHOLDER_W;
+    // deterministic: sheets in name order
+    const packed = packSquare(found.map((f) => ({ w: f.img.naturalWidth, h: f.img.naturalHeight })), { w: PLACEHOLDER_W, h: PLACEHOLDER_H });
     const imgs: typeof images = [];
     const next = new Map<string, PackedSheet[]>();
-    for (const f of found) {
-      const iw = f.img.naturalWidth;
-      const ih = f.img.naturalHeight;
-      if (x > 0 && x + iw > ATLAS_MAX_W) {
-        x = 0;
-        y += shelf;
-        shelf = 0;
-      }
+    found.forEach((f, i) => {
+      const { x, y } = packed.at[i];
       f.sheet.x0 = x;
       f.sheet.y0 = y;
       imgs.push({ img: f.img, x0: x, y0: y });
-      x += iw;
-      shelf = Math.max(shelf, ih);
-      w = Math.max(w, x);
       const l = next.get(f.sheet.archetype) ?? [];
       l.push(f.sheet);
       next.set(f.sheet.archetype, l);
-    }
+    });
     for (const l of next.values()) l.sort((a, b) => a.look - b.look);
     looks = next;
     images = imgs;
-    atlasW = w;
-    atlasH = y + shelf;
+    atlasW = packed.w;
+    atlasH = packed.h;
     if (cached) paint(cached);
   })();
   return loading;
