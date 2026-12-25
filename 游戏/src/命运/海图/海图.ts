@@ -17,7 +17,8 @@ import { 云图, 云样, 兽图, 树图, 物图, 物序, 鸟图, type 格法 } f
 import { 造山 } from './山.ts';
 import { 借形, 还形 } from './借形.ts';
 import { 云处, 云数, 受云影 } from './云影.ts';
-import { 海面, 风暴处 } from './海.ts';
+import { 海面, 风暴处, 大浪处, 大浪亮, 火照处 } from './海.ts';
+import { 桅火 } from './桅火.ts';
 import { 船影, 城影, 月补 } from './小影.ts';
 import type { 船种 } from './路船.ts';
 import { 城样们, 站 } from './小城.ts';
@@ -164,7 +165,7 @@ export class 大海图 {
     const 鸟格 = this.鸟网.geometry.getAttribute('iG'); for (let i = 0; i < 26; i++) 鸟格.setXYZ(i, i >= 20 ? 鸟图.帧 : 0, 1, hash2(i, 5, 201));
     for (const [id, 名, 经, 纬, 样] of 站) this.城们.push({ id, 名, 处: [经, 纬], 样, 牌: null, 块: tileCoordsOf([城位[id][0], 城位[id][1]]).id, 顶: 1, x: 0, z: 0 });
     for (const [id, q] of Object.entries(岛们)) if (q.样) this.城们.push({ id: `岛:${id}`, 名: q.名, 处: q.处, 样: q.样, 牌: null, 块: tileCoordsOf([岛位[id][0], 岛位[id][1]]).id, 顶: 2.1, x: 0, z: 0 });
-    this.造风暴();
+    this.造风暴(); this.scene.add(this.桅火.组);
     this.工.onmessage = ({ data }: MessageEvent<{ 块: string; 料?: 地料; 错?: string }>) => { if (data.料) { this.待装.push({ id: data.块, 步: this.装步(data.块, data.料) }); if (this.急) this.赶装(1e9); } else { console.error('海图', data.块, data.错); this.装好(data.块); } };
   }
 
@@ -288,7 +289,7 @@ export class 大海图 {
     let 差 = this.急拍 ? -1 : 0.12, 该: 城影 | null = null;
     for (const c of 眼前) { const d = Math.abs(光值 - (this.光记.get(c) ?? 1e9)); if (d > 1e6 || 差 < 0) { this.光记.set(c, 光值); c.拍(this.renderer, 机, s); } else if (d > 差) { 差 = d; 该 = c; } }
     if (该) { this.光记.set(该, 光值); 该.拍(this.renderer, 机, s); } this.急拍 = false;
-    this.船.摆(航, this.时, this.风, Math.max(this.风.k, this.天.深)); this.船.拍(this.renderer, 机, s); this.船.立(p.x, 0, p.z, 机);
+    this.船.蓝 = this.焰; this.船.摆(航, this.时, this.风, Math.max(this.风.k, this.天.深)); this.船.拍(this.renderer, 机, s); this.船.立(p.x, 0, p.z, 机);
     const 尾 = [{ x: p.x, z: p.z, fx: Math.sin(航), fz: -Math.cos(航), length: this.船.图长, speed: 速 }];
     this.路船.forEach((q, i) => {
       const nx = q.经 + Math.sin(q.航) * q.速 * dt / 8, ny = q.纬 + Math.cos(q.航) * q.速 * dt / 8;
@@ -301,7 +302,7 @@ export class 大海图 {
     this.轮++;
     this.底.update(s, p.x, p.z);
     for (const b of this.块们.values()) b.海.update(this.时, s, { toX: this.浪向.x, toZ: this.浪向.z, k: this.风.k }, 尾);
-    this.刮(dt, p, s, 机); this.飘云(dt, p, s, 机); this.飞(dt, p); this.游(p);
+    this.照浪(dt, { x: Math.sin(航), z: -Math.cos(航) }, p, 机); this.刮(dt, p, s, 机); this.飘云(dt, p, s, 机); this.飞(dt, p); this.游(p);
 
     const v = new THREE.Vector3().copy(this.焦).applyMatrix4(机.matrixWorldInverse); this.post.focus = -v.z;
     const dof = this.post.settings.dof; if (!env.dof) this.post.settings.dof = false;
@@ -316,6 +317,20 @@ export class 大海图 {
 
   /** 天上的事。风暴比屏幕还大：黑云和雨铺在船周围，哪儿在风暴里，哪儿就有 */
   天: { 暴们: 风暴[]; 深: number; 雨: number; 阴: number } = { 暴们: [], 深: 0, 雨: 0, 阴: 0 };
+  /** 正扑过来的一道大浪（全球坐标；离：离船多远，过了船是负的） */
+  大浪: { x: number; z: number; dx: number; dz: number; 离: number } | null = null;
+  /** 夜有多深 0..1，只看钟点，风暴遮住的天不算 */ 夜 = 0;
+  /** 桅尖上要不要亮起蓝火 */ 蓝火 = false;
+  private 焰 = 0; private 桅火 = new 桅火([1, 0.7, 0.7]); private 尖: THREE.Vector3[] = [];
+  /** 大浪和蓝火。白天的浪老远就看得见；夜里到了跟前才看得见，除非桅尖上有火 */
+  private 照浪(dt: number, 向: { x: number; z: number }, p: { x: number; z: number }, 机: THREE.Camera): void {
+    this.焰 += ((this.蓝火 ? 1 : 0) - this.焰) * Math.min(1, dt * 2.2); if (this.焰 < 0.004) this.焰 = 0;
+    火照处.value.set(p.x + 向.x * 3, p.z + 向.z * 3, 15, this.焰);
+    const q = this.大浪, 夹 = THREE.MathUtils.smoothstep;
+    if (q) { const w = this.到景([(((q.x / 8) % 360) + 360) % 360 - 180, 90 - q.z / 8]), 近 = 1 - 夹(q.离, 2, 4.2), 现 = (1 - 夹(q.离, 10.5, 12.5)) * 夹(q.离, -4, -1.2); 大浪处.value.set(w.x, w.z, q.dx, q.dz); 大浪亮.value = 现 * Math.max(1 - this.夜, 近, this.焰); }
+    else 大浪亮.value = 0;
+    if (this.焰) this.船.桅尖(机, this.尖); this.桅火.更(dt, this.焰, this.尖, 机);
+  }
   /** 船周围海上的东西（全球坐标） */
   海物: 海物[] = [];
   get 深(): number { return this.天.深; }

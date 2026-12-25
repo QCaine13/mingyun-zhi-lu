@@ -1,0 +1,23 @@
+/* 船长室：外头的牌子、船舱、按钮都收起来，只留这一间 */
+.层.在舱 > *:not(.舱房层, .话) { display: none !important; }
+.舱房层 { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; }
+.舱房层.见 { opacity: 1; }
+.舱房层[hidden] { display: none; }
+.舱房层 button { pointer-events: auto; }
+.层 .出舱 { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); padding: 7px 15px; background: #6b4526; color: #ffe9c4; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; font-size: 17px; }
+.层 .出舱:hover, .层 .出舱:focus-visible { background: #85582f; outline: none; }
+
+.身三 { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 12px; }
+.层 .身三 button { position: relative; width: 72px; padding: 6px 0 5px; display: grid; justify-items: center; gap: 1px; background: #6b4526; color: #ffe9c4; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; font-size: 14px; }
+.层 .身三 button:disabled { background: #2c1a0e90; box-shadow: none; color: #c7a77c; cursor: default; }
+.层 .身三 button:not(:disabled):hover, .层 .身三 button:focus-visible { background: #85582f; outline: none; }
+.身三 i { width: 48px; height: 48px; }
+
+.舱牌 { position: absolute; left: 0; top: 0; display: grid; gap: 3px; width: max-content; max-width: min(17em, 88vw); padding: 8px 14px 9px; background: #f3e6c6; border: 2px solid #4a2c18; box-shadow: 0 2px 0 #4a2c18, 0 0 0 1px #d9c08a inset; text-align: center; will-change: transform; }
+.舱牌[hidden] { display: none; }
+.舱牌 b { font-size: 20px; }
+.舱牌 p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.5; }
+.层 .舱牌 button { justify-self: center; margin-top: 3px; padding: 4px 18px; background: #b3482c; color: #fff4dc; border: 2px solid #4a2c18; font-size: 17px; }
+.层 .舱牌 button:hover, .层 .舱牌 button:focus-visible { background: #c95c3b; outline: none; }
+@media (max-width: 560px), (max-height: 460px) { .层 .身三 button { width: 62px; padding: 4px 0 3px; font-size: 13px; } .身三 i, .身三 img { width: 40px; height: 40px; } .舱牌 b { font-size: 18px; } .舱牌 p { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .舱房层 { transition: none; } }

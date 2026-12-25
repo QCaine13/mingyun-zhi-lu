@@ -1,0 +1,38 @@
+// 身上的三处：手里、身上、怀里，各带一样，不占船舱。换下来的挂在船长室墙上。
+// 东西是什么写在 ../../../世界/物件本体.mjs；这里只管带着哪几样（纯 Node 可导入）
+import 物件本体 from '../../../世界/物件本体.mjs';
+
+export type 处 = '手' | '身' | '怀';
+export const 三处: readonly 处[] = ['手', '身', '怀'];
+export interface 带着的 {
+  /** 身上三处带着什么。老存档里没有，读进来时由 补身 补上 */
+  身?: Partial<Record<处, string>>;
+  /** 挂在船长室墙上的 */
+  挂?: string[];
+}
+
+/** 开局就有的两样。只看有没有“身”这一栏：空着的一格是玩家自己摘下来的，不替他戴回去 */
+export function 补身(我: 带着的): void {
+  我.身 ??= { 手: '旧腰剑', 身: '红披风' };
+  我.挂 ??= [];
+}
+export const 有件 = (我: 带着的, 名: string): boolean => Object.values(我.身 ?? {}).includes(名) || !!我.挂?.includes(名);
+
+/** 到手一样。那一处空着就带上，不空就挂进船长室；已经有了返回 false，什么也不改 */
+export function 得件(我: 带着的, 名: string): boolean {
+  const 件 = 物件本体[名]; if (!件 || 有件(我, 名)) return false;
+  补身(我);
+  if (我.身![件.处]) 我.挂!.push(名); else 我.身![件.处] = 名;
+  return true;
+}
+/** 从墙上取下来带着；原来带的那样挂回墙上 */
+export function 带上(我: 带着的, 名: string): boolean {
+  const i = 我.挂?.indexOf(名) ?? -1, 件 = 物件本体[名]; if (i < 0 || !件) return false;
+  const 旧 = 我.身?.[件.处]; 我.挂!.splice(i, 1); if (旧) 我.挂!.push(旧);
+  (我.身 ??= {})[件.处] = 名; return true;
+}
+/** 只有怀里的能空着：手里和身上的画在小人身上，有别的换才换得下来 */
+export function 挂回(我: 带着的, 处: 处): boolean {
+  const 名 = 我.身?.[处]; if (!名 || 处 !== '怀') return false;
+  delete 我.身![处]; (我.挂 ??= []).push(名); return true;
+}

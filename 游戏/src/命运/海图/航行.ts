@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import type { World } from '../../world/world.ts';
 import { 找路, 是海, 点到, 到点, 距, 近水, 长, 躲, 挪, 翻段, 接回, 敞, 外海速, 起航向, 前头撞, 北界, 南界, type 点 } from './航线.ts';
 import type { 大海图 } from './海图.ts';
+import { hash2 } from '../../sea/coords.ts';
 import { 海上的船 } from './路船.ts';
 import { 差经, type 天候, type 海况 } from './天候.ts';
 import type { 海物, 见闻册 } from './见闻.ts';
@@ -23,6 +24,7 @@ export interface 航单 {
   /** 帆张了几成，0 是停着 */ 帆?: number;
 }
 const 每季秒 = 40; // 自由航行时，一季在海上过多少秒
+const 浪远 = 12, 浪速 = 3.2; // 大浪从多远起、每秒推近多少：从看见到扑上来，将近四秒，够把船头掉过去
 
 export class 航行 {
   处: 点; 航 = 0; 速 = 0; 走了 = 0; T: number; 时: number;
@@ -36,6 +38,9 @@ export class 航行 {
   /** 够得着的东西、进得去的港 */ 近物: 海物 | null = null; 近港: string | null = null;
   private 路: 点[] = []; private 段 = 0; private 全长 = 1; private 偏 = false; private 快 = 10; private 预计 = 1; private 起T: number;
   private 淋 = 0; private 丢过 = 0; private 换 = 0; private 重算 = 0; private 瞧 = 0; private 绕歇 = 0; private 报过 = new Set<string>(); private 冰 = 0;
+  /** 风暴里扑过来的一道大浪：往哪边走，离船还有多远。船头迎上去，它就从两边分开 */
+  大浪: { dx: number; dz: number; 离: number; 过: boolean } | null = null; private 浪数 = 0;
+  /** 夜有多深 0..1，只看钟点：风暴遮黑的白天不算夜 */ 夜 = 0;
   private 见过 = new Set<string>(); private 物们: 海物[] = [];
   private 锚: 点 = { x: 0, z: 0 }; private 困 = 0;
 
@@ -56,7 +61,7 @@ export class 航行 {
   等风(): void {
     if (this.几季) this.转自由(true);
     for (let i = 0; i < 60 && this.天.看(this.处, this.T).深 > 0.02; i++) { const 前 = Math.floor(this.T); this.T += 0.02; if (Math.floor(this.T) > 前) this.事.换季(Math.floor(this.T)); }
-    this.天气 = this.天.看(this.处, this.T); this.速 = 0; this.淋 = 0;
+    this.天气 = this.天.看(this.处, this.T); this.速 = 0; this.淋 = 0; this.大浪 = null;
   }
   /** 眼下打算走的路，海图上画出来 */
   前路(): [number, number][] { return this.终 ? [this.处, ...this.路.slice(this.段 + 1)].map((p) => [p.x / 8 - 180, 90 - p.z / 8]) : []; }
@@ -113,6 +118,15 @@ export class 航行 {
       const 移 = Math.round((新.at(-1)!.x - this.路[i].x) / 2880) * 2880; this.路 = [...新, ...this.路.slice(i + 1).map((p) => ({ x: p.x + 移, z: p.z }))]; this.段 = 0; this.全长 = Math.max(1, this.走了 + 长(this.路)); this.终.点 = this.路.at(-1)!;
       if (头) this.事.说('前头黑云压海。船老大转了舵，绕着走。');
     } else if (头) this.事.说('风暴横在前头，绕不过去。想换条路，就自己掌舵。');
+  }
+
+  /** 大浪推近一步。到了船边，看船头是不是迎着它 */
+  private 扑(q: NonNullable<航行['大浪']>, dt: number): void {
+    q.离 -= 浪速 * dt; if (q.离 < -4) this.大浪 = null;
+    if (q.过 || q.离 > 0) return; q.过 = true;
+    if (this.天气.深 < 0.3) return; // 已经从风暴里出来了
+    if (-(Math.sin(this.航) * q.dx - Math.cos(this.航) * q.dz) > 0.7) { this.事.说('船头顶了上去，浪从两边分开了。'); return; }
+    const 头 = !this.丢过++, 物 = this.事.丢货(); this.事.说(`${物 ? `大浪扑上甲板，卷走了一箱${物}。` : '大浪扑上甲板，好在舱里没货。'}${头 ? '船头迎着浪，才顶得住。' : ''}`);
   }
 
   走(dt: number): void {
@@ -183,15 +197,19 @@ export class 航行 {
     // 风暴
     if (!this.终) for (const b of this.天.风暴们(this.T)) if (!this.报过.has(b.id) && Math.hypot(差经(b.x - this.处.x), b.z - this.处.z) < b.半径 + 22 && b.强 > 0.35) { this.报过.add(b.id); this.事.说('天边黑了一大片，风也变了。是风暴。'); }
     if (h.深 > 0.45) this.淋 += dt; else this.淋 = Math.max(0, this.淋 - dt * 0.3);
-    if (this.淋 > (this.丢过 ? 7 : 2.4) && (自由 || !this.丢过)) { this.淋 = 0; this.丢过++; const 物 = this.事.丢货(); this.事.说(物 ? `大浪扑上甲板，卷走了一箱${物}。` : '大浪扑上甲板，好在舱里没货。'); }
+    if (!this.大浪 && this.淋 > (this.浪数 ? 4 : 1) && (自由 || !this.丢过)) { // 大体顺着风来，偏一点
+      const a = Math.atan2(h.风.x, -h.风.z) + (hash2(++this.浪数, Math.floor(this.起T * 997), 71) - 0.5) * 2; this.淋 = 0; this.大浪 = { dx: Math.sin(a), dz: -Math.cos(a), 离: 浪远, 过: false };
+    }
+    if (this.大浪) this.扑(this.大浪, dt);
     if ((this.换 += dt) > 0.4) { this.换 = 0; this.遇船(); }
     if ((this.瞧 -= dt) <= 0) { this.瞧 = 0.2; this.瞭望(); }
 
     // 昼夜；阴天和风暴里天色发暗
-    const 高 = Math.sin(((this.时 - 6) / 12) * Math.PI) * 50 + 14, 晴光 = 0.2 + 0.8 * 阶(高, -26, 22), 光 = 晴光 * (1 - 0.4 * h.深 - 0.16 * h.阴 * (1 - h.深)); // 夜短一些，也不黑透
+    const 高 = Math.sin(((this.时 - 6) / 12) * Math.PI) * 50 + 14, 晴光 = 0.2 + 0.8 * 阶(高, -26, 22), 浪 = this.大浪, 光 = 晴光 * (1 - 0.4 * h.深 - 0.16 * h.阴 * (1 - h.深)); // 夜短一些，也不黑透
     图.光.setContinuousDaylight({ sunElevationDeg: 高, light: 光, phase: 晴光 > 0.6 ? 'day' : 晴光 > 0.24 ? (this.时 < 12 ? 'dawn' : 'dusk') : 'night' }, this.时);
     图.cam.setDistance((40 + 14 * (自由 ? 敞着 * 0.8 + 0.2 : 阶(Math.min(this.走了 + 3, 剩), 1, 26))) * 图.望, false);
     图.天 = { 暴们: this.天.风暴们(this.T).filter((b) => Math.hypot(差经(b.x - this.处.x), b.z - this.处.z) < b.半径 + 110), 深: h.深, 雨: h.雨, 阴: h.阴 }; 图.海物 = this.物们;
+    图.夜 = this.夜 = 1 - 阶(晴光, 0.36, 0.62); 图.大浪 = 浪 && { x: this.处.x - 浪.dx * 浪.离, z: this.处.z - 浪.dz * 浪.离, dx: 浪.dx, dz: 浪.dz, 离: 浪.离 };
     图.画(dt, 到点(this.处), this.航, Math.min(1, this.速 / 7), this.速);
     if (this.终 && 距(this.处, this.终.点) < 1.5) { if (this.终.港) this.到了 = this.终.港; else { this.终 = null; this.路 = []; this.泊着 = true; this.事.说('到了你点的地方，船停下来了。'); } }
   }

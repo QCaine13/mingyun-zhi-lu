@@ -140,11 +140,15 @@
 .城名.岛 { background: #6d7d3a; font-size: 15px; }
 .时地 .天 { display: block; font-size: 14px; opacity: .92; }
 .层 .泊钮 { position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); padding: 9px 16px; background: #6b4526; color: #ffe9c4; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; font-size: 17px; pointer-events: auto; }
+.层 .泊钮:hover, .层 .泊钮:focus-visible { background: #85582f; outline: none; }
+.层 .舱钮 { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 54px); }
 .手边 { position: absolute; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 84px); transform: translateX(-50%); display: flex; gap: 10px; }
 .层 .手边 button { padding: 9px 22px; background: #f3e6c6; color: #2f1d12; border: 2px solid #4a2c18; font-size: 19px; white-space: nowrap; pointer-events: auto; }
 .层 .手边 button:hover, .层 .手边 button:focus-visible { background: #fff6dc; outline: none; }
 .渡 button.自由 { background: #3f6a6e; }
 .渡 button.自由:hover, .渡 button.自由:focus-visible { background: #53858a; }
+.渡 button.舱 { background: #6b4526; }
+.渡 button.舱:hover, .渡 button.舱:focus-visible { background: #85582f; }
 .岸 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; box-sizing: border-box; width: min(480px, 92vw); max-height: 88vh; overflow-y: auto; display: grid; gap: 9px; padding: 20px 24px; background: #ecdcb4; color: #2f1d12; border: 3px solid #4a2c18; box-shadow: 0 0 0 2px #c79b45 inset, 0 14px 40px #000a; pointer-events: auto; }
 .岸 h2 { margin: 0; font-size: 27px; } .岸 p { margin: 0; font-size: 16px; line-height: 1.6; } .岸 .岸话 { color: #6a3a1c; }
 .层 .岸 button { color: #2f1d12; background: #f8ecce; border: 2px solid #b99a62; padding: 7px 12px; font-size: 17px; }
@@ -152,4 +156,4 @@
 .岸换:disabled { opacity: .55; cursor: default; }
 .层 .岸 button:hover:not(:disabled) { background: #fffaf0; } .层 .岸 button:focus-visible { outline: 3px solid #e0a93a; outline-offset: 1px; }
 .层 .岸 .岸走 { background: #b3482c; color: #fff4dc; border-color: #4a2c18; }
-@media (max-width: 560px), (max-height: 460px) { .层 .泊钮 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); font-size: 15px; } .手边 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 118px); } }
+@media (max-width: 560px), (max-height: 460px) { .层 .泊钮 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); font-size: 15px; } .层 .舱钮 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 110px); } .手边 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 118px); } }

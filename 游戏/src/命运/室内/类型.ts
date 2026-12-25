@@ -1,4 +1,5 @@
 // 室内场景核心类型定义（纯 Node 可导入，无 DOM 依赖）
+import type { 带着的 } from '../身上.ts';
 
 export type 时辰型 = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -136,6 +137,9 @@ export interface 室玩家 {
   前: Record<string, number>;
   /** 每桩轶闻走到哪一步、哪一季走到的 */
   事迹?: Record<string, { 步: string; 季: number }>;
+  /** 身上三处带着什么、船长室里挂着什么（见 ../身上.ts） */
+  身?: 带着的['身'];
+  挂?: string[];
 }
 
 export interface 推演境 {

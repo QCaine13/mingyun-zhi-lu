@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { 构室 } from '../src/命运/室内/人物.ts';
 import { 办事, 轶闻们 } from '../src/命运/轶闻/轶闻.ts';
-import { 箱子 } from '../src/命运/轶闻/死活信.ts';
+import { 箱子, 袋 } from '../src/命运/轶闻/死活信.ts';
 import type { 功能型, 室内人物, 推演境, 室本体, 室世态, 室玩家 } from '../src/命运/室内/类型.ts';
 
 const 载 = (路径: string) => import(new URL(路径, import.meta.url).href);
@@ -12,8 +12,9 @@ const { 起始, 标价 } = (await 载('../../世界/经济.mjs')) as { 起始: (
 const { 有图 } = (await 载('../src/命运/物件.ts')) as { 有图: (名: string) => boolean };
 
 const 门 = { 宫: ['泉州', 'tianhou', 'temple', '天后宫', '庙堂'], 楼: ['泉州', 'jiulou', 'tavern', '醉仙楼', '酒馆'], 亭: ['巴达维亚', 'guanyin', 'temple', '观音亭', '庙堂'], 铺: ['巴达维亚', 'huaren', 'shop', '华人街瓷茶铺', '商铺'] } as const;
+const 母 = 起始(本体, 42); // 造一个世界要几秒，造一次、每局复制一份
 function 开局(舱: 室玩家['舱'] = []) {
-  const 世 = 起始(本体, 42), 我: 室玩家 = { 在: '泉州', 银: 60, 舱, 前: {} };
+  const 世 = structuredClone(母), 我: 室玩家 = { 在: '泉州', 银: 60, 舱, 前: {} };
   const 进 = (哪: keyof typeof 门): 室内人物[] => {
     const [城, id, kind, name, 功能] = 门[哪];
     const 境: 推演境 = { 城, 楼: { id, kind, name, style: 'chinese' }, 港风格: 'chinese', 功能: 功能 as 功能型, 货架: 哪 === '铺' ? ['白瓷', '茶'] : [], 时辰: 'day', 本体, 世, 我, 标价: (c, w) => 标价(本体, 世.价[c]![w]!) };
@@ -30,7 +31,7 @@ function 开局(舱: 室玩家['舱'] = []) {
   const 有 = (哪: keyof typeof 门, 题: string) => 进(哪).some((p) => p.话题.some((t) => t.题.includes(题)));
   const 谁 = (哪: keyof typeof 门, 名: string) => 进(哪).find((p) => p.名字 === 名);
   const 到见人 = () => { 点('宫', '答应'); 点('亭', '许天送'); 点('铺', '他娘在等'); };
-  return { 世, 我, 点, 有, 谁, 到见人 };
+  return { 世, 我, 进, 点, 有, 谁, 到见人 };
 }
 
 test('老存档没有事迹也照常；没答应之前巴达维亚没有这个人', () => {
@@ -84,12 +85,27 @@ test('船满了接不了箱子，腾出一格就行', () => {
 
 test('做过的事不能再做一遍，乱来的键什么也不改', () => {
   const g = 开局(); g.到见人(); g.点('铺', '接下箱子'); g.点('宫', '船沉在昆仑岛');
+  const 扫 = (季: number) => { for (const 做 of Object.keys(轶闻们[0]!.办)) 办事(`死活信/${做}`, { 我: g.我, 季, 仓位: 6 }); return JSON.stringify(g.我); };
   const 前 = JSON.stringify(g.我);
-  for (const 做 of Object.keys(轶闻们[0]!.办)) 办事(`死活信/${做}`, { 我: g.我, 季: 9, 仓位: 6 });
-  assert.equal(JSON.stringify(g.我), 前);
+  assert.equal(扫(g.世.季 + 1), 前, '还没过两季，香灰袋也要不到');
+  g.世.季 += 2; g.点('宫', '手里缝的是什么');
+  const 后 = JSON.stringify(g.我); assert.notEqual(后, 前);
+  assert.equal(扫(g.世.季 + 9), 后, '袋子只给一回');
   assert.equal(办事('没有的事/x', { 我: g.我, 季: 9, 仓位: 6 }), null);
 });
 
 test('箱子有图，不在货物表里', () => {
   assert.ok(有图(箱子)); assert.ok(!(箱子 in 本体.物));
+});
+
+test('三种了结都能得到香灰袋：要过两季，回去看她，只给一回，别的话不受影响', () => {
+  for (const [怎么, 句] of [['船沉在昆仑岛', /冰糖/], ['说实话', /天送/], ['没打听到', /十年/]] as const) {
+    const g = 开局(); g.到见人(); if (怎么 === '船沉在昆仑岛') g.点('铺', '接下箱子'); g.点('宫', 怎么);
+    g.世.季 += 1; assert.ok(!g.有('宫', '缝的是什么'), '才过一季');
+    g.世.季 += 1; const 迹 = JSON.stringify(g.我.事迹), 铺 = JSON.stringify(g.进('铺').map((p) => p.招呼));
+    assert.match(g.点('宫', '缝的是什么'), 句);
+    assert.equal(g.我.身?.怀, 袋); assert.deepEqual(g.我.舱, [], '不占船舱');
+    assert.ok(!g.有('宫', '缝的是什么'));
+    assert.equal(JSON.stringify(g.我.事迹), 迹, '故事走到哪一步不变'); assert.equal(JSON.stringify(g.进('铺').map((p) => p.招呼)), 铺);
+  }
 });

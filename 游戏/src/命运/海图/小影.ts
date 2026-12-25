@@ -16,7 +16,7 @@ export const 密 = 76; // 每个地图单位几个像素
 const 细 = 3;
 /** 夜里给小模型补的月光，跟地图上的一样亮 */
 export const 月补 = { value: 0 };
-const 灯色 = new THREE.Color('#ffd9a0');
+const 灯色 = new THREE.Color('#ffd9a0'), 火色 = new THREE.Color('#7fb4ff');
 const 收质 = new THREE.ShaderMaterial({
   uniforms: { t: { value: null }, px: { value: new THREE.Vector2() } }, depthTest: false, depthWrite: false,
   vertexShader: 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -37,6 +37,7 @@ export class 小影 {
   readonly 牌: THREE.Mesh;
   protected 夜灯 = 0; // 夜里自己带多少灯火：木头是暖色，光靠蓝月光会黑成一团
   private 亮顶 = { value: 0 }; // 夜里灯火照着的白帆别亮成一团光
+  /** 桅尖蓝火照在船身上，0..1 */ 蓝 = 0;
   readonly 景 = new THREE.Scene();
   private 粗: THREE.WebGLRenderTarget; private 稿: THREE.WebGLRenderTarget;
   private 机: THREE.OrthographicCamera;
@@ -64,7 +65,7 @@ float mm = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)); if (mm > 0.
     this.日.color.copy(s.sun); this.日.intensity = s.sunI; this.日.position.copy(s.sunDir).multiplyScalar(80); this.日.updateMatrixWorld(); this.日.target.updateMatrixWorld();
     this.天.color.copy(s.sky); this.天.groundColor.copy(s.ground); this.天.intensity = s.hemiI;
     this.月.intensity = 月补.value; this.亮顶.value = this.夜灯 ? Math.min(1, 月补.value) : 0;
-    this.补.color.copy(s.sky); this.补.intensity = s.sunI * 0.22; if (this.夜灯 && 月补.value > 0) { this.补.color.lerp(灯色, Math.min(1, 月补.value / 1.5)); this.补.intensity += 月补.value * this.夜灯; } this.补.position.copy(向).multiplyScalar(-40); this.补.updateMatrixWorld();
+    this.补.color.copy(s.sky); this.补.intensity = s.sunI * 0.22; if (this.夜灯 && 月补.value > 0) { this.补.color.lerp(灯色, Math.min(1, 月补.value / 1.5)); this.补.intensity += 月补.value * this.夜灯; } if (this.蓝 > 0) this.补.color.lerp(火色, 0.75 * this.蓝); this.补.position.copy(向).multiplyScalar(-40); this.补.updateMatrixWorld();
     this.机.position.set(0, this.心高, 0).addScaledVector(向, -120); this.机.quaternion.copy(机.quaternion); this.机.updateMatrixWorld();
     const 切 = r.clippingPlanes, 标 = r.getRenderTarget(), 色 = r.getClearColor(new THREE.Color()), a = r.getClearAlpha(), 自 = r.shadowMap.autoUpdate;
     r.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -this.切)];
@@ -109,6 +110,19 @@ export class 船影 extends 小影 {
     this.模.position.y = Math.sin(时 * 1.1) * 0.12 * b;
     this.模.rotation.x = dz * 0.09 + Math.sin(时 * 0.9 + 1.3) * 0.035 * b; this.模.rotation.z = Math.sin(时 * 0.75) * 0.03 * b;
     this.材.anim.uSimTime.value = 时; setWindUniform(this.材.anim, { dirX: dx, dirZ: dz, strength: 0.4 + 浪 * 0.5 });
+  }
+  private 尖们: THREE.Vector3[] | null = null;
+  /** 几根桅杆的尖头这会儿在场景里哪儿（主桅在前）。船在摇，拍完、立好以后再问 */
+  桅尖(机: THREE.Camera, 出: THREE.Vector3[]): THREE.Vector3[] {
+    if (!this.尖们) { // 从船模里找：最高的一处是主桅，前后离开它一截的地方再各找一处
+      const 逆 = new THREE.Matrix4().copy(this.模.matrixWorld).invert(), 点: THREE.Vector3[] = [], m = new THREE.Matrix4();
+      this.模.traverse((o) => { const p = (o as THREE.Mesh).isMesh ? (o as THREE.Mesh).geometry.getAttribute('position') : null; if (p) { m.multiplyMatrices(逆, o.matrixWorld); for (let i = 0; i < p.count; i++) 点.push(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(m)); } });
+      const 高的 = (们: THREE.Vector3[]) => 们.reduce((a, b) => (b.y > a.y ? b : a), new THREE.Vector3(0, -1e9, 0)), 主 = 高的(点), 隔 = this.宽 * 0.13;
+      this.尖们 = [主, 高的(点.filter((q) => q.x > 主.x + 隔)), 高的(点.filter((q) => q.x < 主.x - 隔))].filter((q) => q.y > 主.y * 0.45);
+    }
+    const 右 = new THREE.Vector3(1, 0, 0).applyQuaternion(机.quaternion), 上 = new THREE.Vector3(0, 1, 0).applyQuaternion(机.quaternion);
+    出.length = 0; for (const q of this.尖们) { const v = q.clone().applyMatrix4(this.模.matrixWorld); v.y -= this.心高; 出.push(this.牌.position.clone().addScaledVector(右, v.dot(右) * this.比).addScaledVector(上, v.dot(上) * this.比)); }
+    return 出;
   }
   override 拍(r: THREE.WebGLRenderer, 机: THREE.Camera, s: LightState): void { this.材.get('lanternGlass').emissiveIntensity = s.lantern * 3.2; super.拍(r, 机, s); }
 }

@@ -62,14 +62,14 @@ export class 地图层 {
     addEventListener('resize', () => { if (this.开着) this.翻(this.页); });
   }
 
-  开(): void {
+  开(看海 = false): void {
     if (this.开着) return;
     this.开着 = true; this.前焦 = document.activeElement; this.根.hidden = false; this.主.开合(true);
     const 船 = this.主.船();
     this.签城.hidden = !!船; this.签城.textContent = `${this.主.我.在}城图`;
     this.选 = 船?.去 ?? this.主.我.往 ?? this.主.我.在; this.选点 = null;
     this.心 = 船 ? [船.处[0], 船.处[1]] : [...泊处(城们[this.主.我.在].港)];
-    this.倍 = 0; this.翻(船 ? '海' : '城'); (船 ? this.签海 : this.签城).focus();
+    看海 ||= !!船; this.倍 = 0; this.翻(看海 ? '海' : '城'); (看海 ? this.签海 : this.签城).focus();
   }
   合(): void {
     if (!this.开着) return;

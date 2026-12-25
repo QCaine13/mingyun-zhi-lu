@@ -9,7 +9,7 @@ import { 泊水 } from '../src/命运/海图/小城.ts';
 
 // 航行要用到画面的类型，经济本体没有类型声明：照别的测试的办法动态引进来
 type 点 = { x: number; z: number }; type 去处 = { 点: 点; 港?: string }; type 航单 = { 处: 点; 航?: number; 到: 去处 | null; T: number; 几季?: number };
-interface 船 { 处: 点; 航: number; T: number; 到了: string | null; 终: 去处 | null; 几季: number | null; 舵: { x: number; y: number } | null; 转: number; 加: number; 帆: number; 速: number; 催: boolean; 泊着: boolean; 近港: string | null; 天气: { 深: number }; 走(dt: number): void; 去(到: 去处 | null): boolean; 转自由(留终?: boolean): void; 等风(): void }
+interface 船 { 处: 点; 航: number; T: number; 到了: string | null; 终: 去处 | null; 几季: number | null; 舵: { x: number; y: number } | null; 转: number; 加: number; 帆: number; 速: number; 催: boolean; 泊着: boolean; 近港: string | null; 天气: { 深: number }; 大浪: { dx: number; dz: number; 离: number } | null; 夜: number; 走(dt: number): void; 去(到: 去处 | null): boolean; 转自由(留终?: boolean): void; 等风(): void }
 const 载 = (p: string): Promise<Record<string, unknown>> => import(new URL(p, import.meta.url).href);
 const 航行 = (await 载('../src/命运/海图/航行.ts')).航行 as new (...a: unknown[]) => 船;
 const 本体 = (await 载('../../世界/经济本体.mjs')).default as { 天气: 天气表 };
@@ -70,10 +70,29 @@ test('商路走一半改自己开：停在原处附近，日子接着过', () =>
   assert.equal(程.几季, null); assert.equal(程.终, null); assert.ok(程.T > T && 程.T < T + 0.1 && 距(程.处, 处) < 20);
 });
 
-test('待在风暴里会被推着走、会丢货，等一等就过去了', () => {
+/** 找一团够大的风暴，把船放进正中间 */
+const 进风暴 = (用: { 丢?: number }) => {
   let 时 = 0, 团 = null as ReturnType<typeof 天.风暴们>[0] | null; for (let T = 20; T < 40 && !团; T += 0.05) { 团 = 天.风暴们(T).find((b) => b.强 > 0.8 && 是海(w, Math.floor(b.x), Math.floor(b.z))) ?? null; 时 = T; } assert.ok(团);
-  const 用 = { 丢: 0 }, { 程 } = 起({ 处: { x: 团.x, z: 团.z }, T: 时 }, 用); assert.ok(程.天气.深 > 0.7); 开(程, 6); assert.ok(用.丢 >= 1); assert.ok(程.天气.深 > 0.2);
-  程.等风(); assert.ok(程.天气.深 <= 0.05, `等完还有 ${程.天气.深}`);
+  const q = 起({ 处: { x: 团.x, z: 团.z }, T: 时 }, 用); assert.ok(q.程.天气.深 > 0.7); return q;
+};
+
+test('待在风暴里，横着挨浪会丢货，等一等就过去了', () => {
+  const 用 = { 丢: 0 }, { 程, 话 } = 进风暴(用); let 见浪 = 0;
+  开(程, 6, () => { if (程.大浪) { 见浪++; 程.舵 = { x: 程.大浪.dz, y: 程.大浪.dx }; } }); // 船身横过来
+  assert.ok(见浪 > 90, '浪扑上来之前看得见三秒以上'); assert.ok(用.丢 >= 1); assert.ok(话.some((s) => s.includes('船头迎着浪'))); assert.ok(程.天气.深 > 0.2);
+  程.等风(); assert.ok(程.天气.深 <= 0.05, `等完还有 ${程.天气.深}`); assert.equal(程.大浪, null);
+});
+
+test('风暴里船头迎着浪就不丢货；看见浪再转舵也来得及', () => {
+  const 用 = { 丢: 0 }, { 程, 话 } = 进风暴(用); let 起 = 0;
+  开(程, 6, (t) => { const q = 程.大浪; if (!q) return; 起 ||= t; // 看见浪一秒以后才动手，用键盘转
+    if (t - 起 < 1) return; const 差 = Math.atan2(-q.dx, q.dz) - 程.航, d = Math.atan2(Math.sin(差), Math.cos(差)); 程.转 = q.离 > 0 && Math.abs(d) > 0.2 ? Math.sign(d) : 0; });
+  assert.ok(起 > 0); assert.equal(用.丢, 0); assert.ok(话.some((s) => s.includes('船头顶了上去')));
+});
+
+test('夜看钟点，不看风暴：白天在风暴里不算夜，半夜晴着也是夜', () => {
+  const 里 = 进风暴({}).程; (里 as unknown as { 时: number }).时 = 12; 开(里, 0.1); assert.ok(里.天气.深 > 0.7 && 里.夜 < 0.05, `${里.夜}`);
+  const 外 = 起({ 处: 点到([-30, 5]) }).程; (外 as unknown as { 时: number }).时 = 0; 开(外, 0.1); assert.ok(外.夜 > 0.95); (外 as unknown as { 时: number }).时 = 12; 开(外, 0.1); assert.ok(外.夜 < 0.05);
 });
 
 test('照商路走，绝大多数时候躲得开风暴', () => {

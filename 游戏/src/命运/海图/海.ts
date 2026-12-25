@@ -9,6 +9,10 @@ import { 噪式, 岸式 } from './岸式.ts';
 export const 船数 = 8;
 /** 风暴：x z 半径 强弱 */
 export const 风暴处 = { value: new THREE.Vector4(0, 0, 1, 0) };
+/** 扑过来的大浪：浪头中点 x z、往哪边走；多看得清 0..1 */
+export const 大浪处 = { value: new THREE.Vector4(0, 0, 1, 0) }, 大浪亮 = { value: 0 };
+/** 桅尖蓝火照着的一圈水：x z 半径 多亮 */
+export const 火照处 = { value: new THREE.Vector4(0, 0, 1, 0) };
 
 const vertexShader = /* glsl */ `
 #include <fog_pars_vertex>
@@ -37,7 +41,8 @@ uniform vec2 uWindTo;
 uniform float uWindK;
 uniform vec4 uShip[${船数}];
 uniform vec2 uShipSize[${船数}];
-uniform vec4 uGale;
+uniform vec4 uGale, uLang, uHuo;
+uniform float uLangK;
 varying vec3 vWorld;
 varying vec2 vLocalXZ;
 ${云影式}
@@ -145,6 +150,27 @@ void main() {
     }
   }
 
+  // 蓝火照亮的水：浪尖亮，浪谷还是黑的
+  float huo = uHuo.w * (1.0 - smoothstep(uHuo.z * 0.2, uHuo.z, distance(vWorld.xz, uHuo.xy)));
+  if (huo > 0.0) {
+    float wen = sui(vec2(q.x * 0.9, q.y * 2.6) + vec2(t * 0.1, t * 0.34)), qi = 0.35 + 0.65 * smoothstep(-0.5, 0.6, h);
+    col += huo * (vec3(0.012, 0.045, 0.10) * (0.5 + qi) + vec3(0.07, 0.21, 0.38) * qi * smoothstep(0.58, 0.67, wen) + vec3(0.14, 0.24, 0.30) * qi * smoothstep(0.7, 0.76, wen));
+  }
+
+  // 大浪：一堵弯弯的水墙推过来，朝船的那面是黑的，顶上翻着白，背后拖着碎沫
+  if (uLangK > 0.01) {
+    vec2 rl = vWorld.xz - uLang.xy;
+    float si = dot(rl, vec2(-uLang.w, uLang.z)), al = dot(rl, uLang.zw) + si * si * 0.026 + (nz(vec2(si * 0.7, t * 0.5)) - 0.5) * 1.0, k = uLangK * (1.0 - smoothstep(4.5, 9.0, abs(si)));
+    if (k > 0.01 && al > -4.0 && al < 2.0) {
+      vec3 mo = mix(uFoam * uAmbient, vec3(0.62, 0.84, 1.0) * max(uAmbient, 0.75), min(1.0, huo * 1.4));
+      float mian = smoothstep(-0.1, 0.12, al) * (1.0 - smoothstep(0.35, 1.3, al)), ya = (nz(vec2(si * 1.7, t * 0.8)) * 0.6 + nz(vec2(si * 4.6, t * 1.5)) * 0.26 + nz(vec2(si * 13.0, al * 5.0 - t * 2.4)) * 0.2 - 0.42) * 0.62, hou = 0.07 + 0.34 * nz(vec2(si * 1.3 + 30.0, t * 0.5));
+      float ding = smoothstep(ya - hou * 1.7, ya - hou * 0.9, al) * (1.0 - smoothstep(ya + 0.02, ya + 0.07 + px, al)), wei = smoothstep(-3.6, -0.5, al) * (1.0 - smoothstep(-0.5, -0.1, al));
+      col *= 1.0 - 0.62 * mian * k;
+      col = mix(col, uLight * 1.05, wei * 0.3 * k);
+      col = mix(col, mo, k * max(ding * (0.5 + 0.5 * smoothstep(0.36, 0.52, nz(vec2(si * 8.0, al * 14.0 + t * 2.0)))), wei * 0.75 * smoothstep(0.55 - 0.1 * al, 0.63 - 0.1 * al, sui(vec2(si * 3.4 + al * 0.6, al * 8.0 + t * 0.9)))));
+    }
+  }
+
   // 拍岸：贴着岸一圈白沫，外头还有一道一道推过来的浪
   float pulse = sin(t * 1.6 + pg.x * 1.7 + pg.y * 1.1) * 0.5 + 0.5, bian = max(fwidth(shore), 0.02);
   float kuan = 0.12 + pulse * 0.42, foam1 = 1.0 - smoothstep(kuan, kuan + max(0.3, bian * 1.5), shore + (nz(pg * 12.0 + t * 0.3) - 0.5) * 0.7);
@@ -190,7 +216,7 @@ export class 海面 {
     ]);
     this.material = new THREE.ShaderMaterial({ vertexShader, fragmentShader, fog: true, uniforms });
     // 这几样不能进上头的 merge：它会复制一份。云和风暴各块共用；贴图的复制品没人回收，开过一块海漏一张
-    Object.assign(this.material.uniforms, { uAn: { value: terrain.岸图 }, uDepth: { value: terrain.depth }, uYun: 云处, uGale: 风暴处 });
+    Object.assign(this.material.uniforms, { uAn: { value: terrain.岸图 }, uDepth: { value: terrain.depth }, uYun: 云处, uGale: 风暴处, uLang: 大浪处, uLangK: 大浪亮, uHuo: 火照处 });
     this.seaGeo = new THREE.PlaneGeometry(units, units);
     this.seaGeo.rotateX(-Math.PI / 2);
     this.seaGeo.translate(units / 2, 0, units / 2);

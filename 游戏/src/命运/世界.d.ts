@@ -34,3 +34,11 @@ interface 世型 {
   听闻: Record<string, Record<string, { 价: Record<string, number>; 季: number }>>;
   事: { 类: string; 处: string; 余: number }[];
 }
+/** 一件一件的东西，规矩见 世界/道具.md */
+declare module '*/物件本体.mjs' {
+  export interface 物件型 { 类: '托付' | '孤品' | '兵器' | '护具' | '传奇'; 处: '手' | '身' | '怀'; 钉: number; 话: string; 出自: string; 出自谁手: string; 渴望: { 谁: string; 缘由: string }; 引发?: string; 伤痛?: string }
+  export const 传奇钉: number;
+  export const 兵器位: number;
+  const 物件本体: Record<string, 物件型 | undefined>;
+  export default 物件本体;
+}
