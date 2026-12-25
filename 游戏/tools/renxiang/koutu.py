@@ -9,6 +9,7 @@
 就在 liu.json 里写下要留住的编号，比如 {"dutch__npc-inn": [0, 2]}。
 反过来，哪块背景发灰没去掉，就在 wa.json 里写它在白块图上的一个点和最低亮度，
 比如 {"nordic__npc-inn": [[546, 1548, 234]]}。
+飘在白底上的烟，在 yan.json 里圈一圈，抠出来是半透明的。
 """
 import json
 import os
@@ -25,6 +26,7 @@ PUB = os.path.join(HERE, '../../public/interiors')
 宽 = 1752  # 先统一缩到这个宽度再抠
 留表 = json.load(open(os.path.join(HERE, 'liu.json'), encoding='utf8'))
 挖表 = json.load(open(os.path.join(HERE, 'wa.json'), encoding='utf8'))
+烟表 = json.load(open(os.path.join(HERE, 'yan.json'), encoding='utf8'))
 
 
 def 抠(名):
@@ -71,6 +73,11 @@ def 抠(名):
     晕 = np.clip((255 - 暗) / 125, 0, 1)
     近 = np.clip(1 - 远 / 150, 0, 1) * 尾
     透 = np.where(底, 0, 透 * (1 - 近) + np.minimum(透, 晕) * 近)
+    if 名 in 烟表:
+        圈 = Image.new('L', im.size)
+        ImageDraw.Draw(圈).polygon([tuple(p) for p in 烟表[名]], fill=255)
+        淡 = nd.gaussian_filter(np.where(np.asarray(圈) > 0, np.where(底, 0, 0.42), 0), 5)
+        透 = np.where(np.asarray(圈) > 0, 淡, 透)
     t = 透[..., None]
     色 = np.where(t > 0.02, np.clip((a - 255 * (1 - t)) / np.maximum(t, 0.02), 0, 255), 0)
     出 = Image.fromarray(np.dstack([色, 透 * 255]).round().astype(np.uint8))

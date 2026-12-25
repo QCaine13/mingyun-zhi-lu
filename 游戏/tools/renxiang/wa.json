@@ -2,5 +2,9 @@
   "nordic__npc-inn": [[546, 1548, 234]],
   "iberian__npc-temple": [[332, 1275, 195]],
   "italian__npc-tavern": [[1116, 607, 225], [1097, 721, 225], [1074, 955, 232]],
-  "iberian__npc-inn": [[568, 1368, 205]]
+  "iberian__npc-inn": [[568, 1368, 205]],
+  "italian__npc-orthodox": [[303, 1410, 225]],
+  "nordic__npc-shipyard": [[512, 1485, 225]],
+  "npcs__trade__ea-grain": [[316, 1146, 205], [244, 1387, 225], [636, 520, 230]],
+  "npcs__trade__ea-warehouse": [[291, 1311, 205], [736, 282, 230], [1126, 512, 230]]
 }

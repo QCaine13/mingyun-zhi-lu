@@ -11,5 +11,10 @@
   "italian__npc-tavern": [5],
   "ottoman__npc-tavern": [0],
   "japanese__npc-temple": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
-  "japanese__npc-inn": [2]
+  "japanese__npc-inn": [2],
+  "dutch__npc-temple": [0],
+  "npcs__trade__ea-banker": [0],
+  "npcs__trade__ea-curios": [1, 2],
+  "americas__npc-shop": [0],
+  "npcs__trade__orient-jeweler": [1, 2, 3, 4]
 }

@@ -341,6 +341,10 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
     return 主行 === '布行' ? 'interiors/npcs/trade/ea-cloth.webp' : 'interiors/fujian/npc-shop.webp';
   }
   if (境.城 === '长崎' && (id === 'chudao' || id === 'lan-4')) return 'interiors/dutch/npc-shop.webp';
+  // 长崎的铺子是日本人开的，不用唐人掌柜的脸：米、铜、刀几处用藏番，别的用番头
+  if (境.城 === '长崎' && !['酒馆', '客栈', '庙堂', '官署', '船厂'].includes(境.功能)) {
+    return `interiors/japanese/npc-${['midian', 'tongcang', 'daojiang'].includes(id) ? 'worker' : 'shop'}.webp`;
+  }
   if (境.城 === '埃尔米纳' && id === 'baolei') return 'interiors/dutch/npc-shop.webp';
   if (境.城 === '巴达维亚' && id === 'jiaotang') return 'interiors/dutch/npc-temple.webp';
   if (境.城 === '威尼斯' && id === 'dongfang') return 'interiors/ottoman/npc-guild.webp';
@@ -363,6 +367,7 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
     if (境.功能 === '庙堂') return 'interiors/sahel/npc-temple.webp';
     if (境.功能 === '钱庄' || 主行 === '珠宝行') return 'interiors/sahel/npc-shop.webp';
     if (主行 === '铁铺') return 'interiors/sahel/npc-forge.webp';
+    if (主行 === '货栈' || 境.功能 === '货栈') return 'interiors/sahel/npc-warehouse.webp';
     return 'interiors/sahel/npc-market.webp';
   }
 
@@ -403,17 +408,19 @@ export const 已画人像: ReadonlySet<string> = new Set([
   ...['fujian', 'london', 'aleppo'].flatMap((区) =>
     ['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/${区}/npc-${角}.webp`),
   ),
-  ...['tavern', 'inn', 'guild', 'temple', 'monk'].map((角) => `interiors/japanese/npc-${角}.webp`),
-  ...['shop', 'tavern', 'inn', 'shipyard', 'guild'].map((角) => `interiors/indian/npc-${角}.webp`),
-  ...['tavern', 'inn', 'temple'].map((角) => `interiors/french/npc-${角}.webp`),
-  ...['shop', 'tavern', 'inn', 'guild'].map((角) => `interiors/dutch/npc-${角}.webp`),
-  ...['shop', 'tavern', 'inn', 'guild', 'temple'].map((角) => `interiors/nordic/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'guild', 'temple', 'monk', 'worker'].map((角) => `interiors/japanese/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/indian/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/french/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/dutch/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/nordic/npc-${角}.webp`),
   ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/iberian/npc-${角}.webp`),
-  ...['shop', 'tavern', 'inn', 'temple', 'rabbi'].map((角) => `interiors/italian/npc-${角}.webp`),
-  ...['shop', 'tavern', 'inn', 'guild', 'temple'].map((角) => `interiors/ottoman/npc-${角}.webp`),
-  'interiors/americas/npc-temple.webp',
-  'interiors/sahel/npc-shop.webp',
-  ...['eu-grain', 'eu-blacksmith', 'eu-warehouse', 'eu-curios', 'eu-apothecary', 'eu-jeweler', 'eu-banker', 'orient-grain'].map(
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple', 'rabbi', 'orthodox'].map((角) => `interiors/italian/npc-${角}.webp`),
+  ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/ottoman/npc-${角}.webp`),
+  ...['shop', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/americas/npc-${角}.webp`),
+  ...['shop', 'inn', 'shipyard', 'guild', 'temple', 'forge', 'market', 'warehouse'].map((角) => `interiors/sahel/npc-${角}.webp`),
+  ...['shop', 'inn'].map((角) => `interiors/seasia/npc-${角}.webp`),
+  ...['eu-grain', 'eu-blacksmith', 'eu-warehouse', 'eu-curios', 'eu-apothecary', 'eu-jeweler', 'eu-banker', 'orient-grain', 'orient-blacksmith', 'orient-apothecary', 'orient-jeweler', 'orient-warehouse',
+    'ea-banker', 'ea-blacksmith', 'ea-grain', 'ea-apothecary', 'ea-warehouse', 'ea-cloth', 'ea-curios'].map(
     (行) => `interiors/npcs/trade/${行}.webp`,
   ),
   ...['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan', 'kwame', 'catalina', 'sigurd', 'yoshio'].map((名) => `interiors/npcs/${名}.webp`),
