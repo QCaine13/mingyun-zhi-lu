@@ -1,5 +1,5 @@
-// 一趟航行。有去处时船自己沿着航线走，遇上风暴会绕；按住海面就由你掌舵，松手它再找回航线。
-// 没有去处就是自由航行：松手后船照原来的方向一直开，去哪儿、什么时候靠岸都由你。
+// 一趟航行。键盘像开船一样：上加速，下减速、停船，左右转舵；也可以按住海面，船朝那边开。
+// 有去处时船自己沿着航线走，遇上风暴会绕，松了舵它再找回航线。没有去处就是自由航行：松手后船照原来的方向和快慢一直开。
 import * as THREE from 'three';
 import type { World } from '../../world/world.ts';
 import { 找路, 是海, 点到, 到点, 距, 近水, 长, 躲, 挪, 翻段, 接回, 敞, 外海速, 起航向, 前头撞, 北界, 南界, type 点 } from './航线.ts';
@@ -20,13 +20,17 @@ export interface 航单 {
   /** 开船的时刻：世界第几季 ＋ 这一季过了几成 */ T: number;
   /** 走商路：说好了走几季，到了就是几季。自由航行不写，时间一直走 */ 几季?: number;
   /** 海上的钟点 */ 时?: number;
+  /** 帆张了几成，0 是停着 */ 帆?: number;
 }
 const 每季秒 = 40; // 自由航行时，一季在海上过多少秒
 
 export class 航行 {
   处: 点; 航 = 0; 速 = 0; 走了 = 0; T: number; 时: number;
   /** 到了哪座港 */ 到了: string | null = null;
-  舵: { x: number; y: number } | null = null; 催 = false; /** 下了锚 */ 泊着 = false;
+  /** 按住海面：船头朝这边 */ 舵: { x: number; y: number } | null = null; 催 = false;
+  /** 键盘：转 −1 往左、1 往右；加 1 加速、−1 减速 */ 转 = 0; 加 = 0;
+  /** 帆张了几成：松手也不变，收到 0 就是下了锚 */ 帆 = 1; private 转速 = 0; private 收着 = false;
+  get 泊着(): boolean { return this.帆 === 0; } set 泊着(停: boolean) { this.帆 = 停 ? 0 : 1; }
   终: 去处 | null = null; 几季: number | null;
   /** 眼前的天 */ 天气: 海况;
   /** 够得着的东西、进得去的港 */ 近物: 海物 | null = null; 近港: string | null = null;
@@ -42,6 +46,7 @@ export class 航行 {
     this.处 = { ...单.处 }; this.T = this.起T = 单.T; this.几季 = 单.几季 ?? null; this.时 = 单.时 ?? 8.5;
     if (单.到) this.去(单.到, false); this.航 = 单.航 ?? (this.路.length ? 起航向(this.路) : this.朝海());
     if (this.几季) { this.快 = 外海速(this.全长, this.几季); this.预计 = Math.min(this.全长, 52) / 5 + Math.max(0, this.全长 - 52) / this.快; }
+    this.帆 = 单.帆 ?? 1;
     this.天气 = 天.看(this.处, this.T); 图.浪向 = this.浪(); 图.风.x = this.天气.风.x; 图.风.z = this.天气.风.z;
     this.放路船(); this.瞭望();
   }
@@ -86,7 +91,7 @@ export class 航行 {
 
   /** 船周围有什么、哪座港够得着 */
   private 瞭望(): void {
-    this.物们 = this.册.附近(this.处, this.T).filter((q) => !this.事.用过(q.id));
+    this.物们 = this.册.附近(this.处, this.T, Math.max(34, Math.min(80, this.图.远 + 6))).filter((q) => !this.事.用过(q.id));
     let 近 = 6.5; this.近物 = null; let 港近 = 4.2; this.近港 = null;
     for (const q of this.物们) {
       const d = 距(q, this.处); if (d < 11 && q.现 > 0.6 && !this.见过.has(q.id)) { this.见过.add(q.id); this.事.见(q); }
@@ -107,11 +112,15 @@ export class 航行 {
     if (新 && 长(新) < 走 * 1.7 + 50 && 前头撞(新, 0, this.处, 撞 + 60, (p, s) => this.天.深(p, this.T + s * 季每)) === null) {
       const 移 = Math.round((新.at(-1)!.x - this.路[i].x) / 2880) * 2880; this.路 = [...新, ...this.路.slice(i + 1).map((p) => ({ x: p.x + 移, z: p.z }))]; this.段 = 0; this.全长 = Math.max(1, this.走了 + 长(this.路)); this.终.点 = this.路.at(-1)!;
       if (头) this.事.说('前头黑云压海。船老大转了舵，绕着走。');
-    } else if (头) this.事.说('风暴横在前头，绕不过去。想换条路，就按住海面自己掌舵。');
+    } else if (头) this.事.说('风暴横在前头，绕不过去。想换条路，就自己掌舵。');
   }
 
   走(dt: number): void {
-    if (this.舵 && this.几季 && this.T >= this.起T + this.几季 - 2e-4) this.转自由(true); // 在外头逛得太久，说好的日子早过了
+    if (this.舵 && this.泊着) this.泊着 = false;
+    if (this.加) { this.帆 = Math.min(1, Math.max(0, this.帆 + this.加 * dt * 0.9)); this.收着 = this.加 < 0; } // 一秒出头，从停船到满帆
+    else if (this.收着) { this.收着 = false; if (this.帆 < 0.15) this.帆 = 0; } // 收帆收到差不多了，就是想停
+    const 掌 = !!this.舵 || !!this.转, 满 = this.帆;
+    if ((掌 || 满 < 1) && this.几季 && this.T >= this.起T + this.几季 - 2e-4) this.转自由(true); // 在外头逛得太久，说好的日子早过了
     const 图 = this.图, w = this.世界, 自由 = !this.几季, 剩 = this.终 ? 距(this.处, this.终.点) : 1e9;
     // 时间。商路说好几季就是几季：绕路、磨蹭都不多算，按着快走也不少算
     const 前T = Math.floor(this.T), 快进 = dt * (this.催 ? 2.4 : 1), 走前 = this.T;
@@ -126,19 +135,20 @@ export class 航行 {
     let 想快: number;
     if (自由) {
       const 帆 = (0.72 + 0.4 * Math.min(1, h.力 / 0.6)) * (0.62 + 0.38 * 阶(顺, -0.95, -0.2) + 0.12 * 阶(顺, 0.3, 1));
-      想快 = this.泊着 ? 0 : ((3.4 + (this.快 - 3.4) * 敞着) * 帆 + 流 * 1.2) * (this.近物 && !this.催 ? 0.6 : 1) * (1 - 0.5 * h.深) * 催;
+      想快 = ((3.4 + (this.快 - 3.4) * 敞着) * 帆 + 流 * 1.2) * (this.近物 && !this.催 ? 0.6 : 1) * (1 - 0.5 * h.深) * 催 * 满;
       if (this.终) 想快 = Math.min(想快, 2.4 + 剩 * 0.5);
     } else { // 商路：离港、进港慢，外海快；风只帮一点点忙，几季到是说好的
       const 岸慢 = 阶(Math.min(this.走了 + 3, 剩), 1, 26);
-      想快 = (2.4 + (5.6 + (this.快 - 8) * (this.快 > 8 ? 敞着 : 0)) * 岸慢) * (1 + 0.14 * 顺 * Math.min(1, h.力) + 流 * 0.08) * (1 - 0.45 * h.深) * 催;
+      想快 = (2.4 + (5.6 + (this.快 - 8) * (this.快 > 8 ? 敞着 : 0)) * 岸慢) * (1 + 0.14 * 顺 * Math.min(1, h.力) + 流 * 0.08) * (1 - 0.45 * h.深) * 催 * 满;
     }
-    this.速 += (Math.min(32, Math.max(0, 想快)) - this.速) * Math.min(1, dt * 1.6);
+    this.速 += (Math.min(32, Math.max(0, 想快)) - this.速) * Math.min(1, dt * (满 ? 1.6 : 2.4)); if (!满 && this.速 < 0.05) this.速 = 0;
 
     // 往哪开。图块还没装好的地方，先按粗的海岸线认水
     const 水 = (p: 点) => p.z > 北界 && p.z < 南界 && 图.是水(到点(p), () => 是海(w, p.x, p.z));
     let 向: number;
-    if (this.舵) { 向 = Math.atan2(this.舵.x, this.舵.y); this.偏 = true; this.泊着 = false; }
-    else if (!this.终) 向 = this.航;
+    if (this.舵) { 向 = Math.atan2(this.舵.x, this.舵.y); this.偏 = true; }
+    else if (this.转) { 向 = this.航; this.偏 = true; this.重算 = 1.2; } // 松了舵，过一会儿才自己找回航线
+    else if (!this.终 || !满) 向 = this.航;
     else {
       if (this.偏 && (this.重算 -= dt) <= 0) { // 松手了：从这儿重新找一条路
         this.重算 = 0.6; const 新 = 接回(w, this.路, this.段, this.处) ?? 找路(w, 是海(w, this.处.x, this.处.z) ? this.处 : 近水(w, 到点(this.处), 0), this.终.点);
@@ -148,13 +158,14 @@ export class 航行 {
       this.段 = 翻段(w, this.路, this.段, this.处);
       const q = this.路[this.段 + 1]; 向 = 躲(this.处, Math.atan2(差经(q.x - this.处.x), this.处.z - q.z), 水, Math.min(3.2, 剩));
     }
-    const 差 = Math.atan2(Math.sin(向 - this.航), Math.cos(向 - this.航)); this.航 += 差 * Math.min(1, dt * (this.舵 ? 3 : 2.6 + this.速 * 0.25));
+    this.转速 += (this.转 * (满 ? 1.5 : 1) - this.转速) * Math.min(1, dt * 6); this.航 += this.转速 * dt; // 舵有一点惯性；停着也能原地掉头
+    const 差 = this.转 ? 0 : Math.atan2(Math.sin(向 - this.航), Math.cos(向 - this.航)); this.航 += 差 * Math.min(1, dt * (this.舵 ? 3 : 2.6 + this.速 * 0.25));
 
     const 步 = Math.max(1, Math.ceil((this.速 * dt) / 0.12)), l = (this.速 * dt) / 步;
     for (let i = 0; i < 步 && l > 0; i++) {
       const p = 挪(this.处, this.航, l, 水);
       if (!p) { this.速 *= 0.8; break; }
-      if (!this.终 && !this.舵) { const a = Math.atan2(p.x - this.处.x, this.处.z - p.z); this.航 += Math.atan2(Math.sin(a - this.航), Math.cos(a - this.航)) * 0.06; } // 没人掌舵，擦着岸就顺着岸走
+      if (!this.终 && !掌) { const a = Math.atan2(p.x - this.处.x, this.处.z - p.z); this.航 += Math.atan2(Math.sin(a - this.航), Math.cos(a - this.航)) * 0.06; } // 没人掌舵，擦着岸就顺着岸走
       this.处 = p; this.走了 += l;
     }
     // 风和流推着船横走：平常只是一点点，风暴里推得动一条大船
@@ -166,7 +177,7 @@ export class 航行 {
     if ((this.处.z < 北界 + 3 || this.处.z > 南界 - 3) && (this.冰 -= dt) <= 0) { this.冰 = 25; this.事.说('前头全是冰，船过不去了。'); }
 
     // 卡在湾里出不来：松手三秒还没挪窝，就从最近的开阔水面重新走
-    if (this.舵 || !this.终 || 距(this.处, this.锚) > 1.2) { this.锚 = this.处; this.困 = 0; }
+    if (掌 || 满 < 0.4 || !this.终 || 距(this.处, this.锚) > 1.2) { this.锚 = this.处; this.困 = 0; }
     else if ((this.困 += dt) > 3) { this.困 = 0; this.处 = 近水(w, 到点(this.处)); this.偏 = true; this.重算 = 0; }
 
     // 风暴
@@ -179,8 +190,8 @@ export class 航行 {
     // 昼夜；阴天和风暴里天色发暗
     const 高 = Math.sin(((this.时 - 6) / 12) * Math.PI) * 50 + 14, 晴光 = 0.2 + 0.8 * 阶(高, -26, 22), 光 = 晴光 * (1 - 0.4 * h.深 - 0.16 * h.阴 * (1 - h.深)); // 夜短一些，也不黑透
     图.光.setContinuousDaylight({ sunElevationDeg: 高, light: 光, phase: 晴光 > 0.6 ? 'day' : 晴光 > 0.24 ? (this.时 < 12 ? 'dawn' : 'dusk') : 'night' }, this.时);
-    图.cam.setDistance(22 + 11 * (自由 ? 敞着 * 0.8 + 0.2 : 阶(Math.min(this.走了 + 3, 剩), 1, 26)), false);
-    图.天 = { 暴们: this.天.风暴们(this.T).filter((b) => Math.hypot(差经(b.x - this.处.x), b.z - this.处.z) < b.半径 + 60), 深: h.深, 雨: h.雨, 阴: h.阴 }; 图.海物 = this.物们;
+    图.cam.setDistance((40 + 14 * (自由 ? 敞着 * 0.8 + 0.2 : 阶(Math.min(this.走了 + 3, 剩), 1, 26))) * 图.望, false);
+    图.天 = { 暴们: this.天.风暴们(this.T).filter((b) => Math.hypot(差经(b.x - this.处.x), b.z - this.处.z) < b.半径 + 110), 深: h.深, 雨: h.雨, 阴: h.阴 }; 图.海物 = this.物们;
     图.画(dt, 到点(this.处), this.航, Math.min(1, this.速 / 7), this.速);
     if (this.终 && 距(this.处, this.终.点) < 1.5) { if (this.终.港) this.到了 = this.终.港; else { this.终 = null; this.路 = []; this.泊着 = true; this.事.说('到了你点的地方，船停下来了。'); } }
   }

@@ -94,6 +94,9 @@
 .城名.远 i { display: block; }
 .层 .催 { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 50%; background: #6b4526; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; color: #ffe2a0; font: 700 20px/1 system-ui, sans-serif; pointer-events: auto; touch-action: none; }
 .催:active { background: #96683c; }
+.望钮 { position: absolute; right: calc(max(18px, env(safe-area-inset-right)) + 8px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px); display: flex; flex-direction: column; gap: 6px; }
+.层 .望钮 button { width: 42px; height: 42px; padding: 0; background: #6b4526; border: 2px solid #2c1a0e; box-shadow: 0 0 0 2px #96683c inset; color: #ffe2a0; font: 700 20px/1 system-ui, sans-serif; pointer-events: auto; touch-action: manipulation; }
+.层 .望钮 button:active { background: #96683c; }
 
 .时地 { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); text-align: right; color: #fff6e2; text-shadow: 0 1px 0 #1b120c, 0 0 8px #1b120ccc; }
 .时地 b { display: block; font-size: 27px; letter-spacing: .1em; margin-right: -.1em; }
@@ -118,6 +121,8 @@
 @media (max-width: 560px), (max-height: 460px) {
   .船舱 .格 { width: 44px; height: 44px; }
   .层 .催 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); }
+  .望钮 { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 132px); }
+  .层.海上 .开图, .层.海上 .声钮 { top: 92px; }
   .格 img { width: 36px; height: 36px; }
   .银 { font-size: 19px; margin-right: 5px; }
   .银 img { width: 24px; height: 24px; }

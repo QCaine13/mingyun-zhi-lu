@@ -105,6 +105,17 @@ export class 大海图 {
   /** 浪往哪边推：一趟里不变（浪纹铺在全球坐标上，方向一动整片海都会滑走） */
   浪向 = { x: 0.8, z: 0.6 };
   时 = 0;
+  /** 玩家把镜头拉远拉近了几倍，1 是平常 */ 望 = 1;
+  /** 镜头最远能拉多远：竖着的屏幕本来就看得深，收着点，免得看到还没装的海 */ private get 最远(): number { return 110 / THREE.MathUtils.clamp(1.25 / this.cam.camera.aspect, 1, 1.8); }
+  缩(倍: number): void { this.望 = Math.min(2, this.最远 / 40, Math.max(0.4, this.望 * 倍)); }
+  /** 画面里看得到离船多远（场景单位），和它比平常大几倍：云、雨、鸟都照着铺开 */
+  远 = 24; private 域 = 1;
+  private 量远(): void {
+    const 机 = this.cam.camera, v = new THREE.Vector3(); let r = 0;
+    for (const [x, y] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { v.set(x, y, 0.5).unproject(机).sub(机.position); const t = -机.position.y / Math.min(-1e-3, v.y); r = Math.max(r, Math.abs(机.position.x + v.x * t - this.焦.x), Math.abs(机.position.z + v.z * t - this.焦.z)); }
+    const 旧 = this.域; this.远 = Math.min(110, r + 3); this.域 = Math.max(1, this.远 / 28);
+    const k = this.域 / 旧, p = this.焦; if (Math.abs(k - 1) > 1e-4) for (const c of this.云) { c.x = p.x + (c.x - p.x) * k; c.z = p.z + (c.z - p.z) * k; }
+  }
   private 工 = new Worker(new URL('./地工.ts', import.meta.url), { type: 'module' });
   private 块们 = new Map<string, 块>(); private 等们 = new Map<string, { 好: Promise<void>; 成: () => void }>();
   private ctx = 0; private cty = 0; private 序 = 0;
@@ -123,7 +134,7 @@ export class 大海图 {
 
   constructor(readonly art: ArtSet, private renderer: THREE.WebGLRenderer, private post: Post, 船种名: 船种, private 地址 = new URL('world/', new URL(import.meta.env.BASE_URL, location.href)).href) {
     this.cam = new DioramaCamera(innerWidth / Math.max(1, innerHeight));
-    this.cam.setZoomRange(14, 46); this.cam.envOverride = 'auto'; this.cam.setPitch(仰, true); this.cam.setDistance(25, true);
+    this.cam.setZoomRange(14, this.最远); this.cam.envOverride = 'auto'; this.cam.setPitch(仰, true); this.cam.setDistance(40, true);
     this.光 = new Lighting(this.scene, [], [], []); this.光.setTime('day', true);
     this.scene.add(this.底.mesh, this.月);
     this.船 = new 船影(art, 船种名); this.scene.add(this.船.牌);
@@ -170,7 +181,7 @@ export class 大海图 {
     }
     return 出;
   }
-  async 备好(ll: LonLat): Promise<void> { this.移心(ll); await Promise.all(this.近块(ll, 34).map((id) => this.要(id))); this.cam.snap(this.焦.set(this.到景(ll).x, 0.3, this.到景(ll).z)); this.光记 = -1; }
+  async 备好(ll: LonLat): Promise<void> { this.移心(ll); this.cam.setDistance(40 * this.望, true); this.cam.snap(this.焦.set(this.到景(ll).x, 0.3, this.到景(ll).z)); this.量远(); await Promise.all(this.近块(ll, Math.max(34, this.远 + 4)).map((id) => this.要(id))); this.光记 = -1; }
 
   private 移心(ll: LonLat): boolean {
     const { tx, ty } = tileCoordsOf(ll); if (tx === this.ctx && ty === this.cty) return false;
@@ -217,7 +228,7 @@ export class 大海图 {
     for (const [k, a] of 分(料.兽, 5)) 牌群(k, a, 5, this.兽形, this.兽, (i) => [0.82, a[i + 3] * 2, 1, a[i + 4]]);
     const o = tileOffset(tx, ty, this.ctx, this.cty); 组.position.set(o.x, 0, o.z); this.scene.add(组);
     this.块们.set(id, { id, tx, ty, 料, 组, 海, 段, 用: ++this.序, 扔: () => 扔.forEach((d) => d.dispose()) });
-    if (this.块们.size > 9) { const 旧 = [...this.块们.values()].sort((a, b) => a.用 - b.用)[0]; this.scene.remove(旧.组); 旧.扔(); this.块们.delete(旧.id); for (const c of this.城们) if (c.块 === 旧.id) c.牌 = null; }
+    if (this.块们.size > 14) { const 旧 = [...this.块们.values()].sort((a, b) => a.用 - b.用)[0]; this.scene.remove(旧.组); 旧.扔(); this.块们.delete(旧.id); for (const c of this.城们) if (c.块 === 旧.id) c.牌 = null; }
   }
 
   /** 这一点是不是能行船的水（按细海岸线） */
@@ -228,24 +239,24 @@ export class 大海图 {
     return b.料.kind[Math.max(0, Math.min(b.料.side - 1, y)) * b.料.side + Math.max(0, Math.min(b.料.side - 1, x))] === Kind.Sea;
   }
 
-  尺寸(w: number, h: number): void { this.cam.camera.aspect = w / Math.max(1, h); this.cam.camera.updateProjectionMatrix(); }
+  尺寸(w: number, h: number): void { this.cam.camera.aspect = w / Math.max(1, h); this.cam.camera.updateProjectionMatrix(); this.cam.setZoomRange(14, this.最远); this.缩(1); }
 
   /** 画一帧。船位 = 主角的船；速 0..1 管尾浪长短，快 = 每秒走几个单位 */
   画(dt: number, 处: LonLat, 航: number, 速: number, 快 = 0): void {
     if (Math.abs(this.cam.camera.aspect - innerWidth / innerHeight) > 1e-3) this.尺寸(innerWidth, innerHeight);
     this.时 += dt; 时钟.value = this.时; 风向.value.set(this.风.x, this.风.z);
     const 换 = this.移心(处), p = this.到景(处);
-    for (const id of this.近块(处, 34)) void this.要(id);
+    for (const id of this.近块(处, Math.max(34, this.远 + 8))) void this.要(id);
     if (快 > 1) void this.要(tileCoordsOf(this.到经纬(p.x + Math.sin(航) * 70, p.z - Math.cos(航) * 70)).id); // 前头的先备着
     { // 靠近城的时候，镜头往城那边偏一点
       let 近 = 1e9, ox = 0, oz = 0; for (const c of this.城们) { const w = this.城在(c.id); if (!w) continue; const d = Math.hypot(w.x - p.x, w.z - p.z); if (d < 近) { 近 = d; ox = w.x - p.x; oz = w.z - p.z; } }
       const k = 0.42 * (1 - THREE.MathUtils.smoothstep(近, 6, 18)), e = 换 ? 0 : Math.min(1, dt * 1.2); this.偏.x += (ox * k - this.偏.x) * e; this.偏.z += (oz * k - this.偏.z) * e;
     }
     this.焦.set(p.x + this.偏.x, 0.3, p.z + this.偏.z); if (换) this.cam.snap(this.焦); else this.cam.update(dt, this.焦);
-    const 远 = this.cam.distance * 0.62 + 4;
+    this.量远(); const 远 = this.远;
     for (const b of this.块们.values()) for (const s of b.段) s.物.visible = Math.abs(b.组.position.x + s.x - p.x) < 远 + 6 && Math.abs(b.组.position.z + s.z - p.z + 2) < 远 + 4;
     const env = this.cam.env(), 机 = this.cam.camera, s = this.光.state;
-    this.光.fogScale = env.fogScale * 1.3; this.光.setShadowExtent(Math.min(20, env.shadowExtent)); this.光.update(dt, this.焦, 机, this.时); this.光.invalidateShadows();
+    this.光.fogScale = env.fogScale * 1.3; this.光.setShadowExtent(Math.min(48, env.shadowExtent)); this.光.update(dt, this.焦, 机, this.时); this.光.invalidateShadows();
 
     const 夜 = Math.max(1 - THREE.MathUtils.smoothstep(s.sunI, 0.8, 2.4), 0.42 * (1 - THREE.MathUtils.smoothstep(s.sunI * s.sunDir.y, 0.5, 1.9))); this.月.intensity = 月补.value = 夜 * 3.4;
     // 光变了，小城重拍一张（每帧最多一座）；船每帧拍，过路船轮着拍
@@ -292,26 +303,27 @@ export class 大海图 {
     const n = 1900, pos: number[] = [], 籽: number[] = [];
     for (let i = 0; i < n; i++) { const x = hash2(i, 1, 400) * 56, z = hash2(i, 2, 400) * 48, s = hash2(i, 3, 400); for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { pos.push(x, v, z); 籽.push(u, s); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(籽, 2));
-    this.雨 = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: 时钟, uF: { value: new THREE.Vector4() }, uK: { value: 0 }, uB: { value: 1 }, uGale: 风暴处, uW: 风向 },
-      vertexShader: 'uniform float uT, uK; uniform vec4 uF, uGale; uniform vec2 uW; varying float vK; void main() { float f = fract(uT * 1.5 + uv.y * 13.0); vec2 b = uF.xy + mod(position.xz - uF.zw - uF.xy + vec2(28.0, 24.0), vec2(56.0, 48.0)) - vec2(28.0, 24.0); float g = uGale.w * (1.0 - smoothstep(uGale.z * 0.35, uGale.z, distance(b, uGale.xy))); float k = max(uK, smoothstep(0.02, 0.4, g)); float y = (1.0 - f) * 3.6 + position.y * (0.38 + 0.25 * k); vec3 p = vec3(b.x + uv.x * 0.035 - y * uW.x * 0.75, y, b.y - y * uW.y * 0.5); vK = step(0.02, f) * step(fract(uv.y * 7.31), k) * (0.55 + 0.45 * k); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+    this.雨 = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: 时钟, uF: { value: new THREE.Vector4() }, uK: { value: 0 }, uS: { value: 1 }, uB: { value: 1 }, uGale: 风暴处, uW: 风向 },
+      vertexShader: 'uniform float uT, uK, uS; uniform vec4 uF, uGale; uniform vec2 uW; varying float vK; void main() { float f = fract(uT * 1.5 + uv.y * 13.0); vec2 b = uF.xy + mod(position.xz * uS - uF.zw - uF.xy + vec2(28.0, 24.0) * uS, vec2(56.0, 48.0) * uS) - vec2(28.0, 24.0) * uS; float g = uGale.w * (1.0 - smoothstep(uGale.z * 0.35, uGale.z, distance(b, uGale.xy))); float k = max(uK, smoothstep(0.02, 0.4, g)); float y = (1.0 - f) * 3.6 + position.y * (0.38 + 0.25 * k); vec3 p = vec3(b.x + uv.x * 0.035 * uS - y * uW.x * 0.75, y, b.y - y * uW.y * 0.5); vK = step(0.02, f) * step(fract(uv.y * 7.31), k) * (0.55 + 0.45 * k); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
       fragmentShader: 'uniform float uB; varying float vK; void main() { if (vK < 0.01) discard; gl_FragColor = vec4(vec3(0.62, 0.72, 0.82) * uB, 0.55 * vK); }' }));
     this.雨.frustumCulled = false; this.雨.renderOrder = 7; this.雨.visible = false; this.scene.add(this.雨);
   }
   private 刮(dt: number, p: { x: number; z: number }, s: Lighting['state'], 机: THREE.Camera): void {
-    const 们 = this.天.暴们.map((b) => { const w = this.到景([(((b.x / 8) % 360) + 360) % 360 - 180, 90 - b.z / 8]); return { ...b, x: w.x, z: w.z, 离: Math.hypot(w.x - p.x, w.z - p.z) - b.半径 }; }).filter((b) => b.离 < 42).sort((a, b) => a.离 - b.离), 近 = 们[0];
+    const 们 = this.天.暴们.map((b) => { const w = this.到景([(((b.x / 8) % 360) + 360) % 360 - 180, 90 - b.z / 8]); return { ...b, x: w.x, z: w.z, 离: Math.hypot(w.x - p.x, w.z - p.z) - b.半径 }; }).filter((b) => b.离 < 42 * this.域).sort((a, b) => a.离 - b.离), 近 = 们[0];
     if (近) 风暴处.value.set(近.x, 近.z, 近.半径, 近.强); else 风暴处.value.w = 0;
     if (this.电 <= 0 && 近 && 近.离 < 14 && Math.random() < dt * 0.35 * 近.强) this.电 = 0.3; this.电 = Math.max(0, this.电 - dt);
-    const 闪 = this.电 > 0.22 || (this.电 > 0.06 && this.电 < 0.13) ? 1 : 0, 亮 = (0.05 * s.sunI + 0.12 * s.hemiI + 0.03) * (1 + 闪 * 2.2), v = new THREE.Vector3(), X = 36, Z = 30;
+    const 闪 = this.电 > 0.22 || (this.电 > 0.06 && this.电 < 0.13) ? 1 : 0, 亮 = (0.05 * s.sunI + 0.12 * s.hemiI + 0.03) * (1 + 闪 * 2.2), v = new THREE.Vector3(), X = 36, Z = 30, 夹 = THREE.MathUtils.clamp, 余 = this.域 - 1;
+    const 心 = 近 ? { x: p.x + 夹(近.x - p.x, -余 * X, 余 * X), z: p.z + 夹(近.z - p.z, -余 * Z, 余 * Z) } : p; // 镜头拉远了，黑云就聚到风暴那边去，不摊薄
     for (const c of this.乌云) {
-      if (c.x > p.x + X) c.x -= X * 2; if (c.x < p.x - X) c.x += X * 2; if (c.z > p.z + Z) c.z -= Z * 2; if (c.z < p.z - Z) c.z += Z * 2;
+      c.x -= X * 2 * Math.round((c.x - 心.x) / (X * 2)); c.z -= Z * 2 * Math.round((c.z - 心.z) / (Z * 2));
       let 浓 = 0; for (const b of 们) { const dx = c.x - b.x, dz = c.z - b.z, d = Math.hypot(dx, dz) || 1, k = 风暴深(b, c), 旋 = b.北 ? 1 : -1; 浓 = Math.max(浓, k); c.x += ((dz * 旋 - dx * 0.2) / d) * k * 3.2 * dt; c.z += ((-dx * 旋 - dz * 0.2) / d) * k * 3.2 * dt; } // 跟着风暴打转
       if (浓 < 0.02) { c.牌.visible = false; continue; }
       c.牌.position.set(c.x, c.高, c.z); c.牌.quaternion.copy(机.quaternion); v.copy(c.牌.position).project(机);
-      const 让 = Math.max(0, 1 - Math.hypot(v.x * 1.15, v.y * 1.05) / 0.5), 边 = Math.max(0, Math.max(Math.abs((c.x - p.x) / X), Math.abs((c.z - p.z) / Z)) - 0.85) / 0.15; // 别把船盖住
+      const 让 = Math.max(0, 1 - Math.hypot(v.x * 1.15, v.y * 1.05) / 0.5), 边 = Math.max(0, Math.max(Math.abs((c.x - 心.x) / X), Math.abs((c.z - 心.z) / Z)) - 0.85) / 0.15; // 别把船盖住
       c.隐.value = Math.min(1, Math.max(让 * 2.4, 边, 1 - 浓 * 2.6)); c.牌.visible = c.隐.value < 0.99; (c.牌.material as THREE.MeshBasicMaterial).color.setRGB(亮 * 0.86, 亮 * 0.93, 亮 * 1.05);
     }
     this.雨.visible = !!近 || this.天.雨 > 0.03; const u = (this.雨.material as THREE.ShaderMaterial).uniforms;
-    (u.uF.value as THREE.Vector4).set(p.x, p.z, -((this.ctx * TILE_UNITS) % 56), -((this.cty * TILE_UNITS) % 48)); u.uK.value = this.天.雨 * 0.8; u.uB.value = 0.35 + 0.65 * Math.min(1, s.hemiI * 0.5 + s.sunI * 0.2);
+    const 幅 = Math.ceil(this.域 - 0.05); u.uS.value = 幅; (u.uF.value as THREE.Vector4).set(p.x, p.z, -((this.ctx * TILE_UNITS) % (56 * 幅)), -((this.cty * TILE_UNITS) % (48 * 幅))); u.uK.value = this.天.雨 * 0.8; u.uB.value = 0.35 + 0.65 * Math.min(1, s.hemiI * 0.5 + s.sunI * 0.2);
     this.月.intensity += 闪 * 1.2 * (近?.强 ?? 0);
   }
 
@@ -319,22 +331,22 @@ export class 大海图 {
     const v = new THREE.Vector3(), 亮 = new THREE.Color().copy(s.sun).multiplyScalar(0.12 * s.sunI + 0.02).add(new THREE.Color().copy(s.sky).multiplyScalar(0.17 * s.hemiI));
     this.云.forEach((c, i) => {
       c.x += this.风.x * c.快 * dt; c.z += this.风.z * c.快 * dt * 0.7;
-      const X = 30, Z = 25; if (c.x > p.x + X) c.x -= X * 2; if (c.x < p.x - X) c.x += X * 2; if (c.z > p.z + Z) c.z -= Z * 2; if (c.z < p.z - Z) c.z += Z * 2;
-      const 高 = 3.4 + (i % 3) * 0.6; c.牌.position.set(c.x, 高, c.z); c.牌.quaternion.copy(机.quaternion); (c.牌.material as THREE.MeshBasicMaterial).color.copy(亮);
+      const X = 30 * this.域, Z = 25 * this.域, 片 = this.域 ** 0.6; if (c.x > p.x + X) c.x -= X * 2; if (c.x < p.x - X) c.x += X * 2; if (c.z > p.z + Z) c.z -= Z * 2; if (c.z < p.z - Z) c.z += Z * 2;
+      const 高 = 3.4 + (i % 3) * 0.6; c.牌.scale.setScalar(片); c.牌.position.set(c.x, 高, c.z); c.牌.quaternion.copy(机.quaternion); (c.牌.material as THREE.MeshBasicMaterial).color.copy(亮);
       const 乌 = Math.min(1, this.天.深 * 2.2); // 进了风暴，白云就没了
       v.set(c.x, 高, c.z).project(机); // 飘到船头上就让开，边上的也淡一点
       const 让 = Math.max(0, 1 - Math.hypot(v.x * 1.25, v.y * 1.1) / 0.75), 边 = Math.max(0, Math.max(Math.abs((c.x - p.x) / X), Math.abs((c.z - p.z) / Z)) - 0.85) / 0.15;
       c.隐.value = Math.min(1, Math.max(让 * 2.2, 边, 乌)); c.牌.visible = c.隐.value < 0.99;
-      const t = 高 / Math.max(0.35, s.sunDir.y); 云处.value[i].set(c.x - s.sunDir.x * t, c.z - s.sunDir.z * t, c.大 * 0.44, 0.36 * Math.min(1, s.sunI / 2.5) * (1 - Math.max(边, 乌)));
+      const t = 高 / Math.max(0.35, s.sunDir.y); 云处.value[i].set(c.x - s.sunDir.x * t, c.z - s.sunDir.z * t, c.大 * 0.44 * 片, 0.36 * Math.min(1, s.sunI / 2.5) * (1 - Math.max(边, 乌)));
     });
   }
   private 飞(_dt: number, p: { x: number; z: number }): void {
-    const m = new THREE.Matrix4(), 格 = this.鸟网.geometry.getAttribute('iG') as THREE.InstancedBufferAttribute;
+    const m = new THREE.Matrix4(), 格 = this.鸟网.geometry.getAttribute('iG') as THREE.InstancedBufferAttribute, 圈 = 64 * Math.ceil(this.域 - 0.05);
     for (let i = 0; i < 26; i++) {
       const 鹤 = i >= 20, 群 = 鹤 ? 9 : Math.floor(i / 5), a = hash2(i, 7, 202), b = hash2(i, 8, 202); let x: number, z: number, y: number, 右: boolean;
-      if (鹤) { const k = i - 20, t = ((this.时 * 1.1 + 30) % 64) - 32, 列 = Math.ceil(k / 2) * (k % 2 ? 1 : -1); x = p.x + t - Math.abs(列) * 0.55; z = p.z - 5 + 列 * 0.42 + Math.sin(this.时 * 0.2) * 1.5; y = 3.4; 右 = true; } // 排成人字的鹤
+      if (鹤) { const k = i - 20, t = ((this.时 * 1.1 + 圈 / 2 - 2) % 圈) - 圈 / 2, 列 = Math.ceil(k / 2) * (k % 2 ? 1 : -1); x = p.x + t - Math.abs(列) * 0.55; z = p.z - 5 + 列 * 0.42 + Math.sin(this.时 * 0.2) * 1.5; y = 3.4; 右 = true; } // 排成人字的鹤
       else { const 心 = [[0, 0, 2.6], [7, -4, 3], [31, 13, 2.4], [52, 27, 3.4]][群], w = (0.32 + a * 0.18) * (群 % 2 ? -1 : 1), t = this.时 * w + i * 1.9, R = 心[2] * (0.45 + b * 0.8);
-        const GX = this.ctx * TILE_UNITS + p.x, GZ = this.cty * TILE_UNITS + p.z, 近 = (g: number, 心: number) => 心 + 64 * Math.round((g - 心) / 64) - g; // 每群鸟有自己的海域，只在画外换地方
+        const GX = this.ctx * TILE_UNITS + p.x, GZ = this.cty * TILE_UNITS + p.z, 近 = (g: number, 心: number) => 心 + 圈 * Math.round((g - 心) / 圈) - g; // 每群鸟有自己的海域，只在画外换地方
         const gx = 群 ? p.x + 近(GX, 心[0]) - 心[0] : p.x, gz = 群 ? p.z + 近(GZ, 心[1]) - 心[1] : p.z; x = gx + 心[0] + Math.cos(t) * R; z = gz + 心[1] + Math.sin(t) * R * 0.7; y = 1.7 + a * 1.1 + Math.sin(this.时 * 0.7 + i) * 0.2; 右 = -Math.sin(t) * w > 0; }
       m.makeTranslation(x, y, z); this.鸟网.setMatrixAt(i, m); 格.setY(i, 右 ? 1 : -1); m.makeTranslation(x + y * 0.35, 0.03, z - y * 0.25); this.鸟影.setMatrixAt(i, m);
     }
@@ -345,7 +357,7 @@ export class 大海图 {
     const m = new THREE.Matrix4(), 物格 = this.物网.geometry.getAttribute('iG') as THREE.InstancedBufferAttribute; let 物 = 0, 影 = 0;
     for (const q of this.海物) {
       if (q.种 === '岛') continue;
-      const w = this.到景([(((q.x / 8) % 360) + 360) % 360 - 180, 90 - q.z / 8]); if (Math.abs(w.x - p.x) > 30 || Math.abs(w.z - p.z) > 26) continue;
+      const w = this.到景([(((q.x / 8) % 360) + 360) % 360 - 180, 90 - q.z / 8]); if (Math.abs(w.x - p.x) > this.远 + 5 || Math.abs(w.z - p.z) > this.远 + 3) continue;
       let 籽 = 0; for (const c of q.id) 籽 = (籽 * 31 + c.charCodeAt(0)) % 9973;
       const 镜 = Math.sin(q.向) >= 0 ? 1 : -1;
       if (q.种 === '鲸' || q.种 === '海豚') {

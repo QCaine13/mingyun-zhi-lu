@@ -42,7 +42,8 @@ export class Input {
       (e) => {
         if (!this.enabled || (e.target as HTMLElement | null)?.id !== 'app') return;
         e.preventDefault();
-        this.wheelHandler?.(e.deltaY);
+        // a trackpad pinch arrives as ctrl+wheel with tiny deltas
+        this.wheelHandler?.(e.ctrlKey ? Math.max(-120, Math.min(120, e.deltaY * 8)) : e.deltaY);
       },
       { passive: false },
     );

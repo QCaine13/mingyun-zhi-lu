@@ -9,13 +9,13 @@ import { 泊水 } from '../src/命运/海图/小城.ts';
 
 // 航行要用到画面的类型，经济本体没有类型声明：照别的测试的办法动态引进来
 type 点 = { x: number; z: number }; type 去处 = { 点: 点; 港?: string }; type 航单 = { 处: 点; 航?: number; 到: 去处 | null; T: number; 几季?: number };
-interface 船 { 处: 点; 航: number; T: number; 到了: string | null; 终: 去处 | null; 几季: number | null; 舵: { x: number; y: number } | null; 催: boolean; 泊着: boolean; 近港: string | null; 天气: { 深: number }; 走(dt: number): void; 去(到: 去处 | null): boolean; 转自由(留终?: boolean): void; 等风(): void }
+interface 船 { 处: 点; 航: number; T: number; 到了: string | null; 终: 去处 | null; 几季: number | null; 舵: { x: number; y: number } | null; 转: number; 加: number; 帆: number; 速: number; 催: boolean; 泊着: boolean; 近港: string | null; 天气: { 深: number }; 走(dt: number): void; 去(到: 去处 | null): boolean; 转自由(留终?: boolean): void; 等风(): void }
 const 载 = (p: string): Promise<Record<string, unknown>> => import(new URL(p, import.meta.url).href);
 const 航行 = (await 载('../src/命运/海图/航行.ts')).航行 as new (...a: unknown[]) => 船;
 const 本体 = (await 载('../../世界/经济本体.mjs')).default as { 天气: 天气表 };
 
 const { world: w } = loadWorld(), 天 = new 天候(w, 本体.天气, 1234), 册 = new 见闻册(w, 1234);
-const 假图 = () => ({ 风: { x: 0, z: 0, k: 0 }, 浪向: { x: 0, z: 0 }, 路船: [] as object[], scene: { remove() {} }, cam: { setDistance() {} }, 光: { setContinuousDaylight() {} }, 画() {}, 加路船(this: { 路船: object[] }, 种: string) { this.路船.push({ 影: { 种, 牌: null }, 经: 0, 纬: 89, 航: 0 }); }, 是水: (_: unknown, 粗: () => boolean) => 粗() });
+const 假图 = () => ({ 望: 1, 远: 24, 风: { x: 0, z: 0, k: 0 }, 浪向: { x: 0, z: 0 }, 路船: [] as object[], scene: { remove() {} }, cam: { setDistance() {} }, 光: { setContinuousDaylight() {} }, 画() {}, 加路船(this: { 路船: object[] }, 种: string) { this.路船.push({ 影: { 种, 牌: null }, 经: 0, 纬: 89, 航: 0 }); }, 是水: (_: unknown, 粗: () => boolean) => 粗() });
 const 起 = (单: Partial<航单>, 用: { 丢?: number } = {}) => {
   const 换: number[] = [], 话: string[] = [], 见: string[] = [];
   const 程 = new 航行(假图(), w, 天, 册, [{ 港: 'fujian', 点: 泊水(w, 'fujian') }, { 港: 'manila', 点: 泊水(w, 'manila') }, { 港: 'london', 点: 泊水(w, 'london') }], { 处: 泊水(w, 'fujian'), 到: null, T: 20, ...单 }, { 说: (s: string) => void 话.push(s), 丢货: () => { 用.丢 = (用.丢 ?? 0) + 1; return '茶'; }, 换季: (n: number) => void 换.push(n), 见: (q: { id: string }) => void 见.push(q.id), 用过: () => false });
@@ -39,6 +39,21 @@ test('掌着舵往哪按就往哪走，撞不上岸；到了港口边上才能�
   const { 程 } = 起({}); assert.equal(程.近港, 'fujian');
   开(程, 60, (t) => { const a = t * 0.7; 程.舵 = { x: Math.sin(a), y: Math.cos(a) }; assert.ok(是海(w, 程.处.x, 程.处.z)); });
   程.舵 = null; assert.ok(程.去({ 点: 泊水(w, 'manila'), 港: 'manila' })); 开(程, 200); assert.equal(程.到了, 'manila');
+});
+
+test('键盘开船：上加速，下减速到停，左右转舵；松手保持原来的快慢和方向', () => {
+  const { 程 } = 起({ 处: 点到([-30, 5]), 航: 0, T: 20.2 }); 开(程, 4); const 满速 = 程.速; assert.ok(满速 > 3);
+  程.加 = -1; 开(程, 0.5); 程.加 = 0; 开(程, 3); assert.ok(程.帆 > 0.3 && 程.帆 < 0.8 && 程.速 < 满速 * 0.8 && 程.速 > 0.5, `半帆 ${程.帆} ${程.速}`);
+  程.加 = -1; 开(程, 1.5); 程.加 = 0; 开(程, 2); assert.ok(程.泊着); assert.equal(程.速, 0);
+  const 停 = { ...程.处 }, 向 = 程.航; 程.转 = 1; 开(程, 1); 程.转 = 0; 开(程, 1); assert.ok(程.航 - 向 > 0.6 && 程.航 - 向 < 1.6, '停着也能往右掉头'); assert.ok(距(程.处, 停) < 0.01, '停着不挪窝');
+  程.加 = 1; 开(程, 1.5); 程.加 = 0; 开(程, 3); assert.equal(程.帆, 1); assert.ok(程.速 > 满速 * 0.7);
+  const 前 = 程.航; 程.转 = -1; 开(程, 1); 程.转 = 0; 开(程, 1); const 后 = 程.航; assert.ok(前 - 后 > 1 && 前 - 后 < 2, `一秒转了 ${前 - 后}`); 开(程, 3); assert.ok(Math.abs(程.航 - 后) < 0.02, '松了舵就照直走');
+});
+
+test('照商路走时也能减速停船、转舵：松了舵自己找回航线，停太久就改成照实过日子', () => {
+  const { 程 } = 起({ 处: 泊水(w, 'lisbon'), 到: { 点: 泊水(w, 'salvador'), 港: 'salvador' }, 几季: 2 }); 开(程, 12); 程.转 = 1; 开(程, 1.2); 程.转 = 0; 开(程, 300); assert.equal(程.到了, 'salvador'); assert.equal(程.几季, 2);
+  const 乙 = 起({ 处: 泊水(w, 'lisbon'), 到: { 点: 泊水(w, 'salvador'), 港: 'salvador' }, 几季: 2 }).程; 开(乙, 8); 乙.加 = -1; 开(乙, 2); 乙.加 = 0; const 停 = { ...乙.处 }; 开(乙, 20); assert.ok(距(乙.处, 停) < 0.5, '停了船不会被挪走');
+  开(乙, 150); assert.equal(乙.几季, null); 乙.加 = 1; 开(乙, 2); 乙.加 = 0; 开(乙, 400); assert.equal(乙.到了, 'salvador');
 });
 
 test('下了锚就停住；点海面开过去，到了停下', () => {
