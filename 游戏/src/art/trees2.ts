@@ -1,13 +1,14 @@
 // Tropical tree billboards (coconut palm, oil palm, mangrove, silk-cotton / kapok, baobab, banana
-// clump, areca palm): a SECOND alpha-cut atlas, so the first one (trees.ts) and every port that only
-// uses it stay byte-identical; ports with tropical species draw one more tree mesh (+1 call per pass,
-// +1 for the swaying variant). Same technique as trees.ts: 16 texels per unit, sprite bottom on the
-// trunk foot, crossed cards built by buildPort's P.tree, swaying via the animated layer.
+// clump, areca palm) and East Asian ones (banyan, bamboo, cherry, maple, willow, red pine): a SECOND alpha-cut
+// atlas, so the first one (trees.ts) and every port that only uses it stay byte-identical; ports
+// with these species draw one more tree mesh (+1 call per pass, +1 for the swaying variant). Same
+// technique as trees.ts: 16 texels per unit, sprite bottom on the trunk foot, crossed cards built
+// by buildPort's P.tree, swaying via the animated layer.
 import { Pix, type Ramp, clamp01, hex, pick, ramp, rng } from './pixel';
 import { BARK, LEAF, type Blob, canopy, outline, trunk } from './trees';
 const softOutline = (p: Pix) => p.outline((c) => [c[0] * 0.8, c[1] * 0.82, c[2] * 0.8]);
 
-export const TREE2_ATLAS_W = 832;
+export const TREE2_ATLAS_W = 976;
 export const TREE2_ATLAS_H = 128;
 
 const FROND = ramp('#33461f', '#4a6428', '#628233', '#7c9e3d', '#98b84b', '#b5cf5e');
@@ -331,6 +332,59 @@ function maple(): Pix {
   for (let y = 48; y < 56; y++) for (let k = 0; k < 4; k++) p.put(24 + k - (y > 53 && k === 0 ? 1 : 0), y, CHERRY_BARK[k === 0 ? 3 : k === 3 ? 0 : 2]);
   return p;
 }
+const WILLOW = ramp('#1f2e18', '#304a20', '#48662a', '#648535', '#86a647', '#abc663');
+
+/** Weeping willow, the tree of canal banks (Suzhou, Edo's moats, the Grand Canal): a leaning forked trunk, a loose round head, and curtains of thin twigs hanging almost to the ground. */
+function willow(): Pix {
+  const p = new Pix(80, 80), r = rng(173);
+  // the outline of the head at x; the twigs start at or inside it
+  const crown = (x: number) => 7 + ((x - 40) / 33) ** 2 * 17;
+  const twigs = (step: number, tone: number, drop: number, gap: number, inside: number) => {
+    for (let x = 7; x <= 73; x += step) {
+      if (r() < gap) continue;
+      const y0 = crown(x) + inside * r(), out = (x - 40) / 33, len = drop * (0.66 + r() * 0.34) * (1 - Math.abs(out) * 0.2), swing = r() * 1.6 - 0.8;
+      for (let i = 0; i < len; i++) {
+        const t = i / len, px = Math.round(x + out * Math.sin(t * Math.PI * 0.5) * 4 + Math.sin(t * 3 + x) * swing), py = Math.round(y0 + i);
+        if (py > 73) break;
+        p.put(px, py, WILLOW[Math.max(0, Math.min(5, tone + (i % 5 === 0 ? 1 : 0) - (t > 0.8 ? 1 : 0) - (x > 54 ? 1 : 0)))]);
+        // small leaves to one side of the twig, thinning out toward its tip
+        if ((i + x) % 3 === 0 && t < 0.92) p.put(px + (i % 2 ? 1 : -1), py, WILLOW[Math.max(0, tone - (i % 2 ? 1 : 0))]);
+      }
+    }
+  };
+  twigs(2, 1, 54, 0.04, 10);
+  for (let y = 30; y < 80; y++) { const w = y > 76 ? 7 : y > 60 ? 5 : 4, x0 = Math.round(41 - Math.sin((80 - y) * 0.05) * 4) - (y > 76 ? 1 : 0); for (let k = 0; k < w; k++) p.put(x0 + k, y, CHERRY_BARK[y % 6 === 0 && k < w - 1 ? 1 : k === 0 ? 3 : k === w - 1 ? 0 : 2]); }
+  for (const [x, y, w] of [[20, 24, 3], [60, 25, 3], [33, 14, 3], [49, 15, 3]] as const) branch(p, 38, 38, x, y, w, CHERRY_BARK);
+  canopy(p, [{ x: 40, y: 17, r: 22, ry: 11 }, { x: 24, y: 22, r: 13, ry: 9 }, { x: 57, y: 22, r: 13, ry: 9 }], WILLOW.slice(0, 5), 173, 0.9);
+  twigs(2, 2, 46, 0.45, 12);
+  twigs(3, 3, 42, 0.2, 7);
+  twigs(4, 4, 30, 0.25, 4);
+  softOutline(p);
+  return p;
+}
+/** East Asian pine (black / red pine): a crooked trunk, foliage in flat separate layers with sky between them.
+ * Needles lighter and bluer than grass, bark low in red (warm light turns a brown trunk brick-red). */
+const PINE_NEEDLE = ramp('#1a3229', '#2a4d3c', '#3d6a4e', '#57875f', '#78a474', '#9fc08e');
+const PINE_BARK = ramp('#282520', '#3c372e', '#524b3e', '#686050', '#7f7663');
+function redPine(): Pix {
+  const p = new Pix(64, 72);
+  const mid = (y: number) => 33 + Math.sin((72 - y) * 0.085) * 5 - (72 - y) * 0.03; // the bend of the trunk
+  for (const [y0, x, y, w] of [[52, 53, 44, 2], [44, 11, 38, 2], [34, 51, 28, 2], [27, 15, 22, 2]] as const) branch(p, Math.round(mid(y0)), y0, x, y, w, PINE_BARK);
+  for (let y = 9; y < 72; y++) {
+    const w = y > 69 ? 8 : y > 60 ? 5 : y > 34 ? 4 : 3, x0 = Math.round(mid(y)) - (w >> 1);
+    for (let k = 0; k < w; k++) p.put(x0 + k, y, PINE_BARK[Math.max(0, (k === 0 ? 4 : k === w - 1 ? 1 : 3) - ((y * 7 + k * 3) % 5 === 0 ? 1 : 0))]);
+  }
+  const pads: Blob[][] = [
+    [{ x: 52, y: 42, r: 10, ry: 4.4 }, { x: 45, y: 44, r: 7, ry: 3.2 }],
+    [{ x: 12, y: 36, r: 11.5, ry: 4.8 }, { x: 22, y: 38, r: 8, ry: 3.6 }],
+    [{ x: 50, y: 26, r: 13, ry: 5.2 }, { x: 40, y: 28, r: 8, ry: 3.8 }],
+    [{ x: 14, y: 20, r: 13, ry: 5.4 }, { x: 25, y: 22, r: 8, ry: 3.8 }],
+    [{ x: 34, y: 9, r: 17, ry: 6 }, { x: 23, y: 12, r: 10, ry: 4.4 }, { x: 47, y: 12, r: 10, ry: 4.4 }, { x: 35, y: 5, r: 9, ry: 4 }],
+  ];
+  pads.forEach((pad, i) => canopy(p, pad, PINE_NEEDLE, 181 + i, 0.5));
+  softOutline(p);
+  return p;
+}
 const BARK_GREY2 = ramp('#2e2a25', '#443e36', '#5c5448', '#776d5d', '#918674');
 
 const SPRITES2: [string, () => Pix, [number, number]][] = [
@@ -345,6 +399,8 @@ const SPRITES2: [string, () => Pix, [number, number]][] = [
   ['bamboo', bamboo, [48, 88]],
   ['sakura', sakura, [72, 72]],
   ['maple', maple, [52, 56]],
+  ['willow', willow, [80, 80]],
+  ['redpine', redPine, [64, 72]],
 ];
 
 export interface TreeRect2 {

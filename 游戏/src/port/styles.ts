@@ -32,6 +32,8 @@ export const STYLES = [
   { id: 'english', label: '英格兰·伦敦', ready: true },
   { id: 'italian', label: '意大利', ready: true },
   { id: 'french', label: '法国', ready: true },
+  { id: 'korean', label: '朝鲜', ready: true },
+  { id: 'ryukyuan', label: '琉球', ready: true },
 ] as const;
 
 /** Building function types. `functional` buildings must have a free, reachable door cell. */
@@ -386,6 +388,10 @@ export const TREE_VARIANTS = [
   { id: 12, label: '槟榔树' },
   { id: 13, label: '樱树' },
   { id: 14, label: '红枫' },
+  { id: 15, label: '柳树' },
+  { id: 16, label: '白杨' },
+  { id: 17, label: '阔叶树（各处一样）' },
+  { id: 18, label: '松树（各处一样）' },
 ] as const;
 
 /** NPC sprite palettes (names match src/art/placeholderCharacter.ts PALETTES). */

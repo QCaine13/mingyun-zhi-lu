@@ -36,6 +36,8 @@ export function fieldSpec(shape: string, field: string): FieldSpec {
         : { kind: 'vec', label: '尺寸', n: 3, names: ['宽', '高', '深'], min: L.size.min, max: L.size.max, step: 1 / 16, hint: '宽 = 左右，高 = 上下，深 = 前后' };
     case 'radius':
       return shape === 'light' ? { kind: 'num', label: '照亮半径', min: L.lightRadius.min, max: L.lightRadius.max, step: 0.5 } : { kind: 'num', label: '半径', min: L.radius.min, max: L.radius.max, step: 1 / 16 };
+    case 'topRadius':
+      return { kind: 'num', label: '顶端半径', min: 0, max: L.radius.max, step: 1 / 16, hint: '比半径小就收成一堆或一个尖；不写 = 与半径相同' };
     case 'height':
       return shape === 'cards-along' ? { kind: 'range', label: '挂片高（最小–最大）', min: L.size.min, max: L.size.max, step: 0.05 } : { kind: 'num', label: '高度', min: L.size.min, max: L.size.max, step: 1 / 16 };
     case 'segments':

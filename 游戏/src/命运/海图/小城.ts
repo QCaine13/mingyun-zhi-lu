@@ -196,6 +196,50 @@ export const 城样们: Record<string, 城样> = {
     { x: 12, z: 1, w: 3, d: 3, kind: 'landmark', floors: 4, floorHeight: 1.7, roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 1 }, { x: 0, z: 0, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 3 }, { x: 6, z: 0, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 5 },
     { x: 0, z: 7, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'timber', variant: 1 }, { x: 6, z: 7, w: 4, d: 4, kind: 'house', roofTile: 'slate', wall: 'whitewash', variant: 8 }, { x: 11, z: 7, w: 5, d: 4, kind: 'warehouse', floors: 1, roofTile: 'slate', wall: 'whitewash', variant: 2 },
   ] },
+  // 台湾府：天妃宫的红瓦庙，海边一座荷兰人留下的旧砖台，几间茅草竹屋
+  台湾府: { 风格: 'chinese', 宽: 18, 深: 13, 高: 10, 比: 0.13, 屋: [
+    { x: 1, z: 0, w: 7, d: 6, kind: 'temple', wall: 'brick', variant: 2 }, { x: 11, z: 1, w: 6, d: 5, kind: 'landmark', style: 'northern', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 1 },
+    { x: 0, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'adobe', variant: 1 }, { x: 7, z: 9, w: 4, d: 4, kind: 'house', wall: 'brick', variant: 5 }, { x: 13, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'timber', variant: 3 },
+  ] },
+  // 广州：越秀山上的五层楼、怀圣寺的光塔，几间锅耳山墙的青砖屋
+  广州: { 风格: 'chinese', 宽: 16, 深: 12, 高: 11, 比: 0.12, 屋: [
+    { x: 6, z: 0, w: 8, d: 5, kind: 'landmark', floors: 5, floorHeight: 1.8, roof: 'hip', roofTile: 'glazed', wall: 'brick', variant: 1 }, { x: 1, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 1.7, roof: 'dome', wall: 'plaster', features: ['belltower'], variant: 1 },
+    { x: 1, z: 8, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 1 }, { x: 9, z: 8, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'brick', features: ['crenellated'], variant: 6 },
+  ] },
+  // 苏州：北寺塔、水城门一样的城楼、一片马头墙
+  苏州: { 风格: 'chinese', 宽: 22, 深: 16, 高: 15, 比: 0.14, 屋: [
+    { x: 1, z: 0, w: 4, d: 4, kind: 'landmark', floors: 6, floorHeight: 2, roof: 'hip', roofTile: 'slate', wall: 'whitewash', features: ['belltower'], variant: 11 }, { x: 8, z: 1, w: 7, d: 5, kind: 'temple', roofTile: 'slate', wall: 'whitewash', variant: 11 }, { x: 17, z: 1, w: 5, d: 4, kind: 'landmark', floors: 2, floorHeight: 2.6, roof: 'hip', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 1 },
+    { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 1 }, { x: 7, z: 11, w: 6, d: 4, kind: 'warehouse', roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 1 }, { x: 15, z: 10, w: 6, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 6 },
+  ] },
+  // 天津：鼓楼的砖台、天后宫，几栋青砖硬山房
+  天津: { 风格: 'chinese', 宽: 18, 深: 14, 高: 11, 比: 0.13, 屋: [
+    { x: 1, z: 0, w: 6, d: 6, kind: 'landmark', floors: 2, floorHeight: 3, roof: 'hip', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 1 }, { x: 10, z: 0, w: 7, d: 6, kind: 'temple', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 11 },
+    { x: 0, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 1 }, { x: 6, z: 9, w: 5, d: 4, kind: 'warehouse', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 1 }, { x: 13, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 6 },
+  ] },
+  // 旅顺：小庙和几间海草顶的石头屋
+  旅顺: { 风格: 'chinese', 宽: 14, 深: 10, 高: 6, 比: 0.11, 屋: [
+    { x: 8, z: 0, w: 5, d: 4, kind: 'temple', roofTile: 'slate', wall: 'brick', features: ['crenellated'], variant: 11 }, { x: 0, z: 1, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 2, z: 6, w: 4, d: 4, kind: 'house', roofTile: 'plastered', wall: 'stone', variant: 3 }, { x: 8, z: 6, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'stone', variant: 5 },
+  ] },
+  // 鹿儿岛：没有天守的藩主屋形、神社，几间町家
+  鹿儿岛: { 风格: 'japanese', 宽: 16, 深: 13, 高: 8, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 8, d: 5, kind: 'palace', roof: 'hip', roofTile: 'slate', wall: 'whitewash', variant: 1 }, { x: 10, z: 0, w: 6, d: 5, kind: 'temple', roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 2 },
+    { x: 0, z: 8, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'timber', variant: 1 }, { x: 6, z: 8, w: 5, d: 4, kind: 'warehouse', roofTile: 'slate', wall: 'whitewash', variant: 2 }, { x: 12, z: 8, w: 4, d: 4, kind: 'house', roofTile: 'slate', wall: 'timber', variant: 8 },
+  ] },
+  // 江户：白墙的城楼和御门、寺院大殿，一大片町家
+  江户: { 风格: 'japanese', 宽: 22, 深: 16, 高: 13, 比: 0.14, 屋: [
+    { x: 1, z: 0, w: 6, d: 5, kind: 'landmark', floors: 3, floorHeight: 2.4, roof: 'hip', roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 1 }, { x: 9, z: 0, w: 8, d: 7, kind: 'temple', roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 2 }, { x: 18, z: 1, w: 4, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 3 },
+    { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'timber', variant: 1 }, { x: 6, z: 11, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'plaster', variant: 3 }, { x: 12, z: 11, w: 4, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 5 }, { x: 17, z: 10, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'timber', variant: 8 },
+  ] },
+  // 那霸：山上的王城、海口的石垒，几间草顶屋
+  那霸: { 风格: 'ryukyuan', 宽: 18, 深: 13, 高: 9, 比: 0.12, 屋: [
+    { x: 5, z: 0, w: 9, d: 6, kind: 'palace', roof: 'hip', wall: 'timber', variant: 1 }, { x: 0, z: 2, w: 4, d: 4, kind: 'landmark', floors: 1, roof: 'flat', wall: 'stone', features: ['crenellated'], variant: 1 },
+    { x: 0, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'timber', variant: 1 }, { x: 7, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'terracotta', wall: 'timber', variant: 2 }, { x: 13, z: 9, w: 4, d: 4, kind: 'house', roofTile: 'plastered', wall: 'timber', variant: 3 },
+  ] },
+  // 釜山：石头城门、海边的楼亭、一片草顶屋
+  釜山: { 风格: 'korean', 宽: 18, 深: 13, 高: 9, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 5, kind: 'landmark', floors: 2, floorHeight: 3, roof: 'hip', roofTile: 'slate', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 10, z: 0, w: 7, d: 5, kind: 'palace', roof: 'hip', roofTile: 'slate', wall: 'plaster', variant: 1 },
+    { x: 0, z: 8, w: 5, d: 4, kind: 'house', roofTile: 'plastered', wall: 'adobe', variant: 1 }, { x: 7, z: 9, w: 4, d: 4, kind: 'house', roofTile: 'plastered', wall: 'adobe', variant: 3 }, { x: 13, z: 8, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'plaster', variant: 5 },
+  ] },
   萨尔瓦多: { 风格: 'iberian', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
     { x: 6, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, wall: 'stone', features: ['belltower'], variant: 6 }, { x: 0, z: 3, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 1 }, { x: 15, z: 3, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 6 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 9 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 12 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 14 },
   ] },
@@ -212,6 +256,8 @@ export const 城样们: Record<string, 城样> = {
   石村: { 风格: 'northern', 宽: 11, 深: 8, 高: 6, 比: 0.1, 屋: [{ x: 0, z: 0, w: 4, d: 3, wall: 'stone', roofTile: 'slate', variant: 1 }, { x: 6, z: 0, w: 4, d: 3, wall: 'timber', variant: 3 }, { x: 3, z: 5, w: 4, d: 3, wall: 'stone', roofTile: 'slate', variant: 5 }] },
   石屋: { 风格: 'italian', 宽: 13, 深: 9, 高: 9, 比: 0.1, 屋: [{ x: 0, z: 0, w: 5, d: 5, kind: 'landmark', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 3 }, { x: 7, z: 0, w: 5, d: 4, floors: 2, wall: 'plaster', variant: 2 }, { x: 1, z: 6, w: 4, d: 3, wall: 'stone', variant: 4 }, { x: 8, z: 6, w: 4, d: 3, wall: 'plaster', variant: 6 }] },
   棕村: { 风格: 'swahili', 宽: 11, 深: 8, 高: 5, 比: 0.1, 屋: [{ x: 0, z: 0, w: 4, d: 3, wall: 'timber', roof: 'hip', variant: 1 }, { x: 6, z: 0, w: 4, d: 3, wall: 'timber', roof: 'hip', variant: 3 }, { x: 3, z: 5, w: 4, d: 3, wall: 'timber', roof: 'hip', variant: 5 }] },
+  琉村: { 风格: 'ryukyuan', 宽: 11, 深: 8, 高: 5, 比: 0.1, 屋: [{ x: 0, z: 0, w: 4, d: 3, kind: 'house', roofTile: 'plastered', wall: 'timber', variant: 1 }, { x: 6, z: 0, w: 4, d: 3, kind: 'house', roofTile: 'plastered', wall: 'timber', variant: 3 }, { x: 3, z: 5, w: 4, d: 3, kind: 'house', roofTile: 'plastered', wall: 'timber', variant: 5 }] },
+  韩村: { 风格: 'korean', 宽: 11, 深: 8, 高: 5, 比: 0.1, 屋: [{ x: 0, z: 0, w: 4, d: 3, kind: 'house', roofTile: 'plastered', wall: 'stone', variant: 1 }, { x: 6, z: 0, w: 4, d: 3, kind: 'house', roofTile: 'plastered', wall: 'adobe', variant: 3 }, { x: 3, z: 5, w: 4, d: 3, kind: 'house', roofTile: 'plastered', wall: 'stone', variant: 5 }] },
 };
 /** 站：引擎港口 id、岸上那座城的中文名、经纬、用哪个摆件。内陆的城写它的外港（阿勒颇的船停在伊斯肯德伦） */
 export const 站: [string, string, number, number, string][] = [
@@ -256,14 +302,23 @@ export const 站: [string, string, number, number, string][] = [
   ['ningbo', '宁波', 121.56, 29.87, '宁波'],
   ['hakata', '博多', 130.41, 33.6, '博多'],
   ['osaka', '大坂', 135.47, 34.68, '大坂'],
+  ['taiwanfu', '台湾府', 120.2, 22.99, '台湾府'],
+  ['guangzhou', '广州', 113.25, 23.12, '广州'],
+  ['suzhou', '刘河口', 121.28, 31.51, '苏州'],
+  ['tianjin', '大沽口', 117.7, 38.97, '天津'],
+  ['lushun', '旅顺', 121.25, 38.81, '旅顺'],
+  ['kagoshima', '鹿儿岛', 130.56, 31.59, '鹿儿岛'],
+  ['edo', '江户', 139.77, 35.68, '江户'],
+  ['naha', '那霸', 127.68, 26.21, '那霸'],
+  ['busan', '釜山', 129.03, 35.1, '釜山'],
   ['elmina', '埃尔米纳', -1.35, 5.08, '埃尔米纳'],
   ['salvador', '萨尔瓦多', -38.51, -12.97, '萨尔瓦多'],
   ['havana', '哈瓦那', -82.35, 23.15, '哈瓦那'],
   ['veracruz', '韦拉克鲁斯', -96.13, 19.2, '韦拉克鲁斯'],
-  ['yuegang', '月港', 117.85, 24.41, '闽村'], ['canton', '广州', 113.25, 23.12, '闽村'],
+  ['yuegang', '月港', 117.85, 24.41, '闽村'],
 ];
 /** 船从哪儿下水：港口本来的经纬。摆件可能为了站稳挪到半岛另一侧，不能拿它找水 */
 export const 泊处 = (id: string): [number, number] => { const q = 站.find((s) => s[0] === id); if (!q) throw new Error(`站 表里没有 ${id}`); return [q[2], q[3]]; };
-/** 海湾太窄、按“近处找宽水”会找到半岛另一边去的，直接写船停在哪：布里斯托尔的船进布里斯托尔湾，不停在英吉利海峡；南特的大船停在卢瓦尔河口；阿姆斯特丹的大船在北边特塞尔锚地等风，鹿特丹的停在马斯河口外，米德尔堡的停在瓦尔赫伦岛西南的水道口——照近水找，三座城的船会挤在一起，一出港就到 */
-const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17], amsterdam: [4.5, 52.97], rotterdam: [3.95, 51.97], middelburg: [3.3, 51.4], osaka: [135.25, 34.52] };
+/** 海湾太窄、按“近处找宽水”会找到半岛另一边去的，直接写船停在哪：布里斯托尔的船进布里斯托尔湾，不停在英吉利海峡；南特的大船停在卢瓦尔河口；阿姆斯特丹的大船在北边特塞尔锚地等风，鹿特丹的停在马斯河口外，米德尔堡的停在瓦尔赫伦岛西南的水道口——照近水找，三座城的船会挤在一起，一出港就到；江户的停在浦贺口外、广州的停在虎门外、鹿儿岛的停在锦江湾口，里头的湾弯来弯去，船自己钻不进去 */
+const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17], amsterdam: [4.5, 52.97], rotterdam: [3.95, 51.97], middelburg: [3.3, 51.4], osaka: [135.25, 34.52], taiwanfu: [120.08, 22.99], guangzhou: [113.55, 22.4], suzhou: [121.6, 31.4], tianjin: [117.85, 38.93], lushun: [121.25, 38.72], kagoshima: [130.65, 31.0], edo: [139.7, 34.9], naha: [127.45, 26.1], busan: [129.06, 35.05] };
 export const 泊水 = (w: World, id: string): 点 => (湾里[id] ? 点到(湾里[id]) : 近水(w, 泊处(id)));

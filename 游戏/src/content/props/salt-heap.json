@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "id": "salt-heap",
+  "label": "盐堆",
+  "category": "clutter",
+  "placement": { "kind": "rect", "w": 3, "d": 3 },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "foot", "shape": "cylinder", "material": "salt", "at": [0, 0, -0.1], "radius": 1.38, "topRadius": 0.86, "height": 0.42, "segments": 12 },
+    { "id": "waist", "shape": "cylinder", "material": "salt", "at": [0, 0.42, -0.1], "radius": 0.86, "topRadius": 0.3, "height": 0.5, "segments": 12 },
+    { "id": "tip", "shape": "cylinder", "material": "salt", "at": [0, 0.92, -0.1], "radius": 0.3, "topRadius": 0, "height": 0.16, "segments": 12 },
+    { "id": "side", "shape": "cylinder", "material": "salt", "at": [-0.74, 0, 0.74], "radius": 0.72, "topRadius": 0.3, "height": 0.36, "segments": 9 },
+    { "id": "side-tip", "shape": "cylinder", "material": "salt", "at": [-0.74, 0.36, 0.74], "radius": 0.3, "topRadius": 0, "height": 0.13, "segments": 9 },
+    { "id": "fresh", "shape": "cylinder", "material": "salt", "at": [0.88, 0, 0.84], "radius": 0.54, "topRadius": 0, "height": 0.38, "segments": 8 }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": {},
+    "japanese": {},
+    "french": {},
+    "korean": {},
+    "ryukyuan": {}
+  },
+  "budget": { "triangles": 200 },
+  "notes": "露天的盐堆：一大堆，脚边两小堆。占 3×3 格、挡路、不挡视线。盐场、盐码头用（天津的盐坨）；要更大就几堆挨着摆。"
+}

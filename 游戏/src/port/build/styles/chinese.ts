@@ -13,8 +13,9 @@ import * as THREE from 'three';
 import { ATLAS, ATLAS_H, ATLAS_W } from '../../../art/atlas';
 import { type Geo, type Tint, type V3, box, cylinder, norm } from '../../kit';
 import type { Building, BuildingKind } from '../../layout';
-import { WHITE, adecal, asz, battlements, bays, crates, flagpole, mul, shipyardShed, signFace, surf, timberStack, windowAt } from '../common';
-import { type Face, disc, facesOf, fbox, fp, fquad, ring } from '../geom';
+import { BEAST, EARTH_ROOF, MINARET_PORCH, STOREY_EAVE, THATCH_ROLL, THATCH_S, WOK_COPING, type ChineseLocal, beastHalf, beastScale, chineseLocal, drumTower, grandKind, hardRidge, hardRoof, hipFlick, isHard, minaret, storeys, thatchOf, wokEar } from '../../heightsChinese';
+import { WHITE, adecal, asz, battlements, bays, crates, flagpole, mul, shipyardShed, signFace, surf as plain, timberStack, windowAt } from '../common';
+import { type Face, archBay, archPoints, disc, facesOf, fbox, fp, fquad, ring } from '../geom';
 import { AWNING_FLUTTER, SIGN_SWAY } from '../motion';
 import { balustrade, curtainWall, fountainWater, gateArch, jars, wallTower } from '../props';
 import type { MatKey } from '../materials';
@@ -32,8 +33,46 @@ const RED: Surface = { mat: 'wood', tint: [0.5, 0.115, 0.07] };
 const DARK: Surface = { mat: 'wood', tint: [0.23, 0.12, 0.07] };
 const BROWN: Surface = { mat: 'wood', tint: [0.42, 0.23, 0.12] };
 const BAMBOO: Tint = [0.86, 0.72, 0.36];
+// other provinces (heightsChinese.ts chineseLocal)
+/** a surface whose texture is laid smaller than the rest: dressed-stone courses at half size are the big grey bricks of the north and Canton */
+type Laid = Surface & { fine?: number };
+const greyBrick = (tint: Tint): Laid => ({ mat: 'ashlar', tint, fine: 2 });
+const GREY_BRICKS: Laid[] = ([[0.33, 0.39, 0.52], [0.3, 0.36, 0.48], [0.37, 0.42, 0.53], [0.32, 0.37, 0.47]] as const).map(greyBrick);
+const RIDGE_BRICK: Surface = { mat: 'limewash', tint: [0.2, 0.215, 0.24] };
+const SOOT: Surface = { mat: 'limewash', tint: [0.05, 0.055, 0.065] };
+const EARTH_WALL: Surface = { mat: 'daub', tint: [0.86, 0.84, 0.76] };
+const DAUB: Surface = { mat: 'daub', tint: [1.06, 0.94, 0.7] };
+const CANE: Surface = { mat: 'palmRib', tint: [1.6, 1.5, 1.0] };
+const RUBBLE: Surface = { mat: 'coralRag', tint: [0.58, 0.54, 0.5] };
+const SEAWEED: Surface = { mat: 'makuti', tint: [0.98, 1.1, 1.42] };
+const STRAW: Surface = { mat: 'makuti', tint: [1.2, 1.13, 0.92] };
+const RED_WALL: Surface = { mat: 'limewash', tint: [0.47, 0.125, 0.085] };
+const RED_STONE: Surface = { mat: 'sandstone', tint: [0.9, 0.42, 0.38] };
 
 type KFn = (m: MatKey, t?: Tint) => Geo;
+type UV = readonly [number, number];
+const along = (p: V3, a: V3) => p[0] * a[0] + p[1] * a[1] + p[2] * a[2];
+/** the builder of a surface; a `fine` one gets its texture coordinates multiplied */
+function surf(c: BCtx, s: Laid): Geo {
+  const g = plain(c, s);
+  const k = s.fine;
+  if (!k) return g;
+  const m = (t: UV): [number, number] => [t[0] * k, t[1] * k];
+  const quad: Geo['quad'] = (a, b, d, e, uv, facing, shade) => g.quad(a, b, d, e, [m(uv[0]), m(uv[1]), m(uv[2]), m(uv[3])], facing, shade);
+  const tri: Geo['tri'] = (a, b, d, uv, facing, shade) => g.tri(a, b, d, [m(uv[0]), m(uv[1]), m(uv[2])], facing, shade);
+  return {
+    quad,
+    tri,
+    quadW: (a, b, d, e, u, v, u0, v0, facing, shade) => {
+      const f = (p: V3): [number, number] => [along(p, u) - u0, along(p, v) - v0];
+      quad(a, b, d, e, [f(a), f(b), f(d), f(e)], facing, shade);
+    },
+    triW: (a, b, d, u, v, u0, v0, facing) => {
+      const f = (p: V3): [number, number] => [along(p, u) - u0, along(p, v) - v0];
+      tri(a, b, d, [f(a), f(b), f(d)], facing);
+    },
+  };
+}
 interface Rect {
   x0: number;
   x1: number;
@@ -83,9 +122,12 @@ interface RoofOpts {
   /** how far the ends lift above the middle */
   lift?: number;
   ends?: [RidgeEnd, RidgeEnd];
-  /** 'saddle' = low ridge, the gable wall rises over the roof in a rounded back */
-  form: 'swallow' | 'saddle';
+  /** 'saddle' = low ridge, the gable wall rises over the roof in a rounded back; 'flush' / 'wok' = straight ridge, gables level with the tiles / a wok's handle over them */
+  form: 'swallow' | 'saddle' | 'flush' | 'wok';
   gable: Surface;
+  /** the straight roofs of other provinces (heightsChinese.ts hardRoof): sag of the slope, upper part of a hip-and-gable roof */
+  bow?: number;
+  inner?: boolean;
   /** gable walls reach this far below the eave line too (raised middle sections) */
   drop?: number;
   inlay?: boolean;
@@ -97,7 +139,7 @@ interface RoofOpts {
 }
 const PITCH = 0.6;
 /** share of the rise reached at fraction t from the eave to the ridge: flat at the eave, steep at the top */
-const sweep = (t: number) => 0.6 * t + 0.4 * t * t;
+const sweep = (t: number, bow = 0.4) => (1 - bow) * t + bow * t * t;
 
 /**
  * North of the Minnan country the party walls stand up above the roofs to stop a fire, and there are no swallowtails.
@@ -106,14 +148,17 @@ const sweep = (t: number) => 0.6 * t + 0.4 * t * t;
  */
 const STEPPED = 13; // clear of the 0-4 that accent + tint adds up to on a plain house
 const SADDLE = 14;
-const firewall = (c: BCtx): number => (!c.b.features?.includes('crenellated') || c.b.kind === 'landmark' ? 0 : c.b.roofTile === 'plastered' || c.b.roofTile === 'glazed' ? SADDLE : c.b.roofTile === 'slate' ? STEPPED : 0);
+const local = (c: BCtx): ChineseLocal | null => chineseLocal(c.b);
+const firewall = (c: BCtx): number => (local(c) || !c.b.features?.includes('crenellated') || c.b.kind === 'landmark' ? 0 : c.b.roofTile === 'plastered' || c.b.roofTile === 'glazed' ? SADDLE : c.b.roofTile === 'slate' ? STEPPED : 0);
 /** paint of the timber: the north leaves it dark */
-const trim = (c: BCtx): Surface => (firewall(c) && c.b.kind !== 'temple' ? DARK : RED);
+const trim = (c: BCtx): Surface => (firewall(c) && c.b.kind !== 'temple' ? DARK : isHard(local(c)) && !grandKind(c.b.kind) ? BROWN : RED);
 
 /** Curved double-slope roof over R with walls H high. Returns the top of its ridge. */
 function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
   const fire = firewall(c);
-  const o: RoofOpts = fire ? { ...opts, form: 'saddle', shape: fire, dragons: false, pendant: false, lift: 0.05 } : opts;
+  const lc = local(c);
+  const hard = isHard(lc) ? lc : null;
+  const o: RoofOpts = hard ? { ...hardRoof(opts, hard), pendant: false } : fire ? { ...opts, form: 'saddle', shape: fire, dragons: false, pendant: false, lift: 0.05 } : opts;
   const M = (a: number, y: number, q: number): V3 => (o.alongX ? [a, y, q] : [q, y, a]);
   const a0 = o.alongX ? R.x0 : R.z0;
   const a1 = o.alongX ? R.x1 : R.z1;
@@ -126,12 +171,12 @@ function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
   const C = half + over;
   const rise = C * (o.pitch ?? PITCH);
   const tw = over / C;
-  const yE = H - rise * sweep(tw) + 0.03;
+  const yE = H - rise * sweep(tw, o.bow) + 0.03;
   const am = (a0 + a1) / 2;
   const hl = (a1 - a0) / 2 + eo;
   const lift = o.lift ?? Math.min(0.34, hl * 0.09);
   const L = (a: number) => lift * Math.abs((a - am) / hl) ** 2.6;
-  const Y = (a: number, t: number) => yE + rise * sweep(t) + L(a) * (0.4 + 0.6 * t);
+  const Y = (a: number, t: number) => yE + rise * sweep(t, o.bow) + L(a) * (0.4 + 0.6 * t);
   const A0 = a0 - eo;
   const A1 = a1 + eo;
   const NT = 5;
@@ -139,7 +184,7 @@ function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
   const T = surf(c, o.tile);
   const under = surf(c, DARK);
   const arc = [0];
-  for (let j = 1; j <= NT; j++) arc.push(arc[j - 1] + Math.hypot(C / NT, rise * (sweep(j / NT) - sweep((j - 1) / NT))));
+  for (let j = 1; j <= NT; j++) arc.push(arc[j - 1] + Math.hypot(C / NT, rise * (sweep(j / NT, o.bow) - sweep((j - 1) / NT, o.bow))));
   const at = (a: number, t: number, s: number, dy = 0): V3 => M(a, Y(a, t) + dy, cm + s * C * (1 - t));
   for (const s of [1, -1]) {
     const up = M(0, 1, s * 0.6);
@@ -173,7 +218,16 @@ function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
         G.quadW(b(p0), b(p1), p1, p0, o.alongX ? [0, 0, 1] : [1, 0, 0], [0, 1, 0], 0, c.base, M(dir, 0, 0));
       }
     const outer = ae + dir * eo;
-    if (o.form === 'swallow') {
+    if (hard && !o.inner && !drop) corbels(c, M, ae, dir, cm, half, over, yE - 0.1, o.gable);
+    if (o.form === 'flush') {
+      for (const s of [1, -1]) {
+        // a row of tubes down the verge, a course of moulded brick under it on the gable
+        const row = Array.from({ length: NT + 1 }, (_, j) => j / NT);
+        ribbon(T, row.map((t) => at(outer - dir * 0.1, t, s, -0.06)), row.map((t) => at(outer - dir * 0.1, t, s, 0.15)), M(1, 0, 0), 0.22);
+        ribbon(surf(c, RIDGE_BRICK), row.map((t) => at(outer + dir * 0.02, t, s, -0.3)), row.map((t) => at(outer + dir * 0.02, t, s, -0.04)), M(1, 0, 0), 0.06);
+      }
+    } else if (o.form === 'wok') wokGable(c, M, ae, dir, cm, C, (t) => Y(ae, t), o.gable, o.tile);
+    else if (o.form === 'swallow') {
       for (const s of [1, -1]) {
         const lo: V3[] = [];
         const hi: V3[] = [];
@@ -197,6 +251,11 @@ function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
   }
   // ridge
   const yr = (a: number) => Y(a, 1);
+  if (hard) {
+    const y = straightRidge(c, M, A0, A1, yr(am), cm, half, hard, o.form === 'flush', o.tile);
+    if (o.dragons && hard === 'lingnan') return Math.max(y, ridgeDragons(c, M, yr, am, cm, hl, y - 0.01 - yr(am), o.alongX));
+    return y + (o.form === 'flush' ? 0.3 : 0.6);
+  }
   let top = yr(A1);
   const ends = o.ends ?? ['swallow', 'swallow'];
   if (o.form === 'saddle') {
@@ -254,23 +313,103 @@ function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
     }
     top = Math.max(top, y0 + rh + kick);
   });
-  if (o.dragons) {
-    const y = yr(am) + rh + 0.06;
-    const p = asz('cn.pearl');
-    const d = asz('cn.dragon');
-    const gap = Math.min(hl * 0.55, 1.75);
-    for (const s of [1, -1]) {
-      adecal(c.K('ornament'), M(am, y + p.h / 2, cm), M(0, 0, s), 'cn.pearl', false, 0.006);
-      for (const e of [1, -1]) {
-        const a = am + e * gap;
-        // the dragons face the pearl whichever side they are seen from
-        const flip = o.alongX ? (e > 0) === (s > 0) : (e > 0) !== (s > 0);
-        adecal(c.K('ornament'), M(a, yr(a) + rh + d.h / 2 - 0.02, cm), M(0, 0, s), 'cn.dragon', flip, 0.006);
-      }
-    }
-    top = Math.max(top, y + d.h);
-  }
+  if (o.dragons) top = Math.max(top, ridgeDragons(c, M, yr, am, cm, hl, rh, o.alongX));
   return top;
+}
+
+type Map3 = (a: number, y: number, q: number) => V3;
+/** Two dragons facing a flaming pearl on a ridge whose band is `rh` high. Returns their top. */
+function ridgeDragons(c: BCtx, M: Map3, yr: (a: number) => number, am: number, cm: number, hl: number, rh: number, alongX: boolean): number {
+  const y = yr(am) + rh + 0.06;
+  const p = asz('cn.pearl');
+  const d = asz('cn.dragon');
+  const gap = Math.min(hl * 0.55, 1.75);
+  for (const s of [1, -1]) {
+    adecal(c.K('ornament'), M(am, y + p.h / 2, cm), M(0, 0, s), 'cn.pearl', false, 0.006);
+    for (const e of [1, -1]) {
+      const a = am + e * gap;
+      // the dragons face the pearl whichever side they are seen from
+      const flip = alongX ? (e > 0) === (s > 0) : (e > 0) !== (s > 0);
+      adecal(c.K('ornament'), M(a, yr(a) + rh + d.h / 2 - 0.02, cm), M(0, 0, s), 'cn.dragon', flip, 0.006);
+    }
+  }
+  return y + d.h;
+}
+
+// ---------------- straight roofs: the north and Canton (from general knowledge) ----------------
+/** box between two corners given in roof coordinates (a along the ridge, y, q across it) */
+function mbox(c: BCtx, S: Surface, M: Map3, a0: number, a1: number, y0: number, y1: number, q0: number, q1: number): void {
+  const p = M(a0, y0, q0);
+  const r = M(a1, y1, q1);
+  box(surf(c, S), [Math.min(p[0], r[0]), y0, Math.min(p[2], r[2])], [Math.max(p[0], r[0]), y1, Math.max(p[2], r[2])], { skip: { bottom: false } });
+}
+
+/** The gable wall's ends step out in three courses to carry the eave. `yt` = underside of the tiles at the eave. */
+function corbels(c: BCtx, M: Map3, ae: number, dir: number, cm: number, half: number, over: number, yt: number, W: Surface): void {
+  for (const s of [1, -1])
+    for (let k = 0; k < 3; k++) mbox(c, k === 1 ? RIDGE_BRICK : W, M, ae - dir * 0.34, ae + dir * 0.03, yt - 0.5 + k * 0.16, yt - 0.34 + k * 0.17, cm + s * (half - 0.05), cm + s * (half + over * (0.36 + 0.28 * k)));
+}
+
+/** Level ridge: plain grey brick courses, or in Canton a lime band with moulded flowers; ornaments on open ends. Returns the ridge top. */
+function straightRidge(c: BCtx, M: Map3, A0: number, A1: number, y0: number, cm: number, half: number, l: ChineseLocal, ends: boolean, tile: Surface): number {
+  const rh = hardRidge(half, l);
+  // the flowers are a southern habit: a grey-tiled tower (Soochow, the north) keeps a plain ridge
+  const painted = l === 'lingnan' || (l === 'storey' && c.b.roofTile !== 'slate');
+  const T = surf(c, tile);
+  const run = (S: Geo, a: number, b: number, lo: number, hi: number, th: number) => ribbon(S, [M(a, y0 + lo, cm), M(b, y0 + lo, cm)], [M(a, y0 + hi, cm), M(b, y0 + hi, cm)], M(0, 0, 1), th);
+  run(surf(c, painted ? LIME : RIDGE_BRICK), A0, A1, -0.08, rh, 0.2);
+  run(T, A0, A1, -0.02, 0.06, 0.3);
+  run(T, A0, A1, rh, rh + 0.07, 0.3);
+  if (painted) {
+    const n = Math.floor((A1 - A0 - 0.5) / 1);
+    for (let i = 0; i < n; i++) for (const s of [1, -1]) adecal(c.K('ornament'), M((A0 + A1) / 2 + (i - (n - 1) / 2), y0 + 0.05 + rh * 0.52, cm + s * 0.1), M(0, 0, s), `cn.mosaic${(i + (c.ch.accent & 1)) % 3}`);
+  }
+  if (ends) {
+    const k = beastScale(c.b.kind);
+    const t = beastHalf(k);
+    const S: Surface = painted ? { mat: 'glazed', tint: [0.9, 1.05, 1.1] } : RIDGE_BRICK;
+    for (const [A, dir] of [[A0, 1], [A1, -1]] as const) for (const [u0, u1, v0, v1] of BEAST) mbox(c, S, M, A + dir * u0 * k, A + dir * u1 * k, y0 + rh + 0.07 + v0 * k, y0 + rh + 0.07 + v1 * k, cm - t, cm + t);
+  }
+  return y0 + rh + 0.07;
+}
+
+/** Strip along a curve in the gable's plane, `lo` and `hi` measured outward from it: both faces and the outer edge. */
+function hoop(g: Geo, M: Map3, a: number, pts: { q: number; y: number; n: [number, number] }[], cm: number, lo: number, hi: number, th: number, shade = 1): void {
+  const P = (i: number, k: number, d: number): V3 => M(a + d, pts[i].y + pts[i].n[1] * k, cm + pts[i].q + pts[i].n[0] * k);
+  let u = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const du = Math.hypot(pts[i + 1].q - pts[i].q, pts[i + 1].y - pts[i].y);
+    const uv: [[number, number], [number, number], [number, number], [number, number]] = [[u, 0], [u + du, 0], [u + du, hi - lo], [u, hi - lo]];
+    const sh = [shade, shade, shade, shade] as const;
+    for (const s of [1, -1]) g.quad(P(i, lo, (s * th) / 2), P(i + 1, lo, (s * th) / 2), P(i + 1, hi, (s * th) / 2), P(i, hi, (s * th) / 2), uv, M(s, 0, 0), sh);
+    const n = M(0, pts[i].n[1] + pts[i + 1].n[1], pts[i].n[0] + pts[i + 1].n[0]);
+    g.quad(P(i, hi, th / 2), P(i + 1, hi, th / 2), P(i + 1, hi, -th / 2), P(i, hi, -th / 2), [[u, 0], [u + du, 0], [u + du, th], [u, th]], n, sh);
+    g.quad(P(i, lo, th / 2), P(i + 1, lo, th / 2), P(i + 1, lo, -th / 2), P(i, lo, -th / 2), [[u, 0], [u + du, 0], [u + du, th], [u, th]], [-n[0], -n[1], -n[2]], [0.5, 0.5, 0.5, 0.5]);
+    u += du;
+  }
+  for (const [i, j] of [[0, 1], [pts.length - 1, pts.length - 2]] as const) g.quad(P(i, lo, th / 2), P(i, lo, -th / 2), P(i, hi, -th / 2), P(i, hi, th / 2), [[0, 0], [th, 0], [th, hi - lo], [0, hi - lo]], M(0, pts[i].y - pts[j].y, pts[i].q - pts[j].q));
+}
+
+/** Canton's wok-handle gable: a brick wall bulging up over the roof, a soot-black border under a lime line, a coping of dark tiles. */
+function wokGable(c: BCtx, M: Map3, ae: number, dir: number, cm: number, C: number, Y: (t: number) => number, own: Surface, tile: Surface): void {
+  const all = wokEar(C, Y);
+  const a = ae - dir * 0.1; // the outer face stays level with the wall below
+  const W = surf(c, own);
+  const foot = (q: number) => Y(1 - Math.min(1, Math.abs(q) / C)) - 0.14;
+  for (const s of [1, -1]) {
+    const n = M(s, 0, 0);
+    const x = a + s * 0.12;
+    for (let i = 0; i < all.length - 1; i++) {
+      const p = all[i];
+      const r = all[i + 1];
+      W.quadW(M(x, foot(p.q), cm + p.q), M(x, foot(r.q), cm + r.q), M(x, r.y, cm + r.q), M(x, p.y, cm + p.q), M(0, 0, 1), [0, 1, 0], 0, c.base, n);
+    }
+  }
+  for (const p of [all[0], all[all.length - 1]]) W.quadW(M(a - 0.12, foot(p.q) - 0.1, cm + p.q), M(a + 0.12, foot(p.q) - 0.1, cm + p.q), M(a + 0.12, p.y, cm + p.q), M(a - 0.12, p.y, cm + p.q), M(1, 0, 0), [0, 1, 0], 0, 0, M(0, 0, p.q));
+  hoop(surf(c, SOOT), M, a, all, cm, -0.3, -0.02, 0.27);
+  hoop(surf(c, LIME), M, a, all, cm, -0.34, -0.3, 0.28);
+  hoop(surf(c, LIME), M, a, all, cm, -0.02, 0.06, 0.34);
+  hoop(surf(c, tile), M, a, all, cm, 0.06, WOK_COPING.off, WOK_COPING.th);
 }
 
 /** The gable wall carried up over the roof with a rounded (or stepped) back and a tile coping. */
@@ -330,7 +469,10 @@ function horseback(c: BCtx, M: (a: number, y: number, q: number) => V3, at: (a: 
 }
 
 /** Sloping skirt of tiles round a rectangle: `out` beyond the wall, running up to an inner rectangle; corners flick up. */
-function skirtRoof(c: BCtx, R: Rect, H: number, tile: Surface, out: number, inset: number, rise: number, flick = 0.42): void {
+function skirtRoof(c: BCtx, R: Rect, H: number, tile: Surface, out: number, inset: number, rise: number): void {
+  const lc = local(c);
+  const [flick, tip] = hipFlick(lc);
+  const band = !isHard(lc) ? LIME : lc === 'north' || lc === 'drum' ? RIDGE_BRICK : tile;
   const T = surf(c, tile);
   const O: Rect = { x0: R.x0 - out, x1: R.x1 + out, z0: R.z0 - out, z1: R.z1 + out };
   const I: Rect = { x0: R.x0 + inset, x1: R.x1 - inset, z0: R.z0 + inset, z1: R.z1 - inset };
@@ -364,10 +506,10 @@ function skirtRoof(c: BCtx, R: Rect, H: number, tile: Surface, out: number, inse
     // hip band on the corner at this side's start
     const lo = [3, 2, 1, 0].map((j) => P(0, j, -0.04));
     const d = norm([lo[3][0] - lo[0][0], 0, lo[3][2] - lo[0][2]]);
-    lo.push([lo[3][0] + d[0] * 0.28, lo[3][1] + 0.26, lo[3][2] + d[2] * 0.28]);
+    lo.push([lo[3][0] + d[0] * 0.28, lo[3][1] + (tip + 0.1), lo[3][2] + d[2] * 0.28]);
     const hi = lo.map((p, i): V3 => [p[0], p[1] + (i === 4 ? 0.07 : 0.17), p[2]]);
     const sideDir: V3 = [-d[2], 0, d[0]];
-    ribbon(surf(c, LIME), lo, hi, sideDir, 0.16);
+    ribbon(surf(c, band), lo, hi, sideDir, 0.16);
     ribbon(T, hi, hi.map((p): V3 => [p[0], p[1] + 0.05, p[2]]), sideDir, 0.22);
   }
 }
@@ -381,7 +523,7 @@ function hipGable(c: BCtx, R: Rect, H: number, tile: Surface, gable: Surface, o:
   const rise = 0.35 + s * 0.09;
   skirtRoof(c, R, H, tile, 0.6, inset, rise);
   const I: Rect = { x0: R.x0 + inset, x1: R.x1 - inset, z0: R.z0 + inset, z1: R.z1 - inset };
-  return curvedRoof(c, I, H + rise * 0.62, { alongX: w >= d, tile, over: 0.12, form: 'swallow', gable, pitch: 0.78, pendant: false, ...o });
+  return curvedRoof(c, I, H + rise * 0.62, { alongX: w >= d, tile, over: 0.12, form: 'swallow', gable, pitch: 0.78, pendant: false, inner: true, ...o });
 }
 
 /** Pyramidal roof on a square with a bead finial. */
@@ -412,7 +554,8 @@ function pent(c: BCtx, f: Face, t0: number, t1: number, yb: number, depth: numbe
   for (let j = 0; j < N; j++) T.quad(P(t0, j + 1), P(t1, j + 1), P(t1, j), P(t0, j), [[t0, (1 - (j + 1) / N) * len], [t1, (1 - (j + 1) / N) * len], [t1, (1 - j / N) * len], [t0, (1 - j / N) * len]], [f.n[0] * 0.6, 1, f.n[2] * 0.6]);
   T.quad(P(t0, N, -0.1), P(t1, N, -0.1), P(t1, N), P(t0, N), [[t0, 0], [t1, 0], [t1, 0.1], [t0, 0.1]], f.n, [0.7, 0.7, 1, 1]);
   surf(c, DARK).quad(P(t0, N, -0.1), P(t1, N, -0.1), P(t1, 0, -0.1), P(t0, 0, -0.1), [[t0, 0], [t1, 0], [t1, len], [t0, len]], [0, -1, 0], [0.6, 0.6, 0.45, 0.45]);
-  for (const t of [t0, t1]) ribbon(surf(c, LIME), [0, 1, 2, 3].map((j) => P(t, j, -0.08)), [0, 1, 2, 3].map((j) => P(t, j, j === 3 ? 0.14 : 0.09)), f.u, 0.13);
+  const lc = local(c);
+  for (const t of [t0, t1]) ribbon(surf(c, lc === 'thatch' ? tile : lc === 'north' ? RIDGE_BRICK : LIME), [0, 1, 2, 3].map((j) => P(t, j, -0.08)), [0, 1, 2, 3].map((j) => P(t, j, j === 3 ? 0.14 : 0.09)), f.u, 0.13);
   if (!post) return;
   const yf = yb - drop;
   const n = Math.max(2, Math.round((t1 - t0) / 1.7) + 1);
@@ -436,6 +579,7 @@ const SKIRT = 0.95;
 /** Granite footing, wall above, a moulded line between them. `faces` limits the sides. */
 function hallWalls(c: BCtx, R: Rect, H: number, W: Surface, faces: Face[], skirt = SKIRT, y0 = c.base): void {
   void R;
+  if (local(c) === 'north') skirt = Math.min(skirt, 0.3); // the north has brick down to a low stone course
   const G = surf(c, GRANITE);
   const B = surf(c, W);
   for (const f of faces) {
@@ -447,6 +591,8 @@ function hallWalls(c: BCtx, R: Rect, H: number, W: Surface, faces: Face[], skirt
   }
 }
 
+/** A mosque in a Chinese port (Canton's Huaisheng) is built like the temples round it, but keeps no guardian lions and no red lanterns. */
+const isMosque = (c: BCtx) => c.b.kind === 'temple' && /清真|怀圣/.test(c.b.name ?? '');
 const lampAt = (c: BCtx, p: V3) => lamp(c.P, p[0], p[1], p[2]);
 /** A hanging red lantern: hook at (x, y, z). Swings a little. */
 function lamp(P: PortCtx, x: number, y: number, z: number): void {
@@ -457,6 +603,9 @@ function lamp(P: PortCtx, x: number, y: number, z: number): void {
     for (const [nx, nz] of [[0, 1], [0, -1], [1, 0], [-1, 0]] as const) adecal(P.K('openLit'), [x + nx * r, y - 0.1 - h / 2, z + nz * r], [nx, 0, nz], 'cn.lantern', false, 0);
   });
 }
+
+/** how much lower an opening under the eave sits: a straight roof drops faster from the wall than a sagging one */
+const sink = (c: BCtx): number => (isHard(local(c)) ? 0.12 : 0);
 
 /** The brick front of a house: a recessed granite porch with the door, stone-barred windows, a painted frieze. */
 function brickFront(c: BCtx, f: Face, H: number, o: { door: string; doorT: number; grand?: boolean; lit: () => boolean; W: Surface }): void {
@@ -494,38 +643,40 @@ function brickFront(c: BCtx, f: Face, H: number, o: { door: string; doorT: numbe
   const yt = y0 + 0.1 + dz.h;
   if (H - yt > 0.95 && o.grand) adecal(c.K('ornament'), fp(f, t, Math.min(yt + 0.2 + asz('cn.plaque').h / 2, H - 0.7), -rec + 0.1), f.n, 'cn.plaque');
   else if (H - yt > 0.5 && !o.grand && c.ch.ornament) adecal(c.K('open'), fp(f, t, yt + 0.45, -rec), f.n, 'cn.fu');
-  for (const s of [-1, 1]) lampAt(c, fp(f, t + s * (wb / 2 - 0.42), H - 0.36, -0.02));
+  if (!isMosque(c)) for (const s of [-1, 1]) lampAt(c, fp(f, t + s * (wb / 2 - 0.42), H - 0.36, -0.02));
   // windows and frieze on the side bays
   for (const [a, b] of parts) {
     if (b - a < 0.4) continue;
-    for (const x of b - a > 1.3 ? bays(b - a, 1.9, 0.25) : []) windowAt(c, f, a + x, y0 + SKIRT + 0.82, { id: 'cn.win', lit: o.lit(), frame: GRANITE, pad: 0.14 });
+    for (const x of b - a > 1.3 ? bays(b - a, 1.9, 0.25) : []) windowAt(c, f, a + x, y0 + SKIRT + 0.82 - sink(c), { id: 'cn.win', lit: o.lit(), frame: GRANITE, pad: 0.14 });
     frieze(c, f, a, b, H);
   }
 }
 
 /** Painted relief band just under the eaves. */
 function frieze(c: BCtx, f: Face, a: number, b: number, H: number): void {
+  if (isHard(local(c))) H -= 0.1; // a straight roof drops faster from the wall
   fbox(surf(c, LIME), f, a, b, H - 0.5, H, 0, 0.06);
   const n = Math.floor((b - a) / 2);
   for (let i = 0; i < n; i++) adecal(c.K('open'), fp(f, (a + b) / 2 + (i - (n - 1) / 2) * 2, H - 0.26, 0.06), f.n, 'cn.frieze');
 }
 
 /** Timber hall front: columns, paper-lattice leaves between them. */
-function latticeFront(c: BCtx, f: Face, a: number, b: number, y0: number, H: number, d = 0): void {
+function latticeFront(c: BCtx, f: Face, a: number, b: number, y0: number, H: number, d = 0, tight = false): void {
   const { w, h } = asz('cn.screen');
-  const n = Math.max(1, Math.floor((b - a - 0.2) / (w + 0.16)));
+  const n = Math.max(1, tight ? Math.floor((b - a) / (w + 0.02)) : Math.floor((b - a - 0.2) / (w + 0.16)));
   const step = (b - a) / n;
   fquad(surf(c, RED), f, a, b, y0 - 0.1, H, d + 0.01, y0, 0.7, 0.9);
-  for (let i = 0; i < n; i++) adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), fp(f, a + (i + 0.5) * step, y0 + 0.08 + h / 2, d + 0.02), f.n, 'cn.screen');
+  for (let i = 0; i < n; i++) adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), fp(f, a + (i + 0.5) * step, y0 + 0.08 + h / 2 - sink(c), d + 0.02), f.n, 'cn.screen');
   for (let i = 0; i <= n; i++) {
     const p = fp(f, Math.max(a + 0.08, Math.min(b - 0.08, a + i * step)), 0, d + 0.06);
-    column(c.K, p[0], p[2], y0, H, 0.085, RED);
+    column(c.K, p[0], p[2], y0, H - sink(c), 0.085, RED);
   }
-  fbox(surf(c, BROWN), f, a, b, H - 0.3, H - 0.1, d, d + 0.1);
+  fbox(surf(c, BROWN), f, a, b, H - 0.3 - sink(c), H - 0.1 - sink(c), d, d + 0.1);
 }
 
 /** Plain side / back wall openings. */
 function sideOpenings(c: BCtx, f: Face, y0: number, H: number, lit: () => boolean, floors = 1): void {
+  if (local(c) === 'north') return; // blind gables
   for (let k = 0; k < floors; k++) {
     const y = y0 + k * c.fh + (k ? 1.15 : 1.95);
     if (y + 0.5 > H) continue;
@@ -533,13 +684,394 @@ function sideOpenings(c: BCtx, f: Face, y0: number, H: number, lit: () => boolea
   }
 }
 
+// ---------------- fronts and whole buildings of other provinces (from general knowledge) ----------------
+/** Northern front: brick end piers, a door bay, paper lattices over a brick sill wall; offices get vermilion columns and a painted beam. */
+function northFront(c: BCtx, f: Face, H: number, lit: () => boolean, W: Surface): void {
+  const y0 = c.base;
+  const B = surf(c, W);
+  const G = surf(c, GRANITE);
+  const grand = grandKind(c.b.kind);
+  const wood = grand ? RED : BROWN;
+  const pier = 0.4;
+  const gate = grand && f.len >= 4 && H - y0 > asz('cn.portal').h + 0.3 ? 'cn.portal' : 'cn.door';
+  const dz = asz(gate);
+  const hw = dz.w / 2 + 0.12;
+  const t = Math.max(pier + hw, Math.min(f.len - pier - hw, c.doorT));
+  const hasDoor = f.side === c.b.door;
+  fquad(surf(c, DARK), f, 0, f.len, y0 - 0.3, H, 0, y0, 0.7, 0.9);
+  for (const [a, b] of [[0, pier], [f.len - pier, f.len]] as const) {
+    fbox(B, f, a, b, y0 - 0.3, H - 0.1, 0, 0.14, { v0: y0, shadeBottom: 0.8 });
+    fbox(G, f, a - 0.02, b + 0.02, y0 - 0.3, y0 + 0.36, 0, 0.18, { v0: y0, shadeBottom: 0.7 });
+  }
+  const L = asz('cn.lattice');
+  const sill = Math.max(0.4, Math.min(0.95, H - y0 - 0.5 - L.h));
+  for (const [a, b] of hasDoor ? [[pier, t - hw], [t + hw, f.len - pier]] : [[pier, f.len - pier]]) {
+    if (b - a < 0.08) continue;
+    fbox(B, f, a, b, y0 - 0.3, y0 + sill, 0, 0.08, { v0: y0, shadeBottom: 0.75 });
+    fbox(G, f, a, b, y0 + sill, y0 + sill + 0.07, 0, 0.13);
+    const n = Math.floor((b - a) / (L.w + 0.04));
+    if (!n) fquad(B, f, a, b, y0 + sill, H - 0.3, 0.02, y0);
+    const step = (b - a) / Math.max(1, n);
+    for (let i = 0; i < n; i++) adecal(c.K(lit() ? 'openLit' : 'open'), fp(f, a + (i + 0.5) * step, y0 + sill + 0.07 + L.h / 2, 0.02), f.n, 'cn.lattice');
+    for (let i = 1; i < n; i++) fbox(surf(c, wood), f, a + i * step - 0.05, a + i * step + 0.05, y0 + sill, H - 0.3, 0, 0.09);
+  }
+  if (hasDoor) {
+    adecal(c.K('open'), fp(f, t, y0 + 0.06 + dz.h / 2, 0.02), f.n, gate);
+    fbox(G, f, t - hw, t + hw, y0 - 0.3, y0 + 0.06, 0, grand ? 0.5 : 0.34, { v0: y0 });
+    for (const s of [-1, 1]) {
+      const q = fp(f, t + s * hw, 0, 0.12);
+      column(c.K, q[0], q[2], y0, H - 0.1, 0.09, wood);
+    }
+  }
+  if (grand) for (const e of [pier + 0.1, f.len - pier - 0.1]) {
+    const q = fp(f, e, 0, 0.12);
+    column(c.K, q[0], q[2], y0, H - 0.1, 0.09, RED);
+  }
+  // the beam under the eave: painted in blue and green on an office
+  fbox(surf(c, grand ? RED : BROWN), f, pier, f.len - pier, H - 0.5, H - 0.11, 0, 0.12);
+  const fz = asz('cn.frieze');
+  if (grand) for (let i = 0, n = Math.floor((f.len - pier * 2) / fz.w); i < n; i++) adecal(c.K('open'), fp(f, f.len / 2 + (i - (n - 1) / 2) * fz.w, H - 0.31, 0.12), f.n, 'cn.frieze');
+  if (grand && hasDoor && !isMosque(c)) for (const s of [-1, 1]) lampAt(c, fp(f, t + s * (hw + 0.3), H - 0.4, 0.3));
+}
+
+/** Upper storeys of a northern house: brick with a string course and lattices in timber frames. */
+function northUpper(c: BCtx, f: Face, lit: () => boolean): void {
+  for (let k = 1; k < c.floors; k++) {
+    const y = c.base + k * c.fh;
+    fquad(surf(c, c.wall), f, 0, f.len, y, y + c.fh, 0, c.base, 0.95, 1);
+    fbox(surf(c, RIDGE_BRICK), f, 0, f.len, y - 0.04, y + 0.06, 0, 0.07);
+    for (const t of bays(f.len, 1.6, 0.35)) windowAt(c, f, t, y + 0.55 + asz('cn.lattice').h / 2, { id: 'cn.lattice', lit: lit(), frame: BROWN, pad: 0.07, sill: GRANITE });
+  }
+}
+
+/** The flat grey-earth house of the northern plain: brick corners and foot, mud plaster between, a rolled lime-and-earth roof behind a low brick eave. */
+function earthHouse(c: BCtx, lit: () => boolean): void {
+  const B = surf(c, c.wall);
+  for (const f of Object.values(c.F)) {
+    fquad(surf(c, EARTH_WALL), f, 0, f.len, c.base + 0.55, c.H, 0, c.base, 0.85, 1);
+    fbox(B, f, 0, f.len, c.base - 0.3, c.base + 0.6, 0, 0.06, { v0: c.base, shadeBottom: 0.7 });
+    for (const [a, b] of [[0, 0.42], [f.len - 0.42, f.len]] as const) fbox(B, f, a, b, c.base + 0.6, c.H - 0.12, 0, 0.06, { v0: c.base });
+  }
+  const f = c.doorF;
+  const d = asz('cn.door');
+  adecal(c.K('open'), fp(f, c.doorT, c.base + d.h / 2, 0.07), f.n, 'cn.door');
+  for (const w of new Set([c.front, f]))
+    for (const [a, b] of w === f ? [[0.45, c.doorT - 0.95], [c.doorT + 0.95, w.len - 0.45]] : [[0.45, w.len - 0.45]]) for (const t of b - a > 1.05 ? bays(b - a, 1.6, 0).map((x) => a + x) : []) windowAt(c, w, t, c.base + 1.0 + asz('cn.lattice').h / 2, { id: 'cn.lattice', lit: lit(), frame: BROWN, pad: 0.06, sill: GRANITE });
+  for (let k = 1; k < c.floors; k++) for (const t of bays(c.front.len, 1.7, 0.45)) windowAt(c, c.front, t, c.base + k * c.fh + 0.75 + asz('cn.lattice').h / 2, { id: 'cn.lattice', lit: lit(), frame: BROWN, pad: 0.06, sill: GRANITE });
+}
+function earthRoof(c: BCtx): void {
+  const { h, t, out } = EARTH_ROOF;
+  surf(c, { mat: 'screed', tint: [0.6, 0.54, 0.44] }).quadW([c.x0, c.H, c.z1], [c.x1, c.H, c.z1], [c.x1, c.H, c.z0], [c.x0, c.H, c.z0], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0]);
+  for (const f of Object.values(c.F)) {
+    // two stepped courses, then the coping
+    fbox(surf(c, c.wall), f, -0.04, f.len + 0.04, c.H - 0.2, c.H - 0.08, 0, 0.06, { skip: { bottom: false } });
+    fbox(surf(c, RIDGE_BRICK), f, -0.08, f.len + 0.08, c.H - 0.08, c.H + 0.04, -t, 0.1, { skip: { bottom: false } });
+    fbox(surf(c, c.wall), f, -out, f.len + out, c.H + 0.04, c.H + h, -t, out, { skip: { bottom: false } });
+  }
+  // rain runs off through clay spouts at the front
+  for (const x of [0.7, c.front.len - 0.7]) fbox(surf(c, RIDGE_BRICK), c.front, x - 0.08, x + 0.08, c.H - 0.02, c.H + 0.08, 0, 0.42, { skip: { bottom: false } });
+  c.parapetTop = c.H + h;
+  note(c, c.parapetTop);
+}
+
+/** Thatch blanket with a rounded ridge: seaweed laid thick on a rubble house, or grass held down by bamboo. */
+function thatchRoof(c: BCtx, R: Rect, H: number, alongX: boolean, W: Surface): void {
+  const M: Map3 = (a, y, q) => (alongX ? [a, y, q] : [q, y, a]);
+  const [a0, a1, c0, c1] = alongX ? [R.x0, R.x1, R.z0, R.z1] : [R.z0, R.z1, R.x0, R.x1];
+  const half = (c1 - c0) / 2;
+  const T = thatchOf(c.b, half, H);
+  const cm = (c0 + c1) / 2;
+  const A0 = a0 - T.endOver;
+  const A1 = a1 + T.endOver;
+  const N = Math.max(4, Math.ceil((A1 - A0) / 0.8));
+  const S = T.sea ? SEAWEED : STRAW;
+  const G = surf(c, S);
+  const cut = c.K(S.mat, mul(S.tint, T.sea ? 0.72 : 0.8)); // the trimmed edge, darker
+  const under = c.K(S.mat, mul(S.tint, 0.4));
+  const J = THATCH_S.length - 1;
+  const P = (i: number, j: number, s: number, dy = 0): V3 => M(A0 + ((A1 - A0) * i) / N, T.y((2 * i) / N - 1, THATCH_S[j]) + dy, cm + s * T.C * THATCH_S[j]);
+  for (const s of [1, -1]) {
+    for (let j = 0; j < J; j++) {
+      // long strands: every band is drawn out of the inside of one course of the texture (half a unit), clear of the shadow line between two courses
+      const v = ((j * 3 + (s > 0 ? 1 : 4)) % 8) * 0.5 + 0.07;
+      const dv = 0.36;
+      const sh = (k: number) => 0.8 + 0.3 * (1 - THATCH_S[k]);
+      for (let i = 0; i < N; i++) {
+        const [p, q] = [i, i + 1].map((k) => A0 + ((A1 - A0) * k) / N + j * 0.37);
+        G.quad(P(i, j, s), P(i + 1, j, s), P(i + 1, j + 1, s), P(i, j + 1, s), [[p, v], [q, v], [q, v + dv], [p, v + dv]], M(0, 1, s * 0.4), [sh(j), sh(j), sh(j + 1), sh(j + 1)]);
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      const [p, q] = [i, i + 1].map((k) => A0 + ((A1 - A0) * k) / N);
+      cut.quad(P(i, 0, s, -T.th), P(i + 1, 0, s, -T.th), P(i + 1, 0, s), P(i, 0, s), [[p, 0], [q, 0], [q, T.th], [p, T.th]], M(0, 0, s), [0.7, 0.7, 1, 1]);
+      const w = (k: number): V3 => M(A0 + ((A1 - A0) * k) / N, H - 0.02, cm + s * (half - 0.05));
+      under.quad(P(i, 0, s, -T.th), P(i + 1, 0, s, -T.th), w(i + 1), w(i), [[p, 0], [q, 0], [q, 0.6], [p, 0.6]], [0, -1, 0]);
+    }
+    // gables: the wall up to the thatch, the cut end of the blanket over it
+    for (const [i, ae, dir] of [[0, a0, -1], [N, a1, 1]] as const)
+      for (let j = 0; j < J; j++) {
+        const y = (k: number) => T.y((2 * (ae - A0)) / (A1 - A0) - 1, THATCH_S[k]) - T.th * 0.6;
+        const qq = (k: number) => Math.min(half, T.C * THATCH_S[k]);
+        const lo = (k: number): V3 => M(ae, H - 0.04, cm + s * qq(k));
+        const hi = (k: number): V3 => M(ae, Math.max(H - 0.04, y(k)), cm + s * qq(k));
+        surf(c, W).quadW(lo(j), lo(j + 1), hi(j + 1), hi(j), M(0, 0, 1), [0, 1, 0], 0, c.base, M(dir, 0, 0), [0.85, 0.85, 0.85, 0.85]);
+        cut.quad(P(i, j, s, -T.th), P(i, j + 1, s, -T.th), P(i, j + 1, s), P(i, j, s), [[THATCH_S[j] * T.C, 0], [THATCH_S[j + 1] * T.C, 0], [THATCH_S[j + 1] * T.C, T.th], [THATCH_S[j] * T.C, T.th]], M(dir, 0, 0));
+        under.quad(P(i, j, s, -T.th), P(i, j + 1, s, -T.th), M(ae, P(i, j + 1, s)[1] - T.th, cm + s * T.C * THATCH_S[j + 1]), M(ae, P(i, j, s)[1] - T.th, cm + s * T.C * THATCH_S[j]), [[0, 0], [0.4, 0], [0.4, 0.3], [0, 0.3]], [0, -1, 0]);
+      }
+  }
+  const crest = Array.from({ length: N + 1 }, (_, i) => P(i, J, 1, -0.1));
+  ribbon(c.K(S.mat, mul(S.tint, T.sea ? 0.78 : 0.72)), crest, crest.map((p): V3 => [p[0], p[1] + 0.1 + THATCH_ROLL.h, p[2]]), M(0, 0, 1), THATCH_ROLL.th);
+  if (!T.sea) {
+    // bamboo: two poles along each slope and crossed pegs astride the ridge
+    const B = surf(c, BAMBOOS);
+    for (const s of [1, -1]) for (const j of [2, 4]) {
+      const line = Array.from({ length: N + 1 }, (_, i) => P(i, j, s, 0.0));
+      ribbon(B, line, line.map((p): V3 => [p[0], p[1] + 0.05, p[2]]), M(0, 0, 1), 0.06);
+    }
+    const n = Math.max(3, Math.round((A1 - A0) / 1.1));
+    for (let i = 0; i < n; i++) {
+      const a = A0 + 0.25 + ((A1 - A0 - 0.5) * i) / (n - 1);
+      const y = T.y((2 * (a - A0)) / (A1 - A0) - 1, 0);
+      for (const s of [1, -1]) {
+        const lo: V3[] = [M(a, y - 0.42, cm + s * 0.5), M(a, y + 0.36, cm - s * 0.14)];
+        ribbon(B, lo, lo.map((p): V3 => [p[0], p[1] + 0.06, p[2]]), M(1, 0, 0), 0.06);
+      }
+    }
+  }
+  note(c, T.y(0, 0) + THATCH_ROLL.h + 0.3);
+}
+
+/** Thatched house, shop, store or slip: see thatchRoof for the two kinds. */
+function thatchHouse(c: BCtx): void {
+  const lit = litter(c);
+  const R = rectOf(c);
+  const f = c.front;
+  const k = c.b.kind;
+  const sea = c.b.wall === 'stone';
+  const alongX = c.b.ridge === 'x' || k !== 'warehouse';
+  const post = sea ? BROWN : BAMBOOS;
+  const cane = c.b.wall === 'adobe' || c.b.wall === 'timber';
+  if (k === 'shipyard') {
+    shipyardShed(c, c.wall, post);
+    thatchRoof(c, R, c.H, alongX, c.wall);
+    return;
+  }
+  for (const w of Object.values(c.F)) {
+    fquad(surf(c, c.wall), w, 0, w.len, c.base - 0.3, c.H, 0, c.base, 0.75, 1);
+    if (sea) {
+      // bigger stones at the foot
+      fbox(c.K('granite', [0.72, 0.68, 0.62]), w, -0.05, w.len + 0.05, c.base - 0.3, c.base + 0.42, 0, 0.06, { v0: c.base, shadeBottom: 0.65 });
+      continue;
+    }
+    fbox(surf(c, RUBBLE), w, -0.05, w.len + 0.05, c.base - 0.3, c.base + 0.16, 0, 0.08, { v0: c.base });
+    if (c.b.wall === 'adobe') fquad(surf(c, CANE), w, 0, w.len, c.base + 0.16, c.base + 0.62, 0.02, c.base, 0.8, 1);
+    if (!cane) continue;
+    const B = surf(c, BAMBOOS);
+    const n = Math.max(2, Math.round(w.len / 1.15));
+    for (let i = 0; i <= n; i++) {
+      const p = fp(w, Math.max(0.03, Math.min(w.len - 0.03, (i * w.len) / n)), 0, 0.03);
+      cylinder(B, null, p[0], p[2], c.base, c.H, i % n ? 0.05 : 0.08, 6);
+    }
+    for (const y of [c.base + (c.b.wall === 'adobe' ? 0.6 : 1.0), c.H - 0.12]) fbox(B, w, 0, w.len, y, y + 0.07, 0, 0.07);
+  }
+  const open = k === 'shop' || k === 'tavern' || k === 'inn';
+  const g1 = c.base + c.fh;
+  const small = (w: Face, t: number, y: number) => windowAt(c, w, t, y, sea ? { id: 'jp.barred', lit: lit(), frame: BROWN, pad: 0.06, hood: { mat: 'granite', tint: [0.8, 0.76, 0.7] } } : { id: 'in.win', lit: lit(), frame: BAMBOOS, pad: 0.06, d: 0.02 });
+  if (open) {
+    const { w, h } = asz('cn.shop0');
+    const side = sea ? 0.45 : 0.12;
+    const n = Math.max(1, Math.floor((f.len - side * 2) / (w + 0.08)));
+    const step = (f.len - side * 2) / n;
+    fquad(surf(c, DARK), f, side, f.len - side, c.base, Math.min(g1, c.base + h + 0.2), 0.04, c.base, 0.7, 0.9);
+    for (let i = 0; i < n; i++) adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), fp(f, side + (i + 0.5) * step, c.base + 0.04 + h / 2, 0.05), f.n, `cn.shop${k === 'shop' ? (c.ch.accent + i) % 2 : 2}`);
+    fbox(surf(c, sea ? { mat: 'granite', tint: [0.8, 0.76, 0.7] } : BAMBOOS), f, side - 0.1, f.len - side + 0.1, c.base + h + 0.02, c.base + h + 0.18, 0, 0.1);
+    pent(c, f, 0.05, f.len - 0.05, Math.min(c.H - 0.12, g1 - 0.05), 1.2, 0.5, sea ? SEAWEED : STRAW, post);
+    for (const t of f.len > 3.4 ? [0.5, f.len - 0.5] : [f.len - 0.45]) lampAt(c, fp(f, t, c.base + Math.min(c.fh - 0.5, 2.2), 0.85));
+  } else if (k === 'warehouse') {
+    const p = asz('ib.wide');
+    fbox(surf(c, post), c.doorF, c.doorT - p.w / 2 - 0.12, c.doorT + p.w / 2 + 0.12, c.base - 0.05, c.base + p.h + 0.12, 0, 0.11);
+    adecal(c.K('open', [0.72, 0.5, 0.32]), fp(c.doorF, c.doorT, c.base + p.h / 2, 0.11), c.doorF.n, 'ib.wide');
+  } else if (sea) adecal(c.K('open'), fp(c.doorF, c.doorT, c.base + asz('cn.door').h / 2, 0.07), c.doorF.n, 'cn.door');
+  else {
+    // a cane door in a bamboo frame, red paper strips on the posts
+    const [w, h, d] = [0.55, 2.0, c.doorF];
+    fbox(surf(c, BAMBOOS), d, c.doorT - w - 0.16, c.doorT + w + 0.16, c.base, c.base + h + 0.14, 0, 0.08);
+    fbox(c.K('palmRib', [0.95, 0.8, 0.52]), d, c.doorT - w, c.doorT + w, c.base, c.base + h, 0, 0.11);
+    for (const s of [-1, 1]) fbox(c.K('limewash', [0.72, 0.06, 0.04]), d, c.doorT + s * (w + 0.08) - 0.07, c.doorT + s * (w + 0.08) + 0.07, c.base + 0.6, c.base + 1.75, 0, 0.1);
+  }
+  // windows in the free wall on either side of the door, low enough to show under the hanging eave
+  const ww = asz(sea ? 'jp.barred' : 'in.win').w + 0.16;
+  for (const w of [c.F.south, c.F.east, c.F.west])
+    for (let i = 0; i < c.floors; i++) {
+      if (w === f && open && !i) continue;
+      const wide = k === 'warehouse' ? 1.15 : 0.8;
+      const runs = w === c.doorF && !i ? [[0.2, c.doorT - wide], [c.doorT + wide, w.len - 0.2]] : [[0.2, w.len - 0.2]];
+      for (const [a, b] of runs) {
+        if (b - a < ww) continue;
+        const n = Math.max(1, Math.floor((b - a) / (w === f ? 1.8 : 2.4)));
+        for (let j = 0; j < n; j++) if (w === f || c.r() < 0.7) small(w, a + ((j + 0.5) * (b - a)) / n, c.base + i * c.fh + 1.36);
+      }
+    }
+  thatchRoof(c, R, c.H, alongX, c.b.wall === 'adobe' ? CANE : c.wall);
+}
+
+/** The many-eaved hall: red walls under green tiles (Canton's Tower Overlooking the Sea), or timber all the way up. Each storey stands a little inside the one below. */
+function storeyTower(c: BCtx, tile: Surface): void {
+  const lit = litter(c);
+  const S = storeys(c.b, c.base);
+  const masonry = c.b.wall === 'brick' || c.b.wall === 'plaster';
+  const timber = c.b.wall === 'timber';
+  const L = asz('cn.lattice');
+  S.forEach(({ R, y0, y1 }, k) => {
+    const F = facesR(R);
+    const W: Surface = masonry ? (k < 2 && S.length > 3 ? RED_STONE : RED_WALL) : c.wall;
+    for (const f of Object.values(F)) {
+      fquad(surf(c, W), f, 0, f.len, k ? y0 - 0.1 : y0 - 0.3, y1, 0, c.base, k ? 0.85 : 0.7, 1);
+      if (!k) {
+        fbox(surf(c, GRANITE), f, -0.1, f.len + 0.1, y0 - 0.3, y0 + 0.45, 0, 0.1, { v0: y0, shadeBottom: 0.65 });
+        fbox(surf(c, GRANITE), f, -0.14, f.len + 0.14, y0 + 0.45, y0 + 0.52, 0, 0.14);
+      }
+      const door = !k && f.side === c.b.door;
+      const n = Math.max(1, Math.floor((f.len - 0.4) / (timber ? L.w + 0.1 : 1.75)));
+      const step = f.len / n;
+      const yw = y0 + (k ? 0.52 : 0.72) + L.h / 2;
+      if (yw + L.h / 2 < y1 - 0.12)
+        for (let i = 0; i < n; i++) {
+          const t = (i + 0.5) * step;
+          if (door && Math.abs(t - c.doorT) < 1.7) continue;
+          if (timber) adecal(c.K(lit() ? 'openLit' : 'open'), fp(f, t, yw, 0.01), f.n, 'cn.lattice');
+          else windowAt(c, f, t, yw, { id: 'cn.lattice', lit: lit(), frame: GRANITE, pad: 0.09 });
+        }
+      if (timber || !masonry) {
+        const cols = Math.max(2, Math.round(f.len / 1.9));
+        for (let i = 0; i <= cols; i++) {
+          const p = fp(f, Math.max(0.06, Math.min(f.len - 0.06, (i * f.len) / cols)), 0, 0.05);
+          if (!k) column(c.K, p[0], p[2], y0, y1 - 0.1, 0.09, timber ? RED : BROWN);
+          else cylinder(surf(c, timber ? RED : BROWN), null, p[0], p[2], y0, y1 - 0.1, 0.08, 8);
+        }
+      }
+      // beam under the eave
+      fbox(surf(c, masonry ? { mat: 'limewash', tint: [0.9, 0.84, 0.7] } : BROWN), f, 0, f.len, y1 - 0.3, y1 - 0.12, 0, 0.08);
+      if (k && timber) {
+        const B = surf(c, RED);
+        fbox(B, f, 0, f.len, y0 + 0.72, y0 + 0.79, 0.12, 0.2);
+        for (let t = 0.1; t < f.len; t += 0.26) fbox(B, f, t - 0.025, t + 0.025, y0 + 0.2, y0 + 0.72, 0.13, 0.18);
+      }
+    }
+    if (k < S.length - 1) skirtRoof(c, R, y1, tile, STOREY_EAVE.out, S[k + 1].R.x0 - R.x0, STOREY_EAVE.rise);
+    else note(c, hipGable(c, R, y1, tile, masonry ? RED_WALL : RED, { alongX: c.b.w >= c.b.d }));
+  });
+  const p = asz('cn.portal');
+  const f = c.doorF;
+  fbox(surf(c, GRANITE), f, c.doorT - p.w / 2 - 0.16, c.doorT + p.w / 2 + 0.16, c.base - 0.1, Math.min(c.base + p.h + 0.12, c.base + c.fh - 0.32), 0, 0.12);
+  if (p.h < c.fh - 0.2) adecal(c.K('open'), fp(f, c.doorT, c.base + p.h / 2, 0.13), f.n, 'cn.portal');
+  else adecal(c.K('open'), fp(f, c.doorT, c.base + asz('cn.door').h / 2, 0.13), f.n, 'cn.door');
+  for (const s of [-1, 1]) lampAt(c, fp(f, c.doorT + s * 1.45, c.base + Math.min(c.fh - 0.3, 2.3), 0.35));
+}
+
+/** Drum tower: a tall brick platform pierced by an arch, a small hall with a hip-and-gable roof on its deck. */
+function drum(c: BCtx, tile: Surface): void {
+  const T = drumTower(c.b, c.base);
+  const B = surf(c, c.wall);
+  const G = surf(c, GRANITE);
+  const h = T.deck - c.base;
+  for (const f of Object.values(c.F)) {
+    const tc = f === c.doorF ? c.doorT : f.len / 2;
+    const hw = Math.min(1.15, f.len * 0.22, (h - 0.7) * 0.42);
+    const spring = T.deck - 0.62 - hw;
+    const deep = 1.0;
+    for (const [a, b] of [[0, tc - hw], [tc + hw, f.len]] as const) {
+      fquad(B, f, a, b, c.base - 0.3, T.deck, 0, c.base, 0.78, 1);
+      fbox(G, f, a - (a ? 0 : 0.08), b + (a ? 0.08 : 0), c.base - 0.3, c.base + 0.4, 0, 0.08, { v0: c.base, shadeBottom: 0.65 });
+    }
+    archBay(B, B, f, tc, hw, hw, spring, T.deck, -deep, 0, 'round', c.base);
+    for (const s of [-1, 1]) {
+      const [p0, p1] = [fp(f, tc + s * hw, c.base - 0.1, -deep), fp(f, tc + s * hw, c.base - 0.1, 0)];
+      B.quadW(p0, p1, [p1[0], spring, p1[2]], [p0[0], spring, p0[2]], f.n, [0, 1, 0], 0, c.base, [-f.u[0] * s, 0, -f.u[2] * s], [0.45, 0.7, 0.8, 0.5]);
+      // dressed ring round the arch
+      const pts = archPoints('round', hw, 7);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const P = (j: number, r: number): V3 => fp(f, tc + (s * pts[j][0] * (hw + r)) / hw, spring + (pts[j][1] * (hw + r)) / hw, 0.03);
+        surf(c, RIDGE_BRICK).quad(P(i, 0), P(i + 1, 0), P(i + 1, 0.22), P(i, 0.22), [[0, 0], [0.3, 0], [0.3, 0.2], [0, 0.2]], f.n, i % 2 ? [1, 1, 1, 1] : [1.35, 1.35, 1.35, 1.35]);
+      }
+    }
+    fquad(surf(c, DARK), f, tc - hw, tc + hw, c.base - 0.1, T.deck - 0.4, -deep, c.base, 0.5, 0.35);
+    fbox(surf(c, { mat: 'flagstone', tint: [0.75, 0.75, 0.76] }), f, tc - hw, tc + hw, c.base - 0.3, c.base + 0.05, -deep, 0.3, { v0: c.base });
+    if (f === c.doorF && asz('cn.portal').h < spring + hw - c.base + 0.3) adecal(c.K('open'), fp(f, tc, c.base + 0.05 + asz('cn.portal').h / 2, -deep), f.n, 'cn.portal');
+    // courses and the parapet
+    fbox(surf(c, RIDGE_BRICK), f, -0.06, f.len + 0.06, T.deck - 0.22, T.deck - 0.1, 0, 0.07, { skip: { bottom: false } });
+    fbox(B, f, 0, f.len, T.deck, T.deck + T.parapet, -0.28, 0);
+    const n = Math.max(3, Math.round(f.len / 0.75));
+    for (let i = 0; i < n; i++) fbox(B, f, ((i + 0.16) * f.len) / n, ((i + 0.84) * f.len) / n, T.deck + T.parapet, T.deck + T.parapet + T.merlon, -0.28, 0);
+  }
+  surf(c, { mat: 'flagstone', tint: [0.8, 0.8, 0.82] }).quadW([c.x0, T.deck, c.z1], [c.x1, T.deck, c.z1], [c.x1, T.deck, c.z0], [c.x0, T.deck, c.z0], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0]);
+  for (const f of Object.values(facesR(T.hall))) {
+    if (T.eave - T.deck > 2.2) latticeFront(c, f, 0, f.len, T.deck, T.eave, 0, true);
+    else {
+      fquad(surf(c, RED), f, 0, f.len, T.deck, T.eave, 0, T.deck);
+      const L = asz('cn.lattice');
+      for (let i = 0, n = Math.floor(f.len / (L.w + 0.1)); i < n; i++) adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), fp(f, ((i + 0.5) * f.len) / n, T.deck + 0.4 + L.h / 2, 0.01), f.n, 'cn.lattice');
+    }
+    const fz = asz('cn.frieze');
+    for (let i = 0, n = Math.floor(f.len / fz.w); i < n; i++) adecal(c.K('open'), fp(f, f.len / 2 + (i - (n - 1) / 2) * fz.w, T.eave - 0.4, 0.12), f.n, 'cn.frieze');
+  }
+  note(c, hipGable(c, T.hall, T.eave, tile, RED, { alongX: c.b.w >= c.b.d })); // from the plan: a square hall's sides differ by rounding
+}
+
+/** The smooth round minaret of Canton (Kwangtah): bare white lime, a ring of corbels, a second little shaft with a pointed cap. */
+function lightTower(c: BCtx, t: TowerPlan): void {
+  const cx = (t.x0 + t.x1) / 2;
+  const cz = (t.z0 + t.z1) / 2;
+  const N = 28;
+  const W = surf(c, LIME);
+  const G = surf(c, GRANITE);
+  const rot = Math.PI / 8;
+  // a paved square the size of the plot: a round tower leaves the corners of it bare
+  box(surf(c, { mat: 'flagstone', tint: [0.75, 0.75, 0.76] }), [c.b.x - 0.04, c.base - 0.3, c.b.z - 0.04], [c.b.x + c.b.w + 0.04, c.base + 0.05, c.b.z + c.b.d + 0.04]);
+  ring(G, cx, cz, c.base - 0.3, c.base + 0.3, t.side / 2, 8, false, rot);
+  disc(G, cx, cz, c.base + 0.3, t.side / 2, 8, rot);
+  const rings = minaret(t.side, c.base, c.H);
+  const P = (i: number, r: number, y: number): V3 => [cx + Math.cos((i / N) * Math.PI * 2) * r, y, cz + Math.sin((i / N) * Math.PI * 2) * r];
+  rings.forEach(([r0, r1, y0, y1], k) => {
+    for (let i = 0; i < N; i++) {
+      const m = ((i + 0.5) / N) * Math.PI * 2;
+      const u = (j: number) => (j / N) * Math.PI * 2 * rings[0][0];
+      const sh = k ? 1 : 0.8;
+      W.quad(P(i, r0, y0), P(i + 1, r0, y0), P(i + 1, r1, y1), P(i, r1, y1), [[u(i), y0], [u(i + 1), y0], [u(i + 1), y1], [u(i), y1]], [Math.cos(m), (r0 - r1) / (y1 - y0) + 0.01, Math.sin(m)], [sh, sh, 1, 1]);
+    }
+  });
+  disc(W, cx, cz, rings[7][3], rings[7][1], N);
+  // little square lights going round with the stair inside
+  const top = rings[5][3];
+  const n = 7;
+  const y0 = c.base + MINARET_PORCH.top + 0.75; // clear of the porch
+  for (let i = 0; i < n; i++) {
+    const y = y0 + ((top - 0.8 - y0) * i) / (n - 1);
+    const r = rings[0][0] * (1 - (0.3 * (y - c.base)) / (top - c.base)) * Math.cos(Math.PI / N);
+    const side = [c.F.south, c.F.east, c.F.south, c.F.west][i % 4];
+    const f: Face = { ...side, a: [cx + side.n[0] * r - side.u[0], 0, cz + side.n[2] * r - side.u[2]] };
+    fbox(G, f, 0.76, 1.24, y - 0.26, y + 0.26, -0.2, 0.05);
+    fbox(c.K('iron', [0.5, 0.45, 0.45]), f, 0.84, 1.16, y - 0.17, y + 0.17, -0.2, 0.06);
+  }
+  const f = c.doorF;
+  const d = asz('ar.door');
+  const { half, top: yp, deep, out } = MINARET_PORCH;
+  const i = out(t.side);
+  fbox(W, f, f.len / 2 - half + 0.1, f.len / 2 + half - 0.1, c.base - 0.3, c.base + yp - 0.12, -deep, -i - 0.08);
+  fbox(G, f, f.len / 2 - half, f.len / 2 + half, c.base + yp - 0.12, c.base + yp, -deep, -i, { skip: { bottom: false } });
+  adecal(c.K('open'), fp(f, f.len / 2, c.base + d.h / 2, -i - 0.07), f.n, 'ar.door'); // a mosque's tower: a pointed arch, no couplets
+  note(c, rings[rings.length - 1][3]);
+}
+
 // ---------------- which building gets which plan ----------------
-type Plan = 'court' | 'temple' | 'yamen' | 'pavilion' | 'shophouse' | 'store' | 'hall' | 'shed' | 'terrace';
+type Plan = 'thatch' | 'storey' | 'drum' | 'court' | 'temple' | 'yamen' | 'pavilion' | 'shophouse' | 'store' | 'hall' | 'shed' | 'terrace';
 const SHOPS: Partial<Record<BuildingKind, true>> = { shop: true, tavern: true, inn: true, market: true };
 function planOf(c: BCtx): Plan {
   const w = c.x1 - c.x0;
   const d = c.z1 - c.z0;
   const k = c.b.kind;
+  const lc = local(c);
+  if (lc === 'thatch' || lc === 'storey' || lc === 'drum') return lc;
   if (k === 'shipyard') return 'shed';
   if (k === 'temple' && w >= 6 && d >= 7) return 'temple';
   if (k === 'palace' && w >= 6 && d >= 7) return 'yamen';
@@ -560,7 +1092,7 @@ const note = (c: BCtx, y: number) => {
 /** Roof with a raised middle third between two lower wings (large halls and temples). */
 function triple(c: BCtx, R: Rect, H: number, o: RoofOpts, front: Face | null): number {
   const len = R.x1 - R.x0;
-  if (len < 5.6) return curvedRoof(c, R, H, o);
+  if (len < 5.6 || isHard(local(c))) return curvedRoof(c, R, H, o);
   const w = len * 0.27;
   const up = 0.42;
   const inl = { ...o, dragons: false };
@@ -594,13 +1126,15 @@ function compound(c: BCtx, o: { front: 'house' | 'temple' | 'yamen'; tile: Surfa
   // front hall
   hallWalls(c, RF, Hf, o.W, [FF.east, FF.west]);
   latticeFront(c, FF.north, sw, FF.north.len - sw, c.base, Hf);
-  if (c.b.door === 'south') brickFront(c, FF.south, Hf, { door: o.front === 'house' ? 'cn.door' : 'cn.portal', doorT: c.doorT, grand: o.front !== 'house', lit, W: o.W });
+  if (local(c) === 'north') northFront(c, FF.south, Hf, lit, o.W);
+  else if (c.b.door === 'south') brickFront(c, FF.south, Hf, { door: o.front === 'house' ? 'cn.door' : 'cn.portal', doorT: c.doorT, grand: o.front !== 'house', lit, W: o.W });
   else {
     hallWalls(c, RF, Hf, o.W, [FF.south]);
     for (const t of bays(FF.south.len, 2, 0.5)) windowAt(c, FF.south, t, c.base + SKIRT + 0.82, { id: 'cn.win', lit: lit(), frame: GRANITE, pad: 0.14 });
     frieze(c, FF.south, 0, FF.south.len, Hf);
-    adecal(c.K('open'), fp(c.doorF, c.doorT, c.base + asz('cn.door').h / 2, 0.06), c.doorF.n, 'cn.door');
   }
+  if (c.b.door !== 'south') adecal(c.K('open'), fp(c.doorF, c.doorT, c.base + asz('cn.door').h / 2, 0.06), c.doorF.n, 'cn.door');
+  const north = local(c) === 'north';
   const base: RoofOpts = { alongX: true, tile: o.tile, form: 'swallow', gable: o.W };
   if (temple) note(c, triple(c, RF, Hf, { ...base, dragons: true }, FF.south));
   else if (o.front === 'yamen') note(c, triple(c, RF, Hf, base, FF.south));
@@ -636,7 +1170,7 @@ function compound(c: BCtx, o: { front: 'house' | 'temple' | 'yamen'; tile: Surfa
     fquad(surf(c, o.W), out, t0, t1, c.base - 0.3, hi, 0, c.base, 0.75, 1);
     fbox(surf(c, GRANITE), out, t0, t1, c.base - 0.3, c.base + SKIRT, 0, 0.05, { v0: c.base, shadeBottom: 0.65 });
     surf(c, o.tile).quad([xi - s * 0.3, lo - 0.12, z1], [xi - s * 0.3, lo - 0.12, z0], [xo, hi, z0], [xo, hi, z1], [[z1, 0], [z0, 0], [z0, sw + 0.4], [z1, sw + 0.4]], [-s * 0.5, 1, 0]);
-    fbox(surf(c, LIME), out, t0, t1, hi - 0.08, hi + 0.16, -0.12, 0.05);
+    fbox(surf(c, north ? RIDGE_BRICK : LIME), out, t0, t1, hi - 0.08, hi + 0.16, -0.12, 0.05);
     fbox(surf(c, o.tile), out, t0, t1, hi + 0.16, hi + 0.22, -0.16, 0.09);
     const inner: Face = s < 0 ? facesOf(c.x0, z0, xi, z1).east : facesOf(xi, z0, c.x1, z1).west;
     latticeFront(c, inner, 0, inner.len, c.base, lo);
@@ -690,7 +1224,7 @@ function shophouse(c: BCtx, tile: Surface): void {
   for (let i = 0; i < n; i++) adecal(c.K(c.b.litWindows ? 'openLit' : 'open'), fp(f, (i + 0.5) * step, c.base + 0.06 + h / 2, 0), f.n, `cn.shop${kind === 2 ? 2 : (kind + i) % 2}`);
   for (let i = 0; i <= n; i++) {
     const p = fp(f, Math.max(0.1, Math.min(len - 0.1, i * step)), 0, 0.08);
-    column(c.K, p[0], p[2], c.base, c.floors > 1 ? c.H : g1, 0.1, BROWN);
+    column(c.K, p[0], p[2], c.base, (c.floors > 1 ? c.H : g1) - sink(c), 0.1, BROWN);
   }
   fbox(surf(c, GRANITE), f, 0, len, c.base - 0.3, c.base + 0.06, 0, 0.35, { v0: c.base });
   for (let k = 1; k < c.floors; k++) {
@@ -717,8 +1251,17 @@ const shell: Part = (c) => {
   const R = rectOf(c);
   const tile = roofTile(c);
   switch (planOf(c)) {
+    case 'thatch':
+      thatchHouse(c);
+      break;
+    case 'storey':
+      storeyTower(c, tile);
+      break;
+    case 'drum':
+      drum(c, tile);
+      break;
     case 'shed':
-      shipyardShed(c, c.wall, BROWN);
+      shipyardShed(c, isHard(local(c)) ? BROWN : c.wall, BROWN);
       break;
     case 'temple':
       compound(c, { front: 'temple', tile, W: c.wall });
@@ -761,11 +1304,22 @@ const shell: Part = (c) => {
       break;
     }
     case 'terrace':
+      if (local(c) === 'north') {
+        earthHouse(c, lit);
+        break;
+      }
       hallWalls(c, R, c.H, c.wall, Object.values(c.F), 1.2);
       adecal(c.K('open'), fp(c.doorF, c.doorT, c.base + asz('cn.door').h / 2, 0.1), c.doorF.n, 'cn.door');
       break;
     case 'hall': {
       const up = c.floors > 1;
+      if (local(c) === 'north') {
+        hallWalls(c, R, c.H, c.wall, [c.F.east, c.F.west, c.F.north]);
+        northFront(c, c.front, up ? c.base + c.fh : c.H, lit, c.wall);
+        northUpper(c, c.front, lit);
+        if (c.doorF !== c.front) adecal(c.K('open'), fp(c.doorF, c.doorT, c.base + asz('cn.door').h / 2, 0.1), c.doorF.n, 'cn.door');
+        break;
+      }
       hallWalls(c, R, c.H, c.wall, c.b.door === 'south' && c.x1 - c.x0 >= 3 ? [c.F.east, c.F.west, c.F.north] : Object.values(c.F));
       if (c.b.door === 'south' && c.x1 - c.x0 >= 3) brickFront(c, c.front, up ? c.base + c.fh : c.H, { door: 'cn.door', doorT: c.doorT, lit, W: c.wall });
       else {
@@ -776,7 +1330,7 @@ const shell: Part = (c) => {
         const y = c.base + k * c.fh;
         const f = c.front;
         fquad(surf(c, c.wall), f, 0, f.len, y, y + c.fh, 0, c.base, 0.95, 1);
-        for (const t of bays(f.len, 1.7, 0.35)) windowAt(c, f, t, y + 1.25, { id: 'cn.win', lit: lit(), frame: GRANITE, pad: 0.12 });
+        for (const t of bays(f.len, 1.7, 0.35)) windowAt(c, f, t, y + 1.25 - sink(c), { id: 'cn.win', lit: lit(), frame: GRANITE, pad: 0.12 });
         frieze(c, f, 0, f.len, c.H);
       }
       sideOpenings(c, c.F.east, c.base, c.H, lit, c.floors);
@@ -808,7 +1362,7 @@ const gableRoof = (hip: boolean): Part => (c) => {
       break;
     }
     case 'shed':
-      note(c, curvedRoof(c, R, c.H, { alongX: true, tile, form: 'saddle', gable: c.wall, pendant: false }));
+      note(c, curvedRoof(c, R, c.H, { alongX: true, tile, form: 'saddle', gable: isHard(local(c)) ? BROWN : c.wall, pendant: false }));
       break;
     default:
   }
@@ -822,6 +1376,7 @@ const roof: StyleParts['roof'] = {
   shed: gableRoof(false),
   flat: (c) => {
     if (planOf(c) !== 'terrace') return gableRoof(false)(c);
+    if (local(c) === 'north') return earthRoof(c);
     // a brick-paved drying terrace behind a parapet of green glazed balusters
     surf(c, { mat: 'pavers', tint: [0.8, 0.86, 0.9] }).quadW([c.x0, c.H, c.z1], [c.x1, c.H, c.z1], [c.x1, c.H, c.z0], [c.x0, c.H, c.z0], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0]);
     for (const f of Object.values(c.F)) {
@@ -869,6 +1424,7 @@ const features: StyleParts['features'] = {
     for (let t = 0.36; t < f.len - 0.3; t += 0.24) fbox(B, f, t - 0.025, t + 0.025, y + 0.08, y + 0.8, 0.63, 0.68);
   },
   crenellated: (c) => {
+    if (local(c)) return; // there the word picks the kind of house
     if (planOf(c) === 'terrace' || (planOf(c) === 'store' && !firewall(c))) battlements(c, GRANITE, 'square', null, true);
   },
   chimney: (c) => {
@@ -960,6 +1516,7 @@ const kinds: StyleParts['kinds'] = {
     }
   },
   temple: (c) => {
+    if (isMosque(c)) return;
     for (const s of [-1, 1]) {
       const p = fp(c.front, c.doorT + s * 2.1, c.base, 0.55);
       lion(c.K, p[0], p[2], c.base, -s);
@@ -1066,7 +1623,8 @@ function pagoda(c: BCtx, t: TowerPlan): void {
 
 function tower(c: BCtx, t: TowerPlan): void {
   if (t.crown === 'belfry') {
-    pagoda(c, t);
+    if (local(c) === 'minaret') lightTower(c, t);
+    else pagoda(c, t);
     return;
   }
   // a gun tower: granite, loopholes, a parapet with a small tiled look-out
@@ -1082,7 +1640,9 @@ function tower(c: BCtx, t: TowerPlan): void {
 
 const parts: StyleParts = {
   surfaces(b: Building, ch) {
-    const brick: Surface = { mat: 'cnBrick', tint: BRICKS[ch.tint] };
+    const lc = chineseLocal(b);
+    const brick: Laid = lc === 'north' || lc === 'lingnan' || lc === 'drum' ? GREY_BRICKS[ch.tint] : { mat: 'cnBrick', tint: BRICKS[ch.tint] };
+    if (lc === 'thatch' && b.wall !== 'brick' && b.wall !== 'plaster' && b.wall !== 'whitewash') return { wall: b.wall === 'stone' ? RUBBLE : b.wall === 'adobe' ? DAUB : CANE, trim: DARK };
     switch (b.wall) {
       case 'brick':
         return { wall: brick, trim: GRANITE };

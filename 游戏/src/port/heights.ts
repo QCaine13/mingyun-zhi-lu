@@ -179,6 +179,8 @@ export const STYLE_HEIGHTS = {
   ottoman: SHAPES.ottoman.heights,
   japanese: SHAPES.japanese.heights,
   french: SHAPES.french.heights,
+  korean: SHAPES.korean.heights,
+  ryukyuan: SHAPES.ryukyuan.heights,
 } as const satisfies Record<string, StyleHeights>;
 
 export type HeightStyle = keyof typeof STYLE_HEIGHTS;

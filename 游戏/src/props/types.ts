@@ -18,7 +18,7 @@ export const PROP_DEF_FORMAT = 1;
  */
 export const PART_SHAPES = [
   { id: 'box', label: '方块', geometry: true, fields: ['size', 'pitch', 'roll'], required: ['size'], origin: 'bottom centre (w along right, h up, d along out)' },
-  { id: 'cylinder', label: '圆柱', geometry: true, fields: ['radius', 'height', 'segments', 'capMaterial', 'pitch', 'roll'], required: ['radius', 'height'], origin: 'base centre (axis up)' },
+  { id: 'cylinder', label: '圆柱', geometry: true, fields: ['radius', 'topRadius', 'height', 'segments', 'capMaterial', 'pitch', 'roll'], required: ['radius', 'height'], origin: 'base centre (axis up)' },
   { id: 'card', label: '单片贴图', geometry: true, fields: ['size', 'pitch', 'roll'], required: ['size'], origin: 'bottom centre (w along right, h up, facing out)' },
   { id: 'cross-card', label: '十字双片', geometry: true, fields: ['size', 'pitch', 'roll'], required: ['size'], origin: 'bottom centre of both cards' },
   { id: 'decal', label: '贴花', geometry: true, fields: ['size', 'normal'], required: ['size'], origin: 'centre, 0.02 off the surface it faces (normal)' },
@@ -101,7 +101,7 @@ export const DECAL_NORMALS = [
 export const PROP_MATERIALS = [
   'cobble', 'quay', 'wallDry', 'wallWet', 'grass', 'sand', 'grassSide', 'sandSide', 'earth', 'earthSide', 'flagstone', 'calcada', 'brickpave',
   'plaster', 'sandstone', 'clapboard', 'timber', 'terracotta', 'slate', 'limewash', 'ashlar', 'brick', 'adobe', 'canal', 'glazed', 'screed', 'pavers',
-  'shutter', 'lattice', 'azulejo', 'zellige', 'coralRag', 'coralLime', 'makuti', 'mat', 'laterite', 'panTile', 'copper', 'teakPanel', 'daub', 'palmRib', 'palisade', 'cnBrick', 'cnRubble', 'granite', 'cnTile', 'cnTileGrey', 'enBrick', 'wood', 'pool', 'railing', 'open', 'openLit', 'ornament',
+  'shutter', 'lattice', 'azulejo', 'zellige', 'coralRag', 'coralLime', 'salt', 'makuti', 'mat', 'laterite', 'panTile', 'copper', 'teakPanel', 'daub', 'palmRib', 'palisade', 'cnBrick', 'cnRubble', 'granite', 'cnTile', 'cnTileGrey', 'enBrick', 'wood', 'pool', 'railing', 'open', 'openLit', 'ornament',
   'crate', 'barrelSide', 'barrelLid', 'iron', 'lanternIron', 'lanternGlass', 'awningRed', 'awningBlue', 'awningGreen', 'hull', 'deck', 'canvas', 'trees', 'trees2', 'shipHull', 'sail',
   'poolFlip', 'flame', 'propAtlas',
 ] as const;
@@ -172,6 +172,8 @@ export interface PropPart {
   tint?: string;
   size?: number[];
   radius?: number;
+  /** a cylinder that narrows (a heap, a cone): the radius of its top; default = radius. Upright cylinders only */
+  topRadius?: number;
   height?: number | [number, number];
   segments?: number | [number, number];
   capMaterial?: string;

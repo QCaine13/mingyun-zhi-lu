@@ -1,10 +1,12 @@
-// 48 城 × 14 文化圈 × 8 行当 室内插画图册与立绘路由表（纯 Node 可导入，零 DOM 依赖）
+// 57 城 × 16 文化圈 × 8 行当 室内插画图册与立绘路由表（纯 Node 可导入，零 DOM 依赖）
 import { 铺行, type 行名 } from '../行当.ts';
 import type { 推演境 } from './类型.ts';
 
 export type 文化区 =
   | 'fujian'
   | 'japanese'
+  | 'ryukyuan'
+  | 'korean'
   | 'indian'
   | 'london'
   | 'french'
@@ -36,6 +38,15 @@ export const 城图册: Record<string, 城风定> = {
   长崎: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
   博多: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
   大坂: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
+  台湾府: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  广州: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  苏州: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  天津: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  旅顺: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  鹿儿岛: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
+  江户: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
+  那霸: { 区: 'ryukyuan', 铺: 'ea', 商: 'ea' },
+  釜山: { 区: 'korean', 铺: 'ea', 商: 'ea' },
   // 印度
   马德拉斯: { 区: 'indian', 铺: 'ind', 商: 'orient' },
   苏拉特: { 区: 'indian', 铺: 'ind', 商: 'orient' },
@@ -176,6 +187,9 @@ function 文化背景(区: 文化区, 种: 'tavern' | 'inn' | 'shipyard' | 'guil
     if (区 === 'ottoman' || 区 === 'aleppo') return 'interiors/arabian/bank.webp';
     if (区 === 'sahel') return 'interiors/sahel/shop-gold.webp';
   }
+  // 琉球、朝鲜的屋子还没有自己的手绘背景，先借最像的：琉球借日本的，朝鲜的官署、寺庙借福建和日本的
+  if (区 === 'ryukyuan') return 种 === 'guild' || 种 === 'shipyard' ? `interiors/fujian/${种}.webp` : `interiors/japanese/${种}.webp`;
+  if (区 === 'korean') return 种 === 'temple' ? 'interiors/japanese/buddhist.webp' : 种 === 'inn' ? 'interiors/japanese/inn.webp' : `interiors/fujian/${种}.webp`;
   return `interiors/${区}/${种}.webp`;
 }
 
@@ -215,6 +229,13 @@ export const 换角度: Record<string, 1 | 2> = {
   '宁波/buzhuang': 1,
   '博多/simian': 1,
   '大坂/tiepao': 1,
+  '鹿儿岛/mitang': 1,
+  '江户/yanpu': 1,
+  '台湾府/miyan': 1,
+  '苏州/xiufang': 1,
+  '天津/yanhao': 1,
+  '那霸/miyan': 1,
+  '釜山/sihang': 1,
   '埃尔米纳/zahuo': 1,
   '埃尔米纳/xiangya': 2,
   '萨尔瓦多/liangshi': 1,
@@ -243,6 +264,7 @@ function 解析目标背景(境: 推演境): string | null {
   if (境.城 === '马尼拉' && /茶楼/.test(名)) return 'interiors/fujian/teahouse.webp';
   if (境.城 === '巴达维亚' && id === 'guanyin') return 'interiors/fujian/temple.webp';
   if (境.城 === '长崎' && id === 'tushen') return 'interiors/fujian/temple.webp';
+  if (境.城 === '鹿儿岛' && id === 'liuqiuguan') return 'interiors/fujian/guild.webp'; // 和那霸的亲见世借同一张
   if (境.城 === '巴达维亚' && id === 'huaren') return 'interiors/shops/ea/baihuo.webp';
   if (境.城 === '马尼拉' && id === 'balian') return 'interiors/shops/ea/bu.webp';
   if (境.城 === '马尼拉' && id === 'cihang') return 'interiors/shops/ea/baihuo.webp';
@@ -254,7 +276,7 @@ function 解析目标背景(境: 推演境): string | null {
   if (境.城 === '威尼斯' && id === 'dongfang') return 'interiors/ottoman/guild.webp';
   if (境.城 === '里窝那' && /犹太会堂/.test(名)) return 'interiors/italian/synagogue.webp';
   if (是东正教(境.城, 名)) return 'interiors/italian/orthodox.webp';
-  if (/清真寺/.test(名)) {
+  if (/清真寺|怀圣寺/.test(名)) {
     if (区 === 'arabian' || 区 === 'aleppo') return 'interiors/aleppo/temple.webp';
     return 'interiors/ottoman/temple.webp';
   }
@@ -306,6 +328,11 @@ const 本地人像: Partial<Record<文化区, 'fujian' | 'london' | 'aleppo'>> =
  */
 export function 解析图册立绘(境: 推演境, 主行?: 行名): string | null {
   const 目标 = 解析目标立绘(境, 主行);
+  // 朝鲜人、琉球人还没有手绘像，不拿汉人掌柜或萨摩役人的脸顶
+  if (境.城 === '鹿儿岛' && 境.楼.id === 'liuqiuguan') return null;
+  // 怀圣寺的教长是广州本地的回回，不是土耳其人
+  if (境.城 === '广州' && 境.楼.id === 'huaisheng') return null;
+  if (目标?.includes('/trade/') && ['korean', 'ryukyuan'].includes(城图册[境.城]!.区)) return null;
   if (!目标 || 人像已画(目标)) return 目标;
   const 职 = /^interiors\/npcs\/trade\/[a-z]+-([a-z]+)\.webp$/.exec(目标)?.[1];
   const 区 = 城图册[境.城]!.区;
@@ -336,6 +363,7 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   const id = 境.楼.id;
 
   // 1. 跨文化飞地人物优先
+  if (境.城 === '釜山' && id === 'dongxiang') return 'interiors/japanese/npc-monk.webp';
   const 指定 = 指定画像[`${境.城}/${id}`];
   if (指定) return 指定;
   if (是东正教(境.城, 名)) return 'interiors/italian/npc-orthodox.webp';
@@ -359,7 +387,7 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   // 别处的荷兰、法国馆舍里管事的是当地人，用当地的脸；巴达维亚的官和船匠才是荷兰人
   if (境.城 === '巴达维亚' && 境.功能 === '官署') return 'interiors/dutch/npc-guild.webp';
   if (境.城 === '巴达维亚' && 境.功能 === '船厂') return 'interiors/dutch/npc-shipyard.webp';
-  if (/清真寺/.test(名)) {
+  if (/清真寺|怀圣寺/.test(名)) {
     if (区 === 'arabian' || 区 === 'aleppo') return 'interiors/aleppo/npc-temple.webp';
     return 'interiors/ottoman/npc-temple.webp';
   }

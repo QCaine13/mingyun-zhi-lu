@@ -86,7 +86,7 @@ const 樟 = 0, 竹 = 1, 橘 = 2, 桃 = 13, 乌桕 = 14;
 
 // ---------------- 人 ----------------
 城.泊(28, 37).生(28.5, 30.5);
-城.信('xin-fuzhou', '福州来的木客', 31, 30, 'min-sailor', { palette: 'ochre' }).信('xin-nagasaki', '跑长崎的唐船主', 25, 30, 'min-gentry', { palette: 'plum' });
+城.信('xin-fuzhou', '福州来的木客', 31, 30, 'min-sailor', { palette: 'ochre' }).信('xin-nagasaki', '跑长崎的唐船主', 25, 30, 'min-gentry', { palette: 'plum' }).信('xin-suzhou', '苏州来的绸布客', 21, 30, 'min-gentry', { palette: 'teal' });
 城.块('matou', '三江口码头', ['quay', 'work'], [[2, 29, 43, 4]]).块('jiangjie', '江边街', ['street', 'market'], [[1, 25, 37, 3], [9, 24, 2, 1], [29, 24, 2, 1]]).块('hengjie', '横街', ['street', 'market'], [[1, 16, 36, 3], [8, 15, 2, 1], [15, 15, 2, 1], [24, 15, 2, 1]])
   .块('miaoqian', '天后宫前', ['plaza', 'religious'], [[39, 24, 7, 4]]).块('taxia', '天封塔下', ['religious', 'residential'], [[1, 5, 30, 4]]).块('caiyuan', '大宅前的菜地', ['garden', 'work'], [[32, 8, 7, 6]])
   .块('lingqiao', '灵桥', ['street'], [[11, 33, 3, 10]]).块('jiangdong', '江东人家', ['residential'], [[7, 45, 11, 3]]);

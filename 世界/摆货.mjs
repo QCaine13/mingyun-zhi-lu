@@ -3,7 +3,7 @@
 import 本体 from './经济本体.mjs';
 import { 量 } from './量平.mjs';
 import { 活货 } from './经济.mjs';
-const { 单, 价, 在 } = 量(本体, { 趟: false }), 只 = process.argv[2];
+const { 单, 价, 在 } = await 量(本体, { 趟: false }), 只 = process.argv[2];
 for (const 地 of Object.keys(本体.地)) {
   if (只 && 只 !== 地) continue;
   const 自 = new Set([...Object.keys(本体.地[地].出产), ...本体.地[地].掌握.map((技) => 本体.技术[技].做)]), 分 = {};

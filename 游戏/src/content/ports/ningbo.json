@@ -289,7 +289,8 @@
   ],
   "npcs": [
     { "id": "xin-fuzhou", "label": "福州来的木客", "x": 31, "z": 30, "facing": "down", "palette": "ochre", "archetype": "min-sailor", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-nagasaki", "label": "跑长崎的唐船主", "x": 25, "z": 30, "facing": "down", "palette": "plum", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-nagasaki", "label": "跑长崎的唐船主", "x": 25, "z": 30, "facing": "down", "palette": "plum", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-suzhou", "label": "苏州来的绸布客", "x": 21, "z": 30, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "三江口码头", "tags": ["quay", "work"], "rects": [{ "x": 2, "z": 29, "w": 43, "d": 4 }] },

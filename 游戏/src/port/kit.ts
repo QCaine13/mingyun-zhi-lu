@@ -486,9 +486,11 @@ export function box(g: Geo, min: V3, max: V3, o: BoxOpts = {}): void {
 
 /**
  * Vertical prism (cylinder approximation). Circumference UVs are arc length in world
- * units, so a radius of 2/(2π) maps a 32-texel-wide texture exactly once around.
+ * units, so a radius of 2/(2π) maps a 32-texel-wide texture exactly once around. `rTop` < r makes
+ * a heap or cone: its sides lean in, so they catch the light from above.
  */
-export function cylinder(side: Geo, cap: Geo | null, cx: number, cz: number, y0: number, y1: number, r: number, seg: number, capMode: 'world' | 'decal' = 'world', capDecalSize = 1): void {
+export function cylinder(side: Geo, cap: Geo | null, cx: number, cz: number, y0: number, y1: number, r: number, seg: number, capMode: 'world' | 'decal' = 'world', capDecalSize = 1, rTop = r): void {
+  const lean = Math.atan2(r - rTop, y1 - y0), ch = Math.cos(lean), sh = Math.sin(lean), run = (y1 - y0) / ch, f = r > 0 ? rTop / r : 1;
   const circ = 2 * Math.PI * r;
   for (let i = 0; i < seg; i++) {
     const a0 = (i / seg) * Math.PI * 2;
@@ -498,11 +500,14 @@ export function cylinder(side: Geo, cap: Geo | null, cx: number, cz: number, y0:
     const u0 = (circ * i) / seg;
     const u1 = (circ * (i + 1)) / seg;
     const am = (a0 + a1) / 2;
-    side.quad(p0, p1, [p1[0], y1, p1[2]], [p0[0], y1, p0[2]], [[u0, 0], [u1, 0], [u1, y1 - y0], [u0, y1 - y0]], [Math.cos(am), 0, Math.sin(am)], [0.8, 0.8, 1, 1]);
-    if (cap) {
+    const t0: V3 = [cx + Math.cos(a0) * rTop, y1, cz + Math.sin(a0) * rTop];
+    const t1: V3 = [cx + Math.cos(a1) * rTop, y1, cz + Math.sin(a1) * rTop];
+    const mid = (u0 + u1) / 2, half = ((u1 - u0) / 2) * f;
+    side.quad(p0, p1, t1, t0, rTop === r ? [[u0, 0], [u1, 0], [u1, run], [u0, run]] : [[u0, 0], [u1, 0], [mid + half, run], [mid - half, run]], [Math.cos(am) * ch, sh, Math.sin(am) * ch], [0.8, 0.8, 1, 1]);
+    if (cap && rTop > 0) {
       const c: V3 = [cx, y1, cz];
-      const q0: V3 = [p0[0], y1, p0[2]];
-      const q1: V3 = [p1[0], y1, p1[2]];
+      const q0 = t0;
+      const q1 = t1;
       const uvf = (p: V3): UV =>
         capMode === 'decal' ? [(p[0] - cx) / capDecalSize + 0.5, -(p[2] - cz) / capDecalSize + 0.5] : [p[0], -p[2]];
       cap.tri(c, q0, q1, [uvf(c), uvf(q0), uvf(q1)], Y);

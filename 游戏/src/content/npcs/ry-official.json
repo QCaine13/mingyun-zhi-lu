@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "ry-official",
+  "label": "琉球官员",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [4, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "戴黄色或紫色帕冠，穿宽袖长袍的首里官员。"
+}

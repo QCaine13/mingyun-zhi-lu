@@ -9,7 +9,7 @@ import { 找路, 到点, 点到, 距, 长, 躲, 挪, 翻段, 起航向 } from '.
 import { 城样们, 泊水, 站 } from '../src/命运/海图/小城.ts';
 
 const { world, manifest } = loadWorld(), idx = loadFineIndex(manifest.fine!), 存 = new Map<string, 地料>();
-const 位: Record<string, [number, number, number]> = JSON.parse(readFileSync(new URL('../src/命运/海图/城位.json', import.meta.url), 'utf8'));
+const 位: Record<string, [number, number, number, number?]> = JSON.parse(readFileSync(new URL('../src/命运/海图/城位.json', import.meta.url), 'utf8'));
 const 块 = (id: string) => { let t = 存.get(id); if (!t) 存.set(id, (t = 算地(world, loadFineTile(idx, id)))); return t; };
 const 是啥 = (lon: number, lat: number) => { const t = 块(tileCoordsOf([lon, lat]).id); return t.kind[Math.min(1199, Math.floor((t.frame.north - lat) * 120)) * 1200 + Math.min(1199, Math.floor((lon - t.frame.west) * 120))]; };
 
@@ -69,9 +69,11 @@ test('去阿勒颇的船穿直布罗陀，停在伊斯肯德伦，来回一步�
 });
 test('每座小城都站在陆地上，离自己的港口不远', () => {
   for (const [id, 名, lon, lat, 样名] of 站) {
-    const [x, y] = 位[id], 样 = 城样们[样名]; let 海 = 0;
+    // 那霸的岛比城还窄，脚下垫了一圈沙洲：沙洲上算陆地，但船不许停在沙洲里
+    const [x, y, , 沙 = 0] = 位[id], 样 = 城样们[样名], 在沙上 = (a: number, b: number) => Math.hypot(a - x, b - y) * 8 < 沙; let 海 = 0;
+    if (沙) assert.ok(距(泊水(world, id), 点到([x, y])) > 沙 + 0.5, `${名} 的船停到沙洲上去了`);
     assert.ok(距(点到([x, y]), 点到([lon, lat])) < 4, `${名} 挪得太远`);
-    for (let v = -2; v <= 2; v++) for (let u = -2; u <= 2; u++) if (是啥(x + ((u / 2) * 样.宽 * 样.比) / 2 / 8, y - ((v / 2) * 样.深 * 样.比) / 2 / 8) === Kind.Sea) 海++;
+    for (let v = -2; v <= 2; v++) for (let u = -2; u <= 2; u++) { const a = x + ((u / 2) * 样.宽 * 样.比) / 2 / 8, b = y - ((v / 2) * 样.深 * 样.比) / 2 / 8; if (是啥(a, b) === Kind.Sea && !在沙上(a, b)) 海++; }
     assert.ok(海 <= 4, `${名} 有 ${海}/25 在海里`);
   }
 });

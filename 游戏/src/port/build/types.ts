@@ -10,8 +10,8 @@ import type { variantChoices } from './seed';
 
 export const WHITE: Tint = [1, 1, 1];
 
-/** shared species (variants 6.., art/trees2.ts): the same tree in every style; tropical ones, then the Japanese cherry and maple */
-export const SHARED_SPRITES = ['coconut', 'oilpalm', 'mangrove', 'kapok', 'baobab', 'banana', 'areca', 'sakura', 'maple'] as const;
+/** shared species (variants 6.., art/trees2.ts): the same tree in every style; tropical ones, then the Japanese cherry and maple, the willow, two broadleaves of trees.ts for styles whose own six are southern, and the East Asian pine */
+export const SHARED_SPRITES = ['coconut', 'oilpalm', 'mangrove', 'kapok', 'baobab', 'banana', 'areca', 'sakura', 'maple', 'willow', 'poplar', 'broadleaf', 'redpine'] as const;
 /** A style's tree sprite for a variant: its own six (0..5), the shared species from 6. */
 export const treeOf = (own: readonly string[], v: number): string => (v >= 6 ? SHARED_SPRITES[v - 6] : own[v]) as string;
 

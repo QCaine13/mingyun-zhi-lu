@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "ry-townsman",
+  "label": "琉球平民",
+  "kind": "person",
+  "speed": 1.3,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "穿宽袖芭蕉布长衣、腰带系在前面的琉球男子，偏髻上插一根长簪。"
+}

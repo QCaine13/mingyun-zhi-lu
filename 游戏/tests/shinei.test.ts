@@ -69,7 +69,7 @@ const 可入类 = new Set([
   'inn',
 ]);
 
-test('全部 12 种地域风格都有完整主题与三档饮品菜单', () => {
+test('全部 14 种地域风格都有完整主题与三档饮品菜单', () => {
   const 风格列表: 风格型[] = [
     'chinese',
     'japanese',
@@ -83,6 +83,8 @@ test('全部 12 种地域风格都有完整主题与三档饮品菜单', () => {
     'indian',
     'sahel',
     'swahili',
+    'korean',
+    'ryukyuan',
   ];
   const 功能列表: 功能型[] = ['商铺', '酒馆', '客栈', '船厂', '货栈', '钱庄', '官署', '庙堂'];
   for (const s of 风格列表) {
@@ -260,7 +262,7 @@ test('泉州、伦敦与阿勒颇配置的所有室内背景与立绘 WebP 资�
   for (const npc of ['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan']) 验(`interiors/npcs/${npc}.webp`);
 });
 
-/** 走遍 48 城每一扇能进的门 */
+/** 走遍 57 城每一扇能进的门 */
 function 走遍各门(看: (城: string, b: { id: string; name?: string }, 室: ReturnType<typeof 构室>) => void) {
   for (const [城, 定] of Object.entries(城们)) {
     const 港 = JSON.parse(
@@ -275,7 +277,7 @@ function 走遍各门(看: (城: string, b: { id: string; name?: string }, 室: 
   }
 }
 
-test('全部 48 城所有可进入建筑都有手绘背景，用到的图都真实存在', () => {
+test('全部 57 城所有可进入建筑都有手绘背景，用到的图都真实存在', () => {
   const 验文件 = new Set<string>(收集图册资源());
   走遍各门((城, b, 室) => {
     assert.equal(室.背景.方式, '图片', `${城}/${b.id} (${b.name}) 背景应为图片`);

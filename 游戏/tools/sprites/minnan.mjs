@@ -1,8 +1,8 @@
 // 从现有人物图衍生出 18 世纪闽南人的样子：剃发留辫、瓜皮帽、斗笠、凉帽、长衫、短褂、发髻。
 // 动作和脸沿用原图，衣服按上身/下身/鞋三段换色，头饰和辫子逐帧画上去。
-// 后面还有伦敦、阿勒颇和 18 座新城的人：新城的衣帽由一件件“件”拼起来，见 件 和 人(...)。
+// 后面还有伦敦、阿勒颇、18 座新城和朝鲜、琉球的人：新城的衣帽由一件件“件”拼起来，见 件 和 人(...)。
 // 1700 年前后各地的穿着是凭一般知识画的，没有逐件查出处。
-// 用法：node tools/sprites/minnan.mjs  → 写出 public/sprites/npc/{min,in,en,sy,nl,ib,it,ot,ar,mg,ba,mn,jp,wa,br,mx}-*.png/.json
+// 用法：node tools/sprites/minnan.mjs  → 写出 public/sprites/npc/{min,in,en,sy,nl,ib,it,ot,ar,mg,ba,mn,jp,wa,br,mx,kr,ry}-*.png/.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync, crc32 } from 'node:zlib';
 import { readPngRgba } from './png.ts';
@@ -948,6 +948,490 @@ const 和 = (料, 带, o = {}) => [裙(料, { 从: -1, 到: 0.9, 正: [6.5, 8], 
   'muleteer': { 从: 'shipwright', 上: R.sogan, 下: R.brown, 肤带: R.肤铜, 件: [['serape', { 料: R.red, 花纹: 花.横(R.red, R.ochre, 5, 1) }], 帽({ 料: R.sogan, 檐: 14.5, 高: 3, 深: 6, 带: R.red })] },
   'child': { 从: 'child', 上: R.linen, 下: R.linen, 带: R.red, 肤带: R.肤铜, 赤脚: true, 件: [帽({ 料: R.straw, 檐: 11, 高: 1, 深: 5 })] },
 });
+
+// ---- 朝鲜和琉球。1700 年前后的穿着，凭一般知识画，没有逐件查出处 ----
+// 朝鲜人不剃头：成年男子束发，勒网巾，外面戴笠；平民多穿白、米白、浅青。琉球人也不剃头：头顶偏右挽一个小髻，插一根长簪。
+Object.assign(R, {
+  韩白: ramp('#40392f', '#b3ab98', '#d9d2c1', '#ece7da', '#f8f5ec'),
+  韩米: ramp('#3b3020', '#a3906c', '#c9b892', '#dfd1ad', '#efe5ca'),
+  韩青: ramp('#26373c', '#6f9396', '#9dbcb9', '#c2d8d1', '#dfece6'),
+  素裙: ramp('#4a4338', '#cdc5b2', '#e4ddcd', '#f1ece0', '#fbf8f0'),
+  官青: ramp('#0d1a2b', '#17324e', '#255073', '#3b6f96', '#6b9cba'),
+  官红: ramp('#32090c', '#6e1719', '#a02823', '#c44434', '#dd6f54'),
+  蕉黄: ramp('#2f2312', '#7a5c2c', '#a88641', '#c9a85c', '#e3ca88'),
+  蕉灰: ramp('#1b2430', '#43546a', '#64798f', '#8a9db0', '#b3c1cc'),
+  帕黄: ramp('#4f300a', '#98681a', '#cf9a2e', '#ebc04f', '#f8dc86'),
+  帕紫: ramp('#22102a', '#472352', '#6c3c7a', '#905f9e', '#b78fc0'),
+  肤琉: ramp('#54331f', '#855636', '#ad7a54', '#ca9870', '#dfb58d'),
+});
+// 露在外面的手：在胯两边找皮肤色连成的块，袖口跟着它走；手被挡住的那几帧，按胳膊的位置估一个
+const 手们 = (p) => {
+  const 见 = new Set(), 出 = [], y0 = p.top + Math.round(p.tall * 0.46), y1 = p.top + Math.round(p.tall * 0.74);
+  const 是手 = (x, y) => { const c = p.get(x, y); return !!c && (真肤(c) || (isSkin(c) && !(c[0] - c[1] > 62 && lum(c) < 0.42))) && (p.side || Math.abs(x - p.hx) > 7 * p.k) && (y >= y0 || (x - p.hx) * p.side > 11 * p.k); }; // 往前平伸的手可以再高几格
+  for (let y = y0 - 4; y <= y1; y++) for (let x = 0; x < W0; x++) {
+    if (见.has(y * W0 + x) || !是手(x, y)) continue;
+    const 队 = [[x, y]], 块 = []; 见.add(y * W0 + x);
+    while (队.length) {
+      const [a, b] = 队.pop(); 块.push([a, b]);
+      for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) {
+        const m = a + u, n = b + v;
+        if (n < y0 - 4 || n > y1 || m < 0 || m >= W0 || 见.has(n * W0 + m) || !是手(m, n)) continue;
+        见.add(n * W0 + m); 队.push([m, n]);
+      }
+    }
+    const ys = 块.map((q) => q[1]), 始 = Math.max(y0, Math.min(...ys)), 下 = Math.max(...ys), 梢 = p.side > 0 ? Math.max(...块.map((q) => q[0])) : Math.min(...块.map((q) => q[0])), 伸 = p.side && (梢 - p.hx) * p.side > 9 * p.k; // 伸 = 往前伸出去的手臂，只留最前头几格当手
+    const 掌 = 块.filter((q) => q[1] > 下 - 5 && (!伸 || Math.abs(q[0] - 梢) < 6)), xs = 掌.map((q) => q[0]), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    // 碰到上下界的是皮围裙、裤子，不是手
+    if (块.length < 4 || 下 >= y1 - 1 || (始 === y0 && 块.length / (下 - 始 + 1) > (伸 ? 8 : p.side && Math.abs(cx - p.hx) > 8 * p.k ? 5 : 4)) || 下 < p.top + p.tall * (p.side && Math.abs(cx - p.hx) > 8 * p.k ? (伸 ? 0.46 : 0.5) : 0.565) || xs.length > 30 || (!p.side && Math.abs(cx - p.hx) < 8.2 * p.k)) continue;
+    if (伸 && 下 < p.top + p.tall * 0.55) for (let y = 下 - 8; y <= 下; y++) for (let i = 0; i < 6; i++) { const c = p.get(梢 - p.side * i, y); if (c && lum(c) > 0.13 && !掌.some((q) => q[0] === 梢 - p.side * i && q[1] === y)) 掌.push([梢 - p.side * i, y]); } // 抬起来的拳头，暗处也算
+    出.push({ cx, 上: Math.max(始, 下 - 4), 下, 大: 块.length, 点: new Set(掌.map(([a, b]) => b * W0 + a)) });
+  }
+  const 估 = (s) => { const 上 = p.top + Math.round(p.tall * 0.61), q = p.span(上) ?? [p.hx - 11, p.hx + 11]; return { cx: s ? (s < 0 ? Math.max(q[0] + 2, p.hx - 10.5 * p.k) : Math.min(q[1] - 2, p.hx + 10.5 * p.k)) : p.hx, 上, 下: 上 + 4, 大: 0, 点: new Set() }; };
+  出.sort((a, b) => b.下 - a.下); // 同一条胳膊上可能有几块（袖口、小臂），最低的才是手
+  // 正面背面左右各一只；侧面最多两只，靠身子中线的是近身这只
+  if (p.side) {
+    const 前后 = [-1, 1].every((s) => 出.some((a) => (a.cx - p.hx) * s > 8 * p.k && a.大 > 9)); // 两只手都摆出去了，肚子前面那块就不是手
+    const q = 出.filter((a) => !前后 || Math.abs(a.cx - p.hx) > 5 * p.k).filter((a, i, 出) => !出.slice(0, i).some((b) => Math.abs(a.cx - b.cx) < 7 && b.大 * 4 > a.大)).sort((a, b) => b.大 - a.大)
+      .filter((a, i, 全) => i < 2 && a.大 * 4 > 全[0].大).sort((a, b) => Math.abs(a.cx - p.hx) - Math.abs(b.cx - p.hx)); // 腰里的皮囊比手小得多
+    return q.length ? q : [估(0)];
+  }
+  return [-1, 1].map((s) => 出.find((q) => (q.cx - p.hx) * s > 0) ?? 估(s));
+};
+// sleek 梳出来的头发带亮点，压暗成一道一道的
+const 顺发 = (p) => {
+  const 发 = new Set(R.hair.map((c) => c.join()));
+  for (let y = p.top; y < p.yh + 3; y++) for (let x = 0; x < W0; x++) {
+    const c = p.cur(x, y); if (!c) continue;
+    if (c.join() === R.hair[3].join()) p.put(x, y, R.hair[y < p.top + 6 ? 2 : 1]);
+    else if (y < p.top + 5 * p.k && !发.has(c.join()) && !(p.dir === 'down' && Math.abs(x - p.hx) < 2)) p.put(x, y, R.hair[1]);
+  }
+  if (!p.side) return;
+  // 侧面：脑后翘出来的一撮、发根下漏的肉色点、头发里夹的杂点，都收掉
+  const 后 = (y) => { for (let d = 14; d > 0; d--) if (p.cur(p.hx - p.side * d, y)) return d; return 0; };
+  const 边 = []; for (let y = p.top; y < p.yh + 2; y++) 边[y] = 后(y);
+  for (let y = p.top + 3; y < p.yh; y++) {
+    const 中 = 边.slice(Math.max(p.top, y - 3), y + 4).sort((a, b) => a - b), m = 中[中.length >> 1];
+    for (let d = m + 1; d <= 边[y]; d++) p.wipe(p.hx - p.side * d, y);
+    for (let d = -9; d < 12; d++) {
+      const x = p.hx - p.side * d, c = p.cur(x, y); if (!c || 发.has(c.join()) || p.眼(x, y)) continue;
+      let n = 0; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) if ((u || v) && 发.has(p.cur(x + u, y + v)?.join())) n++;
+      if (n > 5) p.put(x, y, R.hair[1]);
+      else if (y > p.yh - 6 && d > 5 && (isSkin(c) || c[0] - c[2] > 50)) p.wipe(x, y);
+    }
+  }
+};
+Object.assign(件, {
+  // 上身整件重新上色：盖掉底图的背心、皮带和袖口杂色，只留手
+  净衣(p, { 料, 花纹, 到 = 0.62 }) {
+    const y1 = p.top + Math.round(p.tall * 到), 手 = 手们(p);
+    for (let y = p.yh; y <= y1; y++) {
+      const s = p.span(y); if (!s) continue;
+      const 半 = Math.max(1, (s[1] - s[0]) / 2), 中 = (s[0] + s[1]) / 2;
+      for (let x = s[0]; x <= s[1]; x++) {
+        const c = p.get(x, y); if (!c || !p.cur(x, y) || 手.some((q) => q.点.has(y * W0 + x))) continue;
+        const 边 = !p.get(x - 1, y) || !p.get(x + 1, y), v = lum(c);
+        if (边 && v < 0.12) continue; // 留住外轮廓
+        const 臂缝 = !p.side && Math.abs(Math.abs(x - p.hx) - 7) < 1 && v < 0.12 && y > p.yh + 5;
+        p.put(x, y, 臂缝 ? at(料, 0.12) : at(花纹 ? 花纹(x - p.hx, y - p.top) : 料, Math.max(0.24, Math.min(0.97, 0.72 - ((x - 中) / 半) * 0.14 + (Math.min(0.7, v) - 0.4) * 0.3))));
+      }
+    }
+    // 手重新上一遍肤色；手边上夹着的白点是底图抠图剩下的，擦掉
+    for (const q of 手) for (const 号 of q.点) {
+      const x = 号 % W0, y = (号 - x) / W0;
+      p.put(x, y, at(p.肤, Math.max(0.34, Math.min(0.86, 0.2 + lum(p.get(x, y)) * 0.95))));
+      for (let v = -3; v <= 3; v++) for (let u = -3; u <= 3; u++) {
+        const c = p.get(x + u, y + v);
+        if (c && y + v > p.top + p.tall * 0.52 && Math.abs(x + u - p.hx) > (p.side ? 5 : 8) * p.k && lum(c) > 0.72 && Math.max(...c) - Math.min(...c) < 40 && !q.点.has((y + v) * W0 + x + u)) p.wipe(x + u, y + v);
+      }
+    }
+  },
+  // 不束腰的直身：从胸口到胯上补成一幅，不露腰
+  直身(p, { 料, 花纹, 正 = [7.5, 8.5], 侧 = [5, 6] }) {
+    const y0 = p.yh + 4, y1 = p.yw + 2, [a, b] = p.side ? 侧 : 正, 手 = 手们(p);
+    for (let y = y0; y <= y1; y++) {
+      const w = (a + ((b - a) * (y - y0)) / (y1 - y0)) * p.k;
+      for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) {
+        if (手.some((q) => q.点.has(y * W0 + x))) continue;
+        const u = (x - p.hx) / w;
+        p.put(x, y, Math.abs(x - p.hx) > w - 0.7 && !p.get(x + Math.sign(u), y) ? 料[0] : at(花纹 ? 花纹(x - p.hx, y - p.top) : 料, 0.72 - u * 0.16 - (mod(x - p.hx, 5) === 2 && y > y0 + 5 ? 0.12 : 0)));
+      }
+    }
+  },
+  // 宽袖：从肘到腕越来越宽，袖口垂在手背上；手摆到哪里袖子跟到哪里
+  阔袖(p, { 料, 花纹, 里 = R.韩白, 宽 = 4.6, 起宽 = 2.8, 长 = 13, 垂 = 1 }) {
+    const 手 = 手们(p);
+    手.forEach((q, i) => {
+      const s = Math.sign(q.cx - p.hx) || 1, 远 = p.side && i > 0;
+      const 肩x = p.side ? p.hx : p.hx + s * 8.5 * p.k, 肩y = p.yh + 3 * p.k, 末 = q.上 + 垂, 始 = 末 - Math.round((远 ? 5 : 长) * p.k);
+      for (let y = Math.max(始, p.yh + 3); y <= 末; y++) {
+        const f = (y - 始) / Math.max(1, 末 - 始), t = Math.max(0, Math.min(1, (y - 肩y) / Math.max(1, 末 - 肩y)));
+        const mx = 肩x + (q.cx - 肩x) * (p.side ? t ** 1.4 : t) + (p.side ? 0 : s * f * 0.6), hw = (起宽 + (宽 - 起宽) * f ** 1.2) * p.k * (远 ? 0.8 : 1);
+        const l = Math.round(mx - hw), r = Math.round(mx + hw);
+        for (let x = l; x <= r; x++) {
+          if (远 && p.cur(x, y) && (x - p.hx) * s < 6 * p.k) continue; // 远侧的手臂在身子后面
+          const u = (x - mx) / hw, 角 = y === 末 && (x === l || x === r);
+          if (角 || (f < 0.3 && !p.cur(x, y))) continue; // 肩头不鼓出身子
+          const 内缘 = !p.side && (x - mx) * s < 0 && Math.abs(x - mx) > hw - 1;
+          p.put(x, y, x === l || x === r ? 料[0] : y === 末 ? (Math.abs(u) < 0.62 ? 里[1] : 料[0]) : y === 末 - 1 ? at(料, 0.3) : at(花纹 ? 花纹(x - p.hx, y - p.top) : 料, 0.76 - u * 0.18 - (内缘 ? 0.15 : 0) - (Math.abs(u - 0.2) < 0.12 && f > 0.4 ? 0.14 : 0)));
+        }
+      }
+    });
+  },
+  // 头发全往上梳：额头和后颈露出来，不留刘海，不剃。网 = 额上勒的黑网巾
+  拢发(p, { 际 = 5.6, 网 } = {}) {
+    const hh = p.hh - 0.3;
+    for (let y = p.top; y < p.yh + 1; y++) for (let x = 0; x < W0; x++) {
+      const c = p.get(x, y); if (!c || p.眼(x, y)) continue;
+      const d = x - p.hx, i = (y - p.top) / p.k, e = Math.hypot(d / (hh + 0.2), Math.min(0, i - 9) / 8.6), a = Math.abs(d), 前 = d * p.side, 皮 = isSkin(c);
+      if (e > 1.03 && (!皮 || i < 9)) { p.wipe(x, y); continue; }
+      const 发色 = () => p.put(x, y, R.hair[e > 0.88 ? 0 : i > 1.5 && i < 4.6 && mod(d + (y >> 1), 4) < 2 && a < hh - 2.5 ? 2 : 1]);
+      const 肤色 = (v) => p.put(x, y, at(p.肤, v - (p.side ? 0 : d * 0.012)));
+      if (p.dir === 'down') {
+        const 线 = 际 + Math.max(0, a - 3) ** 2 * 0.15;
+        if (i < 线) { if (网 && i > 线 - 2.2) p.put(x, y, R.hair[a > hh - 1.5 ? 0 : mod(x + y, 2)]); else 发色(); }
+        else if (i < (p.童 ? 12 : 9.8) || (i < 12 && a > 4 && 皮 && lum(c) < 0.42)) a > hh - 1.4 ? p.put(x, y, R.hair[0]) : 肤色(i < 线 + 1.2 ? 0.52 : 0.7);
+        else if (!皮 && a > hh - 3 && i < 17) a > hh - 0.6 ? p.wipe(x, y) : p.put(x, y, R.hair[0]);
+      } else if (p.side) {
+        const 线 = 前 > 2 ? 际 + Math.max(0, 5 - 前) * 0.35 : 前 > -1 ? 11.5 - (前 + 1) * 1.1 : 17 + 前 * 0.36;
+        if (i < 线) { if (网 && 前 > -2 && i > 际 - 1.8 && i < 际 + 0.8) p.put(x, y, R.hair[mod(x + y, 2)]); else 发色(); }
+        else if (前 > 2) { if (i < 10 || (i < 12.5 && 皮 && lum(c) < 0.42)) 前 > hh - 0.6 ? p.put(x, y, p.肤[1]) : 肤色(i < 线 + 1 ? 0.52 : 0.66); }
+        else if (前 < -4.5) p.wipe(x, y);
+        else if (前 < -3.5) p.put(x, y, R.hair[0]);
+        else if (!皮 || i < 13) 肤色(前 < -1 ? 0.34 : i < 13 ? 0.62 : 0.45);
+      } else if (i < 16.2 - a * 0.22) 发色();
+      else if (a > 4.6 * p.k) p.wipe(x, y);
+      else p.put(x, y, a > 3.6 * p.k ? R.hair[0] : at(p.肤, i < 17.4 ? 0.26 : 0.4));
+    }
+  },
+  // 腿和裤子重新上色：原图的靴筒、裤褶太碎，抹平成一块布（或光腿）。鼓 = 裤腿两边各宽出一点
+  净腿(p, { 料 = p.肤, 从 = 0.6, 到 = 0.92, 鼓 }) {
+    const y0 = p.top + Math.round(p.tall * 从), y1 = p.top + Math.round(p.tall * 到), 手 = 手们(p);
+    for (let y = y0; y <= y1; y++) for (let x = 0; x < W0; x++) {
+      const c = p.get(x, y); if (!c || 手.some((q) => q.点.has(y * W0 + x)) || (y < p.top + p.tall * 0.7 && Math.abs(x - p.hx) > (p.side ? 9 : 8) * p.k)) continue;
+      const v = lum(c), 边 = !p.get(x - 1, y) || !p.get(x + 1, y);
+      if (v < 0.1 && (边 || (!p.side && Math.abs(x - p.hx) < 2))) continue; // 外轮廓和两腿中间那道缝
+      p.put(x, y, at(料, Math.max(0.2, Math.min(0.95, v < 0.1 ? 0.32 : 0.6 + (v - 0.35) * 0.35))));
+    }
+    if (鼓) for (let y = p.top + Math.round(p.tall * 0.66); y < p.top + Math.round(p.tall * 0.78); y++) {
+      const s = p.span(y); if (!s) continue;
+      for (const [x, m] of [[s[0], -1], [s[1], 1]]) if (Math.abs(x - p.hx) < 10 * p.k && p.cur(x, y) && !p.cur(x + m, y)) { p.put(x + m, y, R.hair[0]); p.put(x, y, at(料, m < 0 ? 0.7 : 0.5)); }
+    }
+  },
+  // 女装底图的大摆下沿会从窄袍底下露出来：摆内的补成袍子，摆外的收掉，只留脚
+  顺摆(p, { 料, 花纹, 到 = 0.9 }) {
+    const y1 = Math.min(p.top + Math.round(p.tall * 到), p.bot - Math.round((到 > 0.91 ? 4.2 : 5.2) * p.k)), 低 = p.bot - 3;
+    let l = W0, r = 0; for (let x = 0; x < W0; x++) if (p.cur(x, y1 - 3)) { l = Math.min(l, x); r = x; }
+    const 鞋 = (x, y) => { const c = p.get(x, y); return !!c && y > p.bot - 5 * p.k && lum(c) < 0.42 && lum(c) > 0.05 && c[0] - c[1] >= (lum(c) < 0.2 ? 16 : 26); };
+    const 布 = (x, y) => p.get(x, y) && !鞋(x, y);
+    let 底 = y1;
+    for (let y = y1 + 1; y <= 低; y++) { let n = 0; for (let x = l; x <= r; x++) if (布(x, y)) n++; if (n > (r - l) * 0.6) 底 = y; }
+    for (let y = y1 - 2; y <= p.bot - 2; y++) for (let x = 0; x < W0; x++) if ((x < l || x > r) && 布(x, y) && !(lum(p.get(x, y)) < 0.09 && (鞋(x - 1, y) || 鞋(x + 1, y) || 鞋(x, y + 1) || 鞋(x, y - 1)))) p.wipe(x, y);
+    for (let y = y1 - 2; y <= 底; y++) for (let x = l; x <= r; x++) {
+      const u = (2 * (x - l)) / (r - l) - 1;
+      p.put(x, y, x === l || x === r || y === 底 ? 料[0] : at(花纹 ? 花纹(x - p.hx, y - p.top) : 料, 0.64 - u * 0.16 - (mod(x - l, 4) === 3 ? 0.12 : 0)));
+    }
+  },
+  // 成年男子的短须：两撇和下巴一小绺
+  短须(p, { 料 = R.hair, 长 = 2 }) {
+    if (p.dir === 'up') return;
+    const y = p.top + Math.round(16.4 * p.k), s = p.side;
+    if (s) { for (const [a, b] of [[5, 0], [4, 0], [3, 1]]) if (p.cur(p.hx + s * a, y + b)) p.put(p.hx + s * a, y + b, 料[1]); for (let i = 0; i < 1 + 长; i++) for (let a = 3; a < 6 - (i >> 1); a++) if (i > 0 || a < 5) p.put(p.hx + s * a, p.yh - 2 + i, 料[a === 3 || i === 长 ? 1 : 2]); return; }
+    for (const m of [-3, -2, -1, 1, 2, 3]) p.put(p.hx + m, y + (Math.abs(m) === 3 ? 1 : 0), 料[Math.abs(m) === 3 ? 2 : 1]);
+    for (let i = 0; i < 1 + 长; i++) for (let a = -1; a <= 1; a++) if (i < 长 || a === 0) p.put(p.hx + a, p.yh - 2 + i, 料[a === 0 ? 1 : 2]);
+  },
+  // —— 朝鲜 ——
+  // 黑笠：窄高平顶的帽筒，又宽又薄的平檐，帽带从两颊系到颏下
+  黑笠(p, { 料 = R.black, 檐 = 15, 高 = 4, 带 = R.black, 珠 }) {
+    件.拢发(p, { 际: 8.2, 网: true });
+    const y1 = p.top + Math.round(4.6 * p.k), wd = 檐 * p.k;
+    for (let y = p.top; y < y1; y++) for (let x = 0; x < W0; x++) p.wipe(x, y);
+    for (let x = Math.round(p.hx - wd); x <= Math.round(p.hx + wd); x++) {
+      const u = (x - p.hx) / wd, a = Math.abs(u);
+      if (a < 0.8) p.put(x, y1 - 1, at(料, 0.66 - u * 0.12 - (mod(x, 2) ? 0.1 : 0)));
+      p.put(x, y1, a > 0.96 ? 料[0] : at(料, 0.5 - u * 0.12 - (mod(x, 2) ? 0 : 0.1)));
+      if (a < 0.86) p.put(x, y1 + 1, 料[0]);
+    }
+    const y0 = p.top - 高;
+    for (let y = y0; y < y1; y++) {
+      const f = (y - y0) / (y1 - y0), w = (3.9 + f * 1.5) * p.k;
+      for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) { const u = (x - p.hx) / w; p.put(x, y, Math.abs(x - p.hx) > w - 0.8 ? 料[0] : y === y0 ? at(料, 0.84) : y >= y1 - 2 ? 料[0] : Math.abs(x - p.hx) < 2 && y > y0 + 3 ? 料[1] : at(料, 0.6 - u * 0.24 - (mod(x + y, 2) ? 0.12 : 0))); }
+    }
+    件.颏带(p, { 料: 带, 珠, 从: y1 + 2 });
+  },
+  // 帽带：贴着两颊下来，在颏下打结，余下两绺垂在胸前
+  颏带(p, { 料 = R.black, 珠, 从 }) {
+    if (p.dir === 'up') return;
+    const n = p.yh - 从;
+    for (let i = 0; i <= n; i++) {
+      const y = 从 + i, f = i / n, c = 珠 && mod(i, 2) ? 珠 : 料[1];
+      if (p.side) p.put(Math.round(p.hx + p.side * (0.5 + f * f * 2.6)), y, c);
+      else for (const s of [-1, 1]) p.put(Math.round(p.hx + s * (p.hh - 1.6 - f ** 3 * (p.hh - 3.2))), y, c);
+    }
+    const x = p.side ? p.hx + p.side * 3 : p.hx + 2;
+    for (const a of [-1, 0, 1]) p.put((p.side ? x : p.hx) + a, p.yh, 料[1]);
+    p.put(x, p.yh + 1, 料[1]);
+    for (let i = 2; i < 7; i++) { p.put(x, p.yh + i, 珠 && mod(i, 2) ? 珠 : 料[1]); if (i < 6) p.put(x + (p.side ? -p.side : 1), p.yh + i, 珠 && mod(i, 2) === 0 ? 珠 : 料[0]); }
+  },
+  // 圆顶笠：草笠、竹编的平凉子、武官的毡笠。球 = 两团棉花，羽 = 孔雀翎和红缨
+  圆笠(p, { 料 = R.straw, 檐 = 11.5, 高 = 3, 半 = 6.2, 箍, 球, 羽, 带, 珠 }) {
+    件.拢发(p, { 际: 7.6, 网: true });
+    const y1 = p.top + Math.round(4.8 * p.k), wd = 檐 * p.k, y0 = p.top - 高, 草 = 料 === R.straw;
+    for (let y = p.top; y < y1; y++) for (let x = 0; x < W0; x++) p.wipe(x, y);
+    for (let x = Math.round(p.hx - wd); x <= Math.round(p.hx + wd); x++) {
+      const u = (x - p.hx) / wd, a = Math.abs(u);
+      if (a < 0.84) p.put(x, y1 - 1, at(料, 0.86 - u * 0.14 - (草 && mod(x, 3) === 0 ? 0.16 : 0)));
+      p.put(x, y1, a > 0.95 ? 料[0] : at(料, 0.62 - u * 0.14 - (草 && mod(x, 3) === 1 ? 0.14 : 0)));
+      if (a < 0.9) p.put(x, y1 + 1, 料[0]);
+    }
+    for (let y = y0; y < y1; y++) {
+      const f = (y - y0) / (y1 - y0), w = 半 * p.k * Math.sqrt(Math.max(0.2, 1 - Math.max(0, 1 - f / 0.62) ** 2));
+      for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) { const u = (x - p.hx) / w; p.put(x, y, Math.abs(x - p.hx) > w - 0.8 || y === y0 ? 料[0] : y >= y1 - 2 && 箍 ? at(箍, 0.7 - u * 0.2) : at(料, 0.8 - u * 0.2 - (草 && mod(y - y0, 2) === 0 ? 0.16 : 0))); }
+    }
+    if (球) for (const m of p.side ? [-p.side * 3, p.side * 4] : [-6, 6]) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const e = Math.hypot(a, b); if (e <= 2.3) p.put(Math.round(p.hx + m) + a, y1 - 4 + b, e > 1.9 ? R.韩白[1] : R.韩白[a + b < 0 ? 4 : 3]); }
+    if (羽) {
+      const s = p.side ? -p.side : p.dir === 'up' ? -1 : 1;
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) p.put(p.hx + s * (3 + i), y0 + 1 + Math.round(i * i * 0.09) + j, i > 5 ? (j ? R.teal[3] : GOLD) : R.jade[j ? 1 : 3]);
+      for (let i = 0; i < 4; i++) for (let a = -1; a <= 1; a++) if (i < 3 || a === 0) p.put(p.hx - s + a, y0 - 1 + i, a === 1 ? R.red[2] : R.red[3]);
+    }
+    if (带) 件.颏带(p, { 料: 带, 珠, 从: y1 + 2 });
+  },
+  // 乌纱帽：前低后高两层，脑后一对平伸的翅
+  纱帽(p) {
+    件.拢发(p, { 际: 7, 网: true });
+    const t = p.top, k = p.k, s = p.side, y1 = t + Math.round(5.4 * k), 料 = R.black;
+    for (let y = t; y <= y1; y++) for (let x = 0; x < W0; x++) p.wipe(x, y);
+    const 层 = (cx, w, a, b, 亮) => { for (let y = a; y <= b; y++) { const f = (y - a) / Math.max(1, b - a), h = w * Math.sqrt(Math.max(0.55, 1 - Math.max(0, 1 - f / 0.45) ** 2)); for (let x = Math.round(cx - h); x <= Math.round(cx + h); x++) { const u = (x - cx) / h; p.put(x, y, Math.abs(x - cx) > h - 0.8 || y === a || y === b ? 料[0] : at(料, 亮 - u * 0.24 - (mod(x + y, 2) ? 0.08 : 0))); } } };
+    const 翅 = (cx, w) => { for (let b = -2; b <= 1; b++) for (let x = Math.round(cx - w); x <= Math.round(cx + w); x++) { const e = Math.hypot((x - cx) / w, (b + 0.5) / 2); if (e <= 1.02) p.put(x, t + 3 + b, e > 0.74 ? 料[0] : 料[mod(x + b, 2) ? 3 : 2]); } };
+    if (!s) for (const m of [-1, 1]) 翅(p.hx + m * (p.hh + 3.4), 4.6);
+    层(p.hx - s * 2.2, 6.4 * k, t - 5, t + 3, 0.72);
+    层(p.hx, p.hh - 0.2, t, y1, 0.56);
+    if (s) 翅(p.hx - s * (p.hh + 0.5), 2.8);
+    if (p.dir === 'up') 层(p.hx, 6.4 * k, t - 5, t + 4, 0.66);
+  },
+  // 团领官袍的零碎：圆领口、胸背补子、松松一圈角带
+  团领(p, { 料, 补 = R.韩青, 带 = R.black }) {
+    for (let x = p.hx - 5; x <= p.hx + 5; x++) { const a = Math.abs(x - p.hx), y = p.yh + (p.dir === 'down' ? Math.round(3 - a * a * 0.13) : 0); if (!p.cur(x, y)) continue; for (let j = p.yh; j < y; j++) p.put(x, j, j < y - 1 ? p.肤[2] : R.韩白[4]); p.put(x, y, p.dir === 'down' ? 料[0] : R.韩白[3]); }
+    const y0 = p.yh + 6;
+    if (!p.side) for (let b = 0; b < 7; b++) for (let a = -4; a <= 4; a++) p.put(p.hx + a, y0 + b, Math.abs(a) === 4 || b === 0 || b === 6 ? GOLD : 补[(a * a + (b - 3) ** 2 * 1.6 < 5) ? 4 : mod(a + b, 2) ? 1 : 2]);
+    const w = (p.side ? 5.6 : 8) * p.k;
+    for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) for (let j = 0; j < 2; j++) { const y = p.yw - 3 + j + (p.dir === 'down' && Math.abs(x - p.hx) < 5 ? 1 : 0); if (p.cur(x, y)) p.put(x, y, mod(x - p.hx, 4) === 0 ? GOLD : 带[j ? 0 : 1]); }
+  },
+  // 交领：深一点的领缘在胸前往右掩
+  韩领(p, { 料 = R.韩青, 沿 = R.韩白 }) {
+    if (p.dir !== 'down') { for (let x = p.hx - 4; x <= p.hx + 4; x++) if (p.cur(x, p.yh)) p.put(x, p.yh, at(沿, 0.85)); return; }
+    for (let i = 0; i < 9 * p.k; i++) { const w = Math.max(0, 4.4 - i * 0.55); for (const s of [1, -1]) { if (s < 0 && i > 7) continue; const x = Math.round(p.hx + (i < 8 ? s * w : 7 - i)), y = p.yh + i; p.put(x, y, 料[2]); p.put(x - s, y, i < 7 ? 料[3] : 料[2]); if (w > 2 && i < 5) p.put(x - s * 2, y, 沿[4]); } }
+  },
+  // 衣带：在右胸打结，两条垂下来（看的人在左边）
+  衣带(p, { 料, 长 = 11, 低 = 7 }) {
+    if (p.dir === 'up') return;
+    const x = p.side ? p.hx + p.side * 4 : p.hx - 2, y = p.yh + Math.round(低 * p.k), L = Math.round(长 * p.k);
+    for (const [a, b] of [[-1, 0], [0, 0], [1, 0], [-2, 1], [0, 1], [2, 0]]) if (p.cur(x + a, y + b)) p.put(x + a, y + b, 料[a + b === 0 ? 1 : 3]);
+    for (let i = 1; i < L; i++) { p.put(x, y + i, 料[i % 4 === 3 ? 2 : 3]); if (i < L - 2) p.put(x + (p.side ? -p.side : 1), y + i, 料[1]); }
+  },
+  // 细绦带：束在胸下，前面垂一对穗子
+  绦带(p, { 料, 低 = 12, 长 = 13 }) {
+    const y = p.yh + Math.round(低 * p.k), w = (p.side ? 5.5 : 7) * p.k, 手 = 手们(p);
+    for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) if (p.cur(x, y) && !手.some((q) => q.点.has(y * W0 + x))) { p.put(x, y, 料[3]); p.put(x, y + 1, 料[0]); }
+    if (p.dir === 'up') return;
+    const x = p.side ? p.hx + p.side * 4 : p.hx + 1, L = Math.round(长 * p.k);
+    for (const m of [0, p.side ? -p.side * 2 : 2]) for (let i = 1; i < L - (m ? 2 : 0); i++) { const 穗 = i > L - (m ? 7 : 5); p.put(x + m, y + i, 穗 ? 料[4] : 料[2]); if (穗) p.put(x + m + 1, y + i, 料[1]); }
+  },
+  // 高腰裙的裙头：一道白布束在胸下，下面打细褶
+  裙头(p, { 料, 头 = R.韩白 }) {
+    const w = (p.side ? 5.4 : 7.4) * p.k, 手 = 手们(p);
+    for (let y = p.yw - 1; y < p.yw + 7; y++) for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) {
+      if (!p.get(x, y) || 手.some((q) => q.点.has(y * W0 + x))) continue;
+      const i = y - p.yw + 1, u = (x - p.hx) / w;
+      p.put(x, y, i === 0 ? 料[0] : i === 1 ? at(头, 0.8 - u * 0.15) : at(料, 0.5 - u * 0.14 - (mod(x - p.hx, 3) === 0 ? 0.14 : 0)));
+    }
+  },
+  // 短衣下摆画完以后，把底图腰囊、皮带留下的肉色点补成布
+  补摆(p, { 料, 花纹, 到 = 0.7 }) {
+    const 手 = 手们(p), 肉 = new Set(p.肤.map((c) => c.join())), w = (p.side ? 5.6 : 7) * p.k;
+    for (let y = p.yw - 1; y < p.top + Math.round(p.tall * 到); y++) for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) {
+      const c = p.cur(x, y); if (!c || 手.some((q) => q.点.has(y * W0 + x)) || !(肉.has(c.join()) || isSkin(c) || 真肤(c))) continue;
+      p.put(x, y, at(花纹 ? 花纹(x - p.hx, y - p.top) : 料, 0.6 - ((x - p.hx) / w) * 0.14));
+    }
+  },
+  // 最后收拾：衣帽叠上去以后露出来的单格小洞补上（底图本来就有的缝不动）
+  补洞(p) {
+    for (let y = p.top; y < p.bot; y++) for (let x = 1; x < W0 - 1; x++) {
+      if (p.cur(x, y)) {
+        let n = 0; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) if ((u || v) && p.cur(x + u, y + v)) n++;
+        if (!n) p.wipe(x, y); // 孤零零一个点
+        continue;
+      }
+      const 邻 = [p.cur(x - 1, y), p.cur(x + 1, y), p.cur(x, y - 1), p.cur(x, y + 1)];
+      if (邻.some((c) => !c) || (!p.get(x, y) && p.get(x - 1, y) && p.get(x + 1, y) && p.get(x, y - 1) && p.get(x, y + 1))) continue;
+      p.put(x, y, 邻.sort((a, b) => lum(a) - lum(b))[1]);
+    }
+  },
+  // 裤腿扎起：膝下一圈带子，下面裹紧
+  扎腿(p, { 料 = R.韩白, 带 = R.slate, 在 = 0.79 }) {
+    const y0 = p.top + Math.round(p.tall * 在);
+    for (let y = y0; y < p.yf; y++) for (let x = 0; x < W0; x++) { const c = p.get(x, y); if (!c || lum(c) < 0.075) continue; p.put(x, y, y < y0 + 2 ? at(带, y === y0 ? 0.75 : 0.35) : at(料, Math.min(0.95, 0.5 + lum(c) * 0.5 - (mod(y, 3) === 0 ? 0.14 : 0)))); }
+  },
+  // 背架：两根木叉立在背后，草垫、横档，肩上两条草带
+  背架(p) {
+    const 木 = R.sogan, 草 = R.straw, y0 = p.top + Math.round(11 * p.k), y1 = p.top + Math.round(p.tall * 0.86);
+    if (p.side) {
+      const s = p.side, X = (y) => Math.round(p.hx - s * (7.5 * p.k + (y - y0) * 0.05));
+      for (let y = y0; y <= y1; y++) { const x = X(y); p.put(x, y, 木[y === y0 ? 1 : 3]); p.put(x - s, y, 木[1]); p.put(x - s * 2, y, 木[0]); if (y > p.yh + 1 && y < p.yh + 12) p.put(x + s, y, 草[mod(y, 2) ? 3 : 1]); }
+      const yb = p.top + Math.round(p.tall * 0.62);
+      for (let i = 0; i < 9; i++) { const x = X(yb) - s * (2 + i), y = yb - (i >> 1); p.put(x, y, 木[i > 7 ? 1 : 3]); p.put(x, y + 1, 木[1]); p.put(x, y + 2, 木[0]); }
+      for (let y = p.yh + 1; y < p.yh + 11; y++) { const x = Math.round(p.hx + s * (y < p.yh + 3 ? 0 : y > p.yh + 8 ? 1 : 2)); if (p.cur(x, y)) { p.put(x, y, 草[3]); p.put(x - s, y, 草[1]); } }
+      return;
+    }
+    if (p.dir === 'down') {
+      for (const s of [-1, 1]) {
+        for (let y = p.top + Math.round(12 * p.k); y <= p.yh + 4; y++) for (let j = 0; j < 3; j++) { const x = Math.round(p.hx + s * (9.4 * p.k + (y - p.yh) * 0.08)) + j * s; if (!p.cur(x, y)) p.put(x, y, 木[j === 0 ? 1 : j === 1 ? 3 : 0]); }
+        for (let y = p.top + Math.round(p.tall * 0.62); y <= y1; y++) for (let j = 0; j < 3; j++) { const x = Math.round(p.hx + s * 9 * p.k) + j * s; if (!p.cur(x, y)) p.put(x, y, y === y1 ? 木[0] : 木[j === 0 ? 1 : j === 1 ? 3 : 0]); }
+        for (let i = 0; i < 12; i++) { const x = Math.round(p.hx + s * (6 - i * 0.12)), y = p.yh + 1 + i; if (p.cur(x, y)) { p.put(x, y, 草[mod(i, 3) === 0 ? 2 : 4]); p.put(x + s, y, 草[1]); } }
+      }
+      return;
+    }
+    for (let y = p.yh + 3; y < p.yh + 14; y++) for (let x = p.hx - 5; x <= p.hx + 5; x++) p.put(x, y, 草[mod(y, 3) === 0 ? 1 : mod(x + (y >> 1), 3) === 0 ? 2 : 3]);
+    for (const s of [-1, 1]) for (let y = y0; y <= y1; y++) { const x = Math.round(p.hx + s * (4 + ((y - y0) / (y1 - y0)) * 4.5)); p.put(x - s, y, 木[1]); p.put(x, y, 木[y === y0 ? 1 : 3]); p.put(x + s, y, 木[0]); }
+    for (const f of [0.18, 0.56, 0.84]) { const y = Math.round(y0 + (y1 - y0) * f), w = Math.round(4 + f * 4.5); for (let x = p.hx - w + 1; x < p.hx + w; x++) { p.put(x, y, 木[4]); p.put(x, y + 1, 木[1]); p.put(x, y + 2, 木[0]); } }
+    const yb = p.top + Math.round(p.tall * 0.62); for (const s of [-1, 1]) for (let b = -2; b <= 2; b++) for (let a = -1; a <= 1; a++) p.put(Math.round(p.hx + s * 6.4) + a, yb + b, Math.abs(a) + Math.abs(b) > 2 ? 木[0] : 木[4]);
+  },
+  // 束在头顶正中的髻：干活的人不戴笠，网巾上头直接露着
+  上髻(p) {
+    件.拢发(p, { 际: 5.8 });
+    const x = p.hx - p.side;
+    for (let b = -5; b <= 0; b++) for (let a = -2; a <= 2; a++) if (Math.abs(a) < (b === -5 || b === 0 ? 2 : 3)) p.put(x + a, p.top + b, Math.abs(a) === 2 || b === -5 ? R.hair[0] : b === -1 ? R.韩白[1] : R.hair[a < 0 ? 3 : 2]);
+  },
+  // 行商背的布包袱，带子斜过胸口
+  包袱(p, { 料 = R.韩青 }) {
+    const 球 = (cx, cy, rx, ry) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const e = Math.hypot((x - cx) / (rx + 0.2), (y - cy) / (ry + 0.2)); if (e <= 1) p.put(x, y, e > 0.84 ? 料[0] : at(料, 0.8 - ((x - cx) / rx) * 0.18 - (mod(x - cx + (y - cy), 5) === 0 ? 0.18 : 0))); } };
+    if (p.dir === 'up') { 球(p.hx, p.yh + 9, 8.5, 5.5); for (const [a, b] of [[-1, 0], [0, 0], [1, 0], [-3, -1], [3, -1], [-2, -1], [2, -1]]) p.put(p.hx + a, p.yh + 4 + b, 料[b ? 4 : 1]); }
+    if (p.side) 球(p.hx - p.side * 8, p.yh + 8, 4.5, 6);
+    if (p.dir !== 'up') for (let i = 0; i < 14; i++) { const x = p.side ? p.hx + p.side * Math.round(4 - i * 0.7) : p.hx + 7 - i, y = p.yh + 1 + Math.round(i * 0.85); if (p.cur(x, y)) { p.put(x, y, 料[3]); p.put(x, y + 1, 料[1]); } }
+  },
+  // 妇人的发：中分，在脑后低低挽一个髻，横插一根簪
+  后髻(p, { 簪 = GOLD, 绳 = R.red }) {
+    件.sleek(p, { 分: p.dir === 'down' ? p.肤[2] : undefined }); 顺发(p);
+    const cy = p.top + Math.round(15 * p.k);
+    if (p.dir === 'down') { for (const s of [-1, 1]) { p.put(p.hx + s * 7, cy + 1, 簪); p.put(p.hx + s * 8, cy + 1, s > 0 ? hex('#f3d37a') : 簪); } return; }
+    const cx = p.side ? p.hx - p.side * (p.hh - 1) : p.hx, rx = p.side ? 3.4 : 4.4, ry = 3.2;
+    for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const e = Math.hypot((x - cx) / (rx + 0.2), (y - cy) / (ry + 0.2)); if (e <= 1) p.put(x, y, e > 0.8 ? R.hair[0] : R.hair[y < cy - 1 ? 3 : 2]); }
+    if (p.side) { p.put(Math.round(cx), cy, 簪); p.put(Math.round(cx) + 1, cy, 簪); p.put(Math.round(cx), cy + 1, 绳[3]); p.put(Math.round(cx), cy - 1, hex('#f3d37a')); }
+    else { for (let a = -7; a <= 7; a++) if (Math.abs(a) > 3 || Math.abs(a) < 2) p.put(p.hx + a, cy, Math.abs(a) === 7 ? hex('#f3d37a') : Math.abs(a) < 2 ? 绳[3] : 簪); }
+  },
+  // 没成亲的孩子：中分，背后一根长辫，辫梢扎红绸
+  独辫(p, { 绳 = R.red, 长 = 0.4 }) {
+    件.拢发(p, { 际: 5.2 });
+    if (p.dir === 'down') { for (let y = p.top + 1; y < p.top + 5 * p.k; y++) p.put(p.hx, y, p.肤[y < p.top + 3 ? 1 : 2]); return; }
+    const L = Math.round(p.tall * 长), y0 = p.top + Math.round(13 * p.k);
+    for (let i = 0; i < L; i++) {
+      const x = p.side ? Math.round(p.hx - p.side * (p.hh - 2 + Math.min(1, i / 8))) : p.hx, y = y0 + i, 梢 = i > L - 7;
+      for (let a = -1; a <= 1; a++) p.put(x + a, y, 梢 ? 绳[a === 1 ? 1 : i === L - 6 ? 4 : 3] : a === 1 ? R.hair[0] : R.hair[mod(i + a, 3) === 0 ? 3 : 1]);
+      if (梢 && i > L - 6 && i < L - 2) { p.put(x - 2, y, 绳[2]); p.put(x + 2, y, 绳[1]); }
+    }
+  },
+  // 头顶的水坛，底下垫一圈草环
+  顶坛(p, { 料 = R.sogan }) {
+    const 底 = Math.max(p.top, 8) + 1, 宽 = [3.6, 2.6, 4.4, 5.4, 5.8, 5.8, 5.2, 4.2];
+    for (let x = p.hx - 5; x <= p.hx + 5; x++) p.put(x, 底, Math.abs(x - p.hx) > 4 ? R.straw[0] : R.straw[mod(x, 2) ? 4 : 2]);
+    宽.forEach((w, i) => { const y = 底 - 8 + i; for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) { const u = (x - p.hx) / w; p.put(x, y, Math.abs(x - p.hx) > w - 0.8 ? 料[0] : i === 0 ? 料[4] : i === 1 ? 料[1] : at(料, 0.62 - u * 0.34 + (i > 2 && i < 6 && u < -0.2 && u > -0.6 ? 0.25 : 0))); } });
+  },
+  // —— 琉球 ——
+  // 欹髻：满头黑发拢到头顶，偏右挽一个小髻（看的人在左边），横插长簪
+  欹髻(p, { 簪 = GOLD, 偏 = 4 }) {
+    件.拢发(p, { 际: 5.4 });
+    const m = p.dir === 'down' ? -偏 : p.dir === 'up' ? 偏 : -p.side * 1, cx = p.hx + m, cy = p.top - 1, 后 = p.side < 0 ? 1 : 0; // 朝左时髻在另一侧，只露上半
+    for (let y = cy - 3; y <= cy + 2 - 后; y++) for (let x = cx - 4; x <= cx + 4; x++) { const e = Math.hypot((x - cx) / 3.7, (y - cy) / 3.1); if (e <= 1) p.put(x, y, e > 0.76 ? R.hair[0] : R.hair[x + y < cx + cy - 1 ? 3 : 2]); }
+    const y = cy + (后 ? 0 : 1);
+    for (let a = -7; a <= 6; a++) if (Math.abs(a) > 1) { p.put(cx + a, y - (a > 3 ? 1 : 0), a === -7 || a === 6 ? hex('#f7e2a0') : 簪); }
+    p.put(cx - 7, y - 1, 簪); p.put(cx - 7, y + 1, 簪); // 簪头像一朵小花
+  },
+  // 妇人的高髻：盘在头顶，斜插长簪
+  琉髻(p, { 簪 = GOLD }) {
+    件.sleek(p, {}); 顺发(p);
+    const s = p.side, t = Math.max(p.top, 6), 圆 = (cx, cy, rx, ry) => { for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const e = Math.hypot((x - cx) / (rx + 0.3), (y - cy) / (ry + 0.3)); if (e <= 1) p.put(x, y, e > 0.8 ? R.hair[0] : R.hair[y < cy - ry * 0.3 && x < cx + 1 ? 3 : x < cx + 2 ? 2 : 1]); } };
+    圆(p.hx - s * 2, t + 1, 6.4, 3); 圆(p.hx - s * 2.5, t - 2, 4.6, 2.8);
+    const x0 = p.hx - s * 2;
+    for (let a = -9; a <= 8; a++) if (Math.abs(a) > 3) p.put(Math.round(x0 + a), t - 1 - Math.round(a * 0.2), a === -9 ? hex('#f7e2a0') : 簪);
+    p.put(Math.round(x0 - 9), t, 簪); p.put(Math.round(x0 - 9), t + 2, 簪);
+  },
+  // 头顶的筐：身子抬高的那几帧往下压一点，不顶出格子
+  顶筐(p, o) { 件.basket({ ...p, top: Math.max(p.top, 7) }, o); },
+  // 孩子的头：短发齐耳，头顶扎一小撮
+  小髻(p, { 绳 = REDS }) {
+    件.拢发(p, { 际: 6.4 });
+    const x = p.hx - p.side * 1;
+    for (let b = -4; b <= 0; b++) for (let a = -2; a <= 2; a++) { if (Math.abs(a) + Math.abs(b + 2) > 3) continue; p.put(x + a, p.top + b, b === 0 ? 绳 : Math.abs(a) === 2 || b === -4 ? R.hair[0] : R.hair[2]); }
+  },
+  // 帕冠：扁圆平顶的布帽，前面一层层斜叠
+  帕冠(p, { 料 = R.帕黄 }) {
+    件.拢发(p, { 际: 6.4 });
+    const y0 = p.top - 3, y1 = p.top + Math.round(4.8 * p.k), n = y1 - y0;
+    for (let y = p.top; y <= y1; y++) for (let x = 0; x < W0; x++) p.wipe(x, y);
+    for (let y = y0; y <= y1; y++) {
+      const i = y - y0, w = (p.hh + 0.4) * [0.62, 0.86, 0.97, 1][Math.min(3, i)] * (1 - Math.max(0, i - 4) * 0.018);
+      for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) {
+        const d = x - p.hx, u = d / w, 顶 = i < 3 && Math.abs(d) < (p.hh - 1.6) * [0.62, 0.86, 0.7][i];
+        const 斜 = p.side ? d * p.side * 0.3 : p.dir === 'down' ? -Math.abs(d) * 0.36 : 0;
+        p.put(x, y, Math.abs(d) > w - 0.8 || i === 0 || i === n ? 料[0] : 顶 ? at(料, 0.95 - (u + 1) * 0.05) : at(料, 0.7 - u * 0.16 - (mod(i + 斜, 3) === 0 ? 0.36 : 0)));
+      }
+    }
+  },
+  // 腰带系在前面，打一个大结，两头垂下来
+  前结(p, { 料, 花纹, 高 = 4, 长 = 9 }) {
+    const w = (p.side ? 5.4 : 7) * p.k, 手 = 手们(p), 色 = (x, y, v) => at(花纹 ? 花纹(x - p.hx, y - p.top) : 料, v);
+    for (let y = p.yw - 高; y < p.yw; y++) for (let x = Math.round(p.hx - w); x <= Math.round(p.hx + w); x++) if (p.cur(x, y) && !手.some((q) => q.点.has(y * W0 + x))) p.put(x, y, y === p.yw - 1 ? 料[0] : 色(x, y, 0.78 - ((x - p.hx) / w) * 0.14));
+    if (p.dir === 'up') return;
+    const x0 = p.side ? p.hx + p.side * 5 : p.hx, y0 = p.yw - 高 - 1;
+    for (let b = 0; b < 6; b++) for (let a = -4; a <= 4; a++) { if (p.side && Math.abs(a) > 2) continue; if (Math.abs(a) === 4 && (b === 0 || b === 5)) continue; const 边 = b === 0 || b === 5 || Math.abs(a) === (p.side ? 2 : 4); p.put(x0 + a, y0 + b, Math.abs(a) < 1 ? 料[1] : 边 ? 料[0] : 色(x0 + a, y0 + b, 0.9 - a * 0.04)); }
+    for (let i = 0; i < 长; i++) for (const [m, q] of p.side ? [[-1, 0]] : [[-3, 0], [1, 2]]) { if (i >= 长 - q) continue; for (let j = 0; j < 3; j++) p.put(x0 + m + j, y0 + 6 + i, j === 2 || i === 长 - q - 1 ? 料[0] : 色(x0 + m + j, y0 + 6 + i, 0.82 - j * 0.16)); }
+  },
+  // 宽领缘：两道领子在胸前交叠
+  宽领(p, { 料 = R.linen, 里 = R.韩白 }) {
+    if (p.dir !== 'down') { for (let x = p.hx - 5; x <= p.hx + 5; x++) for (let j = 0; j < 2; j++) if (p.cur(x, p.yh + j)) p.put(x, p.yh + j, at(料, j ? 0.35 : 0.75)); return; }
+    for (let i = 0; i < 11 * p.k; i++) { const w = Math.max(-2, 5 - i * 0.6); for (const s of [1, -1]) { if (s > 0 && i > 8) continue; const x = Math.round(p.hx + s * w), y = p.yh + i; p.put(x, y, 料[1]); p.put(x - s, y, 料[3]); p.put(x - s * 2, y, i < 6 ? 里[4] : 料[3]); } }
+  },
+});
+// 釜山、江华这些地方的朝鲜人
+const 袍 = (料, o = {}) => [['净衣', { 料, 花纹: o.花纹, 到: 0.64 }], 裙(料, { 从: -2, 到: 0.9, 正: [7, 9.4], 侧: [5.4, 7.4], 花纹: o.花纹, ...o.裙 })];
+人('kr', {
+  'townsman': { 从: 'clerk', 上: R.韩白, 下: R.韩白, 肤带: R.肤浅, 鞋: R.shoe, 件: [...袍(R.韩白), ['韩领', {}], ['绦带', { 料: R.官青 }], ['阔袖', { 料: R.韩白 }], ['短须', {}], ['黑笠', {}]] },
+  'townsman-2': { 从: 'townsman', 上: R.韩青, 下: R.韩青, 肤带: R.肤浅, 鞋: R.clog, 件: [...袍(R.韩青), ['韩领', { 料: R.韩白 }], ['绦带', { 料: R.wine }], ['阔袖', { 料: R.韩青 }], ['黑笠', { 檐: 13.5 }]] },
+  'townsman-3': { 从: 'clerk', 上: R.韩米, 下: R.韩米, 肤带: R.肤浅, 鞋: R.clog, 件: [...袍(R.韩米), ['韩领', { 料: R.sogan }], ['绦带', { 料: R.sogan }], ['阔袖', { 料: R.韩米 }], ['短须', { 料: R.grey, 长: 3 }], ['黑笠', {}]] },
+  'porter': { 从: 'stevedore-2', 上: R.韩白, 下: R.韩白, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.韩白 }], ['净腿', { 料: R.韩白, 鼓: true }], ['扎腿', { 带: R.sogan }], ['韩领', { 料: R.韩米 }], ['衣带', { 料: R.韩米, 长: 8 }], ['上髻'], ['headband', { 料: R.韩白 }], ['背架']] },
+  'porter-2': { 从: 'stevedore', 上: R.韩米, 下: R.韩白, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.韩米 }], ['净腿', { 料: R.韩白, 鼓: true }], ['扎腿', { 带: R.indigo }], ['韩领', { 料: R.sogan }], ['衣带', { 料: R.sogan, 长: 8 }], ['上髻'], ['headband', { 料: R.faded }], ['背架']] },
+  'sailor': { 从: 'stevedore-3', 上: R.韩青, 下: R.韩米, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.韩青 }], ['净腿', { 料: R.韩米, 鼓: true }], ['扎腿', { 料: R.韩米, 带: R.slate, 在: 0.8 }], ['韩领', { 料: R.韩白 }], ['衣带', { 料: R.韩白, 长: 8 }], ['圆笠', { 带: R.sogan }]] },
+  'sailor-2': { 从: 'stevedore', 上: R.韩白, 下: R.faded, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.韩白 }], ['净腿', { 料: R.faded, 鼓: true }], ['扎腿', { 料: R.faded, 带: R.sogan, 在: 0.8 }], ['韩领', { 料: R.faded }], ['衣带', { 料: R.faded, 长: 8 }], ['圆笠', { 带: R.sogan }]] },
+  'vendor': { 从: 'stevedore-2', 上: R.韩白, 下: R.韩米, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.韩白, 到: 0.66 }], ['净腿', { 料: R.韩米, 从: 0.64, 鼓: true }], ['扎腿', { 带: R.slate }], ['韩领', {}], ['衣带', { 料: R.韩青, 长: 9 }], ['包袱', { 料: R.slate }], ['圆笠', { 球: true, 箍: R.black, 带: R.sogan }]] },
+  'vendor-2': { 从: 'stevedore', 上: R.韩米, 下: R.韩白, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.韩米, 到: 0.66 }], ['净腿', { 料: R.韩白, 从: 0.64, 鼓: true }], ['扎腿', { 带: R.wine }], ['韩领', { 料: R.sogan }], ['衣带', { 料: R.sogan, 长: 9 }], ['包袱', { 料: R.jade }], ['圆笠', { 球: true, 箍: R.black, 带: R.sogan }]] },
+  'woman': { 从: 'townswoman', 上: R.韩白, 下: R.韩青, 腰: 0.5, 肤带: R.肤浅, 鞋: R.linen, 件: [['净衣', { 料: R.韩白, 到: 0.49 }], ['裙头', { 料: R.韩青 }], ['阔袖', { 料: R.韩白, 宽: 3.4, 垂: 2 }], ['韩领', { 料: R.wine }], ['衣带', { 料: R.wine, 长: 13 }], ['后髻', {}]] },
+  'woman-2': { 从: 'townswoman-2', 上: R.jade, 下: R.素裙, 腰: 0.5, 肤带: R.肤浅, 鞋: R.linen, 件: [['净衣', { 料: R.jade, 到: 0.49 }], ['裙头', { 料: R.素裙 }], ['阔袖', { 料: R.jade, 宽: 3.4, 垂: 2 }], ['韩领', { 料: R.韩白 }], ['衣带', { 料: R.韩白, 长: 13 }], ['后髻', {}], ['顶坛', {}]] },
+  'woman-3': { 从: 'townswoman-3', 上: R.韩米, 下: R.indigo, 腰: 0.5, 肤带: R.肤浅, 鞋: R.linen, 件: [['净衣', { 料: R.韩米, 到: 0.49 }], ['裙头', { 料: R.indigo }], ['阔袖', { 料: R.韩米, 宽: 3.4, 垂: 2 }], ['韩领', { 料: R.indigo }], ['衣带', { 料: R.indigo, 长: 13 }], ['后髻', { 簪: R.linen[3] }]] },
+  'child': { 从: 'child', 上: R.rose, 下: R.素裙, 肤带: R.肤浅, 鞋: R.linen, 件: [['净衣', { 料: R.rose }], ['净腿', { 料: R.韩白, 从: 0.66, 鼓: true }], ['阔袖', { 料: R.韩白, 花纹: 花.彩条(R.red, R.帕黄, R.jade, R.韩白, R.indigo), 宽: 3.2, 起宽: 2.4, 长: 12 }], ['韩领', { 料: R.韩白 }], ['衣带', { 料: R.red, 长: 9, 低: 6 }], ['独辫', {}]] },
+  'child-2': { 从: 'child', 上: R.帕黄, 下: R.red, 腰: 0.52, 肤带: R.肤浅, 鞋: R.linen, 件: [['净衣', { 料: R.帕黄, 到: 0.52 }], 裙(R.red, { 从: 0, 到: 0.88, 正: [5.5, 8.5], 侧: [4.6, 7] }), ['阔袖', { 料: R.帕黄, 宽: 3, 起宽: 2.4, 长: 12 }], ['韩领', { 料: R.red }], ['衣带', { 料: R.red, 长: 9, 低: 5 }], ['独辫', {}]] },
+  'official': { 从: 'clerk', 上: R.官青, 下: R.官青, 肤带: R.肤浅, 鞋: R.black, 件: [...袍(R.官青, { 裙: { 到: 0.92 } }), ['团领', { 料: R.官青 }], ['阔袖', { 料: R.官青, 宽: 5.4 }], ['短须', { 长: 3 }], ['纱帽']] },
+  'official-2': { 从: 'townsman', 上: R.官红, 下: R.官红, 肤带: R.肤浅, 鞋: R.black, 件: [...袍(R.官红, { 裙: { 到: 0.88 } }), ['韩领', { 料: R.韩白 }], ['obi', { 料: R.indigo, 高: 3 }], ['阔袖', { 料: R.官红, 宽: 3.8 }], ['短须', {}], ['圆笠', { 料: R.black, 檐: 13.5, 高: 4, 半: 6.6, 箍: R.red, 羽: true, 带: R.black, 珠: R.帕黄[2] }]] },
+});
+// 那霸的琉球人
+const 琉袍 = (料, 花纹, o = {}) => [['净衣', { 料, 花纹, 到: 0.64 }], 裙(料, { 从: -2, 到: 0.88, 正: [6.8, 8.6], 侧: [5.2, 6.8], 花纹, ...o })];
+人('ry', {
+  'townsman': { 从: 'clerk', 上: R.蕉黄, 下: R.蕉黄, 肤带: R.肤琉, 鞋: R.straw, 件: [...琉袍(R.蕉黄, 花.竖(R.蕉黄, R.sogan, 6, 1)), ['宽领', { 料: R.蕉黄 }], ['前结', { 料: R.brown }], ['阔袖', { 料: R.蕉黄, 花纹: 花.竖(R.蕉黄, R.sogan, 6, 1), 宽: 5 }], ['短须', {}], ['欹髻', {}]] },
+  'townsman-2': { 从: 'townsman', 上: R.蕉灰, 下: R.蕉灰, 肤带: R.肤琉, 鞋: R.straw, 件: [...琉袍(R.蕉灰, 花.格(R.蕉灰, R.indigo, 6)), ['宽领', { 料: R.蕉灰 }], ['前结', { 料: R.wine }], ['阔袖', { 料: R.蕉灰, 花纹: 花.格(R.蕉灰, R.indigo, 6), 宽: 5 }], ['欹髻', { 簪: R.linen[3] }]] },
+  'townsman-3': { 从: 'clerk', 上: R.sogan, 下: R.sogan, 肤带: R.肤琉, 鞋: R.straw, 件: [...琉袍(R.sogan, 花.竖(R.sogan, R.蕉黄, 5, 1)), ['宽领', { 料: R.sogan }], ['前结', { 料: R.蕉黄 }], ['阔袖', { 料: R.sogan, 花纹: 花.竖(R.sogan, R.蕉黄, 5, 1), 宽: 5 }], ['欹髻', {}]] },
+  'porter': { 从: 'stevedore-2', 上: R.蕉黄, 下: R.肤琉, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.蕉黄 }], ['净腿', {}], 裙(R.蕉黄, { 从: -1, 到: 0.72, 正: [6.8, 7.8] }), ['补摆', { 料: R.蕉黄 }], ['宽领', { 料: R.蕉黄 }], ['前结', { 料: R.indigo, 高: 3, 长: 5 }], ['欹髻', { 簪: R.sogan[3] }], ['headband', { 料: R.linen }]] },
+  'porter-2': { 从: 'stevedore-3', 上: R.faded, 下: R.肤琉, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.faded }], ['净腿', {}], 裙(R.faded, { 从: -1, 到: 0.72, 正: [6.8, 7.8] }), ['补摆', { 料: R.faded }], ['宽领', { 料: R.faded }], ['前结', { 料: R.sogan, 高: 3, 长: 5 }], ['欹髻', { 簪: R.sogan[3] }], ['headband', { 料: R.red }]] },
+  'sailor': { 从: 'stevedore-3', 上: R.indigo, 下: R.肤琉, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.indigo }], ['净腿', {}], 裙(R.indigo, { 从: -1, 到: 0.72, 正: [6.8, 7.8] }), ['补摆', { 料: R.indigo }], ['宽领', { 料: R.faded }], ['前结', { 料: R.linen, 高: 3, 长: 5 }], ['欹髻', { 簪: R.sogan[3] }], ['headband', { 料: R.帕黄 }]] },
+  'sailor-2': { 从: 'stevedore', 上: R.hemp, 下: R.肤琉, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.hemp }], ['净腿', {}], 裙(R.hemp, { 从: -1, 到: 0.72, 正: [6.8, 7.8] }), ['补摆', { 料: R.hemp }], ['宽领', { 料: R.brown }], ['前结', { 料: R.red, 高: 3, 长: 5 }], ['欹髻', { 簪: R.sogan[3] }], ['headband', { 料: R.indigo }]] },
+  'vendor': { 从: 'townswoman-2', 上: R.蕉灰, 下: R.蕉灰, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.蕉灰, 花纹: 花.竖(R.蕉灰, R.indigo, 5, 1) }], 裙(R.蕉灰, { 从: 1, 到: 0.9, 正: [7.4, 9.4], 侧: [5.6, 7.2], 清: true, 花纹: 花.竖(R.蕉灰, R.indigo, 5, 1) }), ['顺摆', { 料: R.蕉灰, 花纹: 花.竖(R.蕉灰, R.indigo, 5, 1) }], ['直身', { 料: R.蕉灰, 花纹: 花.竖(R.蕉灰, R.indigo, 5, 1) }], ['宽领', { 料: R.indigo }], ['阔袖', { 料: R.蕉灰, 花纹: 花.竖(R.蕉灰, R.indigo, 5, 1), 宽: 4.6, 垂: 2 }], ['琉髻', {}], ['顶筐', { 果: [R.sage, R.ochre, R.jade] }]] },
+  'vendor-2': { 从: 'stevedore-2', 上: R.蕉黄, 下: R.肤琉, 头: 'douli', 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.蕉黄 }], ['净腿', {}], 裙(R.蕉黄, { 从: -1, 到: 0.74 }), ['补摆', { 料: R.蕉黄, 到: 0.72 }], ['宽领', { 料: R.sogan }], ['前结', { 料: R.indigo, 高: 3, 长: 5 }], ['拢发', {}]] },
+  'woman': { 从: 'townswoman', 上: R.indigo, 下: R.indigo, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.indigo, 花纹: 花.点(R.indigo, R.linen, 5) }], 裙(R.indigo, { 从: 1, 到: 0.9, 正: [7.4, 9.4], 侧: [5.6, 7.2], 清: true, 花纹: 花.点(R.indigo, R.linen, 5) }), ['顺摆', { 料: R.indigo, 花纹: 花.点(R.indigo, R.linen, 5) }], ['直身', { 料: R.indigo, 花纹: 花.点(R.indigo, R.linen, 5) }], ['宽领', { 料: R.indigo }], ['阔袖', { 料: R.indigo, 花纹: 花.点(R.indigo, R.linen, 5), 宽: 5.2, 垂: 2 }], ['琉髻', {}]] },
+  'woman-2': { 从: 'townswoman-3', 上: R.蕉黄, 下: R.蕉黄, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.蕉黄, 花纹: 花.横(R.蕉黄, R.sogan, 7, 1) }], 裙(R.蕉黄, { 从: 1, 到: 0.9, 正: [7.4, 9.4], 侧: [5.6, 7.2], 清: true, 花纹: 花.横(R.蕉黄, R.sogan, 7, 1) }), ['顺摆', { 料: R.蕉黄, 花纹: 花.横(R.蕉黄, R.sogan, 7, 1) }], ['直身', { 料: R.蕉黄, 花纹: 花.横(R.蕉黄, R.sogan, 7, 1) }], ['宽领', { 料: R.sogan }], ['阔袖', { 料: R.蕉黄, 花纹: 花.横(R.蕉黄, R.sogan, 7, 1), 宽: 5.2, 垂: 2 }], ['琉髻', {}], ['顶筐', { 果: [R.linen, R.indigo, R.rose] }]] },
+  'woman-3': { 从: 'townswoman-2', 上: R.帕黄, 下: R.帕黄, 肤带: R.肤琉, 鞋: R.straw, 件: [['净衣', { 料: R.帕黄, 花纹: 花.点(R.帕黄, R.red, 4) }], 裙(R.帕黄, { 从: 1, 到: 0.9, 正: [7.4, 9.4], 侧: [5.6, 7.2], 清: true, 花纹: 花.点(R.帕黄, R.red, 4) }), ['顺摆', { 料: R.帕黄, 花纹: 花.点(R.帕黄, R.red, 4) }], ['直身', { 料: R.帕黄, 花纹: 花.点(R.帕黄, R.red, 4) }], ['宽领', { 料: R.red }], ['阔袖', { 料: R.帕黄, 花纹: 花.点(R.帕黄, R.red, 4), 宽: 5.2, 垂: 2 }], ['琉髻', {}]] },
+  'child': { 从: 'child', 上: R.rose, 下: R.rose, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.rose, 花纹: 花.点(R.rose, R.cream, 4) }], ['净腿', {}], 裙(R.rose, { 从: -1, 到: 0.8, 正: [5.5, 6.8], 侧: [4.5, 5.6], 花纹: 花.点(R.rose, R.cream, 4) }), ['宽领', { 料: R.cream }], ['前结', { 料: R.indigo, 高: 3, 长: 5 }], ['小髻', {}]] },
+  'child-2': { 从: 'child', 上: R.蕉黄, 下: R.蕉黄, 肤带: R.肤琉, 赤脚: true, 件: [['净衣', { 料: R.蕉黄, 花纹: 花.格(R.蕉黄, R.sogan, 4) }], ['净腿', {}], 裙(R.蕉黄, { 从: -1, 到: 0.8, 正: [5.5, 6.8], 侧: [4.5, 5.6], 花纹: 花.格(R.蕉黄, R.sogan, 4) }), ['宽领', { 料: R.sogan }], ['前结', { 料: R.red, 高: 3, 长: 5 }], ['小髻', {}]] },
+  'official': { 从: 'clerk', 上: R.官青, 下: R.官青, 肤带: R.肤琉, 鞋: R.linen, 件: [...琉袍(R.官青, undefined, { 到: 0.9, 正: [7, 9.4], 侧: [5.4, 7.4] }), ['宽领', { 料: R.官青 }], ['前结', { 料: R.ochre, 花纹: 花.格(R.ochre, R.red, 3), 高: 5, 长: 11 }], ['阔袖', { 料: R.官青, 宽: 5.6 }], ['短须', { 长: 3 }], ['帕冠', {}]] },
+  'official-2': { 从: 'townsman', 上: R.teal, 下: R.teal, 肤带: R.肤琉, 鞋: R.linen, 件: [...琉袍(R.teal, undefined, { 到: 0.9, 正: [7, 9.4], 侧: [5.4, 7.4] }), ['宽领', { 料: R.teal }], ['前结', { 料: R.帕黄, 花纹: 花.点(R.帕黄, R.red, 3), 高: 5, 长: 11 }], ['阔袖', { 料: R.teal, 宽: 5.6 }], ['短须', { 料: R.grey, 长: 4 }], ['帕冠', { 料: R.帕紫 }]] },
+});
+for (const [名, 装] of Object.entries(样)) if (/^(kr|ry)-/.test(名)) 装.件.push(['补洞']);
 
 for (const [名, 装] of Object.entries(样)) {
   const 站 = {}; // 每个朝向站立帧的头宽，走路时帽子不忽大忽小

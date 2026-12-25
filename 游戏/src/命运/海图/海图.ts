@@ -30,8 +30,8 @@ const 时钟 = { value: 0 }, 风向 = { value: new THREE.Vector2(0.7, 0.7) };
 const 块宽 = 10;
 const 岛位 = 岛表 as unknown as Record<string, [number, number, number, number]>;
 const 城位: Record<string, [number, number, number]> = { ...(位表 as unknown as Record<string, [number, number, number]>), ...Object.fromEntries(Object.entries(岛位).map(([id, [a, b, h]]) => [`岛:${id}`, [a, b, h]])) };
-/** 地比村子还小的岛，画一圈沙洲垫着；这几处也不让船开上去 */
-const 沙洲们 = Object.entries(岛位).filter(([, q]) => q[3]).map(([id, [经, 纬, , 半]]) => ({ id, 经, 纬, 半, 块: tileCoordsOf([经, 纬]).id }));
+/** 地比村子还小的岛（和比城还窄的那霸），画一圈沙洲垫着；这几处也不让船开上去 */
+const 沙洲们 = [...Object.entries(岛位), ...Object.entries(位表 as unknown as typeof 岛位)].filter(([, q]) => q[3]).map(([id, [经, 纬, , 半]]) => ({ id, 经, 纬, 半, 块: tileCoordsOf([经, 纬]).id }));
 export { 月补 };
 export const 仰 = 40;
 
@@ -229,7 +229,7 @@ export class 大海图 {
       const y = Math.max(0.02, 料.高边 ? 地面高(料, x, z + 半深 * 0.3) : Math.min(地高, 0.1)); c.x = x; c.z = z; c.顶 = y + 样.高 * 影.比; c.牌 = 牌;
       牌.position.set(c.x, y + 影.心高 * 影.比, c.z); 牌.quaternion.copy(this.cam.camera.quaternion); 组.add(牌);
     }
-    for (const q of 沙洲们) if (q.块 === id) { const m = new THREE.Mesh(this.沙形, this.沙质[岛们[q.id].样 ? 0 : 1]); m.scale.setScalar(q.半); m.position.set((q.经 - f.west) * 8, 0.05, (f.north - q.纬) * 8); m.receiveShadow = true; m.renderOrder = 1; 组.add(m); }
+    for (const q of 沙洲们) if (q.块 === id) { const m = new THREE.Mesh(this.沙形, this.沙质[岛们[q.id] && !岛们[q.id].样 ? 1 : 0]); m.scale.setScalar(q.半); m.position.set((q.经 - f.west) * 8, 0.05, (f.north - q.纬) * 8); m.receiveShadow = true; m.renderOrder = 1; 组.add(m); }
     // 山、树、兽按 10×10 的小段分开，看不见的不画
     const 分 = (d: Float32Array, 步: number) => { const m = new Map<string, number[]>(); for (let i = 0; i < d.length; i += 步) { if (空.some(([x, z, a, b]) => Math.abs(d[i] - x) < a && d[i + 2] - z < b * 0.8 && z - d[i + 2] < b * 0.75)) continue; const k = `${Math.floor(d[i] / 块宽)},${Math.floor(d[i + 2] / 块宽)}`; let a = m.get(k); if (!a) m.set(k, (a = [])); for (let j = 0; j < 步; j++) a.push(d[i + j]); } return m; };
     const 放 = (k: string, o: THREE.Object3D) => { const [a, b] = k.split(',').map(Number); 组.add(o); 段.push({ 物: o, x: (a + 0.5) * 块宽, z: (b + 0.5) * 块宽 }); };

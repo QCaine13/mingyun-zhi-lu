@@ -87,7 +87,7 @@ test('3D 门脸招牌按当地人视角起名：非汉字港不出现汉字，�
       const 风 = b.style ?? L.style;
       const 签 = 牌文(b, 城, 定, 风);
       assert.ok(签.文.length > 0 && 签.文.length <= 16, `${城}/${b.id} 招牌文案长度异常：${签.文}`);
-      const 允许汉字 = ((风 === 'chinese' || 风 === 'japanese') && b.id !== 'chudao') || 华人店.has(b.id);
+      const 允许汉字 = (['chinese', 'japanese', 'korean', 'ryukyuan'].includes(风) && b.id !== 'chudao') || 华人店.has(b.id);
       if (!允许汉字) assert.ok(!/[\u4e00-\u9fff]/.test(签.文), `${城}/${b.id} 非汉字港招牌不应含汉字：${签.文}`);
     }
   }

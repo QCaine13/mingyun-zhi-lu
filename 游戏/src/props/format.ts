@@ -6,7 +6,7 @@ import { validatePropDef } from './validate.ts';
 
 /** Canonical key order of a definition file. */
 const KEY_ORDER = ['format', 'id', 'label', 'category', 'builder', 'placement', 'traits', 'params', 'parts', 'animation', 'styles', 'budget', 'showAt', 'glyph', 'sound', 'notes'] as const;
-const PART_ORDER = ['id', 'shape', 'material', 'atlas', 'at', 'yaw', 'pitch', 'roll', 'tint', 'size', 'radius', 'height', 'segments', 'capMaterial', 'normal', 'sag', 'thickness', 'spacing', 'seedVariants', 'count', 'emitter', 'rate', 'color', 'intensity', 'pool'];
+const PART_ORDER = ['id', 'shape', 'material', 'atlas', 'at', 'yaw', 'pitch', 'roll', 'tint', 'size', 'radius', 'topRadius', 'height', 'segments', 'capMaterial', 'normal', 'sag', 'thickness', 'spacing', 'seedVariants', 'count', 'emitter', 'rate', 'color', 'intensity', 'pool'];
 const ANIM_ORDER = ['part', 'motion', 'amplitude', 'frequency', 'pivot', 'axis', 'followsWind', 'frames', 'fps'];
 const PARAM_ORDER = ['id', 'label', 'type', 'min', 'max', 'values', 'valueLabels', 'default', 'defaultBy', 'write'];
 

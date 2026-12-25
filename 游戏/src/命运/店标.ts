@@ -35,10 +35,19 @@ const 特色牌: Record<string, Record<string, string>> = {
     huiguan: '海商会',
     chazhan: '木料栈',
   },
-  福州: { kezhan: '台江栈', muhang: '杉木行', dianqing: '靛青行', mitang: '米糖行', choubu: '绸布庄', tiepu: '铁器铺', chaci: '茶瓷行' },
+  福州: { kezhan: '台江栈', chalou: '茶楼', muhang: '杉木行', dianqing: '靛青行', mitang: '米糖行', choubu: '绸布庄', tiepu: '铁器铺', chaci: '茶瓷行' },
   宁波: { kezhan: '三江栈', husi: '湖丝行', buzhuang: '绣布庄', yanliang: '盐粮行', tongmu: '铜木行', nanbei: '南北货' },
-  博多: { kezhan: '旅笼', zhiwu: '织屋', miyan: '米盐屋', daotie: '刀铁铺', simian: '丝棉屋', mutan: '木炭屋', tangwu: '唐物屋' },
+  博多: { kezhan: '旅笼', chaya: '茶屋', zhiwu: '织屋', miyan: '米盐屋', daotie: '刀铁铺', simian: '丝棉屋', mutan: '木炭屋', tangwu: '唐物屋' },
   大坂: { kezhan: '旅笼', tongchui: '泉屋', miwen: '米问屋', mianbu: '木棉布', tiepao: '铁炮铺', yaozhong: '药种屋' },
+  台湾府: { kezhan: '大井栈', jiuliao: '酒寮', tangbu: '糖廍', lupi: '鹿皮行', miyan: '米盐行', buzhuang: '布庄', zahuo: '唐山货' },
+  广州: { kezhan: '濠畔栈', tiepu: '铁锅铺', mitang: '米糖行', yanghang: '洋货行', sichou: '丝绸行' },
+  苏州: { kezhan: '阊门栈', chalou: '茶楼', fengqiao: '枫桥米', xiufang: '绣坊', chouduan: '绸缎庄', tongtie: '铜铁铺', muzhu: '木皮行', ranfang: '染坊', chaci: '茶瓷铺' },
+  天津: { kezhan: '三岔栈', jiulou: '酒楼', yanhao: '盐号', liangdian: '粮店', pihuo: '皮货行', tiepu: '铁铺', choubu: '绸布庄' },
+  旅顺: { kezhan: '客店', liangdou: '粮豆行', pizhang: '皮张行', zahuo: '杂货铺' },
+  鹿儿岛: { kezhan: '旅笼', liuqiu: '黑糖屋', yancao: '烟草屋', mitang: '米盐屋', daotie: '刀铁屋', shangwu: '木布屋' },
+  江户: { kezhan: '旅笼', liangti: '两替', mitang: '米问屋', yanpu: '盐问屋', wufu: '越后屋', wuju: '刀具屋', muchang: '木场', chayan: '茶烟屋' },
+  那霸: { kezhan: '渡地宿', paosheng: '泡盛', heitang: '黑糖屋', hongxing: '绸布屋', miyan: '米盐屋', tanghuo: '唐货屋', tiemu: '铁木屋' },
+  釜山: { kezhan: '客主', jiumu: '酒幕', mianbu: '棉布铺', sihang: '丝行', migu: '米谷铺', piwu: '皮木铺', kaishi: '开市厅' },
   长崎: {
     kezhan: '扇屋',
     jiuwu: '居酒屋',
@@ -195,7 +204,7 @@ export function 牌文(
   const 特 = 特色牌[城名]?.[b.id];
   if (特) return { 文: 特, 汉: /[\u4e00-\u9fff]/.test(特) };
 
-  const 是汉风 = (风 === 'chinese' || 风 === 'japanese') && b.id !== 'chudao';
+  const 是汉风 = ['chinese', 'japanese', 'korean', 'ryukyuan'].includes(风) && b.id !== 'chudao';
   if (是汉风) {
     const 短 = (b.name ?? '').replace(/（.*?）/g, '').slice(0, 3);
     return { 文: 短 || '铺', 汉: true };

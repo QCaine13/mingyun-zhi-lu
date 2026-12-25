@@ -821,7 +821,7 @@ export const japanese: StyleKit = {
   shipFlavor: 'japanese',
   flag: 'flag.jp',
   // no blossom or maple pictures yet: pine, camphor (round crown), bamboo, cedar, umbrella pine, a low round tree
-  treeSprite: (v) => treeOf(['pine', 'broadleaf', 'bamboo', 'cypress', 'pine', 'citrus'], v),
+  treeSprite: (v) => treeOf(['redpine', 'broadleaf', 'bamboo', 'cypress', 'redpine', 'citrus'], v),
   country: 'grass',
-  wildTrees: ['pine', 'bamboo', 'broadleaf', 'pine', 'cypress', 'broadleaf', 'bamboo'],
+  wildTrees: ['redpine', 'bamboo', 'broadleaf', 'redpine', 'cypress', 'broadleaf', 'bamboo'],
 };

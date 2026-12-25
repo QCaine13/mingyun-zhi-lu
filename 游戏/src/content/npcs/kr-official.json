@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "kr-official",
+  "label": "朝鲜官吏",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [4, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "译官穿青团领、戴黑纱帽；武官穿红衣、戴插羽毛的黑毡笠。"
+}

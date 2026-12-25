@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "kr-porter",
+  "label": "背架脚夫",
+  "kind": "person",
+  "speed": 1.5,
+  "pause": [1, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "白短衣，裤脚扎起，头缠布带，背着木背架的朝鲜脚夫。"
+}

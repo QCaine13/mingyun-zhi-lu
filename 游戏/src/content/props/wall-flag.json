@@ -25,7 +25,9 @@
     "italian": {},
     "ottoman": {},
     "japanese": { "absent": true },
-    "french": {}
+    "french": {},
+    "korean": { "absent": true },
+    "ryukyuan": { "absent": true }
   },
   "budget": { "triangles": 40 },
   "notes": "从墙面水平伸出的旗杆，旗面挂在杆下随风飘：伊比利亚港用四分十字旗，阿拉伯港用绿底星章旗。挂高 h 约 4–7（塔楼、港务所）。"

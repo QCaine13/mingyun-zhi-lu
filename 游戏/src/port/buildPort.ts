@@ -205,8 +205,8 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
     boat: fleet.ships.length ? fleet : null,
     boats: fleet.ships,
     lanterns,
-    windowMaterials: [mats.get('openLit')],
-    lanternMaterials: [mats.get('lanternGlass')],
+    windowMaterials: mats.glowing('openLit'),
+    lanternMaterials: mats.glowing('lanternGlass'),
     walk: makeWalkMap(L),
     triangles,
   };

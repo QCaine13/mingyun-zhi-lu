@@ -34,7 +34,7 @@ import { crack, stoneBlocks } from './gen';
 import { flameStrip, waterStrip } from './flipbooks';
 import { paintPropAtlas } from './propAtlas';
 import { sailcloth, shipHull } from './ships';
-import { SP, adobe, brickPave, calcada, ashlar, azulejo, brick, canalTiles, coralLime, coralRag, copperSheet, daub, laterite, makuti, matWeave, palisade, palmRib, panTile, teakPanel, woodNeutral, earthBank, earthGround, flagstone, lattice, CN, cnBrick, cnRubble, enBrick, granite, tubeTile, limewash, pavers, poolWater, railing, screed, shutterWood, zellige } from './surfaces';
+import { SP, adobe, brickPave, calcada, ashlar, azulejo, brick, canalTiles, coralLime, coralRag, copperSheet, daub, laterite, makuti, matWeave, palisade, palmRib, panTile, salt, teakPanel, woodNeutral, earthBank, earthGround, flagstone, lattice, CN, cnBrick, cnRubble, enBrick, granite, tubeTile, limewash, pavers, poolWater, railing, screed, shutterWood, zellige } from './surfaces';
 import { paintTreeAtlas } from './trees';
 import { paintTreeAtlas2 } from './trees2';
 
@@ -582,6 +582,7 @@ export interface ArtSet {
   /** Swahili coast: coral rag, weathered lime plaster, makuti thatch, plaited mat */
   coralRag: THREE.Texture;
   coralLime: THREE.Texture;
+  salt: THREE.Texture;
   makuti: THREE.Texture;
   mat: THREE.Texture;
   /** Malabar coast: laterite, old flat pan tiles, copper sheet, carved teak panels */
@@ -678,6 +679,7 @@ export function makeArt(): ArtSet {
     zellige: w(zellige()),
     coralRag: w(coralRag()),
     coralLime: w(coralLime()),
+    salt: w(salt()),
     makuti: w(makuti()),
     mat: w(matWeave()),
     laterite: w(laterite()),

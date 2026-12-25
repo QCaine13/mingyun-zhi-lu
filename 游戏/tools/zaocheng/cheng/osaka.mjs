@@ -92,7 +92,7 @@ const 摊 = (们, 前缀) => { const 好 = 们.filter(([x, z]) => { const 行 = 
 摊([[24, 37, 'red'], [34, 38, 'blue']], 'an');
 摊([[51, 29, 'red'], [43, 29, 'green']], 'dong');
 摊([[20, 18, 'red'], [32, 19, 'blue']], 'he');
-const 松 = 0, 柳 = 1, 竹 = 2, 樱 = 13; // 没有柳树，用阔叶树代替
+const 松 = 0, 柳 = 15, 竹 = 2, 樱 = 13;
 // 树最挡人：只种在水道南岸（北边是水）、图北边沿和楼的正面两角
 摆('tree', [[18, 17], [23, 17], [31, 17], [35, 17], [44, 13], [11, 26], [34, 26], [43, 26], [11, 36]], { variant: 柳 });
 摆('tree', [[47, 14], [6, 36], [6, 1]], { variant: 松 });
@@ -116,7 +116,8 @@ const 松 = 0, 柳 = 1, 竹 = 2, 樱 = 13; // 没有柳树，用阔叶树代替
 
 // ---------------- 人 ----------------
 城.泊(27, 48).生(27.5, 41.5);
-城.信('xin-hakata', '博多来的织屋伙计', 23, 40, 'jp-merchant', { palette: 'plum' }).信('xin-nagasaki', '长崎来的铜座差人', 31, 40, 'jp-samurai', { palette: 'teal' });
+城.信('xin-hakata', '博多来的织屋伙计', 23, 40, 'jp-merchant', { palette: 'plum' }).信('xin-nagasaki', '长崎来的铜座差人', 31, 40, 'jp-samurai', { palette: 'teal' })
+  .信('xin-edo', '江户回来的菱垣船船头', 27, 40, 'jp-sailor', { palette: 'ochre' }).信('xin-busan', '从釜山回来的对马商人', 15, 39, 'jp-merchant', { palette: 'olive' }).信('xin-kagoshima', '萨摩来的黑糖船头', 35, 38, 'jp-merchant', { palette: 'teal' });
 城.块('matou', '米船码头', ['quay', 'work'], [[18, 38, 19, 4]]).块('ximatou', '船番所前', ['quay', 'official'], [[2, 38, 10, 4]])
   .块('zhujie', '问屋街', ['street', 'market'], [[18, 28, 18, 3]]).块('xijie', '旅笼街', ['street', 'market'], [[1, 28, 11, 3]]).块('dongjie', '藏前街', ['street', 'work'], [[43, 28, 14, 4]])
   .块('heyan', '横堀河岸', ['street', 'residential'], [[18, 18, 18, 3]]).块('beixiang', '藏后小路', ['street', 'work'], [[1, 5, 36, 3]])

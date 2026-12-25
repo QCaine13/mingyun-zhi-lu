@@ -51,6 +51,7 @@ export const MAT_DEFS = M({
   // Swahili coast (styles/swahili.ts)
   coralRag: { tex: 'coralRag' },
   coralLime: { tex: 'coralLime' },
+  salt: { tex: 'salt' },
   makuti: { tex: 'makuti' },
   mat: { tex: 'mat' },
   // Malabar coast (styles/indian.ts)
@@ -133,6 +134,12 @@ export class Materials {
     m = this.create(key);
     this.cache.set(key, m);
     return m;
+  }
+
+  /** Every copy of a glowing material that is in use: the still one, and the swaying one if a hanging lamp made it. */
+  glowing(key: MatKey): THREE.MeshLambertMaterial[] {
+    const swaying = this.animCache.get(key);
+    return swaying ? [this.get(key), swaying] : [this.get(key)];
   }
 
   /** The animated variant of a material (vertex animation on top of the cut-away patch). */

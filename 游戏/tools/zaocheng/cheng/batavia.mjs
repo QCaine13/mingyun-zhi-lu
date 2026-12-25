@@ -115,7 +115,7 @@ const 椰 = 6, 蕉 = 11, 槟榔 = 12, 阔叶 = 0, 木棉 = 9;
 // ---------------- 人 ----------------
 城.泊(46, 57).生(46.5, 49.5);
 城.信('xin-surat', '苏拉特来的莫卧儿商人', 32, 47, 'mg-merchant').信('xin-amsterdam', '阿姆斯特丹来的公司商务员', 43, 47, 'nl-gentleman')
-  .信('xin-coromandel', '马德拉斯来的布商', 50, 47, 'in-merchant').信('xin-fujian', '泉州来的船主', 56, 49, 'min-gentry').信('xin-nagasaki', '长崎来的通词', 40, 49, 'jp-merchant');
+  .信('xin-coromandel', '马德拉斯来的布商', 50, 47, 'in-merchant').信('xin-fujian', '泉州来的船主', 56, 49, 'min-gentry').信('xin-nagasaki', '长崎来的通词', 40, 49, 'jp-merchant').信('xin-guangzhou', '广州来的船主', 60, 48, 'min-gentry', { palette: 'plum' });
 城.块('matou-zhong', '主码头', ['quay', 'work'], [[41, 46, 15, 5]]).块('matou-dong', '城堡码头', ['quay', 'work'], [[1, 46, 17, 5]]).块('yushichang', '鱼市码头', ['quay', 'market'], [[23, 45, 10, 6]]).块('chuanchangtan', '船厂', ['shipyard', 'work'], [[61, 44, 13, 7]])
   .块('guangchang', '市政厅广场', ['plaza', 'market', 'official'], [[12, 8, 14, 12]]).块('jiaotangqian', '教堂前', ['plaza', 'religious'], [[2, 8, 8, 3]]).块('jiaotangjie', '教堂街', ['street', 'residential'], [[1, 20, 10, 3]])
   .块('dongan', '大河东岸', ['street', 'residential'], [[26, 18, 7, 5]]).块('xiangliaoqian', '香料仓前', ['work', 'market'], [[24, 34, 9, 5]]).块('caochang', '城堡操场', ['military', 'gate'], [[6, 37, 11, 5]])

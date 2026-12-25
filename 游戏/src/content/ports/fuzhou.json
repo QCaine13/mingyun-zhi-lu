@@ -325,7 +325,8 @@
   ],
   "npcs": [
     { "id": "xin-quanzhou", "label": "泉州来的船主", "x": 28, "z": 33, "facing": "down", "palette": "plum", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-ningbo", "label": "宁波来的丝客", "x": 38, "z": 33, "facing": "down", "palette": "ochre", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-ningbo", "label": "宁波来的丝客", "x": 38, "z": 33, "facing": "down", "palette": "ochre", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-naha", "label": "那霸来的进贡船官", "x": 42, "z": 33, "facing": "down", "palette": "teal", "archetype": "ry-townsman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "南台码头", "tags": ["quay", "work"], "rects": [{ "x": 17, "z": 31, "w": 38, "d": 5 }] },

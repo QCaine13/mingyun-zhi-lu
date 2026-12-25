@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "ry-vendor",
+  "label": "琉球小贩",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "头顶筐子的卖货妇人，也有戴尖斗笠的男贩。"
+}

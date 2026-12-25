@@ -3,6 +3,7 @@
 // compares every file's size with the layout (src/art/propAtlasLayout.ts).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { crc32, deflateSync } from 'node:zlib';
 import { paintPropAtlasStrip } from '../../src/art/propAtlas.ts';
 import { PROP_ATLAS, atlasStripSize } from '../../src/art/propAtlasLayout.ts';
@@ -52,6 +53,6 @@ export function writePropAtlases(dir: string): string[] {
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
-  const dir = new URL('../../public/props/', import.meta.url).pathname;
+  const dir = fileURLToPath(new URL('../../public/props/', import.meta.url)); // .pathname keeps %E6… and writes to a folder of that name
   console.log(`wrote ${writePropAtlases(dir).map((id) => `public/props/${id}.png`).join(', ')}`);
 }

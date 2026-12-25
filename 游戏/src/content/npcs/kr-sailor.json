@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "kr-sailor",
+  "label": "朝鲜水手",
+  "kind": "person",
+  "speed": 1.4,
+  "pause": [2, 8],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "短衣草笠、脚穿草鞋的朝鲜水手。"
+}

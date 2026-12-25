@@ -220,6 +220,10 @@ export function checkPropDef(raw: unknown): { def?: PropDef; problems: string[];
       else part.size = [...v];
     }
     if (s.radius !== undefined) part.radius = num(s, 'radius', wp, shape.id === 'light' ? DEF_LIMITS.lightRadius : DEF_LIMITS.radius);
+    if (s.topRadius !== undefined) {
+      part.topRadius = num(s, 'topRadius', wp, { min: 0, max: DEF_LIMITS.radius.max });
+      if (s.pitch !== undefined || s.roll !== undefined) p.push(`${wp}: a cylinder with topRadius cannot be tilted (pitch / roll)`);
+    }
     if (s.height !== undefined) part.height = shape.id === 'cards-along' ? pair(s, 'height', wp, DEF_LIMITS.size, true) : num(s, 'height', wp, DEF_LIMITS.size);
     if (s.segments !== undefined) part.segments = shape.id === 'cloth' ? pair(s, 'segments', wp, { min: 1, max: 16 }, false, true) : num(s, 'segments', wp, DEF_LIMITS.segments, { int: true });
     if (s.capMaterial !== undefined) part.capMaterial = oneOf(s, 'capMaterial', wp, PROP_MATERIALS);

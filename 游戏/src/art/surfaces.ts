@@ -21,6 +21,19 @@ export const SP = {
   water: ramp('#123445', '#1b4b5e', '#2a6578', '#4b8d9b', '#8cc2c6'),
 };
 
+/** Heaped sea salt: coarse white grains, damp grey runnels down the slope, a few glints. */
+export function salt(): Pix {
+  const S = 64, p = new Pix(S, S), r = rng(211), n = valueNoise(S, 8, 212);
+  const pal = ramp('#9aa3aa', '#b4bbbf', '#cbd0d0', '#dfe1dd', '#eeeeea', '#fbfaf6');
+  for (let y = 0; y < S; y++)
+    for (let x = 0; x < S; x++) {
+      const run = Math.sin(x * 0.59 + Math.sin(y * 0.2) * 1.4) > 0.86 ? -0.16 : 0;
+      p.set(x, y, pick(pal, clamp01(0.66 + (n(x, y) - 0.5) * 0.34 + (r() - 0.5) * 0.3 + run), x, y, 0.5));
+    }
+  for (let i = 0; i < 90; i++) p.set(Math.floor(r() * S), Math.floor(r() * S), pal[i % 3 ? 5 : 1]);
+  return p;
+}
+
 /** Lime-washed rubble wall: near-white neutral (tinted by vertex colour), soft blotches, brush marks. */
 export function limewash(): Pix {
   const S = 64;

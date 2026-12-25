@@ -24,7 +24,9 @@ export type 风格型 =
   | 'arabian'
   | 'indian'
   | 'sahel'
-  | 'swahili';
+  | 'swahili'
+  | 'korean'
+  | 'ryukyuan';
 
 export type 身份型 =
   | '掌柜'

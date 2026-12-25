@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "inscribed-stone",
+  "label": "刻石",
+  "category": "clutter",
+  "placement": { "kind": "rect", "w": 2, "d": 1 },
+  "traits": { "surface": "land", "blocks": true, "occluderHeight": null },
+  "parts": [
+    { "id": "base", "shape": "cylinder", "material": "granite", "at": [0, 0, -0.02], "tint": "#a9a395", "radius": 0.5, "topRadius": 0.44, "height": 0.34, "segments": 7 },
+    { "id": "base-w", "shape": "cylinder", "material": "granite", "at": [-0.52, 0, 0.02], "tint": "#9c968a", "radius": 0.44, "topRadius": 0.36, "height": 0.62, "segments": 6 },
+    { "id": "base-e", "shape": "cylinder", "material": "granite", "at": [0.5, 0, -0.04], "tint": "#a39d90", "radius": 0.46, "topRadius": 0.34, "height": 0.8, "segments": 6 },
+    { "id": "body", "shape": "box", "material": "granite", "at": [-0.02, 0.3, -0.06], "tint": "#b4ad9e", "size": [1.3, 1.05, 0.6] },
+    { "id": "shoulder", "shape": "cylinder", "material": "granite", "at": [-0.3, 1.35, -0.08], "tint": "#aca597", "radius": 0.36, "topRadius": 0.16, "height": 0.22, "segments": 6 },
+    { "id": "crown", "shape": "cylinder", "material": "granite", "at": [0.24, 1.35, -0.08], "tint": "#b4ad9e", "radius": 0.42, "topRadius": 0.2, "height": 0.34, "segments": 7 },
+    { "id": "face", "shape": "box", "material": "granite", "at": [-0.02, 0.42, 0.255], "tint": "#d2ccbc", "size": [0.94, 0.82, 0.03] },
+    { "id": "line-1", "shape": "box", "material": "iron", "at": [0.32, 0.56, 0.275], "tint": "#4a4438", "size": [0.055, 0.6, 0.012] },
+    { "id": "line-2", "shape": "box", "material": "iron", "at": [0.15, 0.5, 0.275], "tint": "#4a4438", "size": [0.055, 0.66, 0.012] },
+    { "id": "line-3", "shape": "box", "material": "iron", "at": [-0.02, 0.54, 0.275], "tint": "#4a4438", "size": [0.055, 0.62, 0.012] },
+    { "id": "line-4", "shape": "box", "material": "iron", "at": [-0.19, 0.5, 0.275], "tint": "#4a4438", "size": [0.055, 0.66, 0.012] },
+    { "id": "line-5", "shape": "box", "material": "iron", "at": [-0.36, 0.76, 0.275], "tint": "#4a4438", "size": [0.055, 0.4, 0.012] }
+  ],
+  "styles": {
+    "iberian": {},
+    "arabian": {},
+    "swahili": {},
+    "indian": {},
+    "sahel": {},
+    "chinese": {},
+    "english": {},
+    "northern": {},
+    "italian": {},
+    "ottoman": {},
+    "japanese": {},
+    "french": {},
+    "korean": {},
+    "ryukyuan": {}
+  },
+  "budget": { "triangles": 260 },
+  "notes": "一块天然的大石头，朝南一面凿平了刻字。占 2×1 格、挡路。旅顺黄金山下的鸿胪井刻石用它；别处的摩崖、界石也能用。"
+}

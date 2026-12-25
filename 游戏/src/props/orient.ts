@@ -53,7 +53,7 @@ export function shapeBox(part: PropPart): { min: Vec; max: Vec } | null {
     case 'box':
       return { min: [-sz[0] / 2, 0, -(sz[2] ?? sz[0]) / 2], max: [sz[0] / 2, sz[1], (sz[2] ?? sz[0]) / 2] };
     case 'cylinder': {
-      const r = part.radius ?? 0;
+      const r = Math.max(part.radius ?? 0, part.topRadius ?? 0);
       const h = typeof part.height === 'number' ? part.height : 0;
       return { min: [-r, 0, -r], max: [r, h, r] };
     }

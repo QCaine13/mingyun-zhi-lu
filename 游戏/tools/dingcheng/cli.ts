@@ -17,7 +17,7 @@ if (process.argv.includes('--缝')) {
   for (let y = 0; y < 1200; y++) if (a.level[y * 1200 + 1199] !== b.level[y * 1200] || a.kind[y * 1200 + 1199] !== b.kind[y * 1200]) 差++;
   console.log('接缝处高低或水陆不同的格子', 差, '/1200');
 }
-const 出: Record<string, [number, number, number]> = {};
+const 出: Record<string, number[]> = {};
 for (const [id, , lon, lat, 样名] of 站) {
   const 样 = 城样们[样名], 半宽 = 样.宽 * 样.比 * 7, 半深 = 样.深 * 样.比 * 6, gx = Math.round((lon + 180) * 120), gy = Math.round((90 - lat) * 120);
   for (const dx of [-90, 90]) for (const dy of [-90, 90]) await 块(tileCoordsOf([(gx + dx) / 120 - 180, 90 - (gy + dy) / 120]).id);
@@ -28,7 +28,9 @@ for (const [id, , lon, lat, 样名] of 站) {
     for (let v = -4; v <= 4; v++) for (let w = -4; w <= 4; w++) { const [k, l] = 看(Math.round(x + (w / 4) * 半宽), Math.round(y + (v / 4) * 半深)); 扣 += k === Kind.Sea ? 12 : k === Kind.Inland ? 1.5 : Math.abs(l - L) * 0.5; }
     const 分 = -扣 - Math.hypot(x - gx, y - gy) * 1.6; if (分 > 最) { 最 = 分; bx = x; by = y; }
   }
-  出[id] = [+((bx + 0.5) / 120 - 180).toFixed(4), +(90 - (by + 0.5) / 120).toFixed(4), +(看(bx, by)[1] * STEP).toFixed(2)];
+  // 岛比城还窄（那霸）：找遍了也有大半只脚踩在水里，就照海岛的办法，留在原处，垫一圈沙洲
+  const 窄 = 最 < -300; if (窄) { bx = gx + 4; by = gy; }
+  出[id] = [+((bx + 0.5) / 120 - 180).toFixed(4), +(90 - (by + 0.5) / 120).toFixed(4), 窄 ? 0.1 : +(看(bx, by)[1] * STEP).toFixed(2), ...(窄 ? [Math.round(样.宽 * 样.比 * 65) / 100] : [])];
   console.log(id, 出[id], '挪了', Math.round(Math.hypot(bx - gx, by - gy)), '像素，分', Math.round(最));
 }
 writeFileSync(new URL('../../src/命运/海图/城位.json', import.meta.url), JSON.stringify(出, null, 1) + '\n');

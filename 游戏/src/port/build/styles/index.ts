@@ -10,12 +10,14 @@ import { iberian } from './iberian';
 import { indian } from './indian';
 import { italian } from './italian';
 import { japanese } from './japanese';
+import { korean } from './korean';
 import { northern } from './northern';
 import { ottoman } from './ottoman';
+import { ryukyuan } from './ryukyuan';
 import { sahel } from './sahel';
 import { swahili } from './swahili';
 
-const KITS: Partial<Record<StyleId, StyleKit>> = { iberian, arabian, swahili, indian, sahel, chinese, english, northern, italian, ottoman, japanese, french };
+const KITS: Partial<Record<StyleId, StyleKit>> = { iberian, arabian, swahili, indian, sahel, chinese, english, northern, italian, ottoman, japanese, french, korean, ryukyuan };
 
 export const FALLBACK_STYLE: StyleId = 'iberian';
 
@@ -52,8 +54,15 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   萨洛尼卡: { plainShops: true, wildTrees: ['broadleaf', 'poplar', 'olive', 'broadleaf', 'pine', 'olive'] }, // mulberries for the silkworms
   福州: { wildTrees: ['banyan', 'bamboo', 'banyan', 'citrus', 'bamboo', 'banyan'] }, // the banyan city
   宁波: { wildTrees: ['bamboo', 'broadleaf', 'poplar', 'bamboo', 'broadleaf', 'broadleaf'] },
-  博多: { wildTrees: ['pine', 'pine', 'broadleaf', 'pine', 'pine', 'bamboo'] }, // the pine belts along the bay
-  大坂: { wildTrees: ['broadleaf', 'pine', 'broadleaf', 'bamboo', 'broadleaf', 'pine'] },
+  博多: { wildTrees: ['redpine', 'redpine', 'broadleaf', 'redpine', 'redpine', 'bamboo'] }, // the pine belts along the bay
+  大坂: { wildTrees: ['broadleaf', 'redpine', 'broadleaf', 'bamboo', 'broadleaf', 'redpine'] },
+  台湾府: { wildTrees: ['bamboo', 'banyan', 'banana', 'bamboo', 'banyan', 'coconut'] },
+  广州: { wildTrees: ['banyan', 'banana', 'bamboo', 'banyan', 'citrus', 'banana'] },
+  苏州: { wildTrees: ['broadleaf', 'bamboo', 'poplar', 'broadleaf', 'broadleaf', 'bamboo'] }, // mulberries and willows along the canals
+  天津: { wildTrees: ['poplar', 'broadleaf', 'poplar', 'broadleaf', 'redpine', 'broadleaf'] }, // no bamboo, no citrus this far north
+  旅顺: { wildTrees: ['redpine', 'broadleaf', 'redpine', 'redpine', 'poplar', 'broadleaf'] },
+  鹿儿岛: { wildTrees: ['redpine', 'broadleaf', 'bamboo', 'broadleaf', 'redpine', 'citrus'] },
+  江户: { wildTrees: ['broadleaf', 'redpine', 'broadleaf', 'broadleaf', 'redpine', 'poplar'] },
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },
@@ -76,6 +85,8 @@ export function portKit(L: { name: string; style: StyleId }): StyleKit {
 const OWN_FLAG: Record<string, Record<string, string>> = {
   长崎: { qitai: 'flag.nl' },
   福州: { gongchuan: 'flag.ryukyu' },
+  鹿儿岛: { liuqiuchuan: 'flag.ryukyu' },
+  那霸: { jingongchuan: 'flag.ryukyu' },
   南特: { 'da-1': 'flag.nl' },
   埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' },
   但泽: { liangchuan: 'flag.nl', 'hai-1': 'flag.nl' },

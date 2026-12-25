@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "ry-woman",
+  "label": "琉球妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "宽袖衣不系腰带，发髻高挽、插长簪；有的头上顶着筐。"
+}

@@ -32,7 +32,7 @@ test('海上只写人和船：小得多；读回来人是新的，世界还是�
 });
 test('到港全存以后，海上那一份就没了；对不上号的、坏了的小份都不作数', () => {
   const 仓 = 假仓(), 柜 = new 档案<typeof 世, { 银: number }>('档', 仓); 柜.全存(世, { 银: 1 }); 柜.轻存({ 银: 2 }); 柜.全存(世, { 银: 3 }); assert.equal(仓.存.has('档-海'), false);
-  柜.轻存({ 银: 4 }); const 小 = 仓.存.get('档-海')!; 仓.存.set('档-海', 小.replace(/"种子":\d+/, '"种子":1')); assert.equal(柜.读()!.我.银, 3);
+  柜.轻存({ 银: 4 }); const 小 = 仓.存.get('档-海')!; 仓.存.set('档-海', 小.replace(/"种子":-?\d+/, '"种子":1')); assert.equal(柜.读()!.我.银, 3);
   仓.存.set('档-海', '{坏'); assert.equal(柜.读()!.我.银, 3);
 });
 test('写不下的时候，原来的两份都还在', () => {
@@ -44,17 +44,18 @@ test('一季分几十步算完，和一口气算完一模一样', () => {
   for (let i = 0; i < 4; i++) { 过一季(本体, 甲); for (const _ of 分步过一季(本体, 乙)) 步数++; }
   assert.deepEqual(甲, 乙); assert.ok(步数 / 4 > 100, `每季只停 ${步数 / 4} 回`);
 });
-test('没有这四座城的旧存档接着玩：老城一分不动，新城新路补上，再过两年也没有坏数', () => {
-  const 新城 = ['福州', '宁波', '博多', '大坂'], 旧 = structuredClone(本体);
+const 九港 = ['台湾府', '广州', '苏州', '天津', '旅顺', '鹿儿岛', '江户', '那霸', '釜山'];
+for (const 新城 of [九港, ['福州', '宁波', '博多', '大坂', ...九港]]) test(`缺${新城.length}座东亚新城的旧存档接着玩：老城一分不动，新城新路补上，再过两年也没有坏数`, () => {
+  const 旧 = structuredClone(本体);
   for (const 城 of 新城) delete 旧.地[城];
   for (const [名, 路] of Object.entries(旧.路)) if (路.连着.some((城) => 新城.includes(城))) delete 旧.路[名];
   const 老 = 起始(旧, 11); for (let i = 0; i < 9; i++) 过一季(旧, 老);
   const 仓 = 假仓(); new 档案('档', 仓).全存(老, { 在: '长崎', 银: 80 });
-  const 读 = new 档案<typeof 老, { 在: string; 银: number }>('档', 仓).读()!.世, 前 = structuredClone(读.价); assert.equal(读.价['福州'], undefined);
+  const 读 = new 档案<typeof 老, { 在: string; 银: number }>('档', 仓).读()!.世, 前 = structuredClone(读.价); for (const 城 of 新城) assert.equal(读.价[城], undefined);
   补齐(本体, 读);
   for (const 地 of Object.keys(前)) assert.deepEqual(读.价[地], 前[地], 地);
   for (const 城 of 新城) assert.ok(读.人口[城]! > 0 && 标价(本体, 读.价[城]!['粮食']!) > 0, 城);
   for (let i = 0; i < 8; i++) 过一季(本体, 读);
   const 找坏 = (v: unknown, 处: string): void => { if (typeof v === 'number') assert.ok(Number.isFinite(v), 处); else if (v && typeof v === 'object') for (const [k, w] of Object.entries(v)) 找坏(w, `${处}.${k}`); };
-  找坏(读, '世'); for (const 城 of 新城) assert.ok(读.听闻['长崎']![城] || 读.听闻['泉州']![城], `${城}的消息没传到老城`);
+  找坏(读, '世'); for (const 城 of 新城) assert.ok(Object.entries(读.听闻).some(([听的, 闻]) => !新城.includes(听的) && 闻[城]), `${城}的消息没传到老城`);
 });

@@ -116,7 +116,7 @@ const 榕 = 0, 竹 = 1, 橘 = 2, 柏 = 3, 蕉 = 5; // chinese 样式的树种，
 
 // ---------------- 人 ----------------
 城.泊(32, 43).生(32.5, 34.5);
-城.信('xin-quanzhou', '泉州来的船主', 28, 33, 'min-gentry', { palette: 'plum' }).信('xin-ningbo', '宁波来的丝客', 38, 33, 'min-gentry', { palette: 'ochre' });
+城.信('xin-quanzhou', '泉州来的船主', 28, 33, 'min-gentry', { palette: 'plum' }).信('xin-ningbo', '宁波来的丝客', 38, 33, 'min-gentry', { palette: 'ochre' }).信('xin-naha', '那霸来的进贡船官', 42, 33, 'ry-townsman', { palette: 'teal' });
 城.块('matou', '南台码头', ['quay', 'work'], [[17, 31, 38, 5]]).块('muchang', '木场', ['work', 'quay'], [[1, 30, 11, 6]]).块('mujie', '杉木行门前', ['street', 'work'], [[2, 20, 10, 4]])
   .块('dajie', '南台大街', ['street', 'market'], [[17, 20, 39, 4]]).块('liuqiuqian', '琉球馆门前', ['street', 'official'], [[46, 19, 8, 3]]).块('miaoqian', '天后宫前', ['religious', 'plaza'], [[24, 10, 12, 2]])
   .块('shanjiao', '塔下的小路', ['residential', 'garden'], [[8, 8, 14, 1], [36, 5, 19, 2]]).块('zhongzhou', '中洲', ['garden', 'quay'], [[38, 50, 9, 5], [43, 38, 3, 10]]).块('yutan', '渔滩', ['work', 'quay'], [[56, 30, 7, 5]]);

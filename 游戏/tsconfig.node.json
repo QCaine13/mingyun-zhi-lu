@@ -31,6 +31,7 @@
     "src/puzzle",
     "src/ai",
     "src/props",
+    "src/命运/世界.d.ts",
     "tools",
     "vite.config.ts",
     "tests"

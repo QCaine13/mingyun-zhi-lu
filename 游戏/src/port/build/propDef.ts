@@ -241,7 +241,7 @@ export function buildPropFromDef(P: PropBuildCtx, def: PropDef | undefined, plac
         const r = part.radius ?? 0.2;
         const h = typeof part.height === 'number' ? part.height : 1;
         const seg = typeof part.segments === 'number' ? part.segments : 8;
-        els.push({ f, w: 2 * r, h, d: 2 * r, k: 0, draw: () => (tilted ? ocylinder(G(0), P.K(part.capMaterial ?? mat, tintOf(0)), f, r, h, seg) : cylinder(G(0), P.K(part.capMaterial ?? mat, tintOf(0)), f.o[0], f.o[2], f.o[1], f.o[1] + h, r, seg)) });
+        els.push({ f, w: 2 * r, h, d: 2 * r, k: 0, draw: () => (tilted ? ocylinder(G(0), P.K(part.capMaterial ?? mat, tintOf(0)), f, r, h, seg) : cylinder(G(0), P.K(part.capMaterial ?? mat, tintOf(0)), f.o[0], f.o[2], f.o[1], f.o[1] + h, r, seg, 'world', 1, part.topRadius ?? r)) });
         break;
       }
       case 'card':

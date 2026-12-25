@@ -505,7 +505,8 @@
     { "id": "xin-amsterdam", "label": "阿姆斯特丹来的公司商务员", "x": 43, "z": 47, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-coromandel", "label": "马德拉斯来的布商", "x": 50, "z": 47, "facing": "down", "palette": "teal", "archetype": "in-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-fujian", "label": "泉州来的船主", "x": 56, "z": 49, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-nagasaki", "label": "长崎来的通词", "x": 40, "z": 49, "facing": "down", "palette": "teal", "archetype": "jp-merchant", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-nagasaki", "label": "长崎来的通词", "x": 40, "z": 49, "facing": "down", "palette": "teal", "archetype": "jp-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-guangzhou", "label": "广州来的船主", "x": 60, "z": 48, "facing": "down", "palette": "plum", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou-zhong", "label": "主码头", "tags": ["quay", "work"], "rects": [{ "x": 41, "z": 46, "w": 15, "d": 5 }] },

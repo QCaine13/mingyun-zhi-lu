@@ -25,9 +25,9 @@ def 画(名单, 题, 文件, 宽, 西, 东, 北, 南):
         for h in v['港']: 笔.line([a, 点(*h[1:3])], fill=v['颜色'], width=9)
     for 势, v in 名单.items():
         for i, h in enumerate(v['港']):
-            x, y = 点(*h[1:3]); r = (22, 15)[i]
+            x, y = 点(*h[1:3]); r = (22, 15, 15)[i]
             笔.ellipse((x - r, y - r, x + r, y + r), fill=v['颜色'] if h[4] != '新' else (255, 255, 255), outline=v['颜色'] if h[4] == '新' else 墨, width=6)
-            写(x, y, r, h[0], h[3], (46, 38)[i], 墨)
+            写(x, y, r, h[0], h[3], (46, 38, 38)[i], 墨)
         名, 经, 纬, 边, 况 = v['中心']; x, y = 点(经, 纬); r = 36
         笔.ellipse((x - r, y - r, x + r, y + r), fill=v['颜色'] if 况 != '新' else (255, 255, 255), outline=墨 if 况 != '新' else v['颜色'], width=8)
         写(x, y, r, 名 if 名 == 势 else f'{名}（{势}）', 边, 54, v['颜色'])
@@ -35,4 +35,4 @@ def 画(名单, 题, 文件, 宽, 西, 东, 北, 南):
     总.resize((宽 // 2, 总.height // 2), Image.LANCZOS).save(处.parent / 文件, optimize=True)
 
 画({k: v for k, v in 单.items() if v.get('图', '欧洲') == '欧洲'}, '欧洲各方势力', '势力.png', 3200, -21, 37, 62.5, 31)
-画({k: v for k, v in 单.items() if v.get('图') == '东亚'}, '东亚两方势力', '势力-东亚.png', 2400, 113, 141, 39, 21)
+画({k: v for k, v in 单.items() if v.get('图') == '东亚'}, '东亚各方势力', '势力-东亚.png', 2800, 110.5, 143.5, 42, 20.5)

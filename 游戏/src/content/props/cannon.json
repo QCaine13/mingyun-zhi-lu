@@ -32,7 +32,9 @@
     "italian": {},
     "ottoman": { "tints": { "knob": ["#b8803a"], "breech": ["#b8803a"], "waist": ["#b8803a"], "chase": ["#b8803a"], "muzzle": ["#b8803a"] } },
     "japanese": {},
-    "french": {}
+    "french": {},
+    "korean": {},
+    "ryukyuan": {}
   },
   "budget": { "triangles": 420 },
   "notes": "架在四轮木炮车上的前装炮，1×2 格，炮口默认朝南（out 方向），可旋转。放在炮台、堡垒石台、铸炮场前。奥斯曼样式是青铜炮，其余是铁炮。挡路，不挡视线。样子凭一般知识。"
