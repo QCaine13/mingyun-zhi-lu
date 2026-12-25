@@ -1,4 +1,4 @@
-// 44 城 × 14 文化圈 × 8 行当 室内插画图册与立绘路由表（纯 Node 可导入，零 DOM 依赖）
+// 48 城 × 14 文化圈 × 8 行当 室内插画图册与立绘路由表（纯 Node 可导入，零 DOM 依赖）
 import { 铺行, type 行名 } from '../行当.ts';
 import type { 推演境 } from './类型.ts';
 
@@ -31,7 +31,11 @@ export interface 城风定 {
 export const 城图册: Record<string, 城风定> = {
   // 东亚
   泉州: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  福州: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
+  宁波: { 区: 'fujian', 铺: 'ea', 商: 'ea' },
   长崎: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
+  博多: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
+  大坂: { 区: 'japanese', 铺: 'ea', 商: 'ea' },
   // 印度
   马德拉斯: { 区: 'indian', 铺: 'ind', 商: 'orient' },
   苏拉特: { 区: 'indian', 铺: 'ind', 商: 'orient' },
@@ -208,6 +212,9 @@ export const 换角度: Record<string, 1 | 2> = {
   '苏拉特/dianlan': 1,
   '巴达维亚/tanghang': 1,
   '长崎/tongcang': 1,
+  '宁波/buzhuang': 1,
+  '博多/simian': 1,
+  '大坂/tiepao': 1,
   '埃尔米纳/zahuo': 1,
   '埃尔米纳/xiangya': 2,
   '萨尔瓦多/liangshi': 1,
@@ -231,8 +238,8 @@ function 解析目标背景(境: 推演境): string | null {
   // 1. 跨文化飞地与特殊地标优先匹配
   if (境.城 === '伦敦' && id === 'coffee') return 'interiors/london/coffee.webp';
   if (境.城 === '巴黎' && /普罗科普|咖啡/.test(名)) return 'interiors/french/coffee.webp';
-  if (境.城 === '长崎' && /茶屋/.test(名)) return 'interiors/japanese/teahouse.webp';
-  if (境.城 === '长崎' && /佛寺/.test(名)) return 'interiors/japanese/buddhist.webp';
+  if (区 === 'japanese' && /茶屋/.test(名)) return 'interiors/japanese/teahouse.webp';
+  if (区 === 'japanese' && /寺/.test(名)) return 'interiors/japanese/buddhist.webp';
   if (境.城 === '马尼拉' && /茶楼/.test(名)) return 'interiors/fujian/teahouse.webp';
   if (境.城 === '巴达维亚' && id === 'guanyin') return 'interiors/fujian/temple.webp';
   if (境.城 === '长崎' && id === 'tushen') return 'interiors/fujian/temple.webp';
@@ -333,7 +340,7 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   if (指定) return 指定;
   if (是东正教(境.城, 名)) return 'interiors/italian/npc-orthodox.webp';
   if (/犹太会堂/.test(名)) return 'interiors/italian/npc-rabbi.webp';
-  if (境.城 === '长崎' && /佛寺/.test(名)) return 'interiors/japanese/npc-monk.webp';
+  if (区 === 'japanese' && /寺/.test(名)) return 'interiors/japanese/npc-monk.webp';
   if (是华人飞地(境.城, id, 名)) {
     if (境.功能 === '庙堂') return 'interiors/fujian/npc-temple.webp';
     if (境.功能 === '酒馆') return 'interiors/fujian/npc-tavern.webp';
@@ -341,9 +348,9 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
     return 主行 === '布行' ? 'interiors/npcs/trade/ea-cloth.webp' : 'interiors/fujian/npc-shop.webp';
   }
   if (境.城 === '长崎' && (id === 'chudao' || id === 'lan-4')) return 'interiors/dutch/npc-shop.webp';
-  // 长崎的铺子是日本人开的，不用唐人掌柜的脸：米、铜、刀几处用藏番，别的用番头
-  if (境.城 === '长崎' && !['酒馆', '客栈', '庙堂', '官署', '船厂'].includes(境.功能)) {
-    return `interiors/japanese/npc-${['midian', 'tongcang', 'daojiang'].includes(id) ? 'worker' : 'shop'}.webp`;
+  // 日本三座城的铺子是日本人开的，不用唐人掌柜的脸：米、铜、刀、木炭几处用藏番，别的用番头
+  if (区 === 'japanese' && !['酒馆', '客栈', '庙堂', '官署', '船厂'].includes(境.功能)) {
+    return `interiors/japanese/npc-${主行 === '粮行' || 主行 === '铁铺' || 主行 === '货栈' ? 'worker' : 'shop'}.webp`;
   }
   if (境.城 === '埃尔米纳' && id === 'baolei') return 'interiors/dutch/npc-shop.webp';
   if (境.城 === '巴达维亚' && id === 'jiaotang') return 'interiors/dutch/npc-temple.webp';

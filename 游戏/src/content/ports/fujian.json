@@ -396,7 +396,8 @@
     { "id": "xin-yang", "label": "英国商船大副", "x": 59, "z": 45, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-batavia", "label": "巴达维亚来的荷兰商人", "x": 32, "z": 44, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-nagasaki", "label": "跑长崎的唐船船主", "x": 28, "z": 46, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-manila", "label": "从吕宋回来的船主", "x": 51, "z": 45, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-manila", "label": "从吕宋回来的船主", "x": 51, "z": 45, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-fuzhou", "label": "福州来的木客", "x": 47, "z": 46, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "码头", "tags": ["quay", "work"], "rects": [{ "x": 21, "z": 44, "w": 44, "d": 3 }] },

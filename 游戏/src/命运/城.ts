@@ -16,8 +16,8 @@ export interface 城型 {
 }
 export const 方案: Record<string, 城型> = {
   泉州: {
-    港: 'fujian', 栈: 'kezhan', 信: { 马德拉斯: 'xin-ke', 伦敦: 'xin-yang', 巴达维亚: 'xin-batavia', 长崎: 'xin-nagasaki', 马尼拉: 'xin-manila' },
-    铺: { mipu: ['粮食', '蔗糖'], buzhan: ['生丝', '棉花', '羊毛', '绸缎', '绣品', '印花棉布', '呢绒'], mianhang: ['铁', '铜', '黄铜', '铁器'], chazhan: ['木材', '鹿皮'], yaopu: ['丁香'], chazhuang: ['茶'], dangpu: ['金刚石', '珍珠'], cipu: ['白瓷', '漆器', '水晶杯', '自鸣钟'] },
+    港: 'fujian', 栈: 'kezhan', 信: { 马德拉斯: 'xin-ke', 伦敦: 'xin-yang', 巴达维亚: 'xin-batavia', 长崎: 'xin-nagasaki', 马尼拉: 'xin-manila', 福州: 'xin-fuzhou' },
+    铺: { mipu: ['粮食', '蔗糖', '海盐'], buzhan: ['生丝', '棉花', '羊毛', '绸缎', '绣品', '印花棉布', '呢绒'], mianhang: ['铁', '铜', '黄铜', '铁器'], chazhan: ['木材', '鹿皮'], yaopu: ['丁香', '靛蓝'], chazhuang: ['茶', '烟草'], dangpu: ['金刚石', '珍珠'], cipu: ['白瓷', '漆器', '水晶杯', '自鸣钟'] },
   },
   马德拉斯: {
     港: 'coromandel', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 伦敦: 'xin-ying', 苏拉特: 'xin-tuo', 巴达维亚: 'xin-batavia', 马尼拉: 'xin-manila' },
@@ -215,9 +215,30 @@ export const 方案: Record<string, 城型> = {
     铺: { liangshi: ['粮食', '蔗糖'], balian: ['生丝', '绸缎'], chuanchang: ['铁', '铁器'], pihang: ['木材', '鹿皮'], zahuo: ['丁香'], zhenzhu: ['珍珠', '金刚石'], cihang: ['白瓷', '漆器', '水晶杯', '茶'] },
   },
   长崎: {
-    港: 'nagasaki', 栈: 'kezhan', 信: { 巴达维亚: 'xin-batavia', 泉州: 'xin-fujian' },
+    港: 'nagasaki', 栈: 'kezhan', 信: { 巴达维亚: 'xin-batavia', 泉州: 'xin-fujian', 宁波: 'xin-ningbo', 博多: 'xin-hakata', 大坂: 'xin-osaka' },
     名产: 'daojiang',
-    铺: { midian: ['粮食', '蔗糖', '木材'], sihang: ['生丝', '绸缎', '印花棉布'], tongcang: ['铜', '铁', '铁器'], daojiang: ['刀剑'], tangren: ['茶', '丁香'], chudao: ['珍珠'], qifang: ['漆器', '白瓷'] },
+    铺: { midian: ['粮食', '蔗糖', '海盐', '木材'], sihang: ['生丝', '绸缎', '绣品', '印花棉布'], tongcang: ['铜', '铁', '铁器', '火枪'], daojiang: ['刀剑'], tangren: ['茶', '丁香', '烟草'], chudao: ['珍珠'], qifang: ['漆器', '白瓷'] },
+  },
+  // 大清从泉州沿海岸往北排：福州近，闽江上放下来的杉木和靛青在这儿装船；宁波远，湖州的丝从运河来，再过海去长崎
+  福州: {
+    港: 'fuzhou', 栈: 'kezhan', 信: { 泉州: 'xin-quanzhou', 宁波: 'xin-ningbo' },
+    铺: { muhang: ['木材'], dianqing: ['靛蓝', '丁香'], mitang: ['粮食', '蔗糖', '海盐'], choubu: ['生丝', '绸缎', '绣品', '印花棉布'], tiepu: ['铁', '铜', '铁器'], chaci: ['茶', '烟草', '白瓷'] },
+  },
+  宁波: {
+    港: 'ningbo', 栈: 'kezhan', 信: { 福州: 'xin-fuzhou', 长崎: 'xin-nagasaki' },
+    名产: 'husi',
+    铺: { husi: ['生丝'], buzhuang: ['绣品', '绸缎', '印花棉布'], yanliang: ['海盐', '粮食', '蔗糖', '烟草'], tongmu: ['铜', '铁器', '刀剑', '木材'], nanbei: ['丁香', '靛蓝', '漆器'] },
+  },
+  // 日本从长崎往外排：博多近，自己织厚绸子；大坂远，各处山里的铜都送来这儿炼
+  博多: {
+    港: 'hakata', 栈: 'kezhan', 信: { 长崎: 'xin-nagasaki', 大坂: 'xin-osaka' },
+    名产: 'zhiwu',
+    铺: { zhiwu: ['绸缎'], miyan: ['粮食', '海盐', '蔗糖', '茶'], daotie: ['刀剑', '火枪', '铁', '铜', '铁器'], simian: ['生丝', '印花棉布'], mutan: ['木材', '煤'], tangwu: ['漆器', '白瓷', '丁香'] },
+  },
+  大坂: {
+    港: 'osaka', 栈: 'kezhan', 信: { 博多: 'xin-hakata', 长崎: 'xin-nagasaki' },
+    名产: 'tongchui',
+    铺: { tongchui: ['铜'], miwen: ['粮食', '蔗糖', '海盐', '木材'], mianbu: ['印花棉布', '绸缎', '生丝'], tiepao: ['火枪', '刀剑', '铁', '铁器'], yaozhong: ['丁香', '漆器', '白瓷'] },
   },
   埃尔米纳: {
     港: 'elmina', 栈: 'kezhan', 信: { 阿姆斯特丹: 'xin-amsterdam', 萨尔瓦多: 'xin-salvador' },

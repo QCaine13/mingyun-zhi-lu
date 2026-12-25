@@ -679,7 +679,10 @@
   ],
   "npcs": [
     { "id": "xin-batavia", "label": "巴达维亚来的荷兰商人", "x": 43, "z": 40, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-fujian", "label": "泉州来的唐船主", "x": 25, "z": 39, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-fujian", "label": "泉州来的唐船主", "x": 25, "z": 39, "facing": "down", "palette": "teal", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-ningbo", "label": "宁波来的唐船主", "x": 59, "z": 40, "facing": "down", "palette": "plum", "archetype": "min-gentry", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-hakata", "label": "博多来的织屋伙计", "x": 12, "z": 39, "facing": "down", "palette": "ochre", "archetype": "jp-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-osaka", "label": "大坂来的弁才船船头", "x": 34, "z": 40, "facing": "down", "palette": "olive", "archetype": "jp-sailor", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "波止场", "tags": ["quay", "work"], "rects": [{ "x": 1, "z": 38, "w": 53, "d": 4 }] },

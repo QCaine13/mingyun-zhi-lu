@@ -818,7 +818,7 @@ export const japanese: StyleKit = {
   balustrade: (P, x, z, h) => balustrade(P, x, z, h, { stone: PALE, infill: 'balusters' }),
   gate,
   stall,
-  shipFlavor: 'chinese',
+  shipFlavor: 'japanese',
   flag: 'flag.jp',
   // no blossom or maple pictures yet: pine, camphor (round crown), bamboo, cedar, umbrella pine, a low round tree
   treeSprite: (v) => treeOf(['pine', 'broadleaf', 'bamboo', 'cypress', 'pine', 'citrus'], v),

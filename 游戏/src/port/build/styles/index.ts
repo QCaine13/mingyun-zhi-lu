@@ -50,6 +50,10 @@ const CITY: Record<string, { flag?: string; plainShops?: true } & Partial<Pick<S
   科孚: { plainShops: true, wildTrees: ['olive', 'olive', 'broadleaf', 'olive', 'pine', 'olive'] }, // Venice had the hills planted with olives
   士麦那: { plainShops: true, wildTrees: ['olive', 'pine', 'olive', 'broadleaf', 'olive', 'poplar'] }, // olives and figs all round the gulf
   萨洛尼卡: { plainShops: true, wildTrees: ['broadleaf', 'poplar', 'olive', 'broadleaf', 'pine', 'olive'] }, // mulberries for the silkworms
+  福州: { wildTrees: ['banyan', 'bamboo', 'banyan', 'citrus', 'bamboo', 'banyan'] }, // the banyan city
+  宁波: { wildTrees: ['bamboo', 'broadleaf', 'poplar', 'bamboo', 'broadleaf', 'broadleaf'] },
+  博多: { wildTrees: ['pine', 'pine', 'broadleaf', 'pine', 'pine', 'bamboo'] }, // the pine belts along the bay
+  大坂: { wildTrees: ['broadleaf', 'pine', 'broadleaf', 'bamboo', 'broadleaf', 'pine'] },
   马斯喀特: { country: 'cobble' }, // bare rock all round, not dunes
   埃尔米纳: { shipFlag: 'flag.nl' }, // the big ships are the Dutch company's; canoes fly nothing
   萨尔瓦多: { wildTrees: TROPICS },
@@ -71,6 +75,7 @@ export function portKit(L: { name: string; style: StyleId }): StyleKit {
 /** Single buildings and ships that fly somebody else's flag: the Dutch flag platform on Dejima, the Dutch forts at Elmina, a visitor among the home ships. Port name -> building or prop id -> flag. */
 const OWN_FLAG: Record<string, Record<string, string>> = {
   长崎: { qitai: 'flag.nl' },
+  福州: { gongchuan: 'flag.ryukyu' },
   南特: { 'da-1': 'flag.nl' },
   埃尔米纳: { shengqiaozhi: 'flag.nl', xiaobao: 'flag.nl', 'baxi-1': 'flag.ib' },
   但泽: { liangchuan: 'flag.nl', 'hai-1': 'flag.nl' },

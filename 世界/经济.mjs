@@ -74,7 +74,11 @@ export function 发生(本体, 世, 类, 处) {
   if (事.毁存货) for (const 物 of 活货(本体)) 世.存货[处][物] *= 1 - 事.毁存货;
 }
 
-export function 过一季(本体, 世, { 静 = false } = {}) {
+/** 过一季，一口气过完 */
+export function 过一季(本体, 世, 怎么过) { const 步 = 分步过一季(本体, 世, 怎么过); while (!步.next().done); return 世; }
+
+/** 过一季，但每算完一座城、一条路就停一下，好让画面先画一帧。中途的世界是半截的，要用它、存它，得先走完 */
+export function* 分步过一季(本体, 世, { 静 = false } = {}) {
   const 货 = 活货(本体), 地名 = 名(本体.地);
   const 需 = Object.fromEntries(地名.map((地) => [地, Object.fromEntries(货.map((物) => [物, 0]))]));
   const 产出率 = (地, 物) => 世.事.reduce((率, 事) => 事.处 === 地 ? 率 * (1 - (本体.事[事.类].减产?.[本体.物[物].类] ?? 0)) : 率, 1);
@@ -103,6 +107,7 @@ export function 过一季(本体, 世, { 静 = false } = {}) {
     }
   }
 
+  yield;
   // 船和信到港
   世.在途 = 世.在途.filter((件) => { if (件.到季 > 世.季) return true; 世.存货[件.到][件.物] += 件.量; return false; });
   世.信 = 世.信.filter((信) => {
@@ -113,6 +118,7 @@ export function 过一季(本体, 世, { 静 = false } = {}) {
   });
 
   for (const 地 of 地名) {
+    yield;
     const 价 = 世.价[地], 仓 = 世.存货[地], 人力 = 世.人口[地] / 本体.地[地].人口;
     for (const [物, 量] of 列(本体.地[地].出产)) {
       const 收 = 量 * Math.sqrt(人力) * 价[物] ** 0.3 * 产出率(地, 物) * 学识增产(地, 物);
@@ -145,6 +151,7 @@ export function 过一季(本体, 世, { 静 = false } = {}) {
   for (const 件 of 世.在途) { const 表 = (路上量[件.路 + '>' + 件.到] ??= {}); 表[件.物] = (表[件.物] ?? 0) + 件.量; }
   const 能带 = 货.filter((物) => !本体.物[物].不远运);
   for (const [路名, 路] of 列(本体.路)) for (const [甲, 乙] of 两头(路)) {
+    yield;
     const 闻 = 世.听闻[甲][乙], 率 = 通(路名), 旺 = 0.6 + 0.8 * 灵[甲], 满载 = 路.运力 * 载(路名);
     if (闻) {
       const 头 = 路名 + '>' + 乙 + '>', 已在 = 路上量[路名 + '>' + 乙] ?? {}, 计 = 世.忙[路名] === undefined ? null : (忙[路名] ??= { 派: 0, 能: 0 });
@@ -190,6 +197,7 @@ export function 过一季(本体, 世, { 静 = false } = {}) {
   }
 
   for (const 地 of 地名) {
+    yield;
     const 外头 = Object.values(世.听闻[地]);
     for (const 物 of 货) { // 人人心里有个老价钱；货紧就高于它，货多就低于它，久了老价钱也跟着变
       const 紧 = Math.log((2 * 需[地][物] + 微) / (世.存货[地][物] + 微));

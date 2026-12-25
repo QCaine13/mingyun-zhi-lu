@@ -6,14 +6,13 @@ export const 云数 = 10;
 export const 云处 = { value: Array.from({ length: 云数 }, () => new THREE.Vector4(-9999, 0, 1, 0)) };
 export const 云影式 = /* glsl */ `
 uniform vec4 uYun[${云数}];
-float yunHash(vec2 p) { return fract(sin(dot(p, vec2(41.7, 289.3))) * 23758.5453); }
 float yunShade(vec2 p) {
-  vec2 g = floor(p * 15.0) / 15.0; float s = 0.0;
+  float s = 0.0;
   for (int i = 0; i < ${云数}; i++) {
-    vec2 d = (g - uYun[i].xy) / vec2(uYun[i].z, uYun[i].z * 0.52);
-    float a = atan(d.y, d.x);
-    float e = 1.0 - length(d) * (1.0 + 0.09 * sin(a * 5.0 + uYun[i].z * 9.0) + 0.06 * sin(a * 9.0));
-    s = max(s, step(0.0, e + (yunHash(floor(p * 15.0)) - 0.5) * 0.09) * uYun[i].w);
+    vec2 d = (p - uYun[i].xy) / vec2(uYun[i].z, uYun[i].z * 0.52); float r = length(d);
+    if (r > 1.3) continue;
+    float a = atan(d.y, d.x), e = 1.0 - r * (1.0 + 0.09 * sin(a * 5.0 + uYun[i].z * 9.0) + 0.06 * sin(a * 9.0) + 0.03 * sin(a * 17.0));
+    s = max(s, smoothstep(-0.03, 0.09, e) * uYun[i].w);
   }
   return 1.0 - s;
 }`;

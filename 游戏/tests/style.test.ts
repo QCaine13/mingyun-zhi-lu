@@ -131,8 +131,8 @@ test('the tropical showcases sail every local boat kind furled and set, and plan
   for (const v of [6, 7, 8, 9, 10, 11, 12]) assert.ok(trees.has(v), `tropical showcases lack tree variant ${v}`);
 });
 
-const VISITOR_BOATS: string[] = ['fluyt', 'indiaman', 'kaag', 'galley', 'tartana', 'gondola', 'bezaisen', 'wasen'];
-test('the ship showcase holds every Dutch, Italian and Japanese ship furled and set, and a cannon facing each way', () => {
+const VISITOR_BOATS: string[] = ['fluyt', 'indiaman', 'kaag', 'galley', 'tartana', 'gondola', 'bezaisen', 'wasen', 'raft'];
+test('the ship showcase holds every Dutch, Italian and Japanese ship and the timber raft furled and set, and a cannon facing each way', () => {
   const L = JSON.parse(readFileSync(fileURLToPath(new URL('../tools/zaocheng/样板/style-test-ships.json', import.meta.url)), 'utf8')) as { props: { type: string; kind?: string; sails?: string; rot?: number }[] };
   const ships = L.props.flatMap((p) => (p.type === 'boat' ? [`${p.kind}/${p.sails ?? 'furled'}`] : []));
   for (const k of VISITOR_BOATS) for (const s of ids(SAIL_STATES)) assert.ok(ships.includes(`${k}/${s}`), `ship showcase lacks ${k}/${s}`);

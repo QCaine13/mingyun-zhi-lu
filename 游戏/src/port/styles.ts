@@ -360,6 +360,7 @@ export const BOAT_KINDS = [
   { id: 'gondola', label: '贡多拉', length: 7, beam: 1 },
   { id: 'bezaisen', label: '弁才船（日本）', length: 14, beam: 4.6 },
   { id: 'wasen', label: '小和船（日本）', length: 6, beam: 1.5 },
+  { id: 'raft', label: '木排', length: 12, beam: 3.4 },
 ] as const;
 
 /** Sail state of a boat (default furled). */

@@ -326,9 +326,17 @@ export class App {
     this.resize();
   }
 
+  /** Resolution cap that replaces the preset's while set (the sea chart draws at native resolution). */
+  private dprOverride: number | null = null;
+  setDprOverride(v: number | null): void {
+    if (v === this.dprOverride) return;
+    this.dprOverride = v;
+    this.resize();
+  }
+
   resize(): void {
-    const maxDpr = QUALITY_PRESETS[this.quality].maxDpr;
-    this.dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const { maxDpr } = QUALITY_PRESETS[this.quality];
+    this.dpr = Math.min(window.devicePixelRatio || 1, this.quality === 'eco' ? maxDpr : (this.dprOverride ?? maxDpr));
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(innerWidth, innerHeight, false);
     if (this.cam) {

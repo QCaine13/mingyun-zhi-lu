@@ -8,6 +8,8 @@ declare module '*/经济.mjs' {
   /** 旧存档缺了后来添的货：补上，已有的不动 */
   export function 补齐(本体: 本体型, 世: 世型): 世型;
   export function 过一季(本体: 本体型, 世: 世型): 世型;
+  /** 过一季，分几十小步；走完之前世界是半截的 */
+  export function 分步过一季(本体: 本体型, 世: 世型): Generator<undefined, 世型>;
   export function 标价(本体: 本体型, 价: number): number;
   export function 年份(本体: 本体型, 世: 世型): number;
   export function 活货(本体: 本体型): string[];
@@ -23,6 +25,7 @@ interface 本体型 {
 }
 interface 世型 {
   季: number;
+  种子: number;
   人口: Record<string, number>;
   掌握: Record<string, string[]>;
   价: Record<string, Record<string, number>>;

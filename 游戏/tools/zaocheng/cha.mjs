@@ -33,7 +33,7 @@ const 人物 = 人长.码 ? 人长 : 人短.码 ? 人短 : 人长;
 syncPropRegistry(); syncNpcRegistry();
 try {
   const L = parsePort(JSON.stringify(图)), 密 = coverageReport(L), W = walkGraph(L), 到 = W.reach(Math.floor(L.spawn.x), Math.floor(L.spawn.z)), 比 = (eye) => { const h = hiddenMap(L, 0, eye).hidden; let a = 0, n = 0; for (let k = 0; k < h.length; k++) if (到[k]) { n++; a += h[k]; } return `${((a / n) * 100).toFixed(0)}%`; };
-  console.log(`密度 楼占地 ${(密.coverage * 100).toFixed(0)}%（≤25），最密一窗 ${((密.worst?.coverage ?? 0) * 100).toFixed(0)}%（≤40，在 ${密.worst?.x},${密.worst?.z} 起 16×16），挡脚 ${比(0)}（≤25），挡人 ${比(1)}（16 以下现场才稳过）`);
+  console.log(`密度 楼占地 ${(密.coverage * 100).toFixed(0)}%（≤25），最密一窗 ${((密.worst?.coverage ?? 0) * 100).toFixed(0)}%（≤40，在 ${密.worst?.x},${密.worst?.z} 起 16×16），挡脚 ${比(0)}（≤25），挡人 ${比(1)}（12 以下现场才稳过）`);
 } catch (e) { console.log('密度 没算出来：', e.message.slice(0, 200)); }
 console.log(人物.出.split('\n').find((l) => /budget/.test(l))?.trim().slice(0, 200) ?? '');
 const 活 = 现场 ? await 查现场() : null;

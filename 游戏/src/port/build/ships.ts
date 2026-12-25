@@ -63,6 +63,8 @@ export interface ShipSpec {
   junk?: { bow: number; brow: Tint };
   /** a hollowed single log: no thwarts, no tiller, no stem post */
   dugout?: boolean;
+  /** no hull at all: peeled logs lashed side by side, with a mat hut for the raftsmen */
+  logs?: boolean;
   /** half-section other than PROFILE (tumblehome); the castles stand in to its top width */
   profile?: Profile;
   /** how full the bow is: exponent of the waterline forward (1.8 = fine, 3+ = apple-cheeked) */
@@ -86,7 +88,7 @@ export interface ShipSpec {
 type Profile = readonly [number, number][];
 /** 'iberian' carvel ships; 'dhow' Arabian sewn-plank lateen craft; 'swahili' the same hulls with
  *  plaited-mat sails, mangrove-red trim and the coast's own flag (styles/swahili.ts). */
-export type ShipFlavor = 'iberian' | 'dhow' | 'swahili' | 'malabar' | 'forest' | 'chinese' | 'english';
+export type ShipFlavor = 'iberian' | 'dhow' | 'swahili' | 'malabar' | 'forest' | 'chinese' | 'japanese' | 'english';
 /** plaited palm-mat sails (mtepe-style) and red ochre trim of the Swahili flavour */
 const MAT_SAIL: Tint = [1.18, 0.98, 0.7];
 const OCHRE_RED: Tint = [1.25, 0.62, 0.42];
@@ -108,7 +110,7 @@ export function shipSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails
   const local = localSpec(p);
   if (local) return local;
   // foreign hulls in a Fujian roadstead are what they are: visiting ships
-  if (flavor === 'chinese') return baseSpec(p, 'iberian');
+  if (flavor === 'chinese' || flavor === 'japanese') return p.kind === 'fishing' ? eastFisher(p.length, p.beam, flavor) : baseSpec(p, 'iberian');
   if (flavor === 'english') {
     // Thames shipping: black wales over an ochre band, the red ensign
     const s = baseSpec(p, 'iberian');
@@ -178,6 +180,13 @@ function localSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails?: Boa
         masts: p.sails === 'set' ? [{ at: 0.6, h: Math.min(2.6, L * 0.42), rake: 0.02, rig: 'square', yards: 1 }] : [],
         hull: [0.78, 0.6, 0.46], upper: [0.7, 0.54, 0.42], sail: MAT_SAIL_LOCAL, trim: [0.45, 0.36, 0.3],
         cross: false, flag: null, lantern: false, paddles: 3, dugout: true,
+      };
+    case 'raft':
+      // fir logs floated down the Min: from general knowledge
+      return {
+        L, B, draft: 0.2, free: 0.3, riseAft: 0, riseFore: 0, bowRake: 0, transom: 1, bulwark: 0,
+        masts: [], hull: [2.1, 1.62, 1.12], upper: [2.4, 1.95, 1.45], sail: MAT_SAIL_LOCAL, trim: [1.2, 1.0, 0.7],
+        cross: false, flag: null, lantern: false, logs: true,
       };
     case 'junk':
       // Fuchuan: high square stern, blunt lifted bow with painted eyes, battened tan sails
@@ -280,6 +289,22 @@ function localSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails?: Boa
     default:
       return null;
   }
+}
+
+/** Fishing boats of the far east: a small junk with one battened sail; in Japan a bare plank boat with one square sail. From general knowledge. */
+function eastFisher(L: number, B: number, flavor: 'chinese' | 'japanese'): ShipSpec {
+  return flavor === 'chinese'
+    ? {
+        L, B, draft: 0.5, free: L * 0.1, riseAft: L * 0.1, riseFore: L * 0.08, bowRake: L * 0.06, transom: 0.7, bulwark: 0.3,
+        masts: [{ at: 0.6, h: L * 0.8, rake: -0.03, rig: 'junk' }],
+        hull: [0.55, 0.4, 0.3], upper: [0.92, 0.68, 0.46], sail: [0.98, 0.76, 0.5], trim: [1.25, 0.42, 0.3],
+        cross: false, flag: null, lantern: false, nets: true, junk: { bow: 0.45, brow: [0.32, 0.95, 0.62] },
+      }
+    : {
+        L, B, draft: 0.35, free: 0.6, riseAft: 0.3, riseFore: 0.5, bowRake: 1.1, transom: 0.72, bulwark: 0.3,
+        masts: [{ at: 0.52, h: L * 0.62, rake: 0.01, rig: 'square', yards: 1 }],
+        hull: SUGI, upper: SUGI, sail: [1.12, 1.1, 1.02], trim: TAR, cross: false, flag: null, lantern: false, nets: true, sweep: true,
+      };
 }
 
 function baseSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'>, flavor: ShipFlavor): ShipSpec {
@@ -435,13 +460,18 @@ const STATIONS = 16;
 const stationT = (i: number) => 0.5 - 0.5 * Math.cos((Math.PI * i) / STATIONS);
 
 /** Builds one ship as a group of merged meshes. */
-export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occluderId = 0, flag?: string): THREE.Group {
+export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occluderId = 0, flag?: string, own = false): THREE.Group {
   const S0 = shipSpec(p, flavor);
-  const S = flag && S0.flag && S0.flag !== 'flag.cn' ? { ...S0, flag } : S0;
+  // a junk keeps its own flag in foreign ports, unless this very ship is given another (`own`)
+  const S = flag && S0.flag && (own || S0.flag !== 'flag.cn') ? { ...S0, flag } : S0;
   const kit = new Kit();
   // local geometry: phases come from the ship's world position (twin ships do not move in step)
   kit.phaseOrigin = [p.x, 0, p.z];
   const K = (m: MatKey, t?: Tint): Geo => (t ? kit.tinted(m, t) : kit.get(m));
+  if (S.logs) {
+    timberRaft(K, S, p.x * 7 + p.z * 13);
+    return assemble(kit, p, mats, occluderId, 1.2);
+  }
   const H = makeHull(S);
   const prof = H.prof;
   /** the castles stand in with the leaning sides */
@@ -943,6 +973,59 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     spar(T, [top[0] - 0.05, top[1] + 0.1, 0], [top[0] + 0.9, top[1] + 0.25, 0], 0.035);
   }
 
+  return assemble(kit, p, mats, occluderId, headHeight);
+}
+
+/**
+ * A raft of fir trunks: butts and tips laid alternately so it keeps square, a second course on the middle,
+ * three cross poles that hold it, and a low mat hut near one end.
+ */
+function timberRaft(K: (m: MatKey, t?: Tint) => Geo, S: ShipSpec, seed: number): void {
+  const step = 0.4;
+  const n = Math.max(3, Math.round(S.B / step));
+  const wob = (i: number, k: number) => ((Math.sin(seed + i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+  const shade = (i: number, base: Tint): Tint => { const f = [0.82, 1, 0.92][Math.floor(wob(i, 1) * 3)]; return [base[0] * f, base[1] * f, base[2] * f]; };
+  const log = (i: number, z: number, y: number, x0: number, x1: number): void => {
+    const [r0, r1] = i % 2 ? [0.15, 0.22] : [0.22, 0.15];
+    const side = K('shipHull', shade(i, S.hull));
+    const ring = (x: number, r: number) => Array.from({ length: 8 }, (_, k): V3 => [x, y + Math.sin((k * Math.PI) / 4) * r, z + Math.cos((k * Math.PI) / 4) * r]);
+    const a = ring(x0, r0);
+    const b = ring(x1, r1);
+    for (let k = 0; k < 8; k++) {
+      const q = (k + 1) % 8;
+      const m = ((k + 0.5) * Math.PI) / 4;
+      const v = k * 0.15 + i * 0.37;
+      side.quad(a[k], b[k], b[q], a[q], [[x0, v], [x1, v], [x1, v + 0.15], [x0, v + 0.15]], [0, Math.sin(m), Math.cos(m)]);
+    }
+    const end = K('timber', S.upper);
+    for (const [e, x] of [[a, -1], [b, 1]] as const)
+      for (const [p, q, r, t] of [[0, 1, 2, 3], [0, 3, 4, 7], [7, 4, 5, 6]] as const) end.quad(e[p], e[q], e[r], e[t], [[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1]], [x, 0, 0]);
+  };
+  const h = S.L / 2;
+  for (let i = 0; i < n; i++) log(i, (i - (n - 1) / 2) * step, 0.04, -h + wob(i, 2) * 0.7, h - wob(i, 3) * 0.7);
+  for (let i = 0; i < n - 3; i++) log(i + n, (i - (n - 4) / 2) * step, 0.34, -h * 0.86 + wob(i, 4) * 0.8, h * 0.8 - wob(i, 5) * 0.8);
+  const T = K('timber');
+  const w = S.B / 2;
+  for (const f of [-0.62, 0.02, 0.62]) spar(T, [f * h, 0.52, -w * 0.8], [f * h, 0.52, w * 0.8], 0.07, 0.07, true);
+  // the hut: a round mat tilt, open at both ends
+  const x0 = h * 0.12;
+  const x1 = Math.min(x0 + 2.3, h * 0.6);
+  const hw = Math.min(0.85, w * 0.6);
+  const mat = K('mat');
+  const arc = (k: number): [number, number] => [Math.cos((k * Math.PI) / 6) * hw, 0.5 + Math.sin((k * Math.PI) / 6) * 1.0];
+  for (let k = 0; k < 6; k++) {
+    const [za, ya] = arc(k);
+    const [zb, yb] = arc(k + 1);
+    const m = ((k + 0.5) * Math.PI) / 6;
+    for (const s of [1, -1]) mat.quad([x0, ya, za], [x1, ya, za], [x1, yb, zb], [x0, yb, zb], [[x0, k * 0.4], [x1, k * 0.4], [x1, (k + 1) * 0.4], [x0, (k + 1) * 0.4]], [0, Math.sin(m) * s, Math.cos(m) * s], s < 0 ? [0.5, 0.5, 0.5, 0.5] : undefined);
+  }
+  // the long steering sweep over the tail
+  spar(T, [-h * 0.5, 0.95, 0.1], [-h - 1.1, 0.1, 0.35], 0.05);
+  spar(T, [-h * 0.72, 0.5, 0.12], [-h * 0.72, 0.95, 0.12], 0.05);
+}
+
+/** the finished parts as meshes, with their shadows */
+function assemble(kit: Kit, p: BoatProp, mats: Materials, occluderId: number, headHeight: number): THREE.Group {
   const g = new THREE.Group();
   g.name = `ship:${p.kind}`;
   for (const [key, geo] of kit.parts) {

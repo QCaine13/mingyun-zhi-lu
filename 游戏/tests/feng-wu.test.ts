@@ -30,7 +30,7 @@ const 走 = (世: 室世态) => Object.entries(城们).flatMap(([城, 定]) => {
 门们.push(...走(起始(本体, 42)));
 if (process.env.MEN) for (const m of 门们) if (!process.env.MEN.trim() || process.env.MEN.includes(m.城)) console.log(`${m.城}/${m.id} ${m.名}｜${m.功能}｜${m.主.称呼} ${m.主.名字}｜${m.主.招呼}｜${m.主.话题.filter((t) => t.id === 'lore').map((t) => t.题 + t.答).join('') || '—'}`);
 
-test('四十四座城的常驻角色都有自己的招呼，没有两句一样', () => {
+test('四十八座城的常驻角色都有自己的招呼，没有两句一样', () => {
   const 见 = new Map<string, string>();
   const 记 = (处: string, 话: string | undefined) => {
     assert.ok(话, `${处} 没有招呼`);

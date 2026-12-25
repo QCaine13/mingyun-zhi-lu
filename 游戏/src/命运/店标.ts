@@ -35,6 +35,10 @@ const 特色牌: Record<string, Record<string, string>> = {
     huiguan: '海商会',
     chazhan: '木料栈',
   },
+  福州: { kezhan: '台江栈', muhang: '杉木行', dianqing: '靛青行', mitang: '米糖行', choubu: '绸布庄', tiepu: '铁器铺', chaci: '茶瓷行' },
+  宁波: { kezhan: '三江栈', husi: '湖丝行', buzhuang: '绣布庄', yanliang: '盐粮行', tongmu: '铜木行', nanbei: '南北货' },
+  博多: { kezhan: '旅笼', zhiwu: '织屋', miyan: '米盐屋', daotie: '刀铁铺', simian: '丝棉屋', mutan: '木炭屋', tangwu: '唐物屋' },
+  大坂: { kezhan: '旅笼', tongchui: '泉屋', miwen: '米问屋', mianbu: '木棉布', tiepao: '铁炮铺', yaozhong: '药种屋' },
   长崎: {
     kezhan: '扇屋',
     jiuwu: '居酒屋',

@@ -128,7 +128,8 @@ export function buildPort(L: PortLayout, art: ArtSet): BuiltPort {
   for (const p of L.props) {
     if (isBoatProp(p)) {
       const id = kit.occluders.scope(() => {});
-      const ship = buildShip(p, portStyle.shipFlavor, mats, id, ownFlag(L.name, p.id) ?? portStyle.shipFlag);
+      const own = ownFlag(L.name, p.id);
+      const ship = buildShip(p, portStyle.shipFlavor, mats, id, own ?? portStyle.shipFlag, !!own);
       ship.position.set(p.x, 0, p.z);
       if (p.heading === 'z') ship.rotation.y = Math.PI / 2;
       ship.userData.kind = p.kind;

@@ -171,8 +171,30 @@ export const 城样们: Record<string, 城样> = {
   马尼拉: { 风格: 'iberian', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
     { x: 1, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, wall: 'stone', features: ['belltower'], variant: 2 }, { x: 12, z: 1, w: 6, d: 5, kind: 'landmark', floors: 3, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 4 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 6 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 11 },
   ] },
+  // 福州：白塔、天后宫、马鞍形防火墙的白房子；比泉州小一圈
+  福州: { 风格: 'chinese', 宽: 20, 深: 15, 高: 13, 比: 0.14, 屋: [
+    { x: 15, z: 1, w: 4, d: 4, kind: 'landmark', floors: 5, floorHeight: 2, roof: 'hip', roofTile: 'slate', wall: 'whitewash', features: ['belltower'], variant: 11 },
+    { x: 5, z: 0, w: 8, d: 7, kind: 'temple', roofTile: 'slate', wall: 'whitewash', variant: 11 },
+    { x: 0, z: 9, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'plastered', wall: 'whitewash', features: ['crenellated'], variant: 1 }, { x: 7, z: 10, w: 5, d: 4, kind: 'warehouse', roofTile: 'plastered', wall: 'whitewash', features: ['crenellated'], variant: 1 }, { x: 14, z: 9, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'plastered', wall: 'whitewash', features: ['crenellated'], variant: 6 },
+  ] },
+  // 宁波：木檐的天封塔和几栋阶梯马头墙的房子
+  宁波: { 风格: 'chinese', 宽: 16, 深: 12, 高: 12, 比: 0.13, 屋: [
+    { x: 1, z: 0, w: 4, d: 4, kind: 'landmark', floors: 5, floorHeight: 1.8, roof: 'hip', roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 11 },
+    { x: 8, z: 1, w: 6, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 1 },
+    { x: 1, z: 7, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 6 }, { x: 9, z: 7, w: 6, d: 4, kind: 'warehouse', roofTile: 'slate', wall: 'whitewash', features: ['crenellated'], variant: 1 },
+  ] },
   长崎: { 风格: 'japanese', 宽: 20, 深: 15, 高: 12, 比: 0.14, 屋: [
     { x: 1, z: 1, w: 4, d: 4, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'slate', wall: 'timber', features: ['belltower'], variant: 1 }, { x: 8, z: 0, w: 8, d: 7, kind: 'temple', floors: 1, roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 2 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 1, roofTile: 'slate' }, { x: 7, z: 10, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 3 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'timber', variant: 8, roofTile: 'slate' },
+  ] },
+  // 博多：朱红柱子的神社、寺院大殿和一片町家
+  博多: { 风格: 'japanese', 宽: 18, 深: 14, 高: 9, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 8, d: 6, kind: 'temple', roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 2 }, { x: 11, z: 1, w: 6, d: 5, kind: 'temple', roof: 'gable', wall: 'plaster', variant: 1 },
+    { x: 0, z: 9, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'plaster', variant: 1 }, { x: 6, z: 9, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'whitewash', variant: 3 }, { x: 12, z: 9, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'timber', variant: 8 },
+  ] },
+  // 大坂：河口的高灯笼和一排白墙土藏
+  大坂: { 风格: 'japanese', 宽: 16, 深: 12, 高: 9, 比: 0.13, 屋: [
+    { x: 12, z: 1, w: 3, d: 3, kind: 'landmark', floors: 4, floorHeight: 1.7, roof: 'hip', roofTile: 'slate', wall: 'timber', variant: 1 }, { x: 0, z: 0, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 3 }, { x: 6, z: 0, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'whitewash', variant: 5 },
+    { x: 0, z: 7, w: 5, d: 4, kind: 'house', floors: 2, roofTile: 'slate', wall: 'timber', variant: 1 }, { x: 6, z: 7, w: 4, d: 4, kind: 'house', roofTile: 'slate', wall: 'whitewash', variant: 8 }, { x: 11, z: 7, w: 5, d: 4, kind: 'warehouse', floors: 1, roofTile: 'slate', wall: 'whitewash', variant: 2 },
   ] },
   萨尔瓦多: { 风格: 'iberian', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
     { x: 6, z: 0, w: 8, d: 8, kind: 'temple', floors: 2, wall: 'stone', features: ['belltower'], variant: 6 }, { x: 0, z: 3, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 1 }, { x: 15, z: 3, w: 5, d: 4, kind: 'house', floors: 2, wall: 'whitewash', variant: 6 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 9 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 12 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 2, wall: 'plaster', variant: 14 },
@@ -230,6 +252,10 @@ export const 站: [string, string, number, number, string][] = [
   ['batavia', '巴达维亚', 106.82, -6.12, '巴达维亚'],
   ['manila', '马尼拉', 120.95, 14.58, '马尼拉'],
   ['nagasaki', '长崎', 129.86, 32.74, '长崎'],
+  ['fuzhou', '福州', 119.32, 26.05, '福州'],
+  ['ningbo', '宁波', 121.56, 29.87, '宁波'],
+  ['hakata', '博多', 130.41, 33.6, '博多'],
+  ['osaka', '大坂', 135.47, 34.68, '大坂'],
   ['elmina', '埃尔米纳', -1.35, 5.08, '埃尔米纳'],
   ['salvador', '萨尔瓦多', -38.51, -12.97, '萨尔瓦多'],
   ['havana', '哈瓦那', -82.35, 23.15, '哈瓦那'],
@@ -239,5 +265,5 @@ export const 站: [string, string, number, number, string][] = [
 /** 船从哪儿下水：港口本来的经纬。摆件可能为了站稳挪到半岛另一侧，不能拿它找水 */
 export const 泊处 = (id: string): [number, number] => { const q = 站.find((s) => s[0] === id); if (!q) throw new Error(`站 表里没有 ${id}`); return [q[2], q[3]]; };
 /** 海湾太窄、按“近处找宽水”会找到半岛另一边去的，直接写船停在哪：布里斯托尔的船进布里斯托尔湾，不停在英吉利海峡；南特的大船停在卢瓦尔河口；阿姆斯特丹的大船在北边特塞尔锚地等风，鹿特丹的停在马斯河口外，米德尔堡的停在瓦尔赫伦岛西南的水道口——照近水找，三座城的船会挤在一起，一出港就到 */
-const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17], amsterdam: [4.5, 52.97], rotterdam: [3.95, 51.97], middelburg: [3.3, 51.4] };
+const 湾里: Record<string, [number, number]> = { bristol: [-3.31, 51.35], nantes: [-2.35, 47.17], amsterdam: [4.5, 52.97], rotterdam: [3.95, 51.97], middelburg: [3.3, 51.4], osaka: [135.25, 34.52] };
 export const 泊水 = (w: World, id: string): 点 => (湾里[id] ? 点到(湾里[id]) : 近水(w, 泊处(id)));

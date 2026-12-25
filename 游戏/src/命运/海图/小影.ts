@@ -10,8 +10,9 @@ import type { 城样 } from './小城.ts';
 import type { 船种 } from './路船.ts';
 import { setWindUniform } from '../../render/animation.ts';
 import type { LightState } from '../../render/lighting.ts';
+import { 净取 } from './岸式.ts';
 
-export const 密 = 32; // 每个地图单位几个像素
+export const 密 = 76; // 每个地图单位几个像素
 const 细 = 3;
 /** 夜里给小模型补的月光，跟地图上的一样亮 */
 export const 月补 = { value: 0 };
@@ -23,9 +24,9 @@ const 收质 = new THREE.ShaderMaterial({
 vec4 box(vec2 c) { vec4 s = vec4(0.0); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec4 q = texture2D(t, c + vec2(x, y) * px / ${细}.0); s += vec4(q.rgb * q.a, q.a); } return s / 9.0; }
 void main() {
   vec4 c = box(u);
-  if (c.a > 0.42) { gl_FragColor = vec4(c.rgb / c.a, 1.0); return; }
+  if (c.a > 0.24) { gl_FragColor = vec4(c.rgb / c.a, 1.0); return; } // 空处全是零，边上缩小时再除回来
   float e = max(max(box(u + vec2(px.x, 0.0)).a, box(u - vec2(px.x, 0.0)).a), max(box(u + vec2(0.0, px.y)).a, box(u - vec2(0.0, px.y)).a));
-  gl_FragColor = vec4(0.011, 0.008, 0.007, step(0.42, e));
+  gl_FragColor = vec4(0.011, 0.008, 0.007, 1.0) * step(0.24, e);
 }`,
 });
 const 收景 = new THREE.Scene(), 收机 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -35,18 +36,25 @@ const 收景 = new THREE.Scene(), 收机 = new THREE.OrthographicCamera(-1, 1, 1
 export class 小影 {
   readonly 牌: THREE.Mesh;
   protected 夜灯 = 0; // 夜里自己带多少灯火：木头是暖色，光靠蓝月光会黑成一团
+  private 亮顶 = { value: 0 }; // 夜里灯火照着的白帆别亮成一团光
   readonly 景 = new THREE.Scene();
   private 粗: THREE.WebGLRenderTarget; private 稿: THREE.WebGLRenderTarget;
   private 机: THREE.OrthographicCamera;
-  private 日 = new THREE.DirectionalLight(0xffffff, 1); private 天 = new THREE.HemisphereLight(0xffffff, 0, 1); private 补 = new THREE.DirectionalLight(0xffffff, 0); private 月 = new THREE.HemisphereLight('#9db8ff', '#3a4a78', 0);
-  constructor(readonly 宽: number, readonly 高: number, readonly 比: number, readonly 心高: number, private 切: number, 影 = false) {
+  private 日 = new THREE.DirectionalLight(0xffffff, 1); private 天 = new THREE.HemisphereLight(0xffffff, 0, 1); private 补 = new THREE.DirectionalLight(0xffffff, 0); private 月 = new THREE.HemisphereLight('#c2cde8', '#464f68', 0);
+  constructor(readonly 宽: number, readonly 高: number, readonly 比: number, readonly 心高: number, private 切: number, 影 = false, private 常拍 = true) {
     const w = Math.max(8, Math.round(宽 * 比 * 密)), h = Math.max(8, Math.round(高 * 比 * 密));
-    this.粗 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter, depthBuffer: false });
+    this.粗 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, depthBuffer: false });
     this.稿 = new THREE.WebGLRenderTarget(w * 细, h * 细, { type: THREE.HalfFloatType, magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter });
     this.机 = new THREE.OrthographicCamera(-宽 / 2, 宽 / 2, 高 / 2, -高 / 2, 0.1, 300);
     this.景.add(this.日, this.日.target, this.天, this.补, this.月);
     if (影) { const s = this.日.shadow, e = 宽 * 0.7; this.日.castShadow = true; s.mapSize.set(1024, 1024); Object.assign(s.camera, { left: -e, right: e, top: e, bottom: -e, near: 1, far: 200 }); s.camera.updateProjectionMatrix(); s.bias = -0.0008; s.normalBias = 0.06; }
-    const 质 = new THREE.MeshBasicMaterial({ map: this.粗.texture, alphaTest: 0.5 });
+    const 质 = new THREE.MeshBasicMaterial({ map: this.粗.texture, alphaTest: 0.4 }); 质.alphaToCoverage = true;
+    质.onBeforeCompile = (q) => {
+      q.uniforms.uDing = this.亮顶;
+      q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uDing;').replace('#include <map_fragment>', `${净取}
+diffuseColor.rgb /= max(diffuseColor.a, 0.01); diffuseColor.a = min(1.0, diffuseColor.a);
+float mm = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)); if (mm > 0.25) diffuseColor.rgb *= mix(1.0, (0.25 + 0.5 * (1.0 - exp((0.25 - mm) / 0.5))) / mm, uDing); diffuseColor.rgb *= 1.0 - 0.18 * uDing;`);
+    };
     质.name = '海图:像素牌';
     this.牌 = new THREE.Mesh(new THREE.PlaneGeometry(宽 * 比, 高 * 比), 质);
     this.牌.renderOrder = 2;
@@ -55,7 +63,7 @@ export class 小影 {
     const 向 = 机.getWorldDirection(new THREE.Vector3());
     this.日.color.copy(s.sun); this.日.intensity = s.sunI; this.日.position.copy(s.sunDir).multiplyScalar(80); this.日.updateMatrixWorld(); this.日.target.updateMatrixWorld();
     this.天.color.copy(s.sky); this.天.groundColor.copy(s.ground); this.天.intensity = s.hemiI;
-    this.月.intensity = 月补.value;
+    this.月.intensity = 月补.value; this.亮顶.value = this.夜灯 ? Math.min(1, 月补.value) : 0;
     this.补.color.copy(s.sky); this.补.intensity = s.sunI * 0.22; if (this.夜灯 && 月补.value > 0) { this.补.color.lerp(灯色, Math.min(1, 月补.value / 1.5)); this.补.intensity += 月补.value * this.夜灯; } this.补.position.copy(向).multiplyScalar(-40); this.补.updateMatrixWorld();
     this.机.position.set(0, this.心高, 0).addScaledVector(向, -120); this.机.quaternion.copy(机.quaternion); this.机.updateMatrixWorld();
     const 切 = r.clippingPlanes, 标 = r.getRenderTarget(), 色 = r.getClearColor(new THREE.Color()), a = r.getClearAlpha(), 自 = r.shadowMap.autoUpdate;
@@ -65,7 +73,7 @@ export class 小影 {
     r.clippingPlanes = 切; r.shadowMap.autoUpdate = 自;
     收质.uniforms.t.value = this.稿.texture; 收质.uniforms.px.value.set(1 / this.粗.width, 1 / this.粗.height);
     r.setRenderTarget(this.粗); r.render(收景, 收机);
-    r.setRenderTarget(标); r.setClearColor(色, a);
+    r.setRenderTarget(标); r.setClearColor(色, a); if (!this.常拍) this.稿.dispose(); // 城只在光变时拍一张，大稿子用完就扔
   }
   /** 把牌立在地图上某点（牌面正对镜头） */
   立(x: number, y: number, z: number, 机: THREE.Camera): void { this.牌.position.set(x, y + this.心高 * this.比, z); this.牌.quaternion.copy(机.quaternion); }
@@ -110,7 +118,7 @@ export class 城影 extends 小影 {
   private 灯: THREE.MeshLambertMaterial[]; private 笼: THREE.MeshLambertMaterial[];
   constructor(art: ArtSet, 样: 城样) {
     const W = 样.宽 + 4, D = 样.深 + 4;
-    super(W, 样.深 * 0.62 + 样.高 * 0.79 + 3, 样.比, 0, 0.55, true);
+    super(W, 样.深 * 0.62 + 样.高 * 0.79 + 3, 样.比, 0, 0.55, true, false);
     (this as { 心高: number }).心高 = 样.高 * 0.5 - 样.深 * 0.02;
     const L = {
       format: 3, name: '小城', style: 样.风格, edges: { north: 'land', south: 'land', east: 'land', west: 'land' }, notes: '', width: W, depth: D,

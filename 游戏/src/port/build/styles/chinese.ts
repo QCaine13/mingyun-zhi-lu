@@ -99,8 +99,21 @@ const PITCH = 0.6;
 /** share of the rise reached at fraction t from the eave to the ridge: flat at the eave, steep at the top */
 const sweep = (t: number) => 0.6 * t + 0.4 * t * t;
 
+/**
+ * North of the Minnan country the party walls stand up above the roofs to stop a fire, and there are no swallowtails.
+ * `crenellated` asks for them: slate tiles = the stepped "horse-head" walls of Ningbo, light grey tiles
+ * (`plastered`; green for a temple, `glazed`) = the big saddle curve of Fuzhou. From general knowledge, not from a surveyed house.
+ */
+const STEPPED = 13; // clear of the 0-4 that accent + tint adds up to on a plain house
+const SADDLE = 14;
+const firewall = (c: BCtx): number => (!c.b.features?.includes('crenellated') || c.b.kind === 'landmark' ? 0 : c.b.roofTile === 'plastered' || c.b.roofTile === 'glazed' ? SADDLE : c.b.roofTile === 'slate' ? STEPPED : 0);
+/** paint of the timber: the north leaves it dark */
+const trim = (c: BCtx): Surface => (firewall(c) && c.b.kind !== 'temple' ? DARK : RED);
+
 /** Curved double-slope roof over R with walls H high. Returns the top of its ridge. */
-function curvedRoof(c: BCtx, R: Rect, H: number, o: RoofOpts): number {
+function curvedRoof(c: BCtx, R: Rect, H: number, opts: RoofOpts): number {
+  const fire = firewall(c);
+  const o: RoofOpts = fire ? { ...opts, form: 'saddle', shape: fire, dragons: false, pendant: false, lift: 0.05 } : opts;
   const M = (a: number, y: number, q: number): V3 => (o.alongX ? [a, y, q] : [q, y, a]);
   const a0 = o.alongX ? R.x0 : R.z0;
   const a1 = o.alongX ? R.x1 : R.z1;
@@ -143,7 +156,7 @@ function curvedRoof(c: BCtx, R: Rect, H: number, o: RoofOpts): number {
       T.quad(at(p, 0, s, -0.1), at(q, 0, s, -0.1), at(q, 0, s), at(p, 0, s), [[p, 0], [q, 0], [q, 0.1], [p, 0.1]], M(0, 0, s), [0.7, 0.7, 1, 1]);
       const f0 = at(p, 0.05, s, -0.22);
       const f1 = at(q, 0.05, s, -0.22);
-      surf(c, RED).quad(f0, f1, [f1[0], f1[1] + 0.16, f1[2]], [f0[0], f0[1] + 0.16, f0[2]], [[p, 0], [q, 0], [q, 0.16], [p, 0.16]], M(0, 0, s));
+      surf(c, trim(c)).quad(f0, f1, [f1[0], f1[1] + 0.16, f1[2]], [f0[0], f0[1] + 0.16, f0[2]], [[p, 0], [q, 0], [q, 0.16], [p, 0.16]], M(0, 0, s));
     }
   }
   // gable walls, filled under the sweep, and the verge bands running down both slopes
@@ -261,8 +274,41 @@ function curvedRoof(c: BCtx, R: Rect, H: number, o: RoofOpts): number {
 }
 
 /** The gable wall carried up over the roof with a rounded (or stepped) back and a tile coping. */
-function horseback(c: BCtx, M: (a: number, y: number, q: number) => V3, at: (a: number, t: number, s: number, dy?: number) => V3, ae: number, dir: number, tw: number, shape: number, wall: Surface, tile: Surface): void {
+function horseback(c: BCtx, M: (a: number, y: number, q: number) => V3, at: (a: number, t: number, s: number, dy?: number) => V3, ae: number, dir: number, tw: number, shape: number, own: Surface, tile: Surface): void {
+  const wall = shape >= STEPPED && c.b.wall !== 'brick' ? LIME : own; // a fire wall is masonry even on a timber house
+  if (shape === STEPPED) {
+    // three flat steps up each slope, each with its own tile coping whose outer end turns up
+    const a0 = Math.min(ae, ae + dir * 0.24);
+    const a1 = a0 + 0.24;
+    const bar = (S: Surface, q0: number, q1: number, y0: number, y1: number, pad = 0) => {
+      const p = M(a0 - pad, y0, Math.min(q0, q1));
+      const r = M(a1 + pad, y1, Math.max(q0, q1));
+      box(surf(c, S), [Math.min(p[0], r[0]), y0, Math.min(p[2], r[2])], [Math.max(p[0], r[0]), y1, Math.max(p[2], r[2])], { skip: { bottom: false } });
+    };
+    const Q = (t: number, s: number): number => { const p = at(0, t, s); return Math.abs(M(1, 0, 0)[0]) > 0.5 ? p[2] : p[0]; };
+    const Yt = (t: number): number => at(ae, t, 1)[1];
+    const steps: [number, number][] = [[tw * 0.2, 0.36], [0.36, 0.7], [0.7, 1]];
+    for (const [t0, t1] of steps) {
+      const top = Yt(t1 === 1 ? 0.94 : (t0 + t1 * 2) / 3) + 0.42;
+      const foot = Yt(t0) - 0.35;
+      for (const s of t1 === 1 ? [0] : [1, -1]) {
+        const qa = s ? Q(t0, s) : Q(t0, 1);
+        const qb = s ? Q(t1, s) : Q(t0, -1);
+        bar(wall, qa, qb, foot, top);
+        const out = s ? Math.sign(qa - qb) * 0.14 : 0;
+        const [l, r] = s ? [qa + out, qb] : [Math.max(qa, qb) + 0.14, Math.min(qa, qb) - 0.14];
+        bar(LIME, l, r, top, top + 0.06, 0.05);
+        bar(tile, l, r, top + 0.06, top + 0.15, 0.1);
+        for (const [e, d] of s ? ([[qa + out, Math.sign(out)]] as const) : ([[l, 1], [r, -1]] as const)) bar(tile, e, e - d * 0.3, top + 0.15, top + 0.27, 0.06);
+      }
+    }
+    return;
+  }
   const crown = (t: number): number => {
+    if (shape === SADDLE) {
+      const m = Math.min(1, Math.max(0, (t - 0.18) / 0.5));
+      return 0.12 + 0.62 * m * m * (3 - 2 * m) * (1 - 0.25 * Math.max(0, (t - 0.75) / 0.25)) + 0.42 * Math.max(0, 1 - t / 0.16) ** 1.5; // one long swell, the foot flicked up over the street
+    }
     const k = Math.max(0, (t - 0.68) / 0.32);
     if (shape % 3 === 0) return 0.36 * Math.sqrt(Math.max(0, 1 - (1 - k) ** 2)); // round
     if (shape % 3 === 1) return k <= 0 ? 0 : 0.3 * Math.min(1, k * 4); // flat-topped
@@ -654,7 +700,7 @@ function shophouse(c: BCtx, tile: Surface): void {
     const m = Math.max(1, Math.floor((len - 0.2) / (L.w + 0.08)));
     for (let i = 0; i < m; i++) adecal(c.K(c.b.litWindows && c.r() < 0.85 ? 'openLit' : 'open'), fp(f, ((i + 0.5) * len) / m, y + 1.0 + L.h / 2, 0.01), f.n, 'cn.lattice');
     // rail across the upper windows
-    const B = surf(c, RED);
+    const B = surf(c, trim(c));
     fbox(B, f, 0, len, y + 0.86, y + 0.94, 0.05, 0.16);
     for (let t = 0.12; t < len; t += 0.26) fbox(B, f, t - 0.03, t + 0.03, y + 0.35, y + 0.86, 0.08, 0.13);
     fbox(surf(c, BROWN), f, 0, len, y + 0.2, y + 0.35, 0, 0.18);
@@ -823,7 +869,7 @@ const features: StyleParts['features'] = {
     for (let t = 0.36; t < f.len - 0.3; t += 0.24) fbox(B, f, t - 0.025, t + 0.025, y + 0.08, y + 0.8, 0.63, 0.68);
   },
   crenellated: (c) => {
-    if (planOf(c) === 'terrace' || planOf(c) === 'store') battlements(c, GRANITE, 'square', null, true);
+    if (planOf(c) === 'terrace' || (planOf(c) === 'store' && !firewall(c))) battlements(c, GRANITE, 'square', null, true);
   },
   chimney: (c) => {
     // a square kitchen flue with a tile hood
@@ -923,11 +969,19 @@ const kinds: StyleParts['kinds'] = {
 };
 
 // ---------------- pagoda ----------------
-/** Octagonal granite pagoda: flared eaves on every storey, doors and guardians by turns, an iron spire. */
+/** Octagonal pagoda: flared eaves on every storey, doors and guardians by turns, an iron spire.
+ * The wall picks the kind: `stone` granite throughout (Quanzhou; with `slate` tiles a darker stone, Fuzhou's Black Pagoda),
+ * `whitewash` a limewashed brick body on a stone base (Fuzhou's White Pagoda), `brick` / `timber` an ochre brick body
+ * with timber eaves, posts and railings (Ningbo's Tianfeng Pagoda before its 1798 fire). */
 function pagoda(c: BCtx, t: TowerPlan): void {
   const cx = (t.x0 + t.x1) / 2;
   const cz = (t.z0 + t.z1) / 2;
-  const G = surf(c, GRANITE);
+  const dark = c.b.wall === 'stone' && c.b.roofTile === 'slate';
+  const wooden = c.b.wall === 'brick' || c.b.wall === 'timber';
+  const lime = c.b.wall === 'whitewash';
+  const G = surf(c, dark ? { mat: 'granite', tint: [0.52, 0.52, 0.56] } : GRANITE);
+  const body = lime ? surf(c, LIME) : wooden ? surf(c, { mat: 'limewash', tint: [0.98, 0.8, 0.5] }) : G;
+  const edge = wooden ? surf(c, RED) : G; // eave edges, rails and posts are timber on the wooden-eaved kind
   const rot = Math.PI / 8;
   const R0 = (t.side / 2) * 1.04;
   const oct = (r: number, y: number, k: number): V3 => [cx + Math.cos(rot + (k * Math.PI) / 4) * r, y, cz + Math.sin(rot + (k * Math.PI) / 4) * r];
@@ -936,7 +990,7 @@ function pagoda(c: BCtx, t: TowerPlan): void {
   disc(G, cx, cz, c.base + 0.35, R0 + 0.75, 8, rot);
   ring(G, cx, cz, c.base + 0.35, c.base + 0.7, R0 + 0.35, 8, false, rot);
   disc(G, cx, cz, c.base + 0.7, R0 + 0.35, 8, rot);
-  const D = surf(c, { mat: 'granite', tint: [0.8, 0.8, 0.82] });
+  const D = wooden ? surf(c, BROWN) : surf(c, { mat: 'granite', tint: dark ? [0.42, 0.42, 0.46] : [0.8, 0.8, 0.82] });
   let y = c.base + 0.7;
   const n = c.floors;
   const eave = (r: number, ye: number, reach: number, rise: number, tip: number, inner: number) => {
@@ -957,7 +1011,7 @@ function pagoda(c: BCtx, t: TowerPlan): void {
         const u = (w: number) => w * L;
         for (const [j0, j1] of [[0, 0.5], [0.5, 1]] as const) surf(c, GREY).quad(P(w0, j0), P(w1, j0), P(w1, j1), P(w0, j1), [[u(w0), j0], [u(w1), j0], [u(w1), j1], [u(w0), j1]], [out[0] * 0.6, 1, out[2] * 0.6]);
         const dn = (p: V3): V3 => [p[0], p[1] - 0.14, p[2]];
-        G.quad(dn(P(w0, 0)), dn(P(w1, 0)), P(w1, 0), P(w0, 0), [[u(w0), 0], [u(w1), 0], [u(w1), 0.14], [u(w0), 0.14]], out);
+        edge.quad(dn(P(w0, 0)), dn(P(w1, 0)), P(w1, 0), P(w0, 0), [[u(w0), 0], [u(w1), 0], [u(w1), 0.14], [u(w0), 0.14]], out);
         const wa = oct(r, ye - 0.22, k);
         const wb = oct(r, ye - 0.22, k + 1);
         const W = (w: number): V3 => [wa[0] + (wb[0] - wa[0]) * w, ye - 0.3, wa[2] + (wb[2] - wa[2]) * w];
@@ -974,15 +1028,15 @@ function pagoda(c: BCtx, t: TowerPlan): void {
   for (let k = 0; k < n; k++) {
     const r = R0 * (1 - k * 0.065);
     const top = y + c.fh * (1 - k * 0.03);
-    ring(G, cx, cz, y - 0.05, top, r, 8, false, rot);
+    ring(body, cx, cz, y - 0.05, top, r, 8, false, rot);
     const ap = r * Math.cos(Math.PI / 8);
     for (let s = 0; s < 8; s++) {
       const am = rot + ((s + 0.5) * Math.PI) / 4;
       const out: V3 = [Math.cos(am), 0, Math.sin(am)];
       const door = (s + k) % 2 === 0;
-      const id = door ? 'cn.niche' : 'cn.guard';
+      const id = door ? 'cn.niche' : lime || wooden ? 'cn.win' : 'cn.guard';
       const h = asz(id).h;
-      adecal(c.K(door && c.b.litWindows ? 'openLit' : 'open'), [cx + out[0] * ap, y + 0.12 + h / 2, cz + out[2] * ap], out, id);
+      adecal(c.K(door && c.b.litWindows ? 'openLit' : 'open'), [cx + out[0] * ap, y + (id === 'cn.win' ? 0.6 : 0.12) + h / 2, cz + out[2] * ap], out, id);
       // column on the corner
       const q = oct(r + 0.01, 0, s);
       cylinder(D, null, q[0], q[2], y, top, 0.07, 6);
@@ -993,8 +1047,9 @@ function pagoda(c: BCtx, t: TowerPlan): void {
       ring(D, cx, cz, y + 0.02, y + 0.42, r + 0.2, 8, true, rot);
       disc(G, cx, cz, y + 0.02, r + 0.24, 8, rot);
     }
-    if (k < n - 1) eave(r, top, 0.55, 0.3, 0.2, r * 0.92);
-    else eave(r, top, 0.6, r * 0.95, 0.24, 0.12);
+    const reach = wooden ? 0.18 : lime ? -0.15 : 0;
+    if (k < n - 1) eave(r, top, 0.55 + reach, 0.3, 0.2, r * 0.92);
+    else eave(r, top, 0.6 + reach, r * 0.95, 0.24, 0.12);
     y = top + (k < n - 1 ? 0.22 : r * 0.95);
   }
   const I = c.K('iron', [2.2, 2, 1.8]);

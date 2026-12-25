@@ -32,6 +32,8 @@ export const cityFlags: Openings = {
   'flag.denmark': flag((x, y) => ((x > 6 && x < 10) || (y > 5 && y < 8) ? WHITE : RED)),
   // Ducal Prussia: a black eagle on white
   'flag.prussia': flag((x, y) => { const d = Math.abs(x - 11.5); return (d < 1.6 && y > 1 && y < 12) || (y > 2 && y < 8 && d < 7 && d > 1.6 && y > 1.2 + d * 0.35 && !(y > 5 && Math.floor(d) % 2 === 0)) || (y > 9 && y < 12 && d < 3.6) ? BLACK : WHITE; }),
+  // Ryukyu: the king's three commas on white, for the tribute ships at Fuzhou
+  'flag.ryukyu': flag((x, y) => { const dx = x - 11.5, dy = (y - 6.5) * 1.05, r = Math.hypot(dx, dy); const a = (((Math.atan2(dy, dx) * 1.5) / Math.PI + r * 0.16) % 1 + 1) % 1; return r < 6 && r > 0.8 && a < 0.62 ? RED : WHITE; }),
   // Danzig: red, two white crosses under a crown near the hoist
   'flag.danzig': flag((x, y) => (cross(x, y, 6, 11) || cross(x, y, 6, 7) ? WHITE : (y === 4 && x > 3 && x < 9) || (y === 3 && x % 2 === 0 && x > 3 && x < 9) ? GOLD : RED)),
 };
