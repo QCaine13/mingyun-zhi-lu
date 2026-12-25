@@ -500,7 +500,8 @@
     { "id": "xin-malaga", "label": "马拉加来的酒商", "x": 46, "z": 52, "facing": "down", "palette": "olive", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-bergen", "label": "卑尔根来的皮货船长", "x": 28, "z": 50, "facing": "down", "palette": "olive", "archetype": "nl-sailor", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-riga", "label": "里加来的桅木商", "x": 65, "z": 49, "facing": "down", "palette": "plum", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-konigsberg", "label": "柯尼斯堡来的琥珀商", "x": 53, "z": 50, "facing": "down", "palette": "plum", "archetype": "nl-townsman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-konigsberg", "label": "柯尼斯堡来的琥珀商", "x": 53, "z": 50, "facing": "down", "palette": "plum", "archetype": "nl-townsman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-cape-town", "label": "开普敦来的酒农", "x": 32, "z": 50, "facing": "down", "palette": "olive", "archetype": "nl-townsman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou-xi", "label": "西码头", "tags": ["quay", "work"], "rects": [{ "x": 1, "z": 48, "w": 25, "d": 5 }] },

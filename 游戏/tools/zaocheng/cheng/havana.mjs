@@ -131,6 +131,7 @@ const 旗 = (id, building, t, h) => 城.props.push({ id, type: 'wall-flag', atta
 // ---------------- 人 ----------------
 城.泊(37, 46).生(37.5, 37.5);
 城.信('xin-cadiz', '加的斯来的船队管事', 34, 35, 'ib-gentleman').信('xin-veracruz', '韦拉克鲁斯来的骡夫头', 42, 35, 'mx-muleteer', { palette: 'ochre' });
+城.信('xin-cartagena', '卡塔赫纳来的商人', 48, 35, 'ib-gentleman', { palette: 'plum' });
 城.块('matou', '海湾码头', ['quay', 'work'], [[13, 35, 51, 4]])
   .块('guangchang', '兵器广场', ['plaza', 'market'], [[29, 9, 17, 13]])
   .块('quanbian', '喷泉边', ['plaza'], [[35, 13, 5, 4]])

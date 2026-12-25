@@ -166,3 +166,34 @@ test('the northern tower mill: the height model measures its stage, body and cap
     }
   assert.deepEqual(bad, []);
 });
+
+// Some styles draw a different town for one wall / tile pair (Cairo, Tunis, Lima, the Cape...). The
+// sweep above only builds the default tile, so the buildings 样式说明.md recommends for those towns
+// are measured here: [kind, roof, width, depth, floors, storey height, features].
+type Recipe = [kind: string, roof: string, w: number, d: number, floors: number, floorHeight: number, features?: string[]];
+const TOWNS: [name: string, style: string, pair: Record<string, unknown>, recipes: Recipe[]][] = [
+  ['Cairo', 'arabian', { roofTile: 'slate', wall: 'brick' }, [['house', 'flat', 5, 5, 3, 2.6], ['shop', 'flat', 5, 4, 2, 2.6], ['palace', 'flat', 8, 7, 2, 2.6], ['inn', 'flat', 9, 9, 3, 2.6], ['market', 'flat', 9, 7, 2, 2.6], ['temple', 'dome', 10, 9, 2, 2.9, ['belltower']], ['landmark', 'flat', 9, 5, 3, 2.6, ['crenellated', 'belltower']], ['landmark', 'flat', 4, 4, 2, 2.9, ['arcade']], ['landmark', 'dome', 5, 5, 1, 3.6], ['landmark', 'flat', 3, 3, 5, 2.6, ['belltower']]]],
+  ['Tunis', 'arabian', { roofTile: 'glazed', wall: 'whitewash' }, [['house', 'flat', 6, 5, 2, 2.6], ['shop', 'flat', 4, 4, 1, 2.8], ['temple', 'flat', 10, 9, 1, 3.6, ['belltower']], ['temple', 'hip', 8, 7, 1, 3.3], ['temple', 'dome', 9, 9, 1, 4, ['belltower']], ['landmark', 'hip', 4, 4, 1, 3], ['landmark', 'flat', 3, 3, 5, 2.6, ['belltower']], ['inn', 'flat', 8, 8, 2, 2.6], ['market', 'flat', 13, 5, 1, 3.2]]],
+  ['Lima', 'iberian', { roofTile: 'plastered', wall: 'adobe' }, [['house', 'flat', 6, 5, 2, 2.6, ['balcony']], ['house', 'flat', 5, 5, 1, 2.6], ['palace', 'flat', 13, 6, 2, 3.2], ['guild', 'flat', 7, 5, 2, 2.6], ['temple', 'flat', 13, 14, 1, 5, ['belltower']], ['temple', 'flat', 8, 10, 1, 4.8, ['belltower']]]],
+  ['Cartagena', 'iberian', { roofTile: 'slate', wall: 'plaster' }, [['house', 'gable', 6, 5, 2, 2.9, ['balcony']], ['shop', 'hip', 5, 5, 1, 2.9], ['temple', 'gable', 9, 12, 1, 5, ['belltower']], ['landmark', 'flat', 7, 5, 1, 2.6], ['landmark', 'flat', 11, 9, 1, 3.2]]],
+  ['Rio and Luanda', 'iberian', { roofTile: 'slate', wall: 'whitewash' }, [['house', 'gable', 6, 5, 1, 2.8], ['tavern', 'hip', 6, 5, 2, 2.8, ['balcony']], ['palace', 'hip', 13, 6, 2, 3], ['temple', 'gable', 8, 12, 1, 5, ['belltower']], ['temple', 'gable', 5, 7, 1, 3.8]]],
+  ['Recife', 'iberian', { roofTile: 'slate', wall: 'brick' }, [['house', 'gable', 4, 6, 4, 2.6, ['balcony']], ['house', 'gable', 6, 6, 3, 2.6], ['palace', 'hip', 12, 6, 2, 3.2], ['warehouse', 'gable', 6, 6, 2, 2.8], ['temple', 'gable', 9, 12, 1, 5, ['belltower']]]],
+  ['the Cape', 'northern', { roofTile: 'plastered', wall: 'whitewash' }, [['house', 'gable', 8, 5, 1, 2.6], ['house', 'gable', 5, 6, 1, 2.6], ['palace', 'gable', 15, 6, 1, 2.9], ['warehouse', 'gable', 20, 6, 1, 3], ['temple', 'gable', 7, 10, 1, 3.6], ['landmark', 'gable', 7, 5, 1, 3]]],
+  ['the Castle of Good Hope', 'northern', { wall: 'stone' }, [['landmark', 'flat', 18, 10, 1, 3.4, ['crenellated', 'belltower']], ['landmark', 'flat', 9, 7, 1, 2.8, ['crenellated', 'belltower']]]],
+  ['Ouidah', 'sahel', { wall: 'whitewash' }, [['landmark', 'gable', 13, 11, 1, 2.4, ['crenellated']], ['landmark', 'gable', 9, 8, 1, 2.4, ['crenellated']], ['temple', 'dome', 5, 6, 1, 2.4], ['palace', 'gable', 10, 9, 1, 2.4], ['house', 'gable', 5, 3, 1, 2.3]]],
+  ['bark shelters', 'malay', { wall: 'brick' }, [['house', 'gable', 4, 4, 1, 2.4], ['house', 'gable', 4, 3, 1, 2.4]]],
+];
+for (const [name, style, pair, recipes] of TOWNS)
+  test(`heights model matches the ${style} buildings of ${name}`, () => {
+    const bad: string[] = [];
+    for (const [kind, roof, w, d, floors, floorHeight, features = []] of recipes)
+      for (let variant = 0; variant < 8; variant++) {
+        const L = applyOps(createPort({ name: 'drift', width: 28, depth: 22, style: style as never }), [
+          { op: 'setSpawn', x: 0.5, z: 0.5 },
+          { op: 'addBuilding', building: { id: 'b', x: 4, z: 4, kind, roof, w, d, floors, floorHeight, features, variant, ...pair } as never },
+        ]);
+        const e = compare(L, L.buildings[0]);
+        if (e) bad.push(e);
+      }
+    assert.equal(bad.length, 0, `${bad.length} buildings drift:\n${bad.slice(0, 12).join('\n')}`);
+  });

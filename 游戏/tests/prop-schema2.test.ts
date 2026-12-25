@@ -79,7 +79,7 @@ test('showAt: valid, but a notice (never an error) in validation and check_prop'
 });
 
 /** the registry these tests place from (checkProp above re-syncs it from its own directory) */
-const useDefs = () => setPropDefs([validatePropDef(SHOP_SIGN), validatePropDef(LAUNDRY_LINE), validatePropDef({ ...SHOP_SIGN, id: 'palm-mat', styles: { iberian: {}, arabian: { absent: true }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {}, northern: {}, italian: {}, ottoman: {}, japanese: {}, french: {}, korean: {}, ryukyuan: {} } })]);
+const useDefs = () => setPropDefs([validatePropDef(SHOP_SIGN), validatePropDef(LAUNDRY_LINE), validatePropDef({ ...SHOP_SIGN, id: 'palm-mat', styles: { iberian: {}, arabian: { absent: true }, swahili: {}, indian: {}, sahel: {}, chinese: {}, english: {}, northern: {}, italian: {}, ottoman: {}, japanese: {}, french: {}, korean: {}, ryukyuan: {}, malay: {}, newworld: {} } })]);
 
 /** 20x16 grass; an east-west curtain wall on row 6 (x 4..11) with a gate at 8,6; spawn 15.5,12.5 */
 const walled = (ops: PortOp[] = [], style: 'iberian' | 'arabian' = 'iberian') => {

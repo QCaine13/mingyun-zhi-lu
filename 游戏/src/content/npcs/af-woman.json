@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "af-woman",
+  "label": "殖民地的非洲妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "住在英国殖民地的非洲人，包头巾，披肩巾，系围裙；有的头上顶着筐。"
+}

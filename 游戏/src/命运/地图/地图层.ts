@@ -35,6 +35,8 @@ export interface 海记 { id: string; 名: string; 种: '岛' | '沉船'; 经: n
 const 造 = <K extends keyof HTMLElementTagNameMap>(名: K, 类: string, 爹: HTMLElement, 内 = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(名); e.className = 类; e.innerHTML = 内; if (e instanceof HTMLButtonElement) e.type = 'button'; 爹.appendChild(e); return e; };
 const 像 = (名: string) => `<img src="${图(名)}" alt="" draggable="false">`;
 const 线们 = 海线 as unknown as Record<string, [number, number][]>;
+/** 跨过 180 度线的航线（经度会数到 180 以外），地图两头各画半截 */
+const 过线 = new Set(Object.keys(线们).filter((名) => 线们[名].some(([经]) => Math.abs(经) > 180)));
 
 export class 地图层 {
   private 根: HTMLElement; private 签城: HTMLButtonElement; private 签海: HTMLButtonElement; private 面: HTMLElement; private 边: HTMLElement;
@@ -113,7 +115,7 @@ export class 地图层 {
     const 已 = new Set(店.map((b) => b.id));
     for (const b of 名楼) if (!已.has(b.id)) 放(造('span', '地名', 纸, b.name), b.x + b.w / 2, b.z + b.d / 2);
     const 泊 = L.spots.find((s) => s.kind === 'berth');
-    if (泊?.x !== undefined && 泊.z !== undefined) { 记('码头', 放(造('button', '店标 码头', 纸, `${像(城.外港?.驼 ? '驼' : '船')}<span>${城.外港?.驼 ? '驼队' : '上船'}</span>`), 泊.x + 0.5, 泊.z + 0.5) as HTMLButtonElement); 上册('码头', 城.外港?.驼 ? '驼' : '船', 城.外港?.驼 ? '驼队出发处' : '上船的地方', '去别的城'); }
+    if (泊?.x !== undefined && 泊.z !== undefined) { 记('码头', 放(造('button', '店标 码头', 纸, `${像(城.外港?.牲口 ?? '船')}<span>${城.外港?.牲口 ? `${城.外港.牲口}队` : '上船'}</span>`), 泊.x + 0.5, 泊.z + 0.5) as HTMLButtonElement); 上册('码头', 城.外港?.牲口 ?? '船', 城.外港?.牲口 ? `${城.外港.牲口}队出发处` : '上船的地方', '去别的城'); }
     for (const [来, id] of Object.entries(城.信)) { const a = 世.听闻[我.在][来] && app.view.agents.find((q) => q.id === id); if (a && a.present) 放(造('span', '来客', 纸, `<i>…</i><span>${来}</span>`), a.x, a.z); }
     放(造('div', `我标 ${人.facing}`, 纸, '<i></i>'), 人.pos.x, 人.pos.z).setAttribute('aria-label', '你在这里');
     亮();
@@ -174,19 +176,20 @@ export class 地图层 {
     for (const [名, lon, lat, 大] of 海名) { const px = 大 * k; if (px < 11 || px > 120) continue; g.font = `600 ${px}px "Songti SC", "Noto Serif CJK SC", serif`; g.fillStyle = '#35605f80'; [...名].forEach((字, i) => g.fillText(字, X(lon) + (i - (名.length - 1) / 2) * px * 1.5, Y(lat))); }
     // 航线：从这儿能走的画深，别处的画浅；选中一座城，把要走的那几段描红
     const 船 = this.主.船(), 在 = this.主.我.在, 程 = 船 ? null : 找程(在, this.选, (名) => this.断(名)), 红 = new Set(程?.map((q) => q.路));
-    const 画线 = (名: string, 色: string, 宽: number, 虚: number[]) => { g.strokeStyle = 色; g.lineWidth = 宽; g.setLineDash(虚); g.lineJoin = g.lineCap = 'round'; g.beginPath(); 线们[名].forEach(([a, b], i) => (i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b)))); g.stroke(); };
+    const 画线 = (名: string, 色: string, 宽: number, 虚: number[]) => { g.strokeStyle = 色; g.lineWidth = 宽; g.setLineDash(虚); g.lineJoin = g.lineCap = 'round'; for (const 移 of 过线.has(名) ? [-360, 0, 360] : [0]) { g.beginPath(); 线们[名].forEach(([a, b], i) => (i ? g.lineTo(X(a + 移), Y(b)) : g.moveTo(X(a + 移), Y(b)))); g.stroke(); } };
+    g.save(); g.beginPath(); g.rect(X(界.西), Y(界.北), (界.东 - 界.西) * k, (界.北 - 界.南) * k); g.clip(); // 线不画到纸外头
     const 序 = Object.keys(线们).sort((a, b) => Number(红.has(a)) - Number(红.has(b)));
     for (const 名 of 序) {
       const 近 = 本体.路[名].连着.includes(在);
       if (红.has(名)) { 画线(名, '#fff3d6', 6, []); 画线(名, '#b3301c', 3, [9, 6]); } else if (近) 画线(名, '#6b3a1ed0', 2, [6, 5]); else 画线(名, '#6b4a2a70', 1.3, [3, 5]);
       const 断 = this.断(名); if (!红.has(名) && !断) continue;
-      const [mx, my] = 中点(线们[名]), x = X(mx), y = Y(my); g.setLineDash([]);
+      const [mx, my] = 中点(线们[名]), x = X(((mx + 540) % 360) - 180), y = Y(my); g.setLineDash([]);
       if (断) { g.strokeStyle = '#fff3d6'; g.lineWidth = 7; for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke(); g.strokeStyle = '#8a1c10'; g.lineWidth = 3.5; } }
       else { const n = 本体.路[名].几季, w = n * 11 + 8; g.fillStyle = '#4a2c18'; g.fillRect(x - w / 2 - 2, y - 10, w + 4, 20); g.fillStyle = '#f6e9c8'; g.fillRect(x - w / 2, y - 8, w, 16); g.fillStyle = '#b3301c'; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(x + (i - (n - 1) / 2) * 11, y, 3.6, 0, 7); g.fill(); } }
     }
     g.setLineDash([]);
     if (船 && 船.前路.length > 1) for (const 移 of [-360, 0, 360]) for (const [色, 宽, 虚] of [['#fff3d6', 6, []], ['#b3301c', 3, [9, 6]]] as const) { g.strokeStyle = 色; g.lineWidth = 宽; g.setLineDash([...虚]); g.lineJoin = g.lineCap = 'round'; g.beginPath(); 船.前路.forEach(([a, b], i) => (i ? g.lineTo(X(a + 移), Y(b)) : g.moveTo(X(a + 移), Y(b)))); g.stroke(); }
-    g.setLineDash([]);
+    g.restore(); g.setLineDash([]);
     for (const q of this.主.风暴()) for (const 移 of [-360, 0, 360]) { // 风暴：一圈圈墨线打着旋
       const x = X(q.经 + 移), y = Y(q.纬), 半 = q.半 * k; if (x < -半 || x > W + 半) continue; const 旋 = q.纬 >= 0 ? 1 : -1;
       g.fillStyle = `rgba(38,50,66,${(0.16 + 0.24 * q.强).toFixed(2)})`; g.beginPath(); g.arc(x, y, 半, 0, 7); g.fill(); g.strokeStyle = '#26323ecc'; g.lineWidth = 2;

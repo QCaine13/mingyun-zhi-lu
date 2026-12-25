@@ -584,6 +584,7 @@
   "npcs": [
     { "id": "xin-cadiz", "label": "加的斯船队的代理商", "x": 35, "z": 42, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-havana", "label": "哈瓦那来的领航员", "x": 28, "z": 43, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-acapulco", "label": "阿卡普尔科来的骡夫头", "x": 41, "z": 44, "facing": "down", "palette": "olive", "archetype": "mx-muleteer", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "luo-you", "label": "等着上路的骡子", "x": 48, "z": 11, "facing": "right", "palette": "teal", "archetype": "mule", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "luo-zuo", "label": "刚卸下银箱的骡子", "x": 56, "z": 13, "facing": "left", "palette": "teal", "archetype": "mule", "routine": [{ "when": "*", "do": "idle" }] }
   ],

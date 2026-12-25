@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "mk-diver",
+  "label": "望加锡潜水人",
+  "kind": "person",
+  "speed": 1.5,
+  "pause": [1, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "刚从水里上来，头发还湿着，腰上挂一只网袋。"
+}

@@ -10,3 +10,5 @@ __pycache__/
 游戏/tools/world/preview-output/
 # 旧项目留下的大立绘，新游戏没有用到，只留在本地
 游戏/public/portraits/
+# 和 Antigravity 来回写信的地方
+/信箱/

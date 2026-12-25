@@ -11,7 +11,7 @@ import type { LonLat } from '../../world/grid.ts';
 import { Kind, 地面高, type 地料, type 面 } from './地.ts';
 import { 地质 } from './地面.ts';
 import { 净取 } from './岸式.ts';
-import { 兽种, type 兽名 } from './气候.ts';
+import { 兽种, 树种, type 兽名 } from './气候.ts';
 import { 沙洲图 } from './画.ts';
 import { 云图, 云样, 兽图, 树图, 物图, 物序, 鸟图, type 格法 } from './图集.ts';
 import { 造山 } from './山.ts';
@@ -200,6 +200,19 @@ export class 大海图 {
     return 出;
   }
   async 备好(ll: LonLat): Promise<void> { this.急++; try { this.赶装(1e9); await this.备(ll); } finally { this.急--; } }
+  private 花开: boolean | null = null;
+  /** 花树只在春天开花；别的季节，图集里它那两格换成阔叶树的样子。山上的树不用重种 */
+  设季(季: number): void {
+    const 开 = 季 % 4 === 0, 头回 = this.花开 === null; if (this.花开 === 开) return; this.花开 = 开; if (头回 && 开) return; // 图集本来就画着花
+    void this.树.好.then(() => {
+      const 图 = this.树.质.map!, 原 = (图.userData.原 ??= 图.image) as HTMLImageElement; if (this.花开 !== 开 || !原?.width) return;
+      const { 宽, 高, 列, 帧 } = 树图, 布 = document.createElement('canvas'); 布.width = 原.width; 布.height = 原.height;
+      const 笔 = 布.getContext('2d')!, 格 = (种: (typeof 树种)[number], k: number) => { const i = 树种.indexOf(种) * 帧 + k; return [(i % 列) * 宽, Math.floor(i / 列) * 高] as const; };
+      笔.drawImage(原, 0, 0);
+      if (!开) for (let k = 0; k < 帧; k++) { const [x, y] = 格('花树', k), [u, v] = 格('阔叶', k); 笔.clearRect(x, y, 宽, 高); 笔.drawImage(原, u, v, 宽, 高, x, y, 宽, 高); }
+      图.image = 布; 图.needsUpdate = true;
+    });
+  }
   private async 备(ll: LonLat): Promise<void> { this.移心(ll); this.cam.setDistance(40 * this.望, true); this.cam.snap(this.焦.set(this.到景(ll).x, 0.3, this.到景(ll).z)); this.量远(); await Promise.all([this.树.好, this.兽.好, this.鸟.好, this.物.好, 取图('yun').好, ...this.近块(ll, Math.max(34, this.远 + 4)).map((id) => this.要(id))]); this.急拍 = true; }
 
   private 移心(ll: LonLat): boolean {

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "pe-lady",
+  "label": "利马蒙面夫人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "黑绸披巾把头和上身裹住，只露一只眼睛，底下是宽裙。利马街上最有名的打扮。"
+}

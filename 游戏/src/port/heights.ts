@@ -19,7 +19,7 @@
 // so the two cannot drift apart silently: a kit change that moves a roof fails that test until the
 // table (or the kit) is fixed.
 import type { Building, StyleId } from './layout.ts';
-import { isMill } from './northernShape.ts';
+import { halfAt, isMill, sweep } from './northernShape.ts';
 import { chineseFacets } from './heightsChinese.ts';
 import { EN, enMasses, enPrepare } from './englishShape.ts';
 import { SHAPES, type Mass, type Shape } from './shapes.ts';
@@ -80,7 +80,7 @@ export const STYLE_HEIGHTS = {
     belltower: 'front corner tower 2x2 (1.6 under 4 wide) to max(roof, parapet) + 2.8, pyramid cap pitch 1.0',
     chimney: 'stack 0.5 x 0.42 to ridge (flat: parapet) + 1.15',
     flatExtra: 'ornament: belvedere 1.4 x 1.2 at the north-west, walls + 1.5, hip cap',
-    kinds: 'landmark: corner bartizans to parapet + 0.7, cone 0.5 (+0.73)',
+    kinds: 'landmark: corner bartizans to parapet + 0.7, cone 0.5 (+0.73); the houses of the Americas and Angola (iberianOverseas): Lima mud roof parapet 0.42, Recife pitch 1.0 behind a scrolled gable, their churches and low forts piece by piece in overseasMasses',
   },
   arabian: {
     pitch: 0.4,
@@ -94,7 +94,7 @@ export const STYLE_HEIGHTS = {
     tower: { crown: 'minaret', belfryParapet: 0.5, belfryCoping: 0, bartizan: 'square' },
     belltower: 'minaret 1.8 (1.5) at a front corner to max(roof, parapet) + 4.2, lantern + 1.35, pointed dome r 0.3 side',
     chimney: 'wind-catcher 0.75 at the back corner to max(parapet, ridge) + 1.8',
-    flatExtra: 'ornament: roof room (menzah) to walls + 1.9, + small dome or + 0.35',
+    flatExtra: 'ornament: roof room (menzah) to walls + 1.9, + small dome or + 0.35. Roof tile "slate" = Cairo and "glazed" = Tunis are drawn and measured from arabianPieces, not from this row',
     kinds: 'temple: square drum + pointed dome r max(0.7, 0.3 short side) at the north end; landmark: 1x1 corner towers to parapet + 1.4, a square tower of roof tile "plastered" is the round gun tower (DRUM); palace: crenellated',
   },
   swahili: {
@@ -140,7 +140,7 @@ export const STYLE_HEIGHTS = {
     tower: { crown: 'spire', belfryParapet: 0, belfryCoping: 0, bartizan: 'square' },
     belltower: 'bell / drum frame beside the door, outside the footprint',
     chimney: 'ridge hood (ridge + 0.25 + 0.52 x 1.05)',
-    flatExtra: '"flat" = low thatched hip, pitch 0.55, eaves 0.4; with roof tile "plastered" = a real flat earth roof (TERRACE): parapet 0.32, corners + 0.14, some variants a roof chamber + 1.65',
+    flatExtra: '"flat" = low thatched hip, pitch 0.55, eaves 0.4; with roof tile "plastered" = a real flat earth roof (TERRACE): parapet 0.32, corners + 0.14, some variants a roof chamber + 1.65. Trading fort, python temple and gabled court come from sahelPieces, not from this row',
     kinds:
       'round houses (one-storey house / bank / landmark, square <= 4): cone apex = eave - 0.25 + 1.05 x (half the short side + 0.28); open shelters (market, guild, landmark) roofed on posts; palace = stake compound 1.9 + great house (hip on one floor) + round huts; shrine (temple, not gable / shed) = mat screen 1.4 + round hut; crenellated = stakes on the wall line, outside the footprint',
   },
@@ -181,6 +181,8 @@ export const STYLE_HEIGHTS = {
   french: SHAPES.french.heights,
   korean: SHAPES.korean.heights,
   ryukyuan: SHAPES.ryukyuan.heights,
+  malay: SHAPES.malay.heights,
+  newworld: SHAPES.newworld.heights,
 } as const satisfies Record<string, StyleHeights>;
 
 export type HeightStyle = keyof typeof STYLE_HEIGHTS;
@@ -373,6 +375,547 @@ export const terraceChamber = (b: Pick<Building, 'variant' | 'w' | 'd' | 'featur
 export const arabianDrum = (b: Pick<Building, 'kind' | 'roofTile' | 'w' | 'd'>): boolean => b.kind === 'landmark' && b.roofTile === 'plastered' && b.w === b.d;
 export const DRUM = { taper: 0.9, parapet: 0.55, merlon: 0.38, thick: 0.28 } as const;
 
+// ---------------- pieces of the Cairo, Tunis and Slave Coast houses (arabian.ts and sahel.ts draw these very lists) ----------------
+/** what a kit draws and this file measures: the shared primitives, a pitched roof over a rectangle, a barrel vault. A `crest` box stands for a row of merlons */
+export type Piece = Mass | (Rect & { t: 'roof'; form: RoofSolid['form']; alongX: boolean; y0: number; pitch: number; over: number; role: string }) | (Rect & { t: 'vault'; alongX: boolean; y0: number; rise: number; role: string });
+type Dims = Pick<Building, 'kind' | 'wall' | 'roof' | 'roofTile' | 'x' | 'z' | 'w' | 'd' | 'floors' | 'floorHeight' | 'features' | 'door'>;
+const lim = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const hasF = (b: Pick<Building, 'features'>, f: string) => (b.features as readonly string[]).includes(f);
+
+function pieceList() {
+  const out: Piece[] = [];
+  const box = (role: string, x0: number, x1: number, z0: number, z1: number, y0: number, y1: number) => void out.push({ t: 'box', x0, x1, z0, z1, y0, y1, role });
+  const drum = (role: string, x: number, z: number, r0: number, r1: number, y0: number, y1: number, seg = 12) => void out.push({ t: 'drum', x, z, r0, r1, y0, y1, seg, role });
+  const dome = (role: string, x: number, z: number, r: number, y0: number, point: number, segs = 16, rings = 6) => (out.push({ t: 'dome', x, z, r, y0, point, segs, rings, role }), y0 + r * (1 + point * 0.45));
+  const roof = (role: string, R: Rect, form: RoofSolid['form'], y0: number, pitch: number, over: number, alongX = true) => void out.push({ t: 'roof', x0: R.x0, x1: R.x1, z0: R.z0, z1: R.z1, form, alongX, y0, pitch, over, role });
+  /** a flat roof behind a parapet, open over the court C; the front parapet stands `jut` further out */
+  const terrace = (R: Rect, C: Rect | null, y: number, ph: number, jut = 0, deck = 'deck', wall = 'parapet') => {
+    for (const w of C ? [[R.x0, R.x1, R.z0, C.z0], [R.x0, R.x1, C.z1, R.z1], [R.x0, C.x0, C.z0, C.z1], [C.x1, R.x1, C.z0, C.z1]] : [[R.x0, R.x1, R.z0, R.z1]]) box(deck, w[0], w[1], w[2], w[3], y - 0.08, y);
+    const t = 0.2, o = 0.04, a = y - 0.12, h = y + ph;
+    box(wall, R.x0 - o, R.x1 + o, R.z1 - t, R.z1 + jut + o, a, h);
+    box(wall, R.x0 - o, R.x1 + o, R.z0 - o, R.z0 + t, a, h);
+    box(wall, R.x0 - o, R.x0 + t, R.z0 + t, R.z1 - t, a, h);
+    box(wall, R.x1 - t, R.x1 + o, R.z0 + t, R.z1 - t, a, h);
+    if (!C) return;
+    const k = 0.14, i = 0.005, q = y + 0.26;
+    box('kerb', C.x0 - k, C.x1 + k, C.z0 - k, C.z0 + i, a, q);
+    box('kerb', C.x0 - k, C.x1 + k, C.z1 - i, C.z1 + k, a, q);
+    box('kerb', C.x0 - k, C.x0 + i, C.z0 + i, C.z1 - i, a, q);
+    box('kerb', C.x1 - i, C.x1 + k, C.z0 + i, C.z1 - i, a, q);
+  };
+  /** merlons on the parapet all round R */
+  const crest = (R: Rect, y: number, h: number, jut = 0) => {
+    const t = 0.2;
+    box('crest', R.x0, R.x1, R.z1 - t + jut, R.z1 + jut, y, y + h);
+    box('crest', R.x0, R.x1, R.z0, R.z0 + t, y, y + h);
+    box('crest', R.x0, R.x0 + t, R.z0 + 0.45, R.z1 - 0.45, y, y + h);
+    box('crest', R.x1 - t, R.x1, R.z0 + 0.45, R.z1 - 0.45, y, y + h);
+  };
+  return { out, box, drum, dome, roof, terrace, crest };
+}
+type Pieces = ReturnType<typeof pieceList>;
+
+/**
+ * arabian, by roof tile (flat-roofed towns never show it, so it is free to say which town):
+ *   `slate`  = Cairo c. 1700:  bayt (houses, shops, offices), mosque, tomb, wikala, qasaba (covered street), gate, sabil, mamluk (minaret)
+ *   `glazed` = Tunis c. 1700:  dar (houses, shops, offices), jami, mahrez (domed mosque), zawiya, funduq, suq, octagon (minaret)
+ * null = the older kit builds it (every other tile; timber walls, shipyards, battlement towers; a crenellated fort in Tunis).
+ */
+export type ArForm = 'bayt' | 'mosque' | 'tomb' | 'wikala' | 'qasaba' | 'gate' | 'sabil' | 'mamluk' | 'dar' | 'jami' | 'mahrez' | 'zawiya' | 'funduq' | 'suq' | 'octagon';
+export function arabianForm(b: Dims & Pick<Building, 'variant'>): ArForm | null {
+  const cairo = b.roofTile === 'slate';
+  if ((!cairo && b.roofTile !== 'glazed') || b.wall === 'timber' || b.kind === 'shipyard') return null;
+  const s = Math.min(b.w, b.d), bell = hasF(b, 'belltower'), cren = hasF(b, 'crenellated');
+  if ((bell || cren || b.kind === 'landmark') && b.floors >= 4 && s <= 4 && b.floors * b.floorHeight >= 2 * s) return !bell ? null : cairo ? 'mamluk' : variantChoices(b.variant).ornament ? 'octagon' : null;
+  if (cairo) {
+    if (b.kind === 'temple') return 'mosque';
+    if (b.kind === 'landmark') return cren ? 'gate' : hasF(b, 'arcade') ? 'sabil' : 'tomb';
+    return b.kind === 'inn' ? 'wikala' : b.kind === 'market' ? 'qasaba' : 'bayt';
+  }
+  if (b.kind === 'temple') return b.roof === 'dome' ? 'mahrez' : b.roof === 'flat' ? 'jami' : 'zawiya';
+  if (b.kind === 'landmark') return cren ? null : 'zawiya';
+  return b.kind === 'inn' ? 'funduq' : b.kind === 'market' ? 'suq' : 'dar';
+}
+
+/** the open court inside, on whole cells (null = too small for one) */
+export function arabianCourt(b: Dims, form: ArForm): Rect | null {
+  const at = (side: number, north: number, south: number): Rect => ({ x0: b.x + side, x1: b.x + b.w - side, z0: b.z + north, z1: b.z + b.d - south });
+  const home = b.kind === 'house' || b.kind === 'palace' || b.kind === 'guild' || b.kind === 'bank';
+  switch (form) {
+    case 'bayt': return home && b.w >= 7 && b.d >= 6 ? at(2, 2, 2) : null;
+    case 'wikala': return b.w >= 7 && b.d >= 6 ? at(2, 2, 2) : null;
+    case 'mosque': return b.w >= 8 && b.d >= 9 ? at(2, 3, 4) : null;
+    case 'dar': return home && b.w >= 5 && b.d >= 5 ? at(2, 2, 2) : null;
+    case 'funduq': return b.w >= 6 && b.d >= 5 ? at(2, 2, 2) : null;
+    case 'jami': return b.w >= 7 && b.d >= 7 ? at(1, jamiHall(b), 2) : null;
+    default: return null;
+  }
+}
+/** depth of the prayer hall behind the court of a Tunis mosque */
+export const jamiHall = (b: Pick<Building, 'd'>): number => Math.max(3, Math.round(b.d * 0.42));
+/** how far the upper storeys of a Cairo house stand out over the street */
+export const arabianJetty = (b: Dims): number => (b.floors > 1 && !hasF(b, 'arcade') && ['house', 'shop', 'tavern', 'harbor'].includes(b.kind) ? 0.3 : 0);
+
+/** where the parts of a Mamluk mosque front stand: portal at the door, domed tomb chamber on the wider side, minaret on the other */
+export interface MamlukPlan { door: number; half: number; dome: Rect; mx: number; mz: number; k: number; big: boolean }
+export function mamlukPlan(b: Dims, ornament: number): MamlukPlan {
+  const x0 = b.x, x1 = b.x + b.w, z1 = b.z + b.d, big = b.w >= 7 && b.d >= 6;
+  const door = b.door === 'south' ? x0 + Math.floor((b.w - 1) / 2) + 0.5 : (x0 + x1) / 2, half = big ? 1.2 : 0.95;
+  const west = door - half - x0, east = x1 - door - half, right = Math.abs(east - west) > 0.1 ? east > west : !ornament;
+  const k = big ? lim(b.w * 0.08, 0.66, 0.85) : 0.5, s = big ? lim(right ? east : west, 2.2, Math.min(4, b.d * 0.5)) : Math.min(b.w, b.d) * 0.6;
+  const cx = (x0 + x1) / 2, dome = big ? { x0: right ? x1 - s : x0, x1: right ? x1 : x0 + s, z0: z1 - s, z1 } : { x0: cx - s / 2, x1: cx + s / 2, z0: b.z + 0.3, z1: b.z + 0.3 + s };
+  return { door, half, dome, mx: right ? x0 + k - 0.06 : x1 - k + 0.06, mz: z1 - k + 0.1, k, big };
+}
+
+/** a stalactite balcony on a shaft of radius r: corbelled ring, slab (the kit adds the pierced parapet) */
+function balcony(p: Pieces, x: number, z: number, r: number, y: number, q: number, seg: number): number {
+  p.drum('muqarnas', x, z, r, r * 1.42, y, y + 0.42 * q, seg);
+  p.drum('slab', x, z, r * 1.5, r * 1.5, y + 0.42 * q, y + 0.42 * q + 0.09, seg);
+  return y + 0.42 * q + 0.09;
+}
+/** the Cairo minaret: square foot, eight-sided storey, round storey, open pavilion, bulb; a balcony between each */
+function mamlukMinaret(p: Pieces, x: number, z: number, k: number, y0: number, top: number, q: number, square = true): void {
+  let y = top;
+  if (square) {
+    p.box('foot', x - k, x + k, z - k, z + k, y0, top);
+    y = balcony(p, x, z, k * Math.SQRT2 * 0.96, top, q * 0.8, 4);
+  }
+  const a = k * 0.98, r = k * 0.64, o = k * 0.46;
+  p.drum('eight', x, z, a, a * 0.97, y, y + 2.2 * q, 8);
+  y = balcony(p, x, z, a * 0.97, y + 2.2 * q, q, 8);
+  p.drum('round', x, z, r, r * 0.95, y, y + 1.8 * q, 12);
+  y = balcony(p, x, z, r * 0.95, y + 1.8 * q, q * 0.85, 12);
+  p.drum('core', x, z, 0.09, 0.09, y, y + 0.85 * q, 6);
+  p.drum('pavilion', x, z, o, o, y + 0.85 * q, y + 0.85 * q + 0.16, 8);
+  y += 0.85 * q + 0.16;
+  // onion: a waist, a belly, a pointed top
+  p.drum('bulb', x, z, o * 0.62, o * 0.5, y, y + 0.16 * q, 10);
+  p.drum('bulb', x, z, o * 0.5, o * 0.96, y + 0.16 * q, y + 0.44 * q, 10);
+  p.dome('bulb', x, z, o * 0.96, y + 0.44 * q, 1, 10, 5);
+}
+/** a carved stone dome: square chamber risen above the roof, eight-sided shoulder, windowed drum, tall pointed shell */
+function qubba(p: Pieces, R: Rect, y: number, rise: number): number {
+  const x = (R.x0 + R.x1) / 2, z = (R.z0 + R.z1) / 2, h = Math.min(R.x1 - R.x0, R.z1 - R.z0) / 2, r = h * 0.84;
+  p.box('cube', x - h - 0.03, x + h + 0.03, z - h - 0.03, z + h + 0.03, y - 0.1, y + rise);
+  p.box('mould', x - h - 0.1, x + h + 0.1, z - h - 0.1, z + h + 0.1, y + rise - 0.12, y + rise);
+  const a = y + rise, b = a + 0.2 + h * 0.2, c = b + 0.3 + h * 0.16;
+  p.drum('shoulder', x, z, (h * 0.98) / Math.cos(Math.PI / 8), r * 1.08, a, b, 8);
+  p.drum('drum', x, z, r, r, b, c, 16);
+  p.drum('mould', x, z, r + 0.07, r + 0.07, c, c + 0.1, 16);
+  return p.dome('carved', x, z, r * 0.99, c + 0.1, 1, 24, 8);
+}
+/** the square tower of a Tunis mosque: long panelled shaft, merlons, lantern under a green pyramid; or the eight-sided one of the Turkish mosques with its roofed gallery */
+function tunisMinaret(p: Pieces, x: number, z: number, y0: number, H: number, eight: boolean, s = 0.95): void {
+  if (!eight) {
+    const top = H + 4.6, h = s * 0.62;
+    p.box('shaft', x - s, x + s, z - s, z + s, y0, top);
+    p.box('mould', x - s - 0.12, x + s + 0.12, z - s - 0.12, z + s + 0.12, top, top + 0.14);
+    p.crest({ x0: x - s - 0.08, x1: x + s + 0.08, z0: z - s - 0.08, z1: z + s + 0.08 }, top + 0.14, 0.4);
+    p.box('lantern', x - h, x + h, z - h, z + h, top + 0.14, top + 1.6);
+    p.roof('tile', { x0: x - h, x1: x + h, z0: z - h, z1: z + h }, 'hip', top + 1.6, 1.05, 0.14);
+    return;
+  }
+  const r = s * 0.92, a = H + 0.5, t = a + 3.7;
+  p.box('foot', x - s, x + s, z - s, z + s, y0, a);
+  p.drum('eightwhite', x, z, r, r, a, t, 8);
+  p.drum('mould', x, z, r, r * 1.5, t, t + 0.35, 8);
+  p.drum('slab', x, z, r * 1.55, r * 1.55, t + 0.35, t + 0.45, 8);
+  p.drum('inner', x, z, r * 0.62, r * 0.62, t + 0.45, t + 2.5, 8);
+  p.drum('canopy', x, z, r * 1.7, r * 0.66, t + 1.45, t + 1.9, 8);
+  p.drum('spire', x, z, r * 0.84, 0, t + 2.5, t + 3.7, 8);
+}
+/** the malqaf: a timber scoop on the roof, low to the south and gaping to the north wind */
+function malqaf(p: Pieces, x: number, z: number, y: number): void {
+  const R = { x0: x - 0.6, x1: x + 0.6, z0: z - 0.65, z1: z + 0.65 };
+  p.box('scoopfoot', R.x0, R.x1, R.z0, R.z1, y, y + 0.62);
+  p.roof('scoop', R, 'shed', y + 0.62, 0.86, 0.08);
+}
+
+/** everything that stands on (or makes up) an arabian building of `form`; the walls below the roof line are the kit's */
+export function arabianPieces(b: Building, form: ArForm, ch: { ornament: number; tint: number; accent: number }, base: number): Piece[] {
+  const p = pieceList(), W = b.w, D = b.d, x0 = b.x, x1 = x0 + W, z0 = b.z, z1 = z0 + D, H = base + b.floors * b.floorHeight, FP: Rect = { x0, x1, z0, z1 }, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, s = Math.min(W, D);
+  const C = arabianCourt(b, form), bell = hasF(b, 'belltower'), foot = base - 0.3, west = !!ch.ornament;
+  switch (form) {
+    case 'bayt': {
+      const jut = arabianJetty(b);
+      p.terrace(FP, C, H, 0.42, jut);
+      if (hasF(b, 'crenellated')) p.crest(FP, H + 0.42, 0.4, jut);
+      if (hasF(b, 'chimney') || ch.ornament || b.kind === 'palace') malqaf(p, west ? x1 - 0.95 : x0 + 0.95, z0 + 0.95, H);
+      else if (s >= 4) {
+        // the head of the stairs, with a mat awning beside it on some houses
+        const a = ch.tint % 2 ? x1 - 1.45 : x0 + 0.25;
+        p.box('stairhead', a, a + 1.2, z0 + 0.25, z0 + 1.35, H, H + 1.25);
+        p.box('mould', a - 0.05, a + 1.25, z0 + 0.2, z0 + 1.4, H + 1.25, H + 1.35);
+      }
+      // a reed shade on poles, where people sleep in summer
+      if (ch.accent % 2 === 0 && s >= 4 && W >= 5 && !C) { const a = cx - 0.75 + (ch.tint % 2 ? -0.35 : 0.35); p.box('reeds', a, a + 1.7, z1 - 2, z1 - 1, H + 1.3, H + 1.36); }
+      break;
+    }
+    case 'mosque': case 'tomb': {
+      p.terrace(FP, C, H, 0.35);
+      const m = mamlukPlan(b, ch.ornament);
+      if (form === 'tomb') {
+        const k = s * 0.45;
+        qubba(p, { x0: cx - k, x1: cx + k, z0: cz - k, z1: cz + k }, H, 0.5);
+        break;
+      }
+      p.crest(FP, H + 0.35, 0.42);
+      qubba(p, m.dome, H, m.big ? 1.0 : 0.6);
+      if (bell) mamlukMinaret(p, m.mx, m.mz, m.k, foot, m.big ? H + 1.3 : H + 0.7, lim(W / 9, 0.72, 1.12));
+      break;
+    }
+    case 'mamluk': {
+      // a minaret on its own: the walls are its square foot
+      const k = s * 0.5 - 0.02, full = H - base, q = lim(full / 11, 0.7, 1.15), top = Math.max(base + 1.6, H - 7.4 * q);
+      p.box('foot', cx - k, cx + k, cz - k, cz + k, foot, base + 1.0);
+      const r = Math.min(k, 0.62 + 0.14 * s);
+      p.box('mould', cx - k - 0.06, cx + k + 0.06, cz - k - 0.06, cz + k + 0.06, base + 0.9, base + 1.05);
+      mamlukMinaret(p, cx, cz, Math.min(r, k), base + 1.0, top, q);
+      if (W !== D) p.terrace(FP, null, base + 1.0, 0.1);
+      break;
+    }
+    case 'wikala': {
+      p.terrace(FP, C, H, 0.45);
+      p.crest(FP, H + 0.45, 0.4);
+      if (C && C.x1 - C.x0 >= 3 && C.z1 - C.z0 >= 3) {
+        // the little prayer room in the middle of the yard, on a pillared base
+        const x = cx, z = (C.z0 + C.z1) / 2, k = 0.62;
+        p.box('kiosk', x - k, x + k, z - k, z + k, base, base + 1.7);
+        p.box('mould', x - k - 0.12, x + k + 0.12, z - k - 0.12, z + k + 0.12, base + 1.7, base + 1.8);
+        p.dome('carved', x, z, k * 0.8, base + 1.8, 0.7, 12, 5);
+      }
+      break;
+    }
+    case 'qasaba': {
+      const L = qasabaLane(b), y = H + 0.75, n = Math.max(1, Math.round(D / 2.4));
+      if (L.x0 - x0 >= 1) { p.terrace({ x0, x1: L.x0, z0, z1 }, null, H, 0.35); p.terrace({ x0: L.x1, x1, z0, z1 }, null, H, 0.35); }
+      for (const x of [L.x0, L.x1 - 0.1]) p.box('screen', x, x + 0.1, z0, z1, H - 0.1, y);
+      p.box('planks', L.x0 - 0.22, L.x1 + 0.22, z0 - 0.1, z1 + 0.35, y, y + 0.1);
+      for (let i = 0; i < n; i++) { const z = z0 + ((i + 0.5) * D) / n, k = Math.min(0.48, (L.x1 - L.x0) * 0.32); p.box('skylight', cx - k, cx + k, z - k, z + k, y + 0.1, y + 0.5); }
+      break;
+    }
+    case 'gate': {
+      const r = gateRadius(b), zf = z1 - r * 0.72, ph = 0.5;
+      // the gallery over the arch, hung out over the street (arabian.ts cairoGate draws it, striped)
+      const mid = (b.w - 0.1) / 2, half = Math.max(0.7, mid - 2 * r + 0.05);
+      p.box('gallery', x0 + 0.05 + mid - half, x0 + 0.05 + mid + half, zf, zf + 0.36, H - 0.3, H);
+      p.box('body', x0 + 0.05, x1 - 0.05, z0, zf, H - 0.3, H);
+      for (const [a, e, c, d] of [[x0 + 0.05, x1 - 0.05, zf - 0.24, zf], [x0 + 0.05, x1 - 0.05, z0, z0 + 0.24], [x0 + 0.05, x0 + 0.29, z0 + 0.24, zf - 0.24], [x1 - 0.29, x1 - 0.05, z0 + 0.24, zf - 0.24]]) p.box('parapet', a, e, c, d, H, H + ph);
+      p.crest({ x0: x0 + 0.05, x1: x1 - 0.05, z0, z1: zf }, H + ph, 0.42);
+      for (const x of [x0 + r, x1 - r]) {
+        p.drum('drumtower', x, z1 - r, r + 0.06, r, foot, H + 0.35, 20);
+        if (bell) mamlukMinaret(p, x, z1 - r, Math.min(0.72, r * 0.6), H + 0.35, H + 0.9, 0.9, true);
+      }
+      break;
+    }
+    case 'sabil': {
+      p.terrace({ x0: x0 + 0.12, x1: x1 - 0.12, z0: z0 + 0.12, z1: z1 - 0.12 }, null, H, 0.3);
+      p.box('mould', x0 - 0.06, x1 + 0.06, z0 - 0.06, z1 + 0.06, base + b.floorHeight - 0.14, base + b.floorHeight);
+      break;
+    }
+    case 'dar': case 'funduq': {
+      p.terrace(FP, C, H, 0.38);
+      if (hasF(b, 'crenellated')) p.crest(FP, H + 0.38, 0.4);
+      if (b.kind !== 'inn' && ch.ornament && s >= 4) {
+        // the upper room (aliya), white, with its own little roof
+        const a = ch.tint % 2 ? x1 - 1.95 : x0 + 0.15;
+        p.box('room', a, a + 1.8, z0 + 0.15, z0 + 1.75, H, H + 1.7);
+        p.box('kerb', a - 0.05, a + 1.85, z0 + 0.1, z0 + 1.8, H + 1.7, H + 1.86);
+      }
+      break;
+    }
+    case 'jami': {
+      p.terrace(FP, C, H, 0.38);
+      if (hasF(b, 'crenellated')) p.crest(FP, H + 0.38, 0.4);
+      const r = lim(s * 0.13, 0.6, 1.3), z = C ? C.z0 - r - 0.35 : cz;
+      p.box('white', cx - r - 0.14, cx + r + 0.14, z - r - 0.14, z + r + 0.14, H, H + 0.75);
+      p.drum('white', cx, z, r, r, H + 0.75, H + 1.15, 16);
+      p.dome('ribbed', cx, z, r, H + 1.15, 0.35, 16, 6);
+      if (bell) tunisMinaret(p, west ? x1 - 0.89 : x0 + 0.89, C ? C.z0 : z0 + 1, foot, H, false);
+      break;
+    }
+    case 'mahrez': {
+      // Sidi Mahrez: a great white dome, four half domes and four small ones, all lime
+      p.terrace(FP, null, H, 0.38);
+      const deep = D >= 6 ? 1 : 0, zc = (z0 + z1 - deep) / 2, S = Math.min(W, D - deep), r = S * 0.25, q = r + 0.2, sr = Math.max(0.4, Math.min(r * 0.9, S / 2 - q - 0.12)), ys = H + 0.45, yb = ys + sr + 0.25;
+      p.box('white', cx - q, cx + q, zc - q, zc + q, H, yb);
+      for (const [i, j] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+        p.drum('white', cx + i * q, zc + j * q, sr + 0.05, sr + 0.05, H, ys, 16);
+        p.dome('white', cx + i * q, zc + j * q, sr, ys, 0, 16, 5);
+      }
+      const cr = Math.max(0.35, (S / 2 - q) * 0.42), co = S / 2 - cr - 0.28;
+      if (S >= 5) for (const i of [-1, 1]) for (const j of [-1, 1]) {
+        p.drum('white', cx + i * co, zc + j * co, cr + 0.05, cr + 0.05, H, H + 0.55, 10);
+        p.dome('white', cx + i * co, zc + j * co, cr, H + 0.55, 0.2, 10, 4);
+      }
+      p.drum('white', cx, zc, r + 0.06, r + 0.06, yb, yb + 0.55, 16);
+      p.dome('ribbed', cx, zc, r, yb + 0.55, 0.1, 16, 6);
+      if (bell) tunisMinaret(p, west ? x0 + 0.84 : x1 - 0.84, z1 - 0.84, foot, H, true, 0.9);
+      break;
+    }
+    case 'zawiya': {
+      const alone = b.kind === 'landmark', R = zawiyaRoom(b, ch.ornament), y = alone ? H : H + 0.9;
+      if (!alone) {
+        p.terrace(FP, null, H, 0.38);
+        p.box('cube', R.x0, R.x1, R.z0, R.z1, H - 0.1, y);
+      } else if (W !== D) p.terrace(FP, null, H, 0.2);
+      p.box('mould', R.x0 - 0.1, R.x1 + 0.1, R.z0 - 0.1, R.z1 + 0.1, y - 0.14, y);
+      p.roof('tile', R, 'hip', y, 0.92, 0.2);
+      if (bell) tunisMinaret(p, west ? x0 + 0.84 : x1 - 0.84, z1 - 0.84, foot, H, west, 0.9);
+      break;
+    }
+    case 'suq': {
+      p.terrace(FP, null, H, 0.3);
+      const v = suqVault(b);
+      p.out.push({ t: 'vault', ...v, y0: H, rise: (v.alongX ? v.z1 - v.z0 : v.x1 - v.x0) * 0.42, role: 'vault' });
+      const len = v.alongX ? v.x1 - v.x0 : v.z1 - v.z0, top = H + (v.alongX ? v.z1 - v.z0 : v.x1 - v.x0) * 0.42, n = Math.max(1, Math.round(len / 2));
+      for (let i = 0; i < n; i++) {
+        const t = ((i + 0.5) * len) / n, x = v.alongX ? v.x0 + t : (v.x0 + v.x1) / 2, z = v.alongX ? (v.z0 + v.z1) / 2 : v.z0 + t;
+        p.box('skylight', x - 0.3, x + 0.3, z - 0.3, z + 0.3, top - 0.15, top + 0.28);
+      }
+      break;
+    }
+    case 'octagon': {
+      const k = s / 2 - 0.02;
+      p.box('foot', cx - k, cx + k, cz - k, cz + k, foot, base + 1.0);
+      p.box('mould', cx - k - 0.06, cx + k + 0.06, cz - k - 0.06, cz + k + 0.06, base + 0.9, base + 1.05);
+      if (W !== D) p.terrace(FP, null, base + 1.0, 0.1);
+      tunisMinaret(p, cx, cz, base + 1.0, Math.max(base + 1.2, H - 6.4), true, Math.min(k, 1.0));
+      break;
+    }
+  }
+  return p.out;
+}
+/** the covered lane through a Cairo market street, on whole cells */
+export const qasabaLane = (b: Pick<Building, 'x' | 'w'>): { x0: number; x1: number } => { const n = b.w <= 4 ? (b.w % 2 ? 1 : 2) : b.w % 2 ? 3 : 2; return { x0: b.x + (b.w - n) / 2, x1: b.x + (b.w + n) / 2 }; };
+/** radius of the two half-round towers beside a Cairo gate */
+export const gateRadius = (b: Pick<Building, 'w' | 'd'>): number => lim((b.w - 2.5) / 4, 0.5, Math.min(1.9, b.d * 0.48));
+/** the saint's room under the green pyramid */
+export function zawiyaRoom(b: Dims, ornament: number): Rect {
+  const s = b.kind === 'landmark' ? Math.min(b.w, b.d) : lim(Math.round(Math.min(b.w * 0.5, b.d * 0.62)), 2, 4), cx = b.x + b.w / 2, cz = b.z + b.d / 2;
+  if (b.kind === 'landmark') return { x0: cx - s / 2, x1: cx + s / 2, z0: cz - s / 2, z1: cz + s / 2 };
+  const x = ornament ? b.x + b.w - s : b.x;
+  return { x0: x, x1: x + s, z0: b.z, z1: b.z + s };
+}
+/** the barrel vault over a Tunis market lane */
+export function suqVault(b: Pick<Building, 'x' | 'z' | 'w' | 'd'>): Rect & { alongX: boolean } {
+  const alongX = b.w >= b.d, m = 0.24, k = Math.min((alongX ? b.d : b.w) - 2 * m, 3.4) / 2, c = alongX ? b.z + b.d / 2 : b.x + b.w / 2;
+  return alongX ? { alongX, x0: b.x + m, x1: b.x + b.w - m, z0: c - k, z1: c + k } : { alongX, x0: c - k, x1: c + k, z0: b.z + m, z1: b.z + b.d - m };
+}
+export const VAULT_SEGS = 8;
+/** profile of a vault across its span: [offset from the middle, height above the spring] */
+export const vaultProfile = (half: number, rise: number): [number, number][] => Array.from({ length: VAULT_SEGS + 1 }, (_, i) => { const a = Math.PI * (1 - i / VAULT_SEGS); return [half * Math.cos(a), rise * Math.sin(a)]; });
+
+/**
+ * sahel, the Slave Coast about 1700 (Ouidah and its king's town Savi):
+ *   fort   `landmark` + `crenellated`: a European company's earth-walled, thatched trading fort
+ *   python `temple` + `dome`: a small white round temple under a tall cone of thatch
+ *   court  `palace` + `gable`: long mud houses round a yard, a gate house in the front wall
+ */
+export type SahelForm = 'fort' | 'python' | 'court';
+export function sahelForm(b: Dims): SahelForm | null {
+  if (b.kind === 'landmark' && hasF(b, 'crenellated')) return b.floors >= 4 && Math.min(b.w, b.d) <= 4 && b.floors * b.floorHeight >= 2 * Math.min(b.w, b.d) ? null : 'fort';
+  return b.kind === 'temple' && b.roof === 'dome' ? 'python' : b.kind === 'palace' && b.roof === 'gable' ? 'court' : null;
+}
+export const SAHEL_FORT = { wall: 1.65, thick: 0.42, bastion: 1.95, gap: 0.85 } as const;
+export function sahelPieces(b: Building, form: SahelForm, base: number): Piece[] {
+  const p = pieceList(), W = b.w, D = b.d, x0 = b.x, x1 = x0 + W, z0 = b.z, z1 = z0 + D, s = Math.min(W, D), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, foot = base - 0.3, H1 = base + Math.min(b.floorHeight, 2.6);
+  /** earth wall round the plot, open at the door under the kit's thatched gateway (measured here as `hood`) */
+  const enclosure = (h: number, t: number, gap: number, inset: number) => {
+    for (const side of ['south', 'north', 'east', 'west'] as const) {
+      const alongX = side === 'south' || side === 'north', len = alongX ? W : D, at = Math.floor((len - 1) / 2) + 0.5, e = side === 'south' ? z1 : side === 'north' ? z0 : side === 'east' ? x1 : x0, inward = side === 'south' || side === 'east' ? -1 : 1;
+      const run = (role: string, a: number, c: number, deep: number, y: number) => {
+        const [p0, p1] = inward < 0 ? [e - deep, e] : [e, e + deep];
+        if (c - a < 0.05) return;
+        if (alongX) p.box(role, x0 + a, x0 + c, p0, p1, foot, base + y);
+        else p.box(role, p0, p1, z0 + a, z0 + c, foot, base + y);
+      };
+      if (side !== b.door) { run('earth', inset, len - inset, t, h); continue; }
+      run('earth', inset, at - gap, t, h);
+      run('earth', at + gap, len - inset, t, h);
+      run('hood', at - 1, at + 1, 0.67, h + 0.75);
+    }
+  };
+  /** a long house: mud walls under a steep thatched ridge */
+  const longHouse = (R: Rect, alongX: boolean, h: number, over = 0.38) => { p.box('house', R.x0, R.x1, R.z0, R.z1, foot, h); p.roof('thatch', R, 'gable', h, 1.05, over, alongX); };
+  if (form === 'python') {
+    const r = Math.max(0.7, s / 2 - 0.45), h = base + Math.min(b.floorHeight, 2.1) + 0.05, R = r + 0.42;
+    p.drum('bench', cx, cz, r + 0.36, r + 0.34, foot, base + 0.24, 16);
+    p.drum('white', cx, cz, r, r, foot, h, 16);
+    p.drum('cone', cx, cz, R, 0, h - 0.22, h - 0.22 + R * 1.75, 14);
+    return p.out;
+  }
+  if (form === 'court') {
+    const t = lim(s * 0.27, 1.1, 2.3);
+    longHouse({ x0: x0 + 0.1, x1: x1 - 0.1, z0: z0 + 0.1, z1: z0 + t }, true, H1 + 0.25);
+    longHouse({ x0: x0 + 0.1, x1: x0 + t, z0: z0 + t + 0.35, z1: z1 - 0.5 }, false, H1);
+    longHouse({ x0: x1 - t, x1: x1 - 0.1, z0: z0 + t + 0.35, z1: z1 - 0.5 }, false, H1);
+    enclosure(1.75, 0.34, 0.75, 0);
+    return p.out;
+  }
+  const F = SAHEL_FORT, r = lim(s * 0.15, 0.62, 1.25);
+  enclosure(F.wall, F.thick, F.gap, r);
+  for (const x of [x0 + r, x1 - r]) for (const z of [z0 + r, z1 - r]) p.drum('bastion', x, z, r + 0.14, r, foot, base + F.bastion, 16);
+  const side = Math.min(1.3, W * 0.14), dep = lim(D * 0.36, 1.2, 3);
+  const front = z0 + 0.75 + dep;
+  longHouse({ x0: x0 + r + side, x1: x1 - r - side, z0: z0 + 0.75, z1: front }, true, H1);
+  if (z1 - front > 2) p.roof('shade', { x0: x0 + r + side + 0.1, x1: x1 - r - side - 0.1, z0: front, z1: front + 0.9 }, 'shed', H1 - 0.62, 0.42, 0);
+  // a store along the west wall when there is room for it
+  if (W >= 8 && D >= 7) longHouse({ x0: x0 + 0.75, x1: x0 + 2.35, z0: front + 0.9, z1: z1 - 2 * r - 0.2 }, false, base + 1.9, 0.25);
+  return p.out;
+}
+
+// ---- iberian: the houses of the Americas and Angola ----
+/**
+ * Iberian buildings that stand only overseas, told apart by their own fields (nothing on the
+ * European side pairs a plastered wall with `slate`, and `adobe` + `plastered` is only built pitched there):
+ *  lima    adobe + `plastered` + flat: low mud-roofed houses with closed box balconies
+ *  carib   plaster + `slate`: Cartagena, thick washed walls and one long timber balcony
+ *  rio     whitewash + `slate`: low white houses with painted lattices (Rio de Janeiro, Luanda)
+ *  recife  brick + `slate`: tall narrow town houses, a steep roof behind a scrolled gable
+ *  fort    `landmark` + flat `slate`: a low bastion with sloping walls and sentry boxes
+ * The last four are drawn with red canal tiles: `slate` is only the marker.
+ */
+export type IberianOverseas = 'lima' | 'carib' | 'rio' | 'recife' | 'fort';
+export function iberianOverseas(b: Pick<Building, 'kind' | 'wall' | 'roof' | 'roofTile'>): IberianOverseas | null {
+  if (b.kind === 'shipyard') return null;
+  if (b.kind === 'landmark') return b.roofTile === 'slate' && b.roof === 'flat' ? 'fort' : null;
+  if (b.wall === 'adobe') return b.roofTile === 'plastered' && b.roof === 'flat' ? 'lima' : null;
+  if (b.roofTile !== 'slate') return null;
+  return b.wall === 'plaster' ? 'carib' : b.wall === 'whitewash' ? 'rio' : b.wall === 'brick' ? 'recife' : null;
+}
+/** iberian.ts `prepare`: churches turn their ridge to the street, and so do Recife's narrow fronts */
+export const iberianPrepare = (b: Building): Building =>
+  (b.kind === 'temple' ? b.roof === 'gable' || iberianOverseas(b) !== null : b.roof === 'gable' && b.w <= 6 && iberianOverseas(b) === 'recife') ? { ...b, ridge: 'z' } : b;
+export const OVERSEAS = { limaParapet: 0.42, recifePitch: 1.0, churchOver: 0.2, aislePitch: 0.3, capPitch: 1.15, fortParapet: 0.62, fortStrip: 0.5 } as const;
+
+/** right-hand outline (half width, height) of a gable that hides a roof of `half` x `rise` standing on `y` */
+export function overseasGable(form: 'plain' | 'scroll', half: number, rise: number, y: number): [number, number][] {
+  if (form === 'plain') return [[half, y], [half, y + 0.16], [0.2, y + rise * (1 - 0.2 / half) + 0.2], [0.2, y + rise + 0.24], [0.01, y + rise + 0.24]];
+  const p: [number, number][] = [[half, y], [half, y + 0.34], [half - 0.12, y + 0.34]];
+  sweep(p, half * 0.62, y + rise * 0.56, 0.75);
+  p.push([half * 0.62 - 0.1, y + rise * 0.56]);
+  sweep(p, half * 0.28, y + rise + 0.12, 0.7);
+  sweep(p, 0.01, y + rise + 0.46, 0.9);
+  return p;
+}
+/** a gable outline as stacked slabs between z0 and z1, for the height model only (up to the last edge that covers enough ground to count) */
+function gableSlabs(out: Mass[], pts: readonly [number, number][], x: number, z0: number, z1: number): void {
+  let y1 = pts[0][1];
+  const y0 = y1;
+  // a sloping edge is built of two triangles, each counted alone (the larger one keeps a little over half inside the footprint)
+  for (let i = 0; i < pts.length - 1; i++) if ((pts[i][0] - pts[i + 1][0]) * (z1 - z0) >= MIN_TOP_AREA * (pts[i + 1][1] > pts[i][1] ? 1.9 : 1)) y1 = Math.max(y1, pts[i + 1][1]);
+  const n = Math.ceil((y1 - y0) / 0.2);
+  for (let i = 0; i < n; i++) {
+    const a = y0 + ((y1 - y0) * i) / n, c = y0 + ((y1 - y0) * (i + 1)) / n, h = Math.max(0.1, halfAt(pts, (a + c) / 2));
+    out.push({ t: 'box', x0: x - h, x1: x + h, z0, z1, y0: a, y1: c, role: 'measure' });
+  }
+}
+
+export interface OverseasChurch {
+  /** the body behind the façade */
+  nave: Rect;
+  pitch: number;
+  /** a low side aisle behind the single tower (walls to H, a lean-to rising toward the nave) */
+  aisle: (Rect & { H: number; east: boolean }) | null;
+  towers: Rect[];
+  /** foot and top of the bell stage */
+  yShaft: number;
+  yBell: number;
+  side: number;
+  /** half width of Lima's carved stone centrepiece and the height of its cornice */
+  retablo: { half: number; top: number };
+  /** low dome over Lima's crossing */
+  dome: { x: number; z: number; r: number; drum: number } | null;
+}
+/**
+ * Churches overseas. Lima: two squat bell towers (`belltower`) either side of a carved stone front,
+ * a flat mud roof and a low dome. The others: a plain front under a pediment (scrolled in Recife),
+ * with one tower at a front corner and a low aisle behind it (`belltower`).
+ */
+export function overseasChurch(b: Building, ch: { ornament: number }, base: number): OverseasChurch {
+  const x0 = b.x, x1 = b.x + b.w, z0 = b.z, z1 = b.z + b.d, H = base + b.floors * b.floorHeight;
+  const lima = iberianOverseas(b) === 'lima', bells = (b.features as readonly string[]).includes('belltower');
+  const side = lima ? clamp(b.w * 0.25, 1, 2.4) : clamp(b.w * 0.28, 1, 2.2), east = !ch.ornament;
+  const nave = !lima && bells ? { x0: east ? x0 : x0 + side, x1: east ? x1 - side : x1, z0, z1 } : { x0, x1, z0, z1 };
+  const at = (x: number): Rect => ({ x0: x, x1: x + side, z0: z1 - side, z1 });
+  const towers = !bells ? [] : lima ? [at(x0), at(x1 - side)] : [at(east ? x1 - side : x0)];
+  const yShaft = H + (lima ? 0.5 : 0.3);
+  return {
+    nave, towers, side, yShaft, yBell: yShaft + Math.max(1.35, side * 0.9),
+    pitch: iberianOverseas(b) === 'recife' ? OVERSEAS.recifePitch : 0.46,
+    aisle: !lima && bells && b.d > side ? { x0: east ? x1 - side : x0, x1: east ? x1 : x0 + side, z0, z1: z1 - side, H: base + (H - base) * 0.6, east } : null,
+    retablo: { half: Math.max(0.9, Math.min(2.2, b.w / 2 - (bells ? side : 0.3))), top: H + 0.85 },
+    dome: lima && b.w >= 5 && b.d >= 6 ? { x: (x0 + x1) / 2, z: z0 + b.d * 0.36, r: clamp(b.w * 0.19, 0.8, 1.7), drum: 0.75 } : null,
+  };
+}
+
+/** Everything the overseas houses, churches and forts carry above their walls. Role `measure` is only for the height model. */
+export function overseasMasses(b: Building, ch: { ornament: number }, base: number): Mass[] {
+  const sea = iberianOverseas(b), out: Mass[] = [];
+  if (!sea) return out;
+  const x0 = b.x, x1 = b.x + b.w, z0 = b.z, z1 = b.z + b.d, cx = (x0 + x1) / 2, H = base + b.floors * b.floorHeight;
+  const box = (r: Rect, y0: number, y1: number, role: string) => out.push({ t: 'box', ...r, y0, y1, role });
+  const grow = (r: Rect, o: number): Rect => ({ x0: r.x0 - o, x1: r.x1 + o, z0: r.z0 - o, z1: r.z1 + o });
+  if (sea === 'fort') {
+    const y = H + OVERSEAS.fortParapet, t = OVERSEAS.fortStrip;
+    box({ x0, x1, z0, z1 }, H - 0.1, H, 'deck');
+    for (const r of [{ x0, x1, z0, z1: z0 + t }, { x0, x1, z0: z1 - t, z1 }, { x0, x1: x0 + t, z0, z1 }, { x0: x1 - t, x1, z0, z1 }]) box(r, H, y, 'measure');
+    for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) {
+      out.push({ t: 'drum', x, z, r0: 0.12, r1: 0.5, y0: H - 1.0, y1: H - 0.15, seg: 10, role: 'garita' });
+      out.push({ t: 'drum', x, z, r0: 0.46, r1: 0.46, y0: H - 0.15, y1: H + 1.45, seg: 10, role: 'garita' });
+      out.push({ t: 'drum', x, z, r0: 0.54, r1: 0.54, y0: H + 1.45, y1: H + 1.57, seg: 10, role: 'trim' });
+      out.push({ t: 'dome', x, z, r: 0.48, y0: H + 1.57, point: 0, segs: 10, rings: 4, role: 'cap' });
+    }
+    // a guard house at the back of a roomy platform
+    if (b.w >= 7 && b.d >= 6) box({ x0: cx - 1.3, x1: cx + 1.3, z0: z0 + 0.7, z1: z0 + 2.3 }, H, H + 1.9, 'guard');
+    return out;
+  }
+  if (b.kind === 'temple') {
+    const k = overseasChurch(b, ch, base), nx = (k.nave.x0 + k.nave.x1) / 2, half = (k.nave.x1 - k.nave.x0) / 2;
+    if (sea === 'lima') {
+      const y = H + OVERSEAS.limaParapet, t = 0.24, R = { x0, x1, z0, z1 };
+      box(R, H - 0.1, H, 'deck');
+      for (const r of [{ ...R, z1: z0 + t }, { ...R, z0: z1 - t }, { ...R, x1: x0 + t }, { ...R, x0: x1 - t }]) box(r, H - 0.1, y, 'wall');
+      const r = k.retablo;
+      box({ x0: cx - r.half, x1: cx + r.half, z0: z1 - 0.3, z1: z1 + 0.14 }, base - 0.3, r.top, 'stone');
+      const head: [number, number][] = [[r.half * 0.78, r.top], [r.half * 0.78, r.top + 0.12]];
+      sweep(head, 0.01, r.top + 0.12 + r.half * 0.42, 0.9);
+      gableSlabs(out, head, cx, z1 - 0.3, z1 + 0.14);
+      const d = k.dome;
+      if (d) {
+        out.push({ t: 'drum', x: d.x, z: d.z, r0: d.r, r1: d.r, y0: H - 0.05, y1: H + d.drum, seg: 12, role: 'wall' });
+        out.push({ t: 'drum', x: d.x, z: d.z, r0: d.r + 0.1, r1: d.r + 0.1, y0: H + d.drum, y1: H + d.drum + 0.12, seg: 12, role: 'trim' });
+        out.push({ t: 'dome', x: d.x, z: d.z, r: d.r, y0: H + d.drum + 0.12, point: 0, segs: 12, rings: 5, role: 'dome' });
+        out.push({ t: 'drum', x: d.x, z: d.z, r0: 0.24, r1: 0.24, y0: H + d.drum + d.r, y1: H + d.drum + d.r + 0.6, seg: 8, role: 'trim' });
+      }
+    } else gableSlabs(out, overseasGable(sea === 'recife' ? 'scroll' : 'plain', half, half * k.pitch, H), nx, z1 - 0.28, z1 + 0.06);
+    for (const t of k.towers) {
+      box(t, base - 0.3, k.yBell - 0.1, 'shaft');
+      box(grow(t, 0.09), k.yShaft - 0.12, k.yShaft, 'trim');
+      box(grow(t, 0.12), k.yBell - 0.1, k.yBell + 0.12, 'trim');
+      const x = (t.x0 + t.x1) / 2, z = (t.z0 + t.z1) / 2, y = k.yBell + 0.12, s = k.side / 2 - 0.12;
+      if (sea === 'rio') continue; // a tiled pyramid (heights.ts roof, iberian.ts pitched)
+      for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box({ x0: x + i * s - 0.11, x1: x + i * s + 0.11, z0: z + j * s - 0.11, z1: z + j * s + 0.11 }, y, y + 0.42, 'trim');
+      out.push({ t: 'dome', x, z, r: k.side * 0.42, y0: y, point: sea === 'recife' ? 0.8 : 0.15, segs: 10, rings: 5, role: 'dome' });
+    }
+    return out;
+  }
+  if (sea === 'lima' && b.w >= 4 && b.d >= 4 && !(b.features as readonly string[]).includes('crenellated')) {
+    // on the roof: a small mud room, or a mat on four poles
+    const e = ch.ornament ? x0 + 0.35 : x1 - 2.05;
+    box({ x0: e, x1: e + 1.7, z0: z0 + 0.35, z1: z0 + 1.65 }, ch.ornament ? H - 0.1 : H + 1.5, ch.ornament ? H + 1.6 : H + 1.58, ch.ornament ? 'wall' : 'mat');
+  }
+  if (sea === 'recife' && b.roof === 'gable' && b.ridge === 'z') {
+    const half = b.w / 2;
+    const pts = overseasGable('scroll', half, half * OVERSEAS.recifePitch, H), y = pts[pts.length - 1][1];
+    gableSlabs(out, pts, cx, z1 - 0.28, z1 + 0.06);
+    // the foot of the finial
+    box({ x0: cx - 0.09, x1: cx + 0.09, z0: z1 - 0.18, z1 }, y, y + 0.12, 'measure');
+  }
+  return out;
+}
+
 // ---------------- the kit pipeline in solids ----------------
 /** variant bits (mirrors variantChoices in src/port/build/seed.ts) */
 function variantChoices(variant: number) {
@@ -417,7 +960,7 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
   const style = heightStyle(b0.style ?? portStyle);
   const T: StyleHeights = STYLE_HEIGHTS[style];
   const shape: Shape | null = style in SHAPES ? SHAPES[style as keyof typeof SHAPES] : null;
-  const b: Building = style === 'english' ? enPrepare(b0) : shape ? shape.prepare(b0) : T.templeRidgeZ && b0.kind === 'temple' && b0.roof === 'gable' ? { ...b0, ridge: 'z' } : b0;
+  const b: Building = style === 'english' ? enPrepare(b0) : shape ? shape.prepare(b0) : style === 'iberian' ? iberianPrepare(b0) : T.templeRidgeZ && b0.kind === 'temple' && b0.roof === 'gable' ? { ...b0, ridge: 'z' } : b0;
   const feats = new Set<string>([...b.features, ...(T.crenelKinds.includes(b.kind) ? ['crenellated'] : [])]);
   const ch = variantChoices(b.variant);
   const x0 = b.x;
@@ -487,14 +1030,50 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     return { style, base, eave: H, tower: tw, solids: S };
   }
   /** the kit's own pieces (englishShape.ts, shapes.ts) as solids */
-  const pieces = () => {
-    for (const m of shape ? shape.masses(b, ch, tw, base) : (enMasses(b, ch, tw, base) as Mass[])) {
+  const pieces = (list: readonly Mass[] = shape ? shape.masses(b, ch, tw, base) : (enMasses(b, ch, tw, base) as Mass[])) => {
+    for (const m of list) {
       if (m.t === 'box') box(m, m.y1);
       else if (m.t === 'dome') domeS(m.x, m.z, m.r, m.y0, m.point, m.segs, m.rings);
       else if (m.r1 > 0) disc(m.x, m.z, m.r1, m.y1, m.seg);
       else S.push({ t: 'cone', cx: m.x, cz: m.z, r: m.r0, y0: m.y0, h: m.y1 - m.y0, inner: m.r0 * Math.cos(Math.PI / m.seg) });
     }
   };
+  // the Cairo, Tunis and Slave Coast houses are nothing but their pieces
+  const town = style === 'arabian' ? arabianForm(b) : null, coast = style === 'sahel' ? sahelForm(b) : null;
+  if (town || coast) {
+    const facet = (pts: [number, number, number][]) => {
+      const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[2]);
+      S.push({ t: 'facet', pts, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) });
+    };
+    for (const m of town ? arabianPieces(b, town, ch, base) : sahelPieces(b, coast as SahelForm, base)) {
+      if (m.t === 'box') box(m, m.y1);
+      else if (m.t === 'roof') roofS(m, m.form, m.y0, m.pitch, m.over, m.alongX);
+      else if (m.t === 'dome') {
+        if (m.r < 1) { domeS(m.x, m.z, m.r, m.y0, m.point, m.segs, m.rings); continue; }
+        // a big dome is steep where it leaves a cell: measured facet by facet
+        let out = 1;
+        const P = (i: number, k: number): [number, number, number] => { const a = (i / m.segs) * Math.PI * 2, e = ((k / m.rings) * Math.PI) / 2, r = k === m.rings ? 0 : m.r * out * Math.cos(e) * (1 - m.point * 0.18 * Math.sin(e) ** 3); return [m.x + Math.cos(a) * r, m.y0 + m.r * Math.sin(e) * (1 + m.point * 0.45), m.z + Math.sin(a) * r]; };
+        for (let i = 0; i < m.segs; i++) for (let k = 0; k < m.rings; k++) {
+          // the kit's carved domes: zigzags split every other facet the other way, ribs stand a little proud
+          const carved = m.role === 'carved', zigzag = ch.accent % 2 === 0, up = carved && zigzag && i & 1;
+          out = carved && !zigzag && !(i & 1) ? 1.035 : 1;
+          facet([P(i, k), P(i + 1, k), P(up ? i : i + 1, k + 1)]);
+          if (k < m.rings - 1) facet([P(up ? i + 1 : i, k), P(i + 1, k + 1), P(i, k + 1)]);
+        }
+      } else if (m.t === 'vault') {
+        const k = (m.alongX ? m.z1 - m.z0 : m.x1 - m.x0) / 2, c0 = m.alongX ? (m.z0 + m.z1) / 2 : (m.x0 + m.x1) / 2, pr = vaultProfile(k, m.rise), at = (a: number, [o, y]: [number, number]): [number, number, number] => (m.alongX ? [a, m.y0 + y, c0 + o] : [c0 + o, m.y0 + y, a]);
+        const [a0, a1] = m.alongX ? [m.x0, m.x1] : [m.z0, m.z1];
+        for (let i = 0; i < VAULT_SEGS; i++) facet([at(a0, pr[i]), at(a1, pr[i]), at(a1, pr[i + 1]), at(a0, pr[i + 1])]);
+      } else if (m.r1 === 0) S.push({ t: 'cone', cx: m.x, cz: m.z, r: m.r0, y0: m.y0, h: m.y1 - m.y0, inner: m.r0 * Math.cos(Math.PI / m.seg) });
+      else {
+        const P = (i: number, r: number, y: number): [number, number, number] => { const a = ((2 * i + 1) * Math.PI) / m.seg; return [m.x + Math.cos(a) * r, y, m.z + Math.sin(a) * r]; };
+        facet(Array.from({ length: m.seg }, (_, i) => P(i, m.r1, m.y1)));
+        // a drum that leans in visibly (an earth bastion, a gallery's canopy): its sides count too
+        if (m.r0 - m.r1 > 0.1) for (let i = 0; i < m.seg; i++) { facet([P(i, m.r0, m.y0), P(i + 1, m.r0, m.y0), P(i + 1, m.r1, m.y1)]); facet([P(i, m.r0, m.y0), P(i + 1, m.r1, m.y1), P(i, m.r1, m.y1)]); }
+      }
+    }
+    return { style, base, eave: H, tower: tw, solids: S };
+  }
   if (tw && (style === 'english' || shape) && tw.crown === 'belfry') {
     // a tower mill stands well inside its footprint: its pieces are all there is
     if (!(style === 'northern' && isMill(b)) && (shape || b.kind !== 'landmark')) box(FP, H);
@@ -582,6 +1161,23 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     const alongX = W >= D;
     ridge = { y: top, alongX, a0: alongX ? x0 : z0, a1: alongX ? x1 : z1, cm: alongX ? cz : cx };
   };
+  // iberian overseas: churches and forts are listed whole, houses only differ in their roof
+  const sea = style === 'iberian' ? iberianOverseas(b) : null;
+  if (sea && (sea === 'fort' || b.kind === 'temple')) {
+    if (sea !== 'fort') {
+      const k = overseasChurch(b, ch, base);
+      if (sea !== 'lima') roofS(k.nave, 'gable', H, k.pitch, OVERSEAS.churchOver, false);
+      if (k.aisle) {
+        const a = k.aisle, hi = a.H + (a.x1 - a.x0) * OVERSEAS.aislePitch, w = a.east ? hi : a.H, e = a.east ? a.H : hi;
+        S.push({ t: 'facet', x0: a.x0, x1: a.x1, z0: a.z0, z1: a.z1, pts: [[a.x0, w, a.z0], [a.x1, e, a.z0], [a.x1, e, a.z1], [a.x0, w, a.z1]] });
+      }
+      if (sea === 'rio') for (const t of k.towers) roofS(t, 'hip', k.yBell + 0.12, OVERSEAS.capPitch, 0.1);
+    }
+    const list = overseasMasses(b, ch, base);
+    pieces(list);
+    for (const m of list) if (m.t === 'box' && m.role === 'guard') roofS({ x0: m.x0, x1: m.x1, z0: m.z0, z1: m.z1 }, 'hip', m.y1, T.pitch, 0.22);
+    return { style, base, eave: H, tower: tw, solids: S };
+  }
   const isTiered = b.kind === 'temple' || b.kind === 'palace' || b.kind === 'landmark' || (b.kind === 'guild' && b.floors > 1);
 
   if (style === 'sahel') sahelRoof();
@@ -592,9 +1188,11 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
       const tiers = isTiered ? (b.roof === 'hip' ? (b.floors > 1 || b.kind === 'temple' ? 3 : 2) : b.floors > 1 ? 3 : 2) : 1;
       if (b.roof === 'gable' && tiers === 1) pitched('gable', T.pitch, over);
       else tiered({ ...FP, H }, tiers, b.roof);
-    } else pitched(b.roof, T.pitch, over);
+    } else pitched(b.roof, sea === 'recife' ? OVERSEAS.recifePitch : T.pitch, over);
   } else if (b.roof === 'shed') {
     pitched('shed', T.shed.pitch, shedOver);
+  } else if (sea === 'lima') {
+    flatRoof(OVERSEAS.limaParapet, 0, T.flat.strip);
   } else if (b.roof === 'flat') {
     flatRoof(T.flat.parapet, T.flat.coping, T.flat.strip);
     if (style === 'arabian') {
@@ -734,6 +1332,12 @@ export function buildingModel(b0: Building, portStyle: StyleId | string, base: n
     if (crenel) crenellate(T.crenel.parapet, T.crenel.merlon);
     pieces();
     return { style, base, eave: H, tower: tw, solids: S };
+  }
+
+  if (sea) {
+    const list = overseasMasses(b, ch, base);
+    pieces(list);
+    for (const m of list) if (m.t === 'box') roofTop = Math.max(roofTop, m.y1);
   }
 
   // ---- features, registry order: arcade, belltower, balcony, crenellated, chimney, sign ----

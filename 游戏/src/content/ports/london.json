@@ -363,7 +363,8 @@
     { "id": "xin-bristol", "label": "布里斯托尔来的铜货商", "x": 12, "z": 46, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-paris", "label": "巴黎来的绸缎商", "x": 57, "z": 46, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-funchal", "label": "丰沙尔来的酒商", "x": 41, "z": 46, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-gothenburg", "label": "哥德堡来的铁器商", "x": 6, "z": 46, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-gothenburg", "label": "哥德堡来的铁器商", "x": 6, "z": 46, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-boston", "label": "波士顿来的桅木船长", "x": 63, "z": 48, "facing": "down", "palette": "plum", "archetype": "en-sailor", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "码头", "tags": ["quay", "work"], "rects": [{ "x": 12, "z": 45, "w": 70, "d": 5 }] },

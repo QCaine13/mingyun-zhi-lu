@@ -1,4 +1,4 @@
-# 画 ../势力.png（欧洲）和 ../势力-东亚.png：uv run --no-project --with pillow --with numpy python 世界/地图/画势力.py（字体用 macOS 自带的黑体）
+# 画 ../势力.png（欧洲）、../势力-东亚.png、../势力-美洲.png 和 ../势力-非洲.png：uv run --no-project --with pillow --with numpy python 世界/地图/画势力.py（字体用 macOS 自带的黑体）
 # 名单在 ../势力名单.json。点越大，开局越兴旺；线从中心连到它的港。
 import json, math
 from pathlib import Path
@@ -36,3 +36,5 @@ def 画(名单, 题, 文件, 宽, 西, 东, 北, 南):
 
 画({k: v for k, v in 单.items() if v.get('图', '欧洲') == '欧洲'}, '欧洲各方势力', '势力.png', 3200, -21, 37, 62.5, 31)
 画({k: v for k, v in 单.items() if v.get('图') == '东亚'}, '东亚各方势力', '势力-东亚.png', 2800, 110.5, 143.5, 42, 20.5)
+画({k: v for k, v in 单.items() if v.get('图') == '美洲'}, '美洲各方势力', '势力-美洲.png', 2800, -110, -30, 50, -30)
+画({k: v for k, v in 单.items() if v.get('图') == '非洲'}, '非洲各方势力', '势力-非洲.png', 2800, -20, 60, 41, -38)

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "kh-woman",
+  "label": "科伊科伊妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "皮裙、皮披风，手腕戴铜镯的好望角本地人。"
+}

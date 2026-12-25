@@ -144,6 +144,7 @@ const 搬 = (from, to, item, zone) => [{ when: 'day', do: 'carry', from, to, ite
 城.泊(34, 56).生(34.5, 50.5);
 城.信('xin-cadiz', '加的斯来的西班牙商人', 29, 46, 'ib-gentleman', { palette: 'plum' }).信('xin-amsterdam', '阿姆斯特丹来的荷兰商人', 39, 46, 'nl-gentleman')
   .信('xin-constantinople', '君士坦丁堡来的土耳其商人', 43, 45, 'ot-merchant').信('xin-genoa', '热那亚来的塔坦船长', 24, 46, 'it-sailor', { palette: 'olive' }).信('xin-naples', '那不勒斯来买珊瑚的商人', 20, 47, 'it-gentleman', { palette: 'ochre' }).信('xin-smyrna', '士麦那来的亚美尼亚丝商', 34, 46, 'ot-merchant', { palette: 'plum' });
+城.信('xin-tunis', '突尼斯来的红毡帽商', 48, 47, 'tn-townsman', { palette: 'teal' });
 
 // ---------------- 自己量一量 ----------------
 const 坏 = 城.buildings.filter((b) => !味.includes(b.variant)); if (坏.length) throw new Error(`威尼斯味的 variant：${坏.map((b) => b.id)}`);

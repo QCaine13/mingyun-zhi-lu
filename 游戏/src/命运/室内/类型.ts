@@ -28,7 +28,9 @@ export type 风格型 =
   | 'sahel'
   | 'swahili'
   | 'korean'
-  | 'ryukyuan';
+  | 'ryukyuan'
+  | 'malay'
+  | 'newworld';
 
 export type 身份型 =
   | '掌柜'

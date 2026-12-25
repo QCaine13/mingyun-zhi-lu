@@ -45,15 +45,17 @@ test('一季分几十步算完，和一口气算完一模一样', () => {
   assert.deepEqual(甲, 乙); assert.ok(步数 / 4 > 100, `每季只停 ${步数 / 4} 回`);
 });
 const 九港 = ['台湾府', '广州', '苏州', '天津', '旅顺', '鹿儿岛', '江户', '那霸', '釜山'];
-for (const 新城 of [九港, ['福州', '宁波', '博多', '大坂', ...九港]]) test(`缺${新城.length}座东亚新城的旧存档接着玩：老城一分不动，新城新路补上，再过两年也没有坏数`, () => {
+const 十六港 = ['波士顿', '纽约', '查尔斯顿', '阿卡普尔科', '卡塔赫纳', '利马', '累西腓', '里约热内卢', '开罗', '突尼斯', '维达', '罗安达', '开普敦', '蒙巴萨', '桑给巴尔', '达尔文'];
+for (const 新城 of [十六港, ['福州', '宁波', '博多', '大坂', ...九港, ...十六港]]) test(`缺${新城.length}座新城和海参的旧存档接着玩：老城一分不动，新城新路补上，再过两年也没有坏数`, () => {
   const 旧 = structuredClone(本体);
   for (const 城 of 新城) delete 旧.地[城];
   for (const [名, 路] of Object.entries(旧.路)) if (路.连着.some((城) => 新城.includes(城))) delete 旧.路[名];
+  delete 旧.物['海参']; for (const 定 of Object.values(旧.地)) if (定.出产) delete 定.出产['海参'];
   const 老 = 起始(旧, 11); for (let i = 0; i < 9; i++) 过一季(旧, 老);
   const 仓 = 假仓(); new 档案('档', 仓).全存(老, { 在: '长崎', 银: 80 });
   const 读 = new 档案<typeof 老, { 在: string; 银: number }>('档', 仓).读()!.世, 前 = structuredClone(读.价); for (const 城 of 新城) assert.equal(读.价[城], undefined);
   补齐(本体, 读);
-  for (const 地 of Object.keys(前)) assert.deepEqual(读.价[地], 前[地], 地);
+  for (const 地 of Object.keys(前)) { const { 海参, ...别的 } = 读.价[地]!; assert.deepEqual(别的, 前[地], 地); assert.ok(海参 === undefined || 海参 > 0, `${地}的海参`); }
   for (const 城 of 新城) assert.ok(读.人口[城]! > 0 && 标价(本体, 读.价[城]!['粮食']!) > 0, 城);
   for (let i = 0; i < 8; i++) 过一季(本体, 读);
   const 找坏 = (v: unknown, 处: string): void => { if (typeof v === 'number') assert.ok(Number.isFinite(v), 处); else if (v && typeof v === 'object') for (const [k, w] of Object.entries(v)) 找坏(w, `${处}.${k}`); };

@@ -146,6 +146,7 @@ const 挂 = (id, type, building, t, h) => 城.props.push({ id, type, attach: { b
 // ---------------- 人 ----------------
 城.泊(32, 52).生(32.5, 42.5);
 城.信('xin-mocha', '摩卡来的咖啡商人', 27, 43, 'ar-merchant').信('xin-surat', '苏拉特来的巴尼亚布商', 36, 43, 'mg-merchant').信('xin-aleppo', '阿勒颇来的驼队商人', 31, 35, 'sy-merchant');
+城.信('xin-mombasa', '蒙巴萨来的象牙商', 21, 43, 'sw-merchant', { palette: 'teal' });
 城.信('tuo-1', '刚穿过沙漠的骆驼', 15, 21, 'camel', { facing: 'left' }).信('tuo-2', '卸货的骆驼', 11, 27, 'camel', { facing: 'right' });
 城.块('matou', '石码头', ['quay', 'work'], [[23, 40, 20, 4]])
   .块('xitan', '西沙滩', ['work'], [[17, 43, 4, 3]])

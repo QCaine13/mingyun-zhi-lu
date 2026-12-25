@@ -2,14 +2,15 @@
 // Batavia, the same houses limewashed under palms.
 // Narrow brick fronts with their gable to the street (crow-stepped, bell, neck or plain spout), white
 // stone bands and copings, a hoisting beam in the gable, cross windows with boarded lower halves, a
-// raised stoop; tall plain warehouses with a hatch on every floor; brick churches with copper-topped
+// raised stoop; and the Cape (`whitewash` + `plastered`): long low thatched houses with scrolled white
+// gables, the Company's water mill, the castle with its bell over the gate; tall plain warehouses with a hatch on every floor; brick churches with copper-topped
 // towers; pilastered town halls with a round lantern on the roof; round brick towers; the port crane.
 //
 // All from general knowledge of these cities, not from surveyed buildings. Gables, crowns and chimneys
 // are listed in northernShape.ts, which heights.ts measures too.
 import { type Tint, type V3, box, cylinder, norm } from '../../kit';
 import type { Building, BuildingKind } from '../../layout';
-import { type Gable, NL, crane, gableOf, halfAt, isCrane, isMill, mill, northernShape } from '../../northernShape';
+import { CAPE, type Gable, NL, capeEnds, crane, gableOf, halfAt, isCape, isCastle, isCrane, isMill, isWaterMill, mill, northernShape } from '../../northernShape';
 import type { Mass } from '../../shapes';
 import { WHITE, adecal, arcadeFront, asz, band, barrels, bays, crates, crenellate, doorAt, flagpole, flatRoof, mul, pitched, plinth, quoins, shipyardShed, signFace, surf, timberStack, towerPlan, walls, windowAt } from '../common';
 import { type Face, disc, dome, facesOf, fbox, fp, pitchedRoof, ring } from '../geom';
@@ -19,6 +20,7 @@ import { balustrade, curtainWall, gateArch, jars, wallTower } from '../props';
 import type { BCtx, Part, StyleKit, StyleParts, Surface, TowerPlan } from '../types';
 import { treeOf } from '../types';
 import { english } from './english';
+import { gableScreen } from './iberian';
 
 // ---------------- palette ----------------
 /** red, dark brown, plum, pale orange */
@@ -45,10 +47,21 @@ const GLAZED: Surface = { mat: 'terracotta', tint: [0.4, 0.5, 0.62] };
 /** door paint: green, oxblood, blue, brown */
 const PAINT: Tint[] = [[0.42, 0.66, 0.48], [0.82, 0.34, 0.28], [0.42, 0.54, 0.78], [0.72, 0.5, 0.34]];
 const HATCH: Tint[] = [[0.92, 0.36, 0.28], [0.4, 0.72, 0.5]];
+/** the Cape: reed thatch, lime ridges, grey rubble for the castle, small yellow Dutch brick (a smooth wash at this size) for its gate */
+const THATCH: Surface = { mat: 'makuti', tint: [1.28, 1.1, 0.8] };
+const LIME: Surface = { mat: 'limewash', tint: [0.96, 0.95, 0.9] };
+const RUBBLE: Surface = { mat: 'coralRag', tint: [0.7, 0.72, 0.76] };
+const KLINKER: Surface = { mat: 'salt', tint: [1.0, 0.84, 0.5] };
+const CAPE_GREEN: Tint = [0.3, 0.6, 0.4];
 
-const tile = (c: BCtx): Surface => ({ terracotta: CLAY, slate: SLATE, glazed: GLAZED, plastered: COPPER })[c.b.roofTile] ?? CLAY;
+const tile = (c: BCtx): Surface => isCape(c.b) ? THATCH : ({ terracotta: CLAY, slate: SLATE, glazed: GLAZED, plastered: COPPER })[c.b.roofTile] ?? CLAY;
 const roles = (c: BCtx): Record<string, Surface> => ({
-  stack: c.b.wall === 'brick' ? c.wall : { mat: 'enBrick', tint: BRICKS[0] },
+  nok: LIME,
+  bastion: c.wall,
+  gate: KLINKER,
+  bell: KLINKER,
+  cap: LEAD,
+  stack: c.b.wall === 'brick' || isCape(c.b) ? c.wall : { mat: 'enBrick', tint: BRICKS[0] },
   tower: c.wall,
   turret: c.wall,
   attic: c.wall,
@@ -126,25 +139,8 @@ function towerDress(c: BCtx, F: Face[], y0: number, y1: number): void {
 
 /** the masonry screen toward the street, with a stone coping along its outline */
 function drawGable(c: BCtx, g: Gable): void {
-  const W = surf(c, c.wall), T = surf(c, c.trim), zf = g.front, zb = g.back, cw = 0.1;
-  const P = (s: number, h: number, y: number, z: number): V3 => [g.x + s * h, y, z];
-  for (let i = 0; i < g.pts.length - 1; i++) {
-    const [h0, y0] = g.pts[i], [h1, y1] = g.pts[i + 1];
-    if (y1 - y0 > 1e-6) {
-      W.quadW(P(-1, h0, y0, zf), P(1, h0, y0, zf), P(1, h1, y1, zf), P(-1, h1, y1, zf), [1, 0, 0], [0, 1, 0], 0, c.base, [0, 0, 1]);
-      W.quadW(P(1, h0, y0, zb), P(-1, h0, y0, zb), P(-1, h1, y1, zb), P(1, h1, y1, zb), [-1, 0, 0], [0, 1, 0], 0, c.base, [0, 0, -1], [0.7, 0.7, 0.8, 0.8]);
-    }
-    const len = Math.hypot(h1 - h0, y1 - y0);
-    if (len < 1e-6) continue;
-    for (const s of [-1, 1]) {
-      // outward normal of this edge, and the coping's band on the front
-      const n: V3 = [(s * (y1 - y0)) / len, (h0 - h1) / len, 0], u: V3 = [(s * (h1 - h0)) / len, (y1 - y0) / len, 0], o = 0.03;
-      const a = P(s, h0, y0, 0), b = P(s, h1, y1, 0), at = (p: V3, d: number, z: number): V3 => [p[0] + n[0] * d, p[1] + n[1] * d, z];
-      T.quadW(at(a, o, zf + 0.05), at(b, o, zf + 0.05), at(b, o, zb), at(a, o, zb), u, [0, 0, -1], 0, 0, n);
-      T.quadW(at(a, -cw, zf + 0.05), at(b, -cw, zf + 0.05), at(b, o, zf + 0.05), at(a, o, zf + 0.05), u, n, 0, 0, [0, 0, 1]);
-      T.quadW(at(a, -cw, zf), at(b, -cw, zf), at(b, -cw, zf + 0.05), at(a, -cw, zf + 0.05), u, [0, 0, 1], 0, 0, [-n[0], -n[1], 0], [0.6, 0.6, 0.6, 0.6]);
-    }
-  }
+  const W = surf(c, c.wall), T = surf(c, c.trim), zf = g.front, zb = g.back;
+  gableScreen(W, T, g.pts, g.x, zf, zb, c.base);
   const top = g.pts[g.pts.length - 1];
   c.roofTop = Math.max(c.roofTop, g.top);
   const bx = (x0: number, x1: number, y0: number, y1: number, d: number, s = T) => box(s, [g.x + x0, y0, zf - 0.02], [g.x + x1, y1, zf + d], { skip: { bottom: false } });
@@ -154,6 +150,7 @@ function drawGable(c: BCtx, g: Gable): void {
   if (g.form === 'step') for (let y = g.knee + 0.55; y < g.top - 0.5; y += 0.55) { const h = halfAt(g.pts, y + 0.03); bx(-h, h, y, y + 0.07, 0.03); }
   if (g.form === 'neck') for (const s of [-1, 1]) box(surf(c, c.trim), [g.x + s * (g.half - 0.14) - 0.1, g.knee + 0.2, zb + 0.06], [g.x + s * (g.half - 0.14) + 0.1, g.knee + 0.46, zf + 0.04]);
   if (g.form === 'bell' || g.form === 'neck') { const h = halfAt(g.pts, g.knee + rise * 0.8); bx(-h, h, g.knee + rise * 0.76, g.knee + rise * 0.76 + 0.08, 0.05); }
+  if (g.form === 'cape' && !g.cross) { const h = halfAt(g.pts, g.knee + rise * 0.6); bx(-h, h, g.knee + rise * 0.58, g.knee + rise * 0.58 + 0.08, 0.05); }
   if (top[0] > 0.15 && c.b.kind !== 'warehouse') box(c.K('iron'), [g.x - 0.03, g.top, zf - 0.18], [g.x + 0.03, g.top + 0.3, zf - 0.12]);
 
   // what the gable has in it
@@ -170,7 +167,7 @@ function drawGable(c: BCtx, g: Gable): void {
     adecal(c.K('ornament'), fp(f, t, g.knee + 0.85, 0.02), f.n, 'nl.arms');
     if (roomy > 2.0) for (const s of [-1, 1]) windowAt(c, f, t + s * 1.05, g.knee + 0.7, { id: 'nl.attic', lit, frame: c.trim, pad: 0.05 });
   }
-  if (house) hoist(c, g.x, g.knee + rise * (c.b.kind === 'warehouse' ? 0.86 : 0.72), zf, c.b.kind === 'warehouse' ? 0.95 : 0.62);
+  if (house && g.form !== 'cape') hoist(c, g.x, g.knee + rise * (c.b.kind === 'warehouse' ? 0.86 : 0.72), zf, c.b.kind === 'warehouse' ? 0.95 : 0.62);
 }
 
 /** hoisting beam out of a gable, with its rope and hook */
@@ -191,13 +188,19 @@ function hatch(c: BCtx, f: Face, t: number, y: number): void {
 
 // ---------------- shell ----------------
 const LIFT = 0.2;
-const stoop = (c: BCtx) => (c.arcade > 0 || ['warehouse', 'temple', 'landmark', 'shipyard', 'shop', 'tavern'].includes(c.b.kind) ? 0 : LIFT);
+const stoop = (c: BCtx) => (isCape(c.b) || c.arcade > 0 || ['warehouse', 'temple', 'landmark', 'shipyard', 'shop', 'tavern'].includes(c.b.kind) ? 0 : LIFT);
 
 const shell: Part = (c) => {
   if (c.b.kind === 'shipyard') return shipyardShed(c, { mat: 'clapboard', tint: [0.62, 0.56, 0.5] }, { mat: 'timber', tint: WHITE });
   if (isCrane(c.b)) return; // pieces()
   if (c.feats.has('arcade')) c.arcade = c.z1 - c.z0 >= 2 ? 1 : 0.6;
   walls(c, c.H);
+  if (isCape(c.b)) return capeShell(c);
+  if (isCastle(c.b)) {
+    plinth(c, 0.3, { mat: 'coralRag', tint: [0.56, 0.58, 0.62] }, 0.12);
+    band(c, c.H - 0.2, 0.16, 0.07, BLUESTONE);
+    return;
+  }
   plinth({ ...c, z1: c.z1 - c.arcade }, 0.32, BLUESTONE);
   if (c.arcade > 0) surf(c, { mat: 'flagstone', tint: [0.9, 0.9, 0.9] }).quadW([c.x0, c.base + 0.03, c.z1], [c.x1, c.base + 0.03, c.z1], [c.x1, c.base + 0.03, c.z1 - c.arcade], [c.x0, c.base + 0.03, c.z1 - c.arcade], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0], [1, 1, 0.7, 0.7]);
   const T = surf(c, c.trim), g = gableOf(c.b, c.base), brick = c.b.wall === 'brick' || c.b.wall === 'adobe';
@@ -237,6 +240,19 @@ const shell: Part = (c) => {
   if (c.arcade > 0) arcadeFront(c, { profile: 'round', pier: SANDSTONE, arch: SANDSTONE, bay: 1.9, depth: c.arcade });
 };
 
+/** a low grey foot and the stoep: a paved step along the whole front with a white seat at each end */
+function capeShell(c: BCtx): void {
+  plinth({ ...c, z1: c.z1 - c.arcade }, 0.16, BLUESTONE, 0.04);
+  if (c.arcade > 0) { arcadeFront(c, { profile: 'round', pier: LIME, arch: LIME, bay: 1.9, depth: c.arcade }); return; }
+  if (c.b.kind === 'warehouse' || c.b.kind === 'temple' || c.b.kind === 'landmark') return;
+  const f = c.front, S = surf(c, { mat: 'flagstone', tint: [0.8, 0.78, 0.76] });
+  fbox(S, f, 0.05, f.len - 0.05, c.base - 0.3, c.base + 0.12, 0, 0.62);
+  for (const t of [0.08, f.len - 0.34]) {
+    fbox(surf(c, LIME), f, t, t + 0.26, c.base, c.base + 0.5, 0.04, 0.62);
+    fbox(surf(c, LIME), f, t - 0.03, t + 0.29, c.base + 0.5, c.base + 0.56, 0, 0.66);
+  }
+}
+
 /** window centres on a face (the pilasters stand between them) */
 const columns = (c: BCtx, f: Face) => bays(f.len, c.b.kind === 'temple' ? 1.9 : c.b.kind === 'landmark' ? 2 : c.b.kind === 'warehouse' ? 1.55 : 1.18, c.b.kind === 'temple' ? 0.3 : 0.24);
 
@@ -259,6 +275,8 @@ function pilasters(c: BCtx): void {
 const openings: Part = (c) => {
   const kind = c.b.kind;
   if (kind === 'shipyard' || isCrane(c.b)) return;
+  if (isCastle(c.b)) return castleOpenings(c);
+  if (isCape(c.b) && kind !== 'temple') return capeOpenings(c);
   const f0 = c.front, church = kind === 'temple', store = kind === 'warehouse', lift = stoop(c), dt = c.doorT;
   const lit = () => c.b.litWindows && c.r() < 0.72;
   const id = church ? 'nl.portal' : store ? 'nl.load' : 'nl.door', dw = asz(id).w;
@@ -329,10 +347,57 @@ const openings: Part = (c) => {
   if (store) for (let k = 1; k < c.floors; k++) hatch(c, f0, f0.len / 2, c.base + k * c.fh + 0.18);
 };
 
+/** Cape fronts: a green divided door, small-paned casements between green shutters, evenly either side */
+function capeOpenings(c: BCtx): void {
+  const f0 = c.front, store = c.b.kind === 'warehouse', dt = c.doorT, lit = () => c.b.litWindows && c.r() < 0.72;
+  const lift = c.arcade > 0 || store || c.b.kind === 'landmark' ? 0 : 0.12, id = store ? 'nl.load' : 'nl.door', dw = asz(id).w;
+  doorAt({ ...c, base: c.base + lift }, c.doorF, dt, { id, frame: LIME, step: BLUESTONE, tint: mul(CAPE_GREEN, 1.25), d: c.doorF === f0 ? -c.arcade : 0, pad: 0.12, lit: c.b.litWindows && !store });
+  const wheel = isWaterMill(c.b) ? f0.len - wheelR(c) - 0.35 : Infinity;
+  for (const f of seen(c)) {
+    if (f !== f0) { const p = fp(f, f.len / 2, 0, 0.5); if (c.P.buildingAt(Math.floor(p[0]), Math.floor(p[2]))) continue; }
+    const wid = store ? 'nl.attic' : 'nl.cross', ww = asz(wid).w, step = store ? 1.7 : 2.0, d = f === f0 ? -c.arcade : 0;
+    // on the front the windows stand in even steps out from the door
+    const cols: number[] = [];
+    if (f === c.doorF) for (const s of [-1, 1]) for (let t = dt + s * (dw / 2 + 1.15); t > ww / 2 + 0.5 && t < f.len - ww / 2 - 0.5; t += s * step) cols.push(t);
+    else cols.push(...bays(f.len, step, 0.35));
+    if (f === f0) c.cols = cols;
+    for (let k = 0; k < c.floors; k++) for (const t of cols) {
+      if (f === f0 && Math.abs(t - wheel) < wheelR(c) + 0.6) continue;
+      windowAt(c, f, t, c.base + k * c.fh + (store ? 1.45 : 1.32), { id: wid, lit: lit(), frame: LIME, pad: 0.07, sill: LIME, shutters: CAPE_GREEN, d: k ? 0 : d });
+    }
+    if (f === f0) for (let k = 1; k < c.floors; k++) windowAt(c, f, dt, c.base + k * c.fh + 1.32, { id: wid, lit: lit(), frame: LIME, pad: 0.07, sill: LIME, shutters: CAPE_GREEN });
+  }
+}
+/** the castle's wall is blind but for its gate */
+function castleOpenings(c: BCtx): void {
+  const f = c.front;
+  if (c.doorF === f) doorAt(c, f, c.doorT, { id: 'ib.wide', frame: BLUESTONE, step: BLUESTONE, tint: [0.62, 0.42, 0.3], d: 0.42, pad: 0.14 });
+  else doorAt(c, c.doorF, c.doorT, { id: 'nl.door', frame: BLUESTONE, step: BLUESTONE, tint: PAINT[3], pad: 0.1 });
+}
+
 // ---------------- roofs ----------------
+/** a thick blanket of reed; between end gables it stops short of both, behind a street gable of that one */
+function thatch(c: BCtx, form: 'gable' | 'hip'): void {
+  const g = gableOf(c.b, c.base), ends = capeEnds(c.b, c.base), o = NL.over, R = { x0: c.x0, x1: c.x1, z0: c.z0, z1: c.z1 };
+  if (ends) { R.x0 += CAPE.thick - CAPE.out + o - 0.02; R.x1 -= CAPE.thick - CAPE.out + o - 0.02; }
+  if (g && !g.cross) R.z1 = g.back + 0.02 - o;
+  const alongX = form === 'hip' ? R.x1 - R.x0 >= R.z1 - R.z0 : c.b.ridge === 'x', T = surf(c, THATCH);
+  const r = pitchedRoof({ ...R, H: c.H, form, alongX, pitch: NL.pitch, over: o, tile: T, under: surf(c, { mat: 'makuti', tint: [0.9, 0.76, 0.54] }), endWall: ends || (g && !g.cross) ? null : surf(c, c.wall), wallV0: c.base, ridgeCap: false, thickness: 0.3 });
+  c.roofTop = r.ridgeY;
+  c.ridge = { y: r.ridgeY, alongX, a0: r.ridgeA[0], a1: r.ridgeA[1], cm: r.cm };
+  if (ends) {
+    const W = surf(c, c.wall), L = surf(c, c.trim);
+    gableScreen(W, L, ends.pts, ends.z, c.x0 - CAPE.out, c.x0 - CAPE.out + CAPE.thick, c.base, true);
+    gableScreen(W, L, ends.pts, ends.z, c.x1 + CAPE.out, c.x1 + CAPE.out - CAPE.thick, c.base, true);
+    c.roofTop = ends.pts[ends.pts.length - 1][1];
+  }
+  if (g?.cross) crossRoof(c, g);
+  if (g) drawGable(c, g);
+}
 const overhang = (c: BCtx) => (c.feats.has('crenellated') ? -0.24 : NL.over);
 const roof: StyleParts['roof'] = {
   gable: (c) => {
+    if (isCape(c.b)) return thatch(c, 'gable');
     const g = gableOf(c.b, c.base), s = { form: 'gable' as const, pitch: NL.pitch, over: overhang(c), tile: tile(c), under: PAINTED };
     if (g && !g.cross) {
       // the roof stops behind the gable
@@ -346,13 +411,14 @@ const roof: StyleParts['roof'] = {
     else if (boarded(c) && c.b.ridge === 'z' && !c.feats.has('crenellated')) boardGable(c);
   },
   hip: (c) => {
+    if (isCape(c.b)) return thatch(c, 'hip');
     pitched(c, { form: 'hip', pitch: NL.pitch, over: overhang(c), tile: tile(c), under: PAINTED });
     const g = gableOf(c.b, c.base);
     if (g?.cross) crossRoof(c, g);
     if (g) drawGable(c, g);
   },
   shed: (c) => pitched(c, { form: 'shed', pitch: NL.shed.pitch, over: overhang(c), tile: tile(c), under: PAINTED }),
-  flat: (c) => { if (!isCrane(c.b)) flatRoof(c, LEAD, c.b.wall === 'timber' ? PAINTED : c.wall, LEAD, NL.parapet, NL.strip); },
+  flat: (c) => { if (!isCrane(c.b)) flatRoof(c, LEAD, c.b.wall === 'timber' ? PAINTED : c.wall, isCastle(c.b) ? { mat: 'flagstone', tint: [0.82, 0.8, 0.78] } : LEAD, NL.parapet, NL.strip); },
   dome: (c) => {
     flatRoof(c, LEAD, c.wall, LEAD, NL.domeDeck, NL.strip);
     const cx = (c.x0 + c.x1) / 2, cz = (c.z0 + c.z1) / 2, r = Math.max(0.8, Math.min(c.x1 - c.x0, c.z1 - c.z0) * NL.radius), y0 = c.H;
@@ -421,6 +487,7 @@ const features: StyleParts['features'] = {
 // ---------------- kinds ----------------
 /** pediment over the middle bays, with the city's arms */
 function pediment(c: BCtx): void {
+  if (isCape(c.b)) return;
   if (c.b.roof === 'gable' && c.b.ridge === 'z') return;
   const f = c.front, t = f.len / 2, w = Math.min(1.9, f.len * 0.3), y = c.b.roof === 'hip' || c.b.roof === 'gable' ? c.H - 0.2 : c.H, h = w * 0.62, d = 0.3, T = surf(c, c.trim);
   if (c.b.roof === 'flat') { if (!c.feats.has('crenellated') && f.len >= 3) adecal(c.K('ornament'), fp(f, t, c.H + 0.5, 0.2), f.n, 'nl.arms'); return; } // on the attic panel
@@ -486,11 +553,75 @@ function roundDress(c: BCtx, x: number, z: number, r: number, H: number): void {
   }
 }
 
+// ---------------- the Cape's mill and castle ----------------
+const wheelR = (c: BCtx) => Math.min(1.35, (c.H - c.base) * 0.52, c.front.len * 0.2);
+/** an overshot wheel on the front, turning in a stone pit, with the wooden trough that feeds it */
+function waterWheel(c: BCtx): void {
+  const f = c.front, R = wheelR(c), t = f.len - R - 0.35, y = c.base + R + 0.02, d0 = 0.16, d1 = 0.62, O = surf(c, OAK), S = surf(c, { mat: 'coralRag', tint: [0.62, 0.62, 0.62] });
+  for (const [a, b, p, q] of [[t - R - 0.22, t + R + 0.22, d1 + 0.1, d1 + 0.3], [t - R - 0.22, t - R - 0.04, 0, d1 + 0.1], [t + R + 0.04, t + R + 0.22, 0, d1 + 0.1]]) fbox(S, f, a, b, c.base - 0.3, c.base + 0.3, p, q);
+  c.K('pool').quadW(fp(f, t - R - 0.05, c.base + 0.16, d1 + 0.1), fp(f, t + R + 0.05, c.base + 0.16, d1 + 0.1), fp(f, t + R + 0.05, c.base + 0.16, 0), fp(f, t - R - 0.05, c.base + 0.16, 0), f.u, f.n, 0, 0, [0, 1, 0]);
+  const hub = fp(f, t, y, (d0 + d1) / 2);
+  c.P.kit.animated({ kind: 'rotate', pivot: hub, axis: [f.n[0], 0, f.n[2]], frequency: 0.07 }, () => {
+    const wood = surf(c, { mat: 'wood', tint: [0.5, 0.36, 0.25] }), dark = surf(c, OAK), n = 14;
+    const P = (r: number, a: number, d: number): V3 => fp(f, t + Math.cos(a) * r, y + Math.sin(a) * r, d);
+    const dir = (a: number): V3 => [f.u[0] * Math.cos(a), Math.sin(a), f.u[2] * Math.cos(a)];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, b = ((i + 1) / n) * Math.PI * 2, m = (a + b) / 2;
+      for (const [d, s] of [[d1, 1], [d0, -1]] as const) wood.quad(P(R - 0.2, a, d), P(R - 0.2, b, d), P(R, b, d), P(R, a, d), [[0, 0], [0.5, 0], [0.5, 0.2], [0, 0.2]], [f.n[0] * s, 0, f.n[2] * s]);
+      const back = dir(m).map((v) => -v) as [number, number, number];
+      dark.quad(P(R - 0.2, a, d0), P(R - 0.2, b, d0), P(R - 0.2, b, d1), P(R - 0.2, a, d1), [[0, 0], [0.5, 0], [0.5, 0.5], [0, 0.5]], back);
+      dark.quad(P(R - 0.2, a, d0), P(R - 0.2, b, d0), P(R - 0.2, b, d1), P(R - 0.2, a, d1), [[0, 0], [0.5, 0], [0.5, 0.5], [0, 0.5]], dir(m));
+      // a bucket board on every step of the rim
+      for (const s of [1, -1]) wood.quad(P(R - 0.2, a, d0), P(R + 0.02, a - 0.16, d0), P(R + 0.02, a - 0.16, d1), P(R - 0.2, a, d1), [[0, 0], [0.3, 0], [0.3, 0.5], [0, 0.5]], dir(a + (s * Math.PI) / 2));
+    }
+    // four spokes through the hub, front and back
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI, u = dir(a), v = dir(a + Math.PI / 2), w = 0.05;
+      const Q = (l: number, s: number, d: number): V3 => { const h = fp(f, t, y, d); return [h[0] + u[0] * l + v[0] * s, h[1] + u[1] * l + v[1] * s, h[2] + u[2] * l + v[2] * s]; };
+      wood.quad(Q(-R + 0.1, -w, d1 + 0.01), Q(R - 0.1, -w, d1 + 0.01), Q(R - 0.1, w, d1 + 0.01), Q(-R + 0.1, w, d1 + 0.01), [[0, 0], [2, 0], [2, 0.1], [0, 0.1]], [f.n[0], 0, f.n[2]]);
+    }
+    const H = 0.14, h0 = fp(f, t, y, d0 - 0.1), h1 = fp(f, t, y, d1 + 0.14);
+    box(dark, [Math.min(h0[0], h1[0]) - (f.n[0] ? 0 : H), y - H, Math.min(h0[2], h1[2]) - (f.n[2] ? 0 : H)], [Math.max(h0[0], h1[0]) + (f.n[0] ? 0 : H), y + H, Math.max(h0[2], h1[2]) + (f.n[2] ? 0 : H)]);
+  });
+  // the trough comes along the front from the east
+  const yt = y + R + 0.1;
+  fbox(O, f, t + 0.1, f.len + 0.55, yt, yt + 0.06, d0 - 0.04, d1 + 0.04, { skip: { bottom: false } });
+  for (const d of [d0 - 0.04, d1]) fbox(O, f, t + 0.1, f.len + 0.55, yt + 0.06, yt + 0.26, d, d + 0.05);
+  c.K('pool').quadW(fp(f, t + 0.1, yt + 0.17, d1), fp(f, f.len + 0.55, yt + 0.17, d1), fp(f, f.len + 0.55, yt + 0.17, d0), fp(f, t + 0.1, yt + 0.17, d0), f.u, f.n, 0, 0, [0, 1, 0]);
+  for (const d of [d0, d1]) fbox(O, f, f.len + 0.36, f.len + 0.46, c.base - 0.3, yt, d - 0.05, d + 0.05);
+}
+/** cannon gaps in the bastions, pilasters, arms and pediment on the gate, bells in the cage */
+function castleDress(c: BCtx): void {
+  const list = masses(c), T = surf(c, BLUESTONE), Y = surf(c, LIME);
+  for (const m of list) {
+    if (m.t !== 'box') continue;
+    const F = facesOf(m.x0, m.z0, m.x1, m.z1), f = F.south, w = f.len;
+    if (m.role === 'gate') {
+      for (const t of [0.14, w - 0.14]) { fbox(Y, f, t - 0.14, t + 0.14, c.base, m.y1 - 0.02, 0, 0.09); fbox(T, f, t - 0.18, t + 0.18, c.base - 0.1, c.base + 0.3, 0, 0.13); }
+      const y = c.base + 2.3;
+      fbox(Y, f, 0, w, y, y + 0.14, 0, 0.12);
+      if (m.y1 - y > 1.6) adecal(c.K('ornament'), fp(f, w / 2, (m.y1 + y) / 2 + 0.05, 0.02), f.n, 'nl.arms');
+      // a low pediment on the gate, in front of the bell cage
+      const h = 0.5, z = 0.1;
+      surf(c, KLINKER).triW(fp(f, 0, m.y1 + 0.12, z), fp(f, w, m.y1 + 0.12, z), fp(f, w / 2, m.y1 + 0.12 + h, z), f.u, [0, 1, 0], 0, 0, f.n);
+      for (const s of [0, w]) {
+        const n: V3 = [(s ? 1 : -1) * h, w / 2, 0];
+        Y.quad(fp(f, s, m.y1 + 0.12, z + 0.05), fp(f, w / 2, m.y1 + 0.12 + h, z + 0.05), fp(f, w / 2, m.y1 + 0.24 + h, z + 0.05), fp(f, s, m.y1 + 0.24, z + 0.05), [[0, 0], [1.5, 0], [1.5, 0.12], [0, 0.12]], f.n);
+        Y.quad(fp(f, s, m.y1 + 0.24, z + 0.05), fp(f, w / 2, m.y1 + 0.24 + h, z + 0.05), fp(f, w / 2, m.y1 + 0.24 + h, -0.1), fp(f, s, m.y1 + 0.24, -0.1), [[0, 0], [1.5, 0], [1.5, 0.2], [0, 0.2]], n);
+      }
+    } else if (m.role === 'bell') for (const g of [F.south, F.east, F.west]) {
+      adecal(c.K('open'), fp(g, w / 2, m.y0 + 0.86, 0), g.n, 'ib.belfry');
+      for (const t of [0.07, w - 0.07]) fbox(Y, g, t - 0.07, t + 0.07, m.y0, m.y1, 0, 0.04);
+    }
+  }
+  flagpole(c, (c.x0 + c.x1) / 2, c.z0 + (c.z1 - c.z0) * 0.35, c.H + 0.5, 3.6, c.P.port.flag);
+}
+
 const kinds: StyleParts['kinds'] = {
   house: crown(),
   warehouse: crown((c) => {
     const g = gableOf(c.b, c.base);
-    if (!g || g.cross) hoist(c, (c.x0 + c.x1) / 2, c.H - 0.45, c.z1, 1.0);
+    if (!isCape(c.b) && (!g || g.cross)) hoist(c, (c.x0 + c.x1) / 2, c.H - 0.45, c.z1, 1.0);
     crates(c, c.front, [0.5, c.front.len - 0.5], 2);
   }),
   market: crown(pediment),
@@ -509,6 +640,8 @@ const kinds: StyleParts['kinds'] = {
   temple: crown(),
   landmark: crown((c) => {
     if (isCrane(c.b)) craneDress(c);
+    else if (isWaterMill(c.b)) waterWheel(c);
+    else if (isCastle(c.b)) castleDress(c);
     else if (c.feats.has('crenellated') && c.b.roof === 'flat') flagpole(c, (c.x0 + c.x1) / 2, (c.z0 + c.z1) / 2, c.H + 0.5, 3.6, c.P.port.flag);
   }),
 };
@@ -600,11 +733,11 @@ const parts: StyleParts = {
       case 'adobe':
         return { wall: { mat: 'enBrick', tint: BRICKS[ch.tint] }, trim: TRIM };
       case 'stone':
-        return { wall: SANDSTONE, trim: BLUESTONE };
+        return isCastle(b) ? { wall: RUBBLE, trim: BLUESTONE } : { wall: SANDSTONE, trim: BLUESTONE };
       case 'plaster':
         return { wall: { mat: 'limewash', tint: PLASTERS[ch.tint] }, trim: TRIM };
       case 'whitewash':
-        return { wall: { mat: 'limewash', tint: [1.0, 0.98, 0.93] }, trim: GREY };
+        return { wall: { mat: 'limewash', tint: [1.0, 0.98, 0.93] }, trim: isCape(b) ? LIME : GREY };
       case 'timber':
         return { wall: { mat: 'wood', tint: BOARDS[ch.tint] }, trim: PAINTED };
     }

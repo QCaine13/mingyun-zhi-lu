@@ -2,6 +2,7 @@
 // limited hand-tuned ramps, restrained ordered dithering, 16 texels per world unit.
 import * as THREE from 'three';
 import { Pix, type Ramp, type RGB, clamp01, hex, pick, ramp, rng, toTexture, valueNoise } from './pixel';
+import type { PixCore } from './pixcore';
 
 // ---------- palettes (dark -> light) ----------
 const P = {
@@ -34,7 +35,7 @@ import { crack, stoneBlocks } from './gen';
 import { flameStrip, waterStrip } from './flipbooks';
 import { paintPropAtlas } from './propAtlas';
 import { sailcloth, shipHull } from './ships';
-import { SP, adobe, brickPave, calcada, ashlar, azulejo, brick, canalTiles, coralLime, coralRag, copperSheet, daub, laterite, makuti, matWeave, palisade, palmRib, panTile, salt, teakPanel, woodNeutral, earthBank, earthGround, flagstone, lattice, CN, cnBrick, cnRubble, enBrick, granite, tubeTile, limewash, pavers, poolWater, railing, screed, shutterWood, zellige } from './surfaces';
+import { SP, adobe, brickPave, calcada, ashlar, azulejo, brick, canalTiles, bedrock, coralLime, coralRag, copperSheet, daub, laterite, makuti, matWeave, palisade, palmRib, panTile, salt, teakPanel, woodNeutral, earthBank, earthGround, flagstone, lattice, CN, cnBrick, cnRubble, enBrick, granite, tubeTile, limewash, pavers, poolWater, railing, screed, shutterWood, zellige } from './surfaces';
 import { paintTreeAtlas } from './trees';
 import { paintTreeAtlas2 } from './trees2';
 
@@ -581,6 +582,8 @@ export interface ArtSet {
   zellige: THREE.Texture;
   /** Swahili coast: coral rag, weathered lime plaster, makuti thatch, plaited mat */
   coralRag: THREE.Texture;
+  /** bare rock for cliffs and domes */
+  bedrock: THREE.Texture;
   coralLime: THREE.Texture;
   salt: THREE.Texture;
   makuti: THREE.Texture;
@@ -616,7 +619,7 @@ export interface ArtSet {
 
 export function makeArt(): ArtSet {
   const w = (p: Pix) => toTexture(p, { world: true });
-  const d = (p: Pix) => toTexture(p);
+  const d = (p: PixCore) => toTexture(p);
   const win = windowDecal(false, '#000000');
   const shut = windowDecal(true, '#3d6a6a');
   const lg = lanternGlass();
@@ -678,6 +681,7 @@ export function makeArt(): ArtSet {
     azulejo: w(azulejo()),
     zellige: w(zellige()),
     coralRag: w(coralRag()),
+    bedrock: w(bedrock()),
     coralLime: w(coralLime()),
     salt: w(salt()),
     makuti: w(makuti()),

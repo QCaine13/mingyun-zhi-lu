@@ -8,11 +8,12 @@ export const NL = { pitch: 1.1, over: 0.2, shed: { pitch: 0.42, over: 0.2 }, par
 const has = (b: Building, f: string) => (b.features as readonly string[]).includes(f);
 
 /** street gables: crow-stepped, bell, neck, and the plain spout gable of the warehouses */
-export type GableForm = 'step' | 'bell' | 'neck' | 'spout';
+export type GableForm = 'step' | 'bell' | 'neck' | 'spout' | 'cape';
 const FORMS: readonly GableForm[] = ['step', 'bell', 'neck', 'spout'];
 /** variants 0..3 already give four different gables; all 16 pair every gable with every tint */
 export const gableForm = (b: Building): GableForm => {
   const k = (b.variant ^ (b.variant >> 2)) & 3;
+  if (isCape(b)) return 'cape';
   if (b.kind === 'temple') return has(b, 'belltower') ? 'spout' : 'step';
   if (b.kind === 'warehouse') return k & 1 ? 'spout' : 'step';
   if (k === 3) return b.kind === 'house' ? 'spout' : 'neck';
@@ -25,6 +26,13 @@ export const isCrane = (b: Building): boolean => b.kind === 'landmark' && has(b,
 export const isRound = (b: Building): boolean => has(b, 'crenellated') && towerlike(b);
 /** a round tower with `balcony` as well: a brick tower mill with its stage and four turning sails */
 export const isMill = (b: Building): boolean => b.kind === 'landmark' && has(b, 'balcony') && isRound(b);
+/** the Cape about 1700: thick limewashed walls under thatch, white gables at both ends and over the door.
+ * `whitewash` + `plastered` without battlements is used for nothing else in this style. */
+export const isCape = (b: Building): boolean => b.wall === 'whitewash' && b.roofTile === 'plastered' && b.kind !== 'shipyard' && !has(b, 'crenellated') && !(has(b, 'belltower') && towerlike(b));
+/** a Cape house as `landmark` has a water wheel on its front: the Company's mill */
+export const isWaterMill = (b: Building): boolean => b.kind === 'landmark' && isCape(b);
+/** a low stone `landmark` with both `crenellated` and `belltower`: the castle, with four corner bastions and a bell over the gate */
+export const isCastle = (b: Building): boolean => b.kind === 'landmark' && b.wall === 'stone' && b.roof === 'flat' && has(b, 'crenellated') && has(b, 'belltower') && !towerlike(b);
 const towerlike = (b: Building) => Math.min(b.w, b.d) <= 4 && b.floors >= 4 && b.floors * b.floorHeight >= 2 * Math.min(b.w, b.d);
 
 function prepare(b: Building): Building {
@@ -33,6 +41,7 @@ function prepare(b: Building): Building {
   // `belltower` makes the pipeline take the crown from masses() instead of the shared square battlements
   const r = isRound(b) && !has(b, 'belltower') ? { ...b, features: [...b.features, 'belltower' as const] } : b;
   if (r.roof !== 'gable' || r.kind === 'shipyard') return r;
+  if (isCape(r)) return { ...r, ridge: r.kind === 'temple' || r.w < r.d ? 'z' : 'x' };
   // gables face the street; only a long front keeps its ridge along it and gets one gable in the middle
   return { ...r, ridge: r.w <= 7 || r.kind === 'temple' ? 'z' : 'x' };
 }
@@ -52,6 +61,13 @@ export interface Gable {
   pts: [number, number][];
   /** set when the gable stands in the middle of a long front, with a small cross roof behind it */
   cross: { z0: number } | null;
+}
+
+/** appends a curve from the last point of `p` to (h, y): k > 0 swells outward, k < 0 hollows inward (-1..1) */
+export function sweep(p: [number, number][], h: number, y: number, k: number, n = 5): void {
+  const [h0, y0] = p[p.length - 1], mh = (h0 + h) / 2, my = (y0 + y) / 2, q = Math.abs(k);
+  const ch = mh + ((k > 0 ? h0 : h) - mh) * q, cy = my + ((k > 0 ? y : y0) - my) * q;
+  for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t; p.push([u * u * h0 + 2 * t * u * ch + t * t * h, u * u * y0 + 2 * t * u * cy + t * t * y]); }
 }
 
 /** outline of a gable that hides a roof of `half` x `rise` standing on `y` */
@@ -77,6 +93,12 @@ function outline(form: GableForm, half: number, rise: number, y: number): [numbe
     p.push([half, y], [half, y + 0.2]);
     for (let i = 1; i <= n; i++) { const q = (i / n) * (Math.PI / 2); p.push([half - (half - a) * Math.sin(q), y + 0.2 + rise * 0.5 * (1 - Math.cos(q))]); }
     p.push([a, s], [a + 0.12, s], [a + 0.12, s + 0.1], [0.01, s + 0.1 + a * 0.62]);
+  } else if (form === 'cape') {
+    // a hollow shoulder, a small ledge, a round head
+    p.push([half, y], [half, y + 0.3]);
+    sweep(p, half * 0.56, y + rise * 0.66 + 0.12, -0.45);
+    p.push([half * 0.56 - 0.07, y + rise * 0.66 + 0.12]);
+    sweep(p, 0.01, y + rise + 0.44, 0.85, 6);
   } else {
     const t = Math.min(0.28, half * 0.25);
     p.push([half, y], [half, y + 0.14], [t, y + rise * (1 - t / half) + 0.14], [t, y + rise + 0.4], [0.01, y + rise + 0.4]);
@@ -86,7 +108,8 @@ function outline(form: GableForm, half: number, rise: number, y: number): [numbe
 
 /** the masonry gable toward the street, if this building has one (timber houses keep an open roof edge) */
 export function gableOf(b: Building, base: number): Gable | null {
-  if (b.kind === 'shipyard' || b.kind === 'landmark' || b.wall === 'timber' || has(b, 'crenellated')) return null;
+  const cape = isCape(b);
+  if (b.kind === 'shipyard' || (b.kind === 'landmark' && !cape) || b.wall === 'timber' || has(b, 'crenellated')) return null;
   const H = base + b.floors * b.floorHeight, z1 = b.z + b.d, x = b.x + b.w / 2, form = gableForm(b);
   const of = (half: number, knee: number, cross: Gable['cross']): Gable => {
     const pts = outline(form, half, half * NL.pitch, knee);
@@ -94,12 +117,22 @@ export function gableOf(b: Building, base: number): Gable | null {
     return { x, half, y0: H, knee, top: pts[pts.length - 1][1], front: z1 + 0.05, back: z1 - 0.26, form, pts, cross };
   };
   if (b.roof === 'gable' && b.ridge === 'z') return of(b.w / 2, H, null);
-  if ((b.roof === 'gable' || b.roof === 'hip') && ['house', 'shop', 'tavern', 'inn', 'warehouse'].includes(b.kind) && (b.roof === 'gable' || b.w >= b.d)) {
-    const e = 0.7, half = Math.min(1.7, b.w * 0.3, b.d / 2 - e / NL.pitch - 0.1);
+  if ((b.roof === 'gable' || b.roof === 'hip') && (cape ? b.kind !== 'temple' && b.w >= 5 : ['house', 'shop', 'tavern', 'inn', 'warehouse'].includes(b.kind)) && (b.roof === 'gable' || b.w >= b.d)) {
+    const e = 0.7, half = Math.min(cape ? 1.5 : 1.7, b.w * (cape ? 0.24 : 0.3), b.d / 2 - e / NL.pitch - 0.1);
     if (half >= 0.8) return of(half, H + e, { z0: z1 - e / NL.pitch - half });
   }
   return null;
 }
+/** the Cape house's end gables stand across the ridge: the same outline at both ends, thickness `t` */
+export const CAPE = { out: 0.06, thick: 0.28, nok: 0.12 } as const;
+export function capeEnds(b: Building, base: number): { z: number; half: number; pts: [number, number][] } | null {
+  if (!isCape(b) || b.roof !== 'gable' || b.ridge !== 'x') return null;
+  const H = base + b.floors * b.floorHeight, half = b.d / 2;
+  return { z: b.z + half, half, pts: outline('cape', half, half * NL.pitch, H) };
+}
+/** where the Cape's gate and front door stand: the middle cell of the south side (layout doorCell) */
+export const frontDoorX = (b: Building): number => b.x + Math.floor((b.w - 1) / 2) + 0.5;
+
 /** half width of an outline at height y */
 export function halfAt(pts: readonly [number, number][], y: number): number {
   for (let i = 0; i < pts.length - 1; i++) {
@@ -237,14 +270,45 @@ function masses(b0: Building, ch: { ornament: number }, tw: Square | null, base:
       out.push({ t: 'box', x0: g.x - g.half, x1: g.x + g.half, z0: z1 - e / NL.pitch - 0.05, z1: g.back + 0.02, y0: H - 0.1, y1: g.knee, role: 'turret' });
       for (let i = 0; i < 4; i++) { const y = g.half * NL.pitch * ((i + 0.5) / 4), h = g.half * (1 - i / 4); out.push({ t: 'box', x0: g.x - h, x1: g.x + h, z0: z1 - (e + y) / NL.pitch, z1: g.back, y0: g.knee, y1: g.knee + y, role: 'measure' }); }
     }
-  } else if (b.roof === 'flat' && !crenel && W >= 3 && !['landmark', 'warehouse', 'temple', 'shipyard'].includes(b.kind)) {
+  } else if (b.roof === 'flat' && !crenel && W >= 3 && !isCape(b) && !['landmark', 'warehouse', 'temple', 'shipyard'].includes(b.kind)) {
     // the raised attic panel in the middle of a straight cornice front
     const h = Math.min(1.5, W * 0.24);
     out.push({ t: 'box', x0: cx - h, x1: cx + h, z0: z1 - 0.24, z1: z1 + 0.1, y0: H + 0.3, y1: top + 0.55, role: 'attic' });
     out.push({ t: 'box', x0: cx - h - 0.08, x1: cx + h + 0.08, z0: z1 - 0.28, z1: z1 + 0.16, y0: top + 0.55, y1: top + 0.67, role: 'trim' });
   }
 
-  const cupola = has(b, 'belltower') || (b.kind === 'palace' && !crenel);
+  const ends = capeEnds(b, base);
+  if (ends) {
+    const y0 = ends.pts[0][1], y1 = ends.pts[ends.pts.length - 1][1], n = Math.ceil((y1 - y0) / 0.22);
+    for (let i = 0; i < n; i++) {
+      const a = y0 + ((y1 - y0) * i) / n, c = y0 + ((y1 - y0) * (i + 1)) / n, h = Math.max(0.1, halfAt(ends.pts, (a + c) / 2));
+      for (const x of [x0 - CAPE.out, x1 + CAPE.out - CAPE.thick]) out.push({ t: 'box', x0: x, x1: x + CAPE.thick, z0: ends.z - h, z1: ends.z + h, y0: a, y1: c, role: 'measure' });
+    }
+  }
+  // the lime-plastered ridge of a thatched roof
+  if (isCape(b) && b.roof === 'gable') out.push({ t: 'box', x0: alongX ? x0 + 0.2 : cx - 0.15, x1: alongX ? x1 - 0.2 : cx + 0.15, z0: alongX ? cz - 0.15 : z0, z1: alongX ? cz + 0.15 : z1 - 0.2, y0: top - 0.12, y1: top + CAPE.nok, role: 'nok' });
+
+  if (isCastle(b)) {
+    // corner bastions: battered blocks standing out from the curtain, a parapet round each
+    const h = Math.min(1.5, Math.max(0.8, Math.min(W, D) * 0.15)), y = top + 0.46, t = 0.24; // the platform covers the curtain's merlons
+    for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const x = i < 0 ? x0 + 0.4 : x1 - 0.4, z = j < 0 ? z0 + 0.4 : z1 - 0.4;
+      out.push({ t: 'drum', x, z, r0: (h + 0.34) * Math.SQRT2, r1: h * Math.SQRT2, y0: base - 0.3, y1: y, seg: 4, role: 'bastion' });
+      for (const [a0, a1, c0, c1] of [[-h, h, -h, -h + t], [-h, h, h - t, h], [-h, -h + t, -h + t, h - t], [h - t, h, -h + t, h - t]]) out.push({ t: 'box', x0: x + a0, x1: x + a1, z0: z + c0, z1: z + c1, y0: y, y1: y + 0.42, role: 'bastion' });
+    }
+    // the gate house in the middle of the south wall, its bell cage and little cupola
+    const g = frontDoorX(b), w = Math.min(1.4, W * 0.2), gy = top + 0.8, zb = z1 - 0.35, s = 0.62;
+    out.push({ t: 'box', x0: g - w, x1: g + w, z0: z1 - 1.1, z1: z1 + 0.42, y0: base - 0.3, y1: gy, role: 'gate' });
+    out.push({ t: 'box', x0: g - w - 0.1, x1: g + w + 0.1, z0: z1 - 1.2, z1: z1 + 0.52, y0: gy, y1: gy + 0.12, role: 'trim' });
+    out.push({ t: 'box', x0: g - s, x1: g + s, z0: zb - s, z1: zb + s, y0: gy + 0.12, y1: gy + 1.75, role: 'bell' });
+    out.push({ t: 'box', x0: g - s - 0.1, x1: g + s + 0.1, z0: zb - s - 0.1, z1: zb + s + 0.1, y0: gy + 1.75, y1: gy + 1.87, role: 'trim' });
+    out.push({ t: 'dome', x: g, z: zb, r: s, y0: gy + 1.87, point: 0.2, segs: 8, rings: 4, role: 'cap' });
+    out.push({ t: 'drum', x: g, z: zb, r0: 0.18, r1: 0.18, y0: gy + 1.87 + s, y1: gy + 2.2 + s, seg: 8, role: 'trim' });
+    out.push({ t: 'dome', x: g, z: zb, r: 0.2, y0: gy + 2.2 + s, point: 1, segs: 8, rings: 4, role: 'cap' });
+    return out;
+  }
+
+  const cupola = has(b, 'belltower') || (b.kind === 'palace' && !crenel && !isCape(b));
   if (b.kind === 'temple' && b.roof !== 'dome') {
     if (has(b, 'belltower')) {
       const s = Math.min(2.8, Math.max(1.4, W * 0.4), D), t = top + Math.max(1.4, s * 0.8);

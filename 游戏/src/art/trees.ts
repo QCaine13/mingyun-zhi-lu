@@ -1,6 +1,6 @@
 // Tree billboard sprites, all packed into one alpha-cut atlas so every tree in a port is one
 // merged mesh (one draw call per pass). Sprite bottoms sit on the trunk foot.
-import { Pix, type Ramp, clamp01, hex, pick, ramp, rng } from './pixel';
+import { PixCore as Pix, type Ramp, clamp01, hex, pick, ramp, rng } from './pixcore.ts';
 
 export const TREE_ATLAS_W = 352;
 export const TREE_ATLAS_H = 88;

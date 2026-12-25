@@ -480,6 +480,8 @@
     { "id": "xin-surat", "label": "苏拉特来的布商", "x": 27, "z": 40, "facing": "down", "palette": "teal", "archetype": "mg-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-muscat", "label": "马斯喀特的阿曼船长", "x": 33, "z": 40, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-constantinople", "label": "君士坦丁堡来的咖啡买家", "x": 33, "z": 29, "facing": "down", "palette": "teal", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-zanzibar", "label": "桑给巴尔来的缝船船长", "x": 21, "z": 42, "facing": "down", "palette": "teal", "archetype": "sw-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-cairo", "label": "开罗来的咖啡买家", "x": 16, "z": 40, "facing": "down", "palette": "plum", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "tuo-1", "label": "卸咖啡的骆驼", "x": 39, "z": 33, "facing": "right", "palette": "teal", "archetype": "camel", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "tuo-2", "label": "等着卸货的骆驼", "x": 51, "z": 32, "facing": "left", "palette": "teal", "archetype": "camel", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "tuo-3", "label": "刚下山的骆驼", "x": 61, "z": 21, "facing": "left", "palette": "teal", "archetype": "camel", "routine": [{ "when": "*", "do": "idle" }] },

@@ -25,10 +25,10 @@ export const STYLES = [
   { id: 'swahili', label: '斯瓦希里', ready: true },
   { id: 'sahel', label: '西非·萨赫勒', ready: true },
   { id: 'indian', label: '印度', ready: true },
-  { id: 'malay', label: '东南亚', ready: false },
+  { id: 'malay', label: '东南亚', ready: true },
   { id: 'chinese', label: '中国·闽南', ready: true },
   { id: 'japanese', label: '日本', ready: true },
-  { id: 'newworld', label: '美洲', ready: false },
+  { id: 'newworld', label: '北美', ready: true },
   { id: 'english', label: '英格兰·伦敦', ready: true },
   { id: 'italian', label: '意大利', ready: true },
   { id: 'french', label: '法国', ready: true },
@@ -179,6 +179,7 @@ interface PropTraitsEntry extends PropTraits {
 export const PROP_OCCLUDER_BY_STYLE: Readonly<Record<string, Readonly<Record<string, number>>>> = {
   // arabian kit: curtainWall(..., 3.6) and wallTower(..., 5.0), + merlons 0.45
   arabian: { wall: 3.6 + 0.45, tower: 5.0 + 0.45, gate: 4.4 + 0.45 },
+  malay: { wall: 1.4 }, // a bamboo fence, not a town wall
 };
 
 /**
@@ -363,6 +364,7 @@ export const BOAT_KINDS = [
   { id: 'bezaisen', label: '弁才船（日本）', length: 14, beam: 4.6 },
   { id: 'wasen', label: '小和船（日本）', length: 6, beam: 1.5 },
   { id: 'raft', label: '木排', length: 12, beam: 3.4 },
+  { id: 'padewakang', label: '帕德瓦康帆船（望加锡）', length: 12, beam: 3.8 },
 ] as const;
 
 /** Sail state of a boat (default furled). */

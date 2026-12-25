@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadWorld } from '../world/load.ts';
 import { 方案 } from '../../src/命运/城.ts';
 import { 泊水 } from '../../src/命运/海图/小城.ts';
-import { 找路, 到点 } from '../../src/命运/海图/航线.ts';
+import { 找路 } from '../../src/命运/海图/航线.ts';
 
 const 本体 = ((await import(new URL('../../../世界/经济本体.mjs', import.meta.url).href)) as { default: { 路: Record<string, { 连着: string[]; 走: string; 不搭客?: boolean }> } }).default;
 const 要 = Object.entries(本体.路).filter(([, q]) => q.走 === '海' && !q.不搭客), 份 = process.argv[2]?.split('/').map(Number);
@@ -16,8 +16,8 @@ if (份) {
     if (i % 份[1] !== 份[0]) continue;
     const 路 = 找路(world, 泊水(world, 方案[a].港), 泊水(world, 方案[b].港));
     if (!路) throw new Error(`${名} 找不到航线`);
-    // 四舍五入后挨着的两点可能变成同一点，只留一个
-    出[名] = 路.map((p) => 到点(p).map((v) => +v.toFixed(2))).filter((p, i, 们) => !i || p.join() !== 们[i - 1].join());
+    // 过了 180 度线经度接着往下数（181、182……），画的人再挪回来；四舍五入后挨着的两点可能变成同一点，只留一个
+    出[名] = 路.map((p) => [p.x / 8 - 180, 90 - p.z / 8].map((v) => +v.toFixed(2))).filter((p, i, 们) => !i || p.join() !== 们[i - 1].join());
   }
   process.stdout.write(JSON.stringify(出));
 } else {

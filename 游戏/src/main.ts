@@ -5,6 +5,7 @@ import { 起始, 补齐, 过一季, 分步过一季, 标价, 年份, 活货 } fr
 import { App } from './game/app';
 import { doorCell } from './port/layout';
 import { 城们, 摆着 } from './命运/城';
+import { 旧事人, 旧事们 } from './命运/旧事';
 import { 室内层 } from './命运/室内/室内';
 import { 时辰, 季话, 坐到, 可坐, 季有几天 } from './命运/时日';
 import { 火把 } from './命运/火把';
@@ -99,7 +100,7 @@ async function 开场(): Promise<void> {
   };
 
   // ── 挂在世界里的牌子：铺子、客栈、其他具名公共建筑、带消息的人、栈桥 ──
-  type 牌 = { 元: HTMLElement; 处: () => [number, number, number] | null; 近: number; 远: number; 做?: () => void; 距: number; 行?: { 物: string; 元: HTMLElement }[]; 指?: number; /** 带信人的 id */ 闻?: string };
+  type 牌 = { 元: HTMLElement; 处: () => [number, number, number] | null; 近: number; 远: number; 做?: () => void; 距: number; 行?: { 物: string; 元: HTMLElement }[]; 指?: number; /** 带信人的 id */ 闻?: string; /** 人走远了 */ 走开?: () => void };
   const 可入类 = new Set(['tavern', 'inn', 'shipyard', 'bank', 'guild', 'harbor', 'palace', 'temple', 'warehouse', 'shop', 'market']);
   let 牌们: 牌[] = [], 忙 = true, 在屋 = false, 切幕 = false, 面前: 牌 | null = null;
   const 门 = (id: string): [number, number, number] | null => {
@@ -144,7 +145,7 @@ async function 开场(): Promise<void> {
   const 看缺 = () => { for (const q of 牌们) for (const 行 of q.行 ?? []) 行.元.classList.toggle('缺', 世.存货[我.在][行.物] < 1); };
 
   function 画舱(): void {
-    看缺();
+    看缺(); app.setTreeSeason((世.季 % 4) as 0 | 1 | 2 | 3);
     时地.innerHTML = `<b>${我.在}</b><span>${年份(本体, 世)}年 ${季话(世.季, 天)}</span>`;
     船舱.innerHTML = `<div class="银">${像('银')}<b>${我.银}</b></div>`;
     for (let i = 0; i < 舱位; i++) {
@@ -165,6 +166,7 @@ async function 开场(): Promise<void> {
     const 城 = 城们[我.在];
     for (const [楼, 货] of Object.entries(城.铺)) { // 一家铺子一块牌，走近或点击进屋
       const 栋 = app.layout.buildings.find((b) => b.id === 楼), 元 = 造('div', `牌 铺 有匾${匾.挡着.has(楼) ? ' 挡' : ''}${货.length > 1 ? ' 多' : ''}${货.length > 4 ? ' 很多' : ''}`, 层, `<strong>${栋?.name ?? '铺子'}<small>${楼 === 城.名产 ? '名产作坊' : 行当[铺行(货)[0]].卖}</small></strong>`), q: 牌 = { 元, 处: () => { const p = 门(楼); return p && [p[0], p[1] + 3.3, p[2]]; }, 近: 3.6, 远: 15, 做: () => void 进屋(楼), 距: 99, 行: [] };
+      元.onclick = (e) => { if (!(e.target as Element).closest('button')) void 进屋(楼); }; // 店名和底下的“进入”也点得动
       货.forEach((物, i) => {
         const 行 = 造('button', '货', 元, `${像(物)}<span>${物}</span><b>${价(物)}</b>${箭(价(物) / (我.前[物] ?? 价(物))) || '<i></i>'}`);
         行.setAttribute('aria-label', `进入${栋?.name || '铺子'}，查看${物}（${价(物)}两）`);
@@ -195,12 +197,20 @@ async function 开场(): Promise<void> {
       const 元 = 造('div', '信', 层, `<span>${来}</span>${像(物)}${箭(差) || '<i>＝</i>'}<p>${句}</p>`);
       牌们.push({ 元, 处: () => { const a = app.view.agents.find((q) => q.id === 人); return a?.present ? [a.x, a.y + 2.5, a.z] : null; }, 近: 3.6, 远: 14, 距: 99, 闻: 人 });
     }
+    const 旧 = 旧事们[我.在];
+    if (旧 && app.view.agents.some((q) => q.id === 旧事人)) { // 安静角落里的人：按一下听一句，走开了再来就从头说
+      let 段 = -1;
+      const 元 = 造('button', '牌 旧', 层), 写 = (i: number) => { 段 = i; 元.classList.toggle('说', i >= 0); 元.innerHTML = i < 0 ? `<span>${旧.谁}</span><small>听一听</small>` : `<p>${旧.话[i]}</p><small>${i < 旧.话.length - 1 ? '接着听' : '点点头，走开'}</small>`; };
+      const 听下去 = () => { 写(段 + 1 < 旧.话.length ? 段 + 1 : -1); if (段 >= 0) 声.响('信'); };
+      写(-1); 元.onclick = 听下去;
+      牌们.push({ 元, 处: () => { const a = app.view.agents.find((q) => q.id === 旧事人); return a?.present ? [a.x, a.y + 2.5, a.z] : null; }, 近: 3.4, 远: 11, 距: 99, 做: 听下去, 走开: () => { if (段 >= 0) 写(-1); } });
+    }
     const 泊 = app.layout.spots.find((s) => s.kind === 'berth') as { x: number; z: number } | undefined, 下一程 = 我.往 ? 找程(我.在, 我.往, (名) => 本体.路[名].连着.includes(我.在) && 世.事.some((事) => 事.处 === 名 && !!本体.事[事.类].阻断))?.[0]?.到 /* 和海图同一个走法：眼前打仗的路绕开 */ : undefined;
     if (泊) {
       const 元 = 造('div', '渡', 层), 去处 = Object.entries(本体.路).filter(([, 路]) => 路.连着.includes(我.在)).map(([名, 路]) => ({ 名, 路, 到: 路.连着.find((d) => d !== 我.在)! })).filter((q) => 城们[q.到] && q.路.走 === '海' && !q.路.不搭客);
       if (去处.length > 3) 元.classList.add('多');
       for (const { 名, 路, 到 } of 去处) {
-        const 断 = 世.事.some((事) => 事.处 === 名 && 本体.事[事.类].阻断), e = 造('button', 断 ? '断' : 到 === 下一程 ? '旗' : '', 元, `${像(城.外港?.驼 ? '驼' : '船')}<b>${到 === 下一程 ? '⚑ ' : ''}${到}</b><small>${断 ? '在打仗' : '●'.repeat(路.几季)}</small>`);
+        const 断 = 世.事.some((事) => 事.处 === 名 && 本体.事[事.类].阻断), e = 造('button', 断 ? '断' : 到 === 下一程 ? '旗' : '', 元, `${像(城.外港?.牲口 ?? '船')}<b>${到 === 下一程 ? '⚑ ' : ''}${到}</b><small>${断 ? '在打仗' : '●'.repeat(路.几季)}</small>`);
         e.setAttribute('aria-label', 断 ? `${到}，在打仗，去不了` : `去${到}，走${路.几季}季`);
         e.disabled = 断;
         e.onclick = () => void 出海(到, 路.几季);
@@ -319,7 +329,7 @@ async function 开场(): Promise<void> {
     const { 图: 海图, 世界, 航行: 造航, 天: 天候们, 册, 港们 } = await 备海(), 起 = 我.海?.起 ?? 世.季, 点们 = new Map(港们.map((q) => [q.港, q.点])), 出 = 点们.get(城们[我.在].港)!;
     const 续 = 我.海, 单: 航单 = 续 ? { 处: { x: 续.处[0], z: 续.处[1] }, 航: 续.航, T: 续.T, 时: 续.时, 到: 续.到 ? { 点: { x: 续.到.点[0], z: 续.到.点[1] }, 港: 续.到.港 } : null, 帆: 续.帆 } : { 处: 出, T: 世.季 + 天 / 季有几天, 到: 商 && { 点: 点们.get(城们[商.到].港)!, 港: 城们[商.到].港 }, 几季: 商?.n };
     let 显季 = Math.floor(单.T), 商着 = !!商, 天文 = '';
-    const 写时地 = () => { 时地.innerHTML = `<b>海上</b><span>${年份(本体, { ...世, 季: 显季 })}年 ${'春夏秋冬'[显季 % 4]}</span><span class="天">${天文}</span>`; };
+    const 写时地 = () => { 海图.设季(显季); 时地.innerHTML = `<b>海上</b><span>${年份(本体, { ...世, 季: 显季 })}年 ${'春夏秋冬'[显季 % 4]}</span><span class="天">${天文}</span>`; };
     const 记住 = () => { if (商着) return; 我.海 = { 处: [+程.处.x.toFixed(2), +程.处.z.toFixed(2)], 航: 程.航, T: 程.T, 时: 程.时, 帆: +程.帆.toFixed(2), 起, ...(程.终 ? { 到: { 点: [程.终.点.x, 程.终.点.z] as [number, number], 港: 程.终.港 } } : {}) }; 存(); };
     const 经纬 = (p: { x: number; z: number }): [number, number] => [+((((p.x / 8) % 360) + 360) % 360 - 180).toFixed(2), +(90 - p.z / 8).toFixed(2)], 见 = (我.见 ??= {});
     const 用掉 = (id: string) => { const 旧 = 我.用 ?? []; 我.用 = [...旧.filter((q) => q.startsWith('沉')), ...旧.filter((q) => !q.startsWith('沉')).slice(-40), id]; };
@@ -419,8 +429,8 @@ async function 开场(): Promise<void> {
           } catch (e) { 败(e as Error); }
         };
         航程 = 程; 层.classList.add('海上'); 写时地(); input.enabled = true; 幕.classList.add('开');
-        if (商 && !我.会航) { 我.会航 = true; setTimeout(() => 说(触屏 ? '船自己认得路。按住海面，就由你掌舵。' : '船自己认得路。想自己来：↑加速，↓减速，←→转舵。'), 1500); }
-        if (!商 && !我.会游) { 我.会游 = true; setTimeout(() => 说(触屏 ? '按住海面掌舵，松手船就一直往前开。想去远处，摊开地图点一下。' : '↑加速，↓减速、停船，←→转舵。想去远处，摊开地图点一下。'), 1500); }
+        if (商 && !我.会航) { 我.会航 = true; setTimeout(() => 说(触屏 ? '船自己认得路。\n按住海面，就由你掌舵。' : '船自己认得路。\n想自己来：↑加速，↓减速，←→转舵。'), 1500); }
+        if (!商 && !我.会游) { 我.会游 = true; setTimeout(() => 说(触屏 ? '按住海面掌舵，松手船就一直往前开。\n想去远处，摊开地图点一下。' : '↑加速，↓减速、停船，←→转舵。\n想去远处，摊开地图点一下。'), 1500); }
       });
       // 结账：商路说好几季就是几季；自己开的照实算，但到别的城不会比商路快
       const 前季 = Math.floor(程.T), 原天 = 天; 结到(商着 ? 起 + 商!.n : Math.max(前季, 起 + 最少季(抵, Math.hypot(差经(程.处.x - 出.x), 程.处.z - 出.z))));
@@ -560,6 +570,7 @@ async function 开场(): Promise<void> {
       q.距 = p ? Math.hypot(p[0] - player.pos.x, p[2] - player.pos.z) : 99;
       const 见 = !!s?.visible && q.距 < q.远;
       q.元.classList.toggle('见', 见);
+      if (q.走开 && q.距 > q.近 + 1.5) q.走开();
       if (!见 || !s) { q.元.classList.remove('近'); continue; }
       if (q.闻 && q.距 < q.近 && !q.元.classList.contains('近') && !忙 && performance.now() - (近闻.get(q.闻) ?? -1e9) > 30000) { 近闻.set(q.闻, performance.now()); 声.响('信'); }
       q.元.classList.toggle('近', q.距 < q.近);

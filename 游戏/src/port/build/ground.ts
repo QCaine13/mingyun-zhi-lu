@@ -1,5 +1,5 @@
 // Ground cells, retaining walls / banks, wharf copings, stairs, and the land beyond `land` edges.
-import type { V3 } from '../kit';
+import type { Tint, V3 } from '../kit';
 import { box } from '../kit';
 import type { CellType, PortLayout } from '../layout';
 import type { MatKey } from './materials';
@@ -62,6 +62,12 @@ const SIDES: { dx: number; dz: number; a: (x: number, z: number) => V3; b: (x: n
   { dx: -1, dz: 0, a: (x, z) => [x, 0, z], b: (x, z) => [x, 0, z + 1], u: [0, 0, 1], f: [-1, 0, 0] },
 ];
 
+const tintOf = (P: PortCtx, t: LandType) => (t === 'earth' ? P.port.soil : t === 'sand' ? P.port.sand : undefined);
+const topOf = (P: PortCtx, t: LandType, h: number) => {
+  const c = P.port.cliff;
+  return t === 'earth' && c?.above !== undefined && h > c.above ? P.K(c.mat, c.tint) : P.K(GROUND[t].top, tintOf(P, t));
+};
+
 /** Side faces of cell (x,z) toward lower neighbours. */
 function cellSides(P: PortCtx, x: number, z: number, t: LandType, h: number, coping: boolean): void {
   for (const s of SIDES) {
@@ -72,14 +78,20 @@ function cellSides(P: PortCtx, x: number, z: number, t: LandType, h: number, cop
     const nWater = P.cell(nx, nz) === 'water';
     const g = GROUND[t];
     let mat: MatKey;
+    let tint: Tint | undefined;
     let v0 = h;
-    if (!g.bank || h - nh >= 0.5 - 1e-4) {
-      mat = nWater ? 'wallWet' : 'wallDry';
+    if (!g.bank || h - nh >= 0.5 - 1e-4 || (t === 'earth' && h > (P.port.cliff?.above ?? Infinity))) {
+      const cliff = g.bank && !nWater ? P.port.cliff : undefined;
+      mat = cliff?.mat ?? (nWater ? 'wallWet' : 'wallDry');
+      tint = cliff?.tint;
       v0 = nWater ? SEABED : h;
-    } else mat = g.bank;
+    } else {
+      mat = g.bank;
+      tint = tintOf(P, t);
+    }
     const A = s.a(x, z);
     const B = s.b(x, z);
-    P.K(mat).quadW([A[0], nh, A[2]], [B[0], nh, B[2]], [B[0], h, B[2]], [A[0], h, A[2]], s.u, [0, 1, 0], 0, v0, s.f, [0.62, 0.62, 1, 1]);
+    P.K(mat, tint).quadW([A[0], nh, A[2]], [B[0], nh, B[2]], [B[0], h, B[2]], [A[0], h, A[2]], s.u, [0, 1, 0], 0, v0, s.f, [0.62, 0.62, 1, 1]);
     if (coping && nWater && !g.bank) {
       const lip = 0.06;
       const inset = 0.3;
@@ -111,12 +123,12 @@ export function buildGround(P: PortCtx, isBuilding: (x: number, z: number) => bo
           for (const [ox, oz] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) if (occluder(cx + ox, cz + oz, h)) n++;
           return Math.max(0.5, 1 - 0.24 * n);
         };
-        P.K(GROUND[t].top).quadW([x, h, z + 1], [x + 1, h, z + 1], [x + 1, h, z], [x, h, z], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0], [ao(x, z + 1), ao(x + 1, z + 1), ao(x + 1, z), ao(x, z)]);
+        topOf(P, t, h).quadW([x, h, z + 1], [x + 1, h, z + 1], [x + 1, h, z], [x, h, z], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0], [ao(x, z + 1), ao(x + 1, z + 1), ao(x + 1, z), ao(x, z)]);
       } else {
         // floor under the footprint, just below anything the building puts there: normally never
         // seen, but the play-mode cut-away can look through a building near the player's feet
         const f = h - 0.02;
-        P.K(GROUND[t].top).quadW([x, f, z + 1], [x + 1, f, z + 1], [x + 1, f, z], [x, f, z], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0], [0.6, 0.6, 0.6, 0.6]);
+        topOf(P, t, h).quadW([x, f, z + 1], [x + 1, f, z + 1], [x + 1, f, z], [x, f, z], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0], [0.6, 0.6, 0.6, 0.6]);
       }
       cellSides(P, x, z, t, h, true);
     }
@@ -137,7 +149,7 @@ export function buildGround(P: PortCtx, isBuilding: (x: number, z: number) => bo
       const stop = z >= 0 && z < D && x < 0 ? 0 : W + E;
       while (x1 < stop && P.cell(x1, z) === t && P.elev(x1, z) === h) x1++;
       if (t !== 'water') {
-        P.K(GROUND[t].top).quadW([x, h, z + 1], [x1, h, z + 1], [x1, h, z], [x, h, z], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0]);
+        topOf(P, t, h).quadW([x, h, z + 1], [x1, h, z + 1], [x1, h, z], [x, h, z], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0]);
         for (let k = x; k < x1; k++) cellSides(P, k, z, t, h, false);
       }
       x = x1;

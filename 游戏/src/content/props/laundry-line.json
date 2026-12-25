@@ -26,7 +26,9 @@
     "japanese": { "tints": { "cloth": ["#2f4a72", "#e9e4d6", "#5f7f9e", "#8a8f8a", "#3b3f4a"] } },
     "french": { "tints": { "cloth": ["#f4f1e8", "#c9d4e0", "#e3c9b8", "#d9d2bd", "#b8c9b0"] } },
     "korean": { "tints": { "cloth": ["#2f4a72", "#e9e4d6", "#5f7f9e", "#8a8f8a", "#3b3f4a"] } },
-    "ryukyuan": { "tints": { "cloth": ["#2f4a72", "#e9e4d6", "#5f7f9e", "#8a8f8a", "#3b3f4a"] } }
+    "ryukyuan": { "tints": { "cloth": ["#2f4a72", "#e9e4d6", "#5f7f9e", "#8a8f8a", "#3b3f4a"] } },
+    "malay": { "tints": { "cloth": ["#c2a674", "#3a3f6a", "#a98c5a", "#8c2a1c", "#e8e2d2"] } },
+    "newworld": { "tints": { "cloth": ["#f4f1e8", "#c9d4e0", "#e3c9b8", "#d9d2bd", "#b8c9b0"] } }
   },
   "budget": { "triangles": 420 },
   "notes": "两栋楼之间（或楼与立杆之间）的晾衣绳：下垂的绳子 + 一串洗晒的衣物（衬衫、床单、长裤、围裙……），衣物绕绳子摆动，随风。阿尔法玛巷子：两侧房屋二层窗下，h 约 2.2–2.6。"

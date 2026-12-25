@@ -11,7 +11,7 @@ import { FLAG_FLUTTER, PENNANT_FLUTTER, SAIL_LUFF } from './motion';
 import type { BoatProp } from '../layout';
 import type { MatKey, Materials } from './materials';
 
-type Rig = 'square' | 'lateen' | 'junk' | 'sprit' | 'none';
+type Rig = 'square' | 'lateen' | 'junk' | 'sprit' | 'tanja' | 'none';
 interface MastSpec {
   /** position along the hull, 0 = stern .. 1 = bow */
   at: number;
@@ -56,7 +56,7 @@ export interface ShipSpec {
   lantern: boolean;
   nets?: boolean;
   /** a thatched deckhouse (mtepe, pattamar): from `at` (0 = stern) over `len` of the hull, `h` tall */
-  deckhouse?: { at: number; len: number; h: number; /** a cloth tilt or a plank roof instead of mats and thatch */ skin?: 'cloth' | 'plank'; tint?: Tint };
+  deckhouse?: { at: number; len: number; h: number; /** a cloth tilt or a plank roof instead of mats and thatch; `cane`: thatch over split-cane walls of this tint */ skin?: 'cloth' | 'plank' | 'cane'; tint?: Tint };
   /** paddles laid inside the hull (canoes) */
   paddles?: number;
   /** Fujian junk: square bow of this width (fraction of the half beam), painted eyes, white boot-top */
@@ -84,6 +84,8 @@ export interface ShipSpec {
   ferro?: boolean;
   /** one long sculling oar over the stern quarter */
   sweep?: boolean;
+  /** south Sulawesi: two rudder oars hung from a beam across the quarters, and a railed stern gallery running out this far */
+  quarterRudders?: { gallery: number };
 }
 type Profile = readonly [number, number][];
 /** 'iberian' carvel ships; 'dhow' Arabian sewn-plank lateen craft; 'swahili' the same hulls with
@@ -143,6 +145,10 @@ const SUGI: Tint = [1.42, 1.12, 0.76];
 const FLUTE: Profile = [[0, 0], [0.66, 0.05], [0.98, 0.26], [1, 0.52], [0.66, 1]];
 const TUMBLE: Profile = [[0, 0], [0.55, 0.06], [0.9, 0.28], [1, 0.55], [0.84, 1]];
 const MAT_SAIL_LOCAL: Tint = [1.15, 0.95, 0.62];
+/** peeled poles of the tripod, its yard and the rudder looms */
+const POLE: Tint = [1.65, 1.3, 0.84];
+/** a full round body, as beamy at the rail as at the bilge */
+const TUB: Profile = [[0, 0], [0.62, 0.05], [0.95, 0.25], [1.04, 0.56], [1, 1]];
 /**
  * Craft of one country (every BOAT_KINDS entry after the first four): the same in every style (a
  * Swahili mtepe is a Swahili mtepe wherever it is moored, a Dutch flute a Dutch flute). Shapes and
@@ -180,6 +186,15 @@ function localSpec(p: Pick<BoatProp, 'kind' | 'length' | 'beam'> & { sails?: Boa
         masts: p.sails === 'set' ? [{ at: 0.6, h: Math.min(2.6, L * 0.42), rake: 0.02, rig: 'square', yards: 1 }] : [],
         hull: [0.78, 0.6, 0.46], upper: [0.7, 0.54, 0.42], sail: MAT_SAIL_LOCAL, trim: [0.45, 0.36, 0.3],
         cross: false, flag: null, lantern: false, paddles: 3, dugout: true,
+      };
+    case 'padewakang':
+      // the trepang fleet of Makassar: a tubby hull with a high stern, a mast on three legs, one great tilted
+      // oblong sail of matting, a rudder oar on each quarter, a little thatched house on deck
+      return {
+        L, B, draft: 0.9, free: 0.9 + L * 0.035, riseAft: L * 0.17, riseFore: L * 0.09, bowRake: L * 0.1, transom: 0, bulwark: 0.42, bluff: 2.7, profile: TUB,
+        masts: [{ at: 0.71, h: L * 0.7, rake: 0.2, rig: 'tanja' }],
+        hull: [1.02, 0.74, 0.5], upper: [0.62, 0.42, 0.3], sail: [0.98, 0.69, 0.34], trim: [1.5, 1.3, 0.95],
+        cross: false, flag: null, lantern: false, quarterRudders: { gallery: L * 0.045 }, deckhouse: { at: 0.16, len: 0.27, h: 1.35, skin: 'cane', tint: [1.45, 1.15, 0.72] },
       };
     case 'raft':
       // fir logs floated down the Min: from general knowledge
@@ -637,7 +652,7 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     const Wm = dh.skin ? K(dh.skin === 'cloth' ? 'canvas' : 'shipHull', skin) : K('mat');
     for (const sz of [1, -1]) Wm.quadW([xa, y0, sz * hw], [xb, y0, sz * hw], [xb, yw, sz * hw], [xa, yw, sz * hw], [1, 0, 0], Y, 0, 0, [0, 0, sz]);
     for (const [xx, nx] of [[xa, -1], [xb, 1]] as const) Wm.quadW([xx, y0, -hw], [xx, y0, hw], [xx, yw, hw], [xx, yw, -hw], [0, 0, 1], Y, 0, 0, [nx, 0, 0]);
-    const Th = dh.skin ? K(dh.skin === 'cloth' ? 'canvas' : 'shipHull', [skin[0] * 1.15, skin[1] * 1.15, skin[2] * 1.15]) : K('makuti');
+    const Th = dh.skin && dh.skin !== 'cane' ? K(dh.skin === 'cloth' ? 'canvas' : 'shipHull', [skin[0] * 1.15, skin[1] * 1.15, skin[2] * 1.15]) : K('makuti');
     const ridge = y0 + dh.h;
     const o = 0.18;
     for (const sz of [1, -1]) {
@@ -679,7 +694,7 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     const base: V3 = [mx, deckAtX(m.at) - 0.1, 0];
     const top: V3 = [mx - Math.sin(m.rake) * m.h, base[1] + Math.cos(m.rake) * m.h, 0];
     const r0 = 0.07 + S.B * 0.013;
-    spar(T, base, top, r0, r0 * 0.55, true);
+    spar(m.rig === 'tanja' ? K('shipHull', POLE) : T, base, top, r0, r0 * 0.55, true);
     const at = (f: number): V3 => [base[0] + (top[0] - base[0]) * f, base[1] + (top[1] - base[1]) * f, 0];
     headHeight = Math.max(headHeight, top[1]);
     if (!foreHead || m.at > 0.6) foreHead = at(0.92);
@@ -691,7 +706,7 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     }
     // shrouds: three per side from the masthead to the rails beside the mast
     const head = at(m.top ? 0.7 : 0.86);
-    for (const s of S.dugout || S.junk ? [] : [1, -1])
+    for (const s of S.dugout || S.junk || m.rig === 'tanja' ? [] : [1, -1])
       for (const dx of [-0.55, -0.1, 0.35].map((v) => v * Math.max(1, S.B * 0.35))) {
         const tt = clamp01(m.at + dx / S.L);
         const foot = H.P(tt, prof[4] as [number, number], s);
@@ -792,7 +807,7 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
           lateenSail(sailG(), S.cross ? crossG() : null, [F[0], F[1] - 0.06, zy], [A[0], A[1] - 0.06, zy], Cl),
         );
       }
-    }
+    } else if (m.rig === 'tanja') tanjaRig(kit, K, S, H, m, top, set, still);
     // flag (big ships) or a long pennant (small craft) streaming aft from the tallest masthead
     if (m === S.masts.reduce((a, b) => (b.h > a.h ? b : a))) {
       const fh = top[1] + 0.05;
@@ -936,6 +951,44 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     spar(T, [H.x(t) + 1.0, y + 0.75, w * 0.4], [H.x(t) - 1.35, -0.12, w + 0.75], 0.035, 0.05);
   }
 
+  if (S.quarterRudders) {
+    const t = 0.13;
+    const y = H.ys(t) + 0.12;
+    const w = H.w(t) + 0.3;
+    const x = H.x(t);
+    const wood = K('shipHull', S.trim);
+    const pole = K('shipHull', POLE);
+    // the beam they hang from, and the oars: a long loom, a broad blade, the tiller reaching inboard
+    spar(pole, [x, y, -w - 0.3], [x, y, w + 0.3], 0.1, 0.1, true);
+    for (const s of [1, -1]) {
+      const [head, neck, foot]: V3[] = [[x + 0.28, y + 0.75, s * w], [x - 0.2, y - 0.75, s * (w + 0.03)], [x - 0.75, -S.draft - 0.25, s * (w + 0.06)]];
+      spar(pole, head, foot, 0.08, 0.05, true);
+      const b0: V3 = [foot[0] - 0.42, foot[1] + 0.12, foot[2]];
+      const b1: V3 = [neck[0] - 0.2, neck[1] - 0.15, neck[2]];
+      for (const d of [0.045, -0.045]) {
+        const q = (v: V3): V3 => [v[0], v[1], v[2] + d];
+        wood.quadW(q(b0), q(foot), q(neck), q(b1), [1, 0, 0], Y, 0, 0, [0, 0, Math.sign(d)]);
+      }
+      spar(wood, b0, b1, 0.045, 0.045);
+      spar(pole, [head[0], head[1] - 0.1, head[2]], [head[0] + 0.95, head[1] + 0.05, s * w * 0.55], 0.04);
+    }
+    // the gallery: a floor carried out over the stern on two poles, canes for a rail
+    const xa = H.x(0) - S.bowRake * 0.35 - S.quarterRudders.gallery;
+    const xb = H.x(0.08);
+    const yg = H.ys(0.02) + 0.06;
+    const hw = S.B * 0.22;
+    box(K('deck'), [xa, yg, -hw], [xb, yg + 0.07, hw], { skip: { bottom: false } });
+    for (const s of [1, -1]) {
+      spar(T, [xa - 0.1, yg - 0.05, s * hw * 0.8], [xb + 0.3, yg - 0.05, s * hw * 0.8], 0.07, 0.07, true);
+      spar(T, [xa + 0.25, yg - 0.05, s * hw * 0.8], [H.x(0.05), yg - 0.95, s * H.widthAt(0.05, yg - 0.95) * 0.8], 0.05);
+      for (const f of [0.28, 0.55]) spar(wood, [xa + 0.05, yg + f, s * (hw - 0.05)], [xb - 0.05, yg + f, s * (hw - 0.05)], 0.03);
+      for (let i = 0; i <= 4; i++) { const px = xa + 0.05 + ((xb - xa - 0.1) * i) / 4; box(T, [px - 0.03, yg, s * (hw - 0.05) - 0.03], [px + 0.03, yg + 0.6, s * (hw - 0.05) + 0.03]); }
+    }
+    for (const f of [0.28, 0.55]) spar(wood, [xa + 0.05, yg + f, -hw + 0.05], [xa + 0.05, yg + f, hw - 0.05], 0.03);
+    // water pots stand along the house
+    for (const [tt, k] of [[0.5, 0.62], [0.55, -0.6]] as const) cylinder(K('barrelSide', [0.7, 0.55, 0.45]), K('barrelLid', [0.5, 0.42, 0.36]), H.x(tt), H.widthAt(tt, H.yd(tt)) * k, H.yd(tt), H.yd(tt) + 0.5, 0.2, 8, 'decal', 0.4, 0.15);
+  }
+
   // ---- deck furniture (a person is 2 units tall) ----
   const mid = 0.5;
   const ym = H.yd(mid);
@@ -968,7 +1021,7 @@ export function buildShip(p: BoatProp, flavor: ShipFlavor, mats: Materials, occl
     }
   }
   // tiller for small boats
-  if (!S.aft && !S.dugout) {
+  if (!S.aft && !S.dugout && !S.quarterRudders) {
     const top = H.P(0.02, [0, 1], 1);
     spar(T, [top[0] - 0.05, top[1] + 0.1, 0], [top[0] + 0.9, top[1] + 0.25, 0], 0.035);
   }
@@ -1022,6 +1075,64 @@ function timberRaft(K: (m: MatKey, t?: Tint) => Geo, S: ShipSpec, seed: number):
   // the long steering sweep over the tail
   spar(T, [-h * 0.5, 0.95, 0.1], [-h - 1.1, 0.1, 0.35], 0.05);
   spar(T, [-h * 0.72, 0.5, 0.12], [-h * 0.72, 0.95, 0.12], 0.05);
+}
+
+/**
+ * Tripod mast and tilted oblong sail (`tanja`) of the Makassar ships. The mast already drawn up to `top` is
+ * the forward leg; two more stand abreast behind it. The sail is longer than it is deep, laced between a yard and a
+ * boom that both slope down toward the bow; furled, it is rolled round the boom and lowered over the deckhouse.
+ */
+function tanjaRig(kit: Kit, K: (m: MatKey, t?: Tint) => Geo, S: ShipSpec, H: Hull, m: MastSpec, top: V3, set: boolean, still: (at: V3, fn: () => void) => void): void {
+  const T = K('shipHull', POLE);
+  const r = 0.07 + S.B * 0.012;
+  const tl = clamp01(m.at - (Math.sin(m.rake) * m.h * 1.12) / S.L);
+  // one foot stands a step ahead of the other, so that all three legs show from abeam
+  const feet = [1, -1].map((s): V3 => { const t = tl + s * 0.05; return [H.x(t), H.yd(t) - 0.1, s * H.widthAt(t, H.yd(t)) * 0.82]; });
+  const apex: V3 = [top[0], top[1] - 0.12, 0];
+  const mixAt = (a: V3, b: V3, f: number): V3 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  for (const f of feet) spar(T, f, apex, r * 0.95, r * 0.55);
+  // rungs between the two after legs: the way aloft
+  for (let i = 1; i < 9; i++) spar(T, mixAt(feet[0], apex, i * 0.1), mixAt(feet[1], apex, i * 0.1), 0.028);
+  const tilt = set ? 0.44 : 0.1;
+  const u: V3 = [-Math.cos(tilt), Math.sin(tilt), 0]; // along the yard, aft and up
+  const v: V3 = [-Math.sin(tilt), -Math.cos(tilt), 0]; // from the yard to the boom
+  const len = S.L * 0.8;
+  const deep = set ? m.h * 0.62 : 0.34;
+  // the sail hangs on one side of the tripod, its foot swung out clear of the near leg
+  const z = 0.26 + S.B * 0.02;
+  const out = set ? S.B * 0.3 : 0;
+  const c: V3 = set ? [apex[0] + 0.05, apex[1] - m.h * 0.1, z] : [H.x(0.5), H.yd(0.3) + 1.95, z];
+  const P = (a: number, d: number, off = 0): V3 => [c[0] + u[0] * a * len + v[0] * d * deep, c[1] + u[1] * a * len + v[1] * d * deep, z + d * out + off];
+  const a0 = -0.46;
+  const a1 = 0.54;
+  if (!set) {
+    still(c, () => {
+      spar(K('sail', S.sail), P(a0 + 0.03, 0.5), P(a1 - 0.03, 0.5), 0.17, 0.15, true);
+      for (let i = 1; i < 8; i++) { const p = P(a0 + (i * (a1 - a0)) / 8, 0.5); box(K('sail', [0.36, 0.24, 0.15]), [p[0] - 0.035, p[1] - 0.19, p[2] - 0.19], [p[0] + 0.035, p[1] + 0.19, p[2] + 0.19], { skip: { bottom: false } }); }
+    });
+    spar(T, P(a0, 0.05), P(a1, 0.05), 0.06, 0.04, true);
+    for (const f of [0.2, 0.62]) spar(K('timber', [0.45, 0.38, 0.33]), P(a0 + f * (a1 - a0), 0.05), [apex[0], apex[1] - 0.1, 0.1], 0.016);
+    return;
+  }
+  spar(T, P(a0 - 0.03, 0), P(a1 + 0.03, 0), 0.075, 0.045, true);
+  kit.animated({ kind: 'flutter', pivot: P(0, 0), along: v, normal: [0, 0, 1], amplitude: SAIL_LUFF, frequency: 0.3, followsWind: true }, () => {
+    // strips of matting sewn side by side, every other one a shade paler, bellying between yard and boom
+    const [cloth, pale, wood] = [K('sail', S.sail), K('sail', [S.sail[0] * 1.2, S.sail[1] * 1.24, S.sail[2] * 1.35]), K('sail', [0.4, 0.27, 0.17])];
+    const N = Math.max(6, Math.round(len / 0.95));
+    const M = 4;
+    const belly = 0.1 * deep;
+    const at = (i: number, j: number): V3 => P(a0 + ((a1 - a0) * i) / N, j / M, Math.sin((j / M) * Math.PI) * belly * (0.55 + 0.45 * Math.sin((i / N) * Math.PI)));
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+      const [p, q, w, x] = [at(i, j + 1), at(i + 1, j + 1), at(i + 1, j), at(i, j)];
+      const uv = (a: number, b: number): [number, number] => [(a * len) / N, -(b * deep) / M];
+      (i % 2 ? cloth : pale).quad(p, q, w, x, [uv(i, j + 1), uv(i + 1, j + 1), uv(i + 1, j), uv(i, j)], [0, 0, 1]);
+    }
+    spar(wood, P(a0 - 0.02, 1), P(a1 + 0.02, 1), 0.065, 0.05, true);
+  });
+  // sheets from the after end of the boom, a brace from the fore end
+  const rope = K('timber', [0.45, 0.38, 0.33]);
+  spar(rope, P(a1 - 0.04, 1), [H.x(0.05), H.ys(0.05) + 0.3, z + 0.2], 0.016);
+  spar(rope, P(a0 + 0.04, 1), [H.x(0.97), H.ys(0.97) + 0.1, 0.1], 0.016);
 }
 
 /** the finished parts as meshes, with their shadows */

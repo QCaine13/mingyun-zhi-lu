@@ -101,7 +101,7 @@ export const DECAL_NORMALS = [
 export const PROP_MATERIALS = [
   'cobble', 'quay', 'wallDry', 'wallWet', 'grass', 'sand', 'grassSide', 'sandSide', 'earth', 'earthSide', 'flagstone', 'calcada', 'brickpave',
   'plaster', 'sandstone', 'clapboard', 'timber', 'terracotta', 'slate', 'limewash', 'ashlar', 'brick', 'adobe', 'canal', 'glazed', 'screed', 'pavers',
-  'shutter', 'lattice', 'azulejo', 'zellige', 'coralRag', 'coralLime', 'salt', 'makuti', 'mat', 'laterite', 'panTile', 'copper', 'teakPanel', 'daub', 'palmRib', 'palisade', 'cnBrick', 'cnRubble', 'granite', 'cnTile', 'cnTileGrey', 'enBrick', 'wood', 'pool', 'railing', 'open', 'openLit', 'ornament',
+  'shutter', 'lattice', 'azulejo', 'zellige', 'coralRag', 'bedrock', 'coralLime', 'salt', 'makuti', 'mat', 'laterite', 'panTile', 'copper', 'teakPanel', 'daub', 'palmRib', 'palisade', 'cnBrick', 'cnRubble', 'granite', 'cnTile', 'cnTileGrey', 'enBrick', 'wood', 'pool', 'railing', 'open', 'openLit', 'ornament',
   'crate', 'barrelSide', 'barrelLid', 'iron', 'lanternIron', 'lanternGlass', 'awningRed', 'awningBlue', 'awningGreen', 'hull', 'deck', 'canvas', 'trees', 'trees2', 'shipHull', 'sail',
   'poolFlip', 'flame', 'propAtlas',
 ] as const;

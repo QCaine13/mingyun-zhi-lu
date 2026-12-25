@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "af-porter",
+  "label": "殖民地的非洲搬运工",
+  "kind": "person",
+  "speed": 1.5,
+  "pause": [1, 4],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "住在英国殖民地的非洲人，在码头搬货，衬衫外套着背心。"
+}

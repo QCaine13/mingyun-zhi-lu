@@ -64,6 +64,7 @@ const 挂 = (id, type, building, t, h) => 城.props.push({ id, type, attach: { b
 // ---------------- 人 ----------------
 城.泊(28, 45).生(28.5, 35.5);
 城.信('xin-lisbon', '里斯本来的船主', 24, 33, 'ib-gentleman', { palette: 'olive' }).信('xin-london', '伦敦来的酒商', 32, 33, 'en-gentleman', { palette: 'plum' }).信('xin-salvador', '往巴西去的水手长', 38, 33, 'ib-sailor', { palette: 'teal' });
+城.信('xin-new-york', '纽约来的面粉商', 18, 35, 'nl-gentleman', { palette: 'teal' });
 城.块('hai', '海边街', ['plaza', 'market'], [[19, 29, 19, 4]]).块('pujie', '铺子街', ['street', 'market'], [[2, 28, 54, 1]]).块('tan', '石子滩', ['quay', 'work'], [[18, 35, 8, 3], [31, 35, 20, 3]])
   .块('datangqian', '大教堂前', ['plaza', 'religious'], [[20, 17, 14, 3]]).块('poshang', '坡上', ['street', 'residential'], [[9, 17, 10, 3], [36, 17, 14, 3]]).块('putao', '葡萄园', ['garden', 'work'], [[12, 6, 36, 4]]);
 城.点('jian-1', 'work', '剪葡萄藤', 18, 6).点('jian-2', 'work', '背葡萄篓', 38, 6).点('gun', 'work', '滚酒桶', 23, 38).点('gun-2', 'work', '数酒桶', 33, 37).点('shui', 'fetch-water', '打水', 44, 18).点('dao', 'pray', '进教堂前祷告', 26, 18).点('shou', 'guard', '堡前站岗', 10, 36);

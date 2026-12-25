@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "yo-woman",
+  "label": "澳洲北岸妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "裹素色布，把编的长篮用带子挂在头上、背在身后的澳洲北岸原住民。"
+}

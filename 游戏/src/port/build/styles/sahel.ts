@@ -28,20 +28,27 @@
 // roof of beaten earth on logs that people dry food on, reached by a ladder. No lime cornice, no
 // carved door: that is the Swahili coast, on the other side of the continent.
 //
+// Three more forms are for the Slave Coast about 1700 (Ouidah and its king's town Savi; from general
+// knowledge; heights.ts sahelForm lists their pieces): `landmark` + `crenellated` = a European
+// company's trading fort, which here was an earth wall with four round earth bastions and thatched
+// houses inside, not a stone castle; `temple` + `dome` = the small white round python temple under a
+// tall cone; `palace` + `gable` = a great family's court of long mud houses.
+//
 // TRUE heights (for the analysis): pitched thatch rises PITCH = 1.05 per unit of half-span, eaves
 // project 0.4; shed 0.8; "flat" is a low thatched hip at 0.55; "dome" and round houses are cones:
 // apex = eave + 1.05 x (roof radius = half the short side + 0.4); crenellated = a crown of sharpened
 // stakes 0.7 above the wall top; open shelters (market, guild, landmark) have no walls under the roof.
 import * as THREE from 'three';
 import { box, cylinder, type Geo, type Tint } from '../../kit';
-import { TERRACE, sahelTerrace, terraceChamber } from '../../heights';
+import { SAHEL_FORT, type SahelForm, TERRACE, sahelForm, sahelPieces, sahelTerrace, terraceChamber } from '../../heights';
 import type { Building, BuildingKind } from '../../layout';
-import { WHITE, adecal, battlements, bays, crenellate, doorAt, flatRoof, flagpole, hangingSign, mul, pitched, shaftSlits, spire, surf, timberStack, wallDecal, walls, windowAt } from '../common';
-import { type Face, bx, disc, fbox, fp, ring } from '../geom';
+import { BARREL_R, WHITE, adecal, battlements, bays, crenellate, doorAt, flatRoof, flagpole, hangingSign, mul, pitched, shaftSlits, spire, surf, timberStack, wallDecal, walls, windowAt } from '../common';
+import { type Face, arcBlock, bx, disc, facesOf, fbox, fp, ring } from '../geom';
 import type { MatKey } from '../materials';
 import type { BCtx, Part, PortCtx, StyleKit, StyleParts, Surface, TowerPlan } from '../types';
 import { treeOf } from '../types';
 import { balustrade, curtainWall, gateArch, jars } from '../props';
+import { drawPieces } from './arabian';
 import { thatchStall } from './swahili';
 
 // ---------------- palette ----------------
@@ -498,6 +505,98 @@ function chapelDress(c: BCtx): void {
   c.roofTop = Math.max(c.roofTop, R.y + 1.0);
 }
 
+// ---------------- the Slave Coast about 1700 ----------------
+const PALE_EARTH: Tint = [1.06, 0.84, 0.6];
+/** the red earth the forts were raised in */
+const LATERITE: Tint = [1.02, 0.63, 0.41];
+/** beaten ground over the plot, `k` in from its edges (negative = a little past them) */
+const yardFloor = (c: BCtx, tint: Tint, k: number) => surf(c, { mat: 'daub', tint }).quadW([c.x0 + k, c.base + 0.02, c.z1 - k], [c.x1 - k, c.base + 0.02, c.z1 - k], [c.x1 - k, c.base + 0.02, c.z0 + k], [c.x0 + k, c.base + 0.02, c.z0 + k], [1, 0, 0], [0, 0, -1], 0, 0, [0, 1, 0], [0.9, 0.9, 0.82, 0.82]);
+
+function buildCoast(c: BCtx, form: SahelForm): void {
+  const list = sahelPieces(c.b, form, c.base), earth: Surface = form === 'fort' ? { mat: 'daub', tint: c.b.wall === 'whitewash' ? LATERITE : mul(LATERITE, 0.88) } : c.wall;
+  const dark = (s: Surface, k = 0.72) => surf(c, { mat: s.mat, tint: mul(s.tint, k) }), T = surf(c, THATCH), lit = c.b.litWindows;
+  drawPieces(c, list.filter((m) => m.role !== 'cone' && m.role !== 'hood'), { earth, bastion: earth, house: c.wall, thatch: THATCH, 'thatch-end': c.wall, shade: THATCH, bench: { mat: 'daub', tint: mul(RED_EARTH, 0.95) }, white: { mat: 'daub', tint: KAOLIN } }, POLE);
+  if (form === 'python') return pythonTemple(c, list);
+  // the round bastions leave the corners of the plot outside the wall
+  yardFloor(c, PALE_EARTH, form === 'fort' ? 0.36 : 0);
+  if (form === 'fort') fbox(surf(c, { mat: 'daub', tint: PALE_EARTH }), c.doorF, c.doorT - SAHEL_FORT.gap, c.doorT + SAHEL_FORT.gap, c.base - 0.1, c.base + 0.025, -0.4, 0);
+  let n = 0;
+  for (const m of list) {
+    if (m.t === 'box' && m.role === 'earth') {
+      // washed-out foot, and a strip of thatch along the top that keeps the rain off the earth
+      box(dark(earth), [m.x0 - 0.04, c.base - 0.3, m.z0 - 0.04], [m.x1 + 0.04, c.base + 0.26, m.z1 + 0.04], { v0: c.base });
+      box(T, [m.x0 - 0.07, m.y1 - 0.05, m.z0 - 0.07], [m.x1 + 0.07, m.y1 + 0.09, m.z1 + 0.07]);
+    } else if (m.t === 'box' && m.role === 'house') {
+      box(dark(c.wall), [m.x0 - 0.04, c.base - 0.3, m.z0 - 0.04], [m.x1 + 0.04, c.base + 0.28, m.z1 + 0.04], { v0: c.base });
+      const F = facesOf(m.x0, m.z0, m.x1, m.z1), long = m.x1 - m.x0 >= m.z1 - m.z0, y = c.base + 14 / 16;
+      const f = long ? F.south : m.x0 + m.x1 < c.x0 + c.x1 ? F.east : F.west, sides = long ? [f] : [f, F.south], fort = form === 'fort';
+      for (const s of sides) {
+        if (s.len < 1.3) continue;
+        const k = s === f ? Math.max(1, Math.round(s.len / (fort ? 3.2 : 2.3))) : 1;
+        for (let i = 0; i < k; i++) {
+          const t = ((i + 0.5) * s.len) / k;
+          if (s === f) { adecal(c.K('open'), fp(s, t, y, 0.012), s.n, 'sa.door'); for (const e of [-1, 1]) if (s.len / k > 2.2) windowAt(c, s, t + e * Math.min(1.05, (s.len / k) * 0.36), c.base + 1.35, { id: 'sa.win', lit, frame: POLE, pad: 0.04, shutters: fort ? [0.4, 0.62, 0.5] : null }); }
+          else windowAt(c, s, t, c.base + 1.35, { id: 'sa.win', lit, frame: POLE, pad: 0.04 });
+          if (!fort && s === f && (i + n) % 2) adecal(c.K('ornament'), fp(s, t + 0.95, c.base + 1.35, 0.012), s.n, 'sa.paint');
+        }
+      }
+      n++;
+    } else if (m.t === 'roof' && m.role === 'shade') {
+      const k = Math.max(2, Math.round((m.x1 - m.x0) / 1.5) + 1);
+      for (let i = 0; i < k; i++) pole(c.K, m.x0 + 0.1 + (i * (m.x1 - m.x0 - 0.2)) / (k - 1), m.z1 - 0.1, c.base, m.y0 + 0.02);
+    } else if (m.t === 'drum' && m.role === 'bastion') {
+      // a parapet open where the gun looks out, a small ship's gun on a block
+      const s = m.z > (c.z0 + c.z1) / 2 ? 1 : -1, mid = (s * Math.PI) / 2, gap = Math.min(0.4, 0.26 / m.r1), y = m.y1;
+      arcBlock(surf(c, earth), m.x, m.z, y - 0.02, y + 0.34, m.r1 - 0.2, m.r1 - 0.01, mid + gap, mid + Math.PI * 2 - gap, 16);
+      ring(dark(earth), m.x, m.z, c.base - 0.3, c.base + 0.3, m.r0 + 0.03, 16);
+      const I = c.K('iron', [0.62, 0.62, 0.66]), a = m.z + s * (m.r1 - 0.72), b = m.z + s * (m.r1 + 0.26);
+      bx(I, [m.x - 0.075, y + 0.14, a], [m.x + 0.075, y + 0.29, b]);
+      bx(surf(c, POLE), [m.x - 0.15, y, a - s * 0.05], [m.x + 0.15, y + 0.14, m.z + s * (m.r1 - 0.22)]);
+    }
+  }
+  gateway(c, c.doorF, c.doorT, form === 'fort' ? SAHEL_FORT.wall : 1.75);
+  const f = c.doorF, cx = (c.x0 + c.x1) / 2, big = Math.min(c.x1 - c.x0, c.z1 - c.z0) >= 6;
+  if (form === 'fort') {
+    // plank leaves standing open, the company's flag in the yard
+    for (const s of [-1, 1]) fbox(surf(c, POLE), f, c.doorT + s * 0.72 - 0.05, c.doorT + s * 0.72 + 0.05, c.base, c.base + 1.5, -1.05, -0.4);
+    flagpole(c, cx - (big ? 1.7 : 0.5), c.z1 - (big ? 2.2 : 0.9), c.base, 5.6, c.P.port.flag, POLE);
+    if (big) { barrel(c, cx + 1.7, c.z1 - 1.3); barrel(c, cx + 2.15, c.z1 - 1.05); pots(c, c.x1 - 2.6, c.z1 - 2.4, 9); }
+  } else if (big) {
+    pots(c, cx + 1.1, c.z1 - 1.5, 3);
+    box(surf(c, MAT), [cx - 1.5, c.base + 0.02, c.z1 - 2.5], [cx - 0.5, c.base + 0.05, c.z1 - 1.7]);
+  }
+}
+const barrel = (c: BCtx, x: number, z: number) => cylinder(c.K('barrelSide'), c.K('barrelLid'), x, z, c.base, c.base + 0.75, BARREL_R, 12, 'decal', 0.75);
+
+/** The python temple of Ouidah: white round wall, tall cone of thatch, the snakes painted either side of the door. The plot in front is left free for its tree. */
+function pythonTemple(c: BCtx, list: ReturnType<typeof sahelPieces>): void {
+  const wall = list.find((m) => m.role === 'white'), top = list.find((m) => m.role === 'cone');
+  if (!wall || wall.t !== 'drum' || !top || top.t !== 'drum') return;
+  const { x, z, r0: r } = wall, S = c.K('daub', [0.36, 0.24, 0.17]), R = c.K('daub', mul(RED_EARTH, 0.95)), y0 = c.base;
+  yardFloor(c, [0.9, 0.68, 0.45], -0.04);
+  const apex = cone(surf(c, THATCH), surf(c, POLE), x, z, top.y0, top.r0, top.y1 - top.y0);
+  cylinder(surf(c, THATCH), null, x, z, apex - 0.5, apex - 0.02, 0.16, 8);
+  cylinder(c.K('daub', KAOLIN), c.K('daub', KAOLIN), x, z, apex - 0.06, apex + 0.16, 0.12, 8);
+  c.roofTop = Math.max(c.roofTop, apex + 0.16);
+  // red bands at the foot and under the eave
+  for (const [a, b] of [[0.24, 0.42], [wall.y1 - y0 - 0.42, wall.y1 - y0 - 0.32]]) ring(R, x, z, y0 + a, y0 + b, r + 0.015, 16, false, Math.PI / 16);
+  // a flat place on the curve for the door, with a low sill
+  const half = 0.62, dz = z + r * Math.cos(0.36) - 0.12;
+  box(c.K('daub', KAOLIN), [x - half, y0 - 0.1, dz], [x + half, y0 + 1.95, z + r + 0.06], { v0: y0 });
+  for (const s of [-1, 1]) box(surf(c, POLE), [x + s * 0.56 - 0.05, y0, z + r + 0.02], [x + s * 0.56 + 0.05, y0 + 1.9, z + r + 0.11]);
+  box(surf(c, POLE), [x - 0.66, y0 + 1.84, z + r + 0.02], [x + 0.66, y0 + 1.94, z + r + 0.13]);
+  adecal(c.K('open'), [x, y0 + 14 / 16, z + r + 0.062], [0, 0, 1], 'sa.door');
+  box(R, [x - 0.62, y0 - 0.1, z + r + 0.06], [x + 0.62, y0 + 0.14, z + r + 0.62]);
+  // two snakes, heads toward the door
+  const N = 30, O = c.K('daub', [0.8, 0.5, 0.2]), k = r + 0.03, at = (a: number, y: number): [number, number, number] => [x + Math.cos(a) * k, y, z + Math.sin(a) * k];
+  for (const s of [-1, 1]) for (let i = 0; i < N; i++) {
+    const g = (j: number): [number, number] => [Math.PI / 2 + s * (0.72 / Math.max(1, r) + (j / N) * 1.25), y0 + 0.9 + 0.17 * Math.sin((j / N) * Math.PI * 5) * Math.min(1, (N - j) / 5 + 0.4)];
+    const [a, ya] = g(i), [b, yb] = g(i + 1), w = i < 2 ? 0.12 : 0.045 + 0.045 * (1 - i / N), m = (a + b) / 2;
+    (i % 5 === 3 ? O : S).quad(at(a, ya - w), at(b, yb - w), at(b, yb + w), at(a, ya + w), [[0, 0], [0.2, 0], [0.2, 0.2], [0, 0.2]], [Math.cos(m), 0, Math.sin(m)]);
+  }
+  pots(c, x - 0.92, Math.min(c.z1 - 0.3, z + r + 0.35), 11);
+}
+
 const kinds: StyleParts['kinds'] = {
   house: (c) => {
     if (isRound(c)) return;
@@ -630,6 +729,8 @@ function watchPlatform(P: PortCtx, x: number, z: number, h: number): void {
 /** Tower-proportioned building: a timber-framed palm-rib shaft; belltower = a tall thatched spire,
  *  crenellated = a palisade crown. */
 function tower(c: BCtx, t: TowerPlan): void {
+  const coast = sahelForm(c.b);
+  if (coast) return buildCoast(c, coast);
   c.wall = c.wall.mat === 'daub' ? c.wall : RIB;
   walls(c, c.H);
   for (const [x, z] of [[c.x0, c.z1], [c.x1, c.z1], [c.x0, c.z0], [c.x1, c.z0]] as const) pole(c.K, x, z, c.base - 0.1, c.H, 0.09);
@@ -641,6 +742,10 @@ function tower(c: BCtx, t: TowerPlan): void {
   }
   spire(c, t, c.H, THATCH, POLE, 'ball');
 }
+
+/** the older parts stand aside for the Slave Coast forms, which are built in one go */
+const older = (part: Part): Part => (c) => { if (!sahelForm(c.b)) part(c); };
+const olderAll = <R extends Record<string, Part>>(r: R): R => Object.fromEntries(Object.entries(r).map(([k, p]) => [k, older(p)])) as R;
 
 const parts: StyleParts = {
   surfaces(b: Building, ch) {
@@ -673,11 +778,15 @@ const parts: StyleParts = {
     }
   },
   kindFeatures: {},
-  shell,
-  openings,
-  roof,
-  features,
-  kinds,
+  shell: (c) => {
+    const coast = sahelForm(c.b);
+    if (coast) buildCoast(c, coast);
+    else shell(c);
+  },
+  openings: older(openings),
+  roof: olderAll(roof),
+  features: olderAll(features),
+  kinds: olderAll(kinds),
   tower,
 };
 

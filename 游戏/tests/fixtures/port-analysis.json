@@ -1102,7 +1102,7 @@
    "footprint coverage 26% of land (target <= 25%): 374 of 1440 land cells are footprints, densest 16x16 window at 5,0 — fewer/larger buildings, wider streets, plazas",
    "footprint coverage 47% in the 16x16 window at 5,0 (target <= 40%) — the densest block; open a plaza or a cross lane there",
    "48% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: market at 4,12 (2F flat, hides 41); shipyard at 33,22 (1F gable, hides 38); warehouse at 19,12 (2F flat, hides 34); m-adobe at 41,13 (2F dome, hides 27); m-brick at 37,13 (2F shed, hides 25)",
-   "6 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; harbor at 30,5 behind m-whitewash; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
+   "5 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
    "5 functional doors have a forecourt shallower than 4 cells: palace at 14,5 (3); guild at 20,5 (1); inn at 35,5 (1); market at 6,16 (1); shipyard at 36,27 (3)",
    "building shipyard (shipyard): door cell 36,27 is in a corridor 3 cell(s) wide (target >= 4) — face the door onto a street or plaza",
    "spawn cell 24,20 is hidden at yaw 0 behind v5 — the player starts out of sight"
@@ -1244,15 +1244,15 @@
      }
     ],
     "hidden": {
-     "0": 0.48454636091724823,
+     "0": 0.48255234297108673,
      "90": 0.1585244267198405,
      "180": 0.6261216350947159,
      "270": 0.22432701894317048
     },
-    "heroHiddenYaw0": 0.4307078763708873,
+    "heroHiddenYaw0": 0.4217347956131605,
     "tallest": {
      "id": "temple",
-     "height": 17.75
+     "height": 15.1
     },
     "doors": [
      {
@@ -1298,10 +1298,9 @@
       "kind": "harbor",
       "x": 30,
       "z": 5,
-      "hiddenYaw0": true,
+      "hiddenYaw0": false,
       "forecourt": 8,
-      "corridor": 8,
-      "hiddenBy": "m-whitewash"
+      "corridor": 8
      },
      {
       "id": "inn",
@@ -1814,7 +1813,7 @@
    "footprint coverage 26% of land (target <= 25%): 374 of 1440 land cells are footprints, densest 16x16 window at 5,0 — fewer/larger buildings, wider streets, plazas",
    "footprint coverage 47% in the 16x16 window at 5,0 (target <= 40%) — the densest block; open a plaza or a cross lane there",
    "51% of reachable walkable cells are hidden behind buildings/terrain at yaw 0 (target <= 25%; an obstacle h units tall hides ~1.28h cells north of it); worst: market at 4,12 (2F flat, hides 41); shipyard at 33,22 (1F gable, hides 38); warehouse at 19,12 (2F flat, hides 34); m-adobe at 41,13 (2F dome, hides 27); m-brick at 37,13 (2F shed, hides 25)",
-   "6 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; harbor at 30,5 behind m-whitewash; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
+   "5 functional doors are hidden at yaw 0 (target: none): temple at 7,5 behind market; guild at 20,5 behind warehouse; market at 6,16 behind v0; tavern at 12,16 behind v2; shop at 16,16 behind v3",
    "5 functional doors have a forecourt shallower than 4 cells: palace at 14,5 (3); guild at 20,5 (1); inn at 35,5 (1); market at 6,16 (1); shipyard at 36,27 (3)",
    "building shipyard (shipyard): door cell 36,27 is in a corridor 3 cell(s) wide (target >= 4) — face the door onto a street or plaza",
    "spawn cell 24,20 is hidden at yaw 0 behind v5 — the player starts out of sight"
@@ -1956,15 +1955,15 @@
      }
     ],
     "hidden": {
-     "0": 0.5106167846309403,
+     "0": 0.5085945399393327,
      "90": 0.1698685540950455,
      "180": 0.6380182002022244,
      "270": 0.23862487360970677
     },
-    "heroHiddenYaw0": 0.4408493427704752,
+    "heroHiddenYaw0": 0.43174924165824063,
     "tallest": {
      "id": "temple",
-     "height": 17.75
+     "height": 15.1
     },
     "doors": [
      {
@@ -2010,10 +2009,9 @@
       "kind": "harbor",
       "x": 30,
       "z": 5,
-      "hiddenYaw0": true,
+      "hiddenYaw0": false,
       "forecourt": 8,
-      "corridor": 8,
-      "hiddenBy": "m-whitewash"
+      "corridor": 8
      },
      {
       "id": "inn",

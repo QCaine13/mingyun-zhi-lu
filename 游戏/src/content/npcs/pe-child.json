@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "pe-child",
+  "label": "秘鲁孩童",
+  "kind": "person",
+  "speed": 1.7,
+  "pause": [1, 3],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [0.9, 1.8],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "披小方披风、戴护耳帽的男孩，披肩长裙的女孩。"
+}

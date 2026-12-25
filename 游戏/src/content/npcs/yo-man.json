@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "yo-man",
+  "label": "澳洲北岸男子",
+  "kind": "person",
+  "speed": 1.3,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "围一块换来的素色布，有的手里拿着鱼叉的澳洲北岸原住民。"
+}

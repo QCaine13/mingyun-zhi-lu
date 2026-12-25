@@ -273,7 +273,8 @@
   "npcs": [
     { "id": "xin-lisbon", "label": "里斯本来的船主", "x": 24, "z": 33, "facing": "down", "palette": "olive", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-london", "label": "伦敦来的酒商", "x": 32, "z": 33, "facing": "down", "palette": "plum", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-salvador", "label": "往巴西去的水手长", "x": 38, "z": 33, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-salvador", "label": "往巴西去的水手长", "x": 38, "z": 33, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-new-york", "label": "纽约来的面粉商", "x": 18, "z": 35, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "hai", "label": "海边街", "tags": ["plaza", "market"], "rects": [{ "x": 19, "z": 29, "w": 19, "d": 4 }] },

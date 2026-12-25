@@ -405,6 +405,39 @@ export const SW = {
   dye: ramp('#3a1730', '#5a2443', '#7a3458'),
 };
 
+/** Living rock: one bare weathered face, no joints. Rain streaks run down it, a few cracks cross it. */
+export function bedrock(): Pix {
+  const S = 64;
+  const p = new Pix(S, S);
+  const r = rng(631);
+  const broad = valueNoise(S, 16, 632);
+  const fine = valueNoise(S, 4, 633);
+  const pal = ramp('#47443f', '#5f5b55', '#77726a', '#8f8a80', '#a6a095', '#bab4a8', '#cbc6ba');
+  // one tone per column, wandering a little: water stains
+  const streak = valueNoise(S, 8, 634);
+  for (let y = 0; y < S; y++)
+    for (let x = 0; x < S; x++) {
+      const w = Math.round(Math.sin((y / S) * Math.PI * 2) * 2);
+      const v = 0.56 + (broad(x, y) - 0.5) * 0.42 + (fine(x, y) - 0.5) * 0.16 + (streak((x + w + S) % S, 5) - 0.5) * 0.3 + (r() < 0.04 ? -0.12 : 0);
+      p.set(x, y, pick(pal, clamp01(v), x, y, 0.45));
+    }
+  // cracks: long, mostly upright, lit on one lip
+  for (let i = 0; i < 5; i++) {
+    let x = Math.floor(r() * S);
+    const y0 = Math.floor(r() * S);
+    const len = 18 + Math.floor(r() * 22);
+    const lean = r() < 0.5 ? -1 : 1;
+    for (let k = 0; k < len; k++) {
+      if (r() < 0.32) x += lean;
+      const px = ((x % S) + S) % S;
+      const py = (y0 + k) % S;
+      p.set(px, py, pal[0]);
+      if (r() < 0.7) p.set((px + 1) % S, py, pal[5]);
+    }
+  }
+  return p;
+}
+
 /** Coral rag: rounded lumps of fossil coral bedded in lime mortar, pitted faces, unplastered. */
 export function coralRag(): Pix {
   const S = 64;

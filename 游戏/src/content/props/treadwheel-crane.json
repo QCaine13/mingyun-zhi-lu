@@ -46,7 +46,9 @@
     "japanese": { "absent": true },
     "french": {},
     "korean": { "absent": true },
-    "ryukyuan": { "absent": true }
+    "ryukyuan": { "absent": true },
+    "malay": { "absent": true },
+    "newworld": {}
   },
   "budget": { "triangles": 400 },
   "notes": "码头踏轮吊车（2×2 格）：木平台；西半边是带厚度的踏轮（木板鼓面＋两侧辐条轮片，轮片缓缓转动），东半边是立柱、斜伸的吊臂（俯仰 37°）和斜撑，吊绳从臂端垂下吊着一只木箱。四个朝向都能读出：正面看鼓面，侧面看辐条轮。摆放：rot 让吊臂朝水面（吊臂沿 out 方向伸出）。"

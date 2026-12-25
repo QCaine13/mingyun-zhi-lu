@@ -424,7 +424,8 @@
     { "id": "xin-mocha", "label": "摩卡来的咖啡商人", "x": 28, "z": 46, "facing": "down", "palette": "teal", "archetype": "sy-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-muscat", "label": "马斯喀特的阿曼船长", "x": 24, "z": 46, "facing": "down", "palette": "teal", "archetype": "sy-bedouin", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-coromandel", "label": "马德拉斯来的布商", "x": 39, "z": 46, "facing": "down", "palette": "teal", "archetype": "in-merchant", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-batavia", "label": "巴达维亚来的荷兰商人", "x": 43, "z": 45, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-batavia", "label": "巴达维亚来的荷兰商人", "x": 43, "z": 45, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-mombasa", "label": "蒙巴萨来的象牙商", "x": 49, "z": 45, "facing": "down", "palette": "teal", "archetype": "sw-merchant", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "河边码头", "tags": ["quay", "work"], "rects": [{ "x": 2, "z": 44, "w": 58, "d": 5 }] },

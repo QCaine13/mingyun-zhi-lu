@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sw-woman",
+  "label": "斯瓦希里妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "裹两幅印花布，一幅围身，一幅披在头上或肩上。"
+}

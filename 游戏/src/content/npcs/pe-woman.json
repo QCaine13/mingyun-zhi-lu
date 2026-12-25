@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "pe-woman",
+  "label": "安第斯妇人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "披肩用一枚大银针别在胸前，宽裙，头上顶一块平顶折布，垂两条辫子。"
+}

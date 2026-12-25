@@ -437,7 +437,8 @@
     { "id": "xin-constantinople", "label": "君士坦丁堡来的土耳其商人", "x": 43, "z": 45, "facing": "down", "palette": "teal", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-genoa", "label": "热那亚来的塔坦船长", "x": 24, "z": 46, "facing": "down", "palette": "olive", "archetype": "it-sailor", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-naples", "label": "那不勒斯来买珊瑚的商人", "x": 20, "z": 47, "facing": "down", "palette": "ochre", "archetype": "it-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-smyrna", "label": "士麦那来的亚美尼亚丝商", "x": 34, "z": 46, "facing": "down", "palette": "plum", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-smyrna", "label": "士麦那来的亚美尼亚丝商", "x": 34, "z": 46, "facing": "down", "palette": "plum", "archetype": "ot-merchant", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-tunis", "label": "突尼斯来的红毡帽商", "x": 48, "z": 47, "facing": "down", "palette": "teal", "archetype": "tn-townsman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "码头", "tags": ["quay", "work"], "rects": [{ "x": 19, "z": 44, "w": 29, "d": 5 }] },

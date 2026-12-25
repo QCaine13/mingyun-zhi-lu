@@ -591,7 +591,8 @@
   ],
   "npcs": [
     { "id": "xin-cadiz", "label": "加的斯来的船队管事", "x": 34, "z": 35, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-veracruz", "label": "韦拉克鲁斯来的骡夫头", "x": 42, "z": 35, "facing": "down", "palette": "ochre", "archetype": "mx-muleteer", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-veracruz", "label": "韦拉克鲁斯来的骡夫头", "x": 42, "z": 35, "facing": "down", "palette": "ochre", "archetype": "mx-muleteer", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-cartagena", "label": "卡塔赫纳来的商人", "x": 48, "z": 35, "facing": "down", "palette": "plum", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "海湾码头", "tags": ["quay", "work"], "rects": [{ "x": 13, "z": 35, "w": 51, "d": 4 }] },

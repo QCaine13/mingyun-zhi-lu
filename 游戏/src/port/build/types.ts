@@ -28,6 +28,8 @@ export interface PortCtx {
   buildingAt(x: number, z: number): Building | undefined;
   propAt(x: number, z: number): CellProp | undefined;
   lanterns: THREE.Vector3[];
+  /** the flag registered for this one building (styles/index.ts OWN_FLAG), if any */
+  ownFlag?: string;
   /** adds a camera-facing tree billboard (merged into one mesh) */
   tree(x: number, z: number, y: number, sprite: TreeSpriteId, flip?: boolean): void;
   /** the port-level style kit */
@@ -140,4 +142,15 @@ export interface StyleKit {
   wildTrees: TreeSpriteId[];
   /** what paved edge cells turn into a few cells beyond a `land` edge */
   country: Exclude<CellType, 'water'>;
+  /** colour of the bare earth here, multiplied over the shared brown (red laterite, say) */
+  soil?: Tint;
+  /** the same for sand (white coral beaches) */
+  sand?: Tint;
+  /** what a drop of half a level or more shows under soft ground (default: a dressed-stone wall) */
+  cliff?: {
+    mat: MatKey;
+    tint?: Tint;
+    /** bare earth higher than this shows the stone on top as well: a rock dome */
+    above?: number;
+  };
 }

@@ -111,6 +111,7 @@ const 火 = (id, building, t, h = 2.2) => 城.props.push({ id, type: 'wall-torch
 城.泊(34, 56).生(34.5, 47.5);
 城.信('xin-mocha', '摩卡来的咖啡商人', 28, 46, 人.阿拉伯商).信('xin-muscat', '马斯喀特的阿曼船长', 24, 46, 人.阿曼人)
   .信('xin-coromandel', '马德拉斯来的布商', 39, 46, 人.马德拉斯商).信('xin-batavia', '巴达维亚来的荷兰商人', 43, 45, 人.洋商);
+城.信('xin-mombasa', '蒙巴萨来的象牙商', 49, 45, 'sw-merchant', { palette: 'teal' });
 // 地块从门口往外一格开始：门口那格算进来，人会站在门上，人物检查就不过
 城.块('matou', '河边码头', ['quay', 'work'], [[2, 44, 58, 5]])
   .块('kongchang', '堡前大空场', ['plaza', 'market'], [[19, 32, 18, 11]])

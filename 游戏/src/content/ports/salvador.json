@@ -783,13 +783,18 @@
     { "type": "tree", "x": 40, "z": 25, "variant": 7 },
     { "type": "tree", "x": 50, "z": 25, "variant": 7 },
     { "type": "tree", "x": 58, "z": 25, "variant": 7 },
+    { "type": "lantern", "x": 70, "z": 47 },
     { "type": "cannon", "x": 61, "z": 66 },
     { "type": "cannon", "x": 63, "z": 66 }
   ],
   "npcs": [
     { "id": "xin-lisbon", "label": "里斯本来的船长", "x": 31, "z": 53, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-elmina", "label": "埃尔米纳来的商人", "x": 40, "z": 51, "facing": "down", "palette": "ochre", "archetype": "wa-merchant", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-funchal", "label": "丰沙尔来的酒船船长", "x": 38, "z": 54, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-funchal", "label": "丰沙尔来的酒船船长", "x": 38, "z": 54, "facing": "down", "palette": "teal", "archetype": "ib-sailor", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-recife", "label": "累西腓来的帆筏船夫", "x": 58, "z": 50, "facing": "down", "palette": "olive", "archetype": "br-townsman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-rio", "label": "里约热内卢来的金砂客", "x": 53, "z": 50, "facing": "down", "palette": "teal", "archetype": "ib-townsman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-ouidah", "label": "维达来的布商", "x": 14, "z": 51, "facing": "down", "palette": "plum", "archetype": "yo-man", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "jiushi", "label": "点灯的妇人", "x": 71, "z": 48, "facing": "down", "palette": "plum", "archetype": "br-woman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "下城码头", "tags": ["quay", "work"], "rects": [{ "x": 12, "z": 50, "w": 20, "d": 4 }, { "x": 40, "z": 50, "w": 30, "d": 4 }] },

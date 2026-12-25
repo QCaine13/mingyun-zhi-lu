@@ -30,7 +30,9 @@
     "japanese": { "absent": true },
     "french": {},
     "korean": { "absent": true },
-    "ryukyuan": { "absent": true }
+    "ryukyuan": { "absent": true },
+    "malay": {},
+    "newworld": {}
   },
   "budget": { "triangles": 80 },
   "notes": "墙上的火盆（铁托架 + 铁碗 + 帧动画火焰 + 火星）：白天是余烬，路灯点亮后是明火；只发光（泛光），不进灯池。城门两侧、码头仓库墙上。"

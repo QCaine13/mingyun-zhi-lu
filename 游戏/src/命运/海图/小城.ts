@@ -249,6 +249,85 @@ export const 城样们: Record<string, 城样> = {
   韦拉克鲁斯: { 风格: 'iberian', 宽: 20, 深: 15, 高: 12, 比: 0.14, 屋: [
     { x: 0, z: 0, w: 9, d: 6, kind: 'landmark', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 }, { x: 11, z: 1, w: 3, d: 3, kind: 'landmark', floors: 4, roof: 'flat', roofTile: 'terracotta', wall: 'stone', features: ['belltower'], variant: 3 }, { x: 15, z: 2, w: 5, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 4 }, { x: 0, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 2 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'timber', variant: 9 }, { x: 14, z: 10, w: 5, d: 4, kind: 'house', floors: 1, wall: 'whitewash', variant: 13 },
   ] },
+  // 英属北美：灰木板房、聚会堂的小钟亭、海边的木架风车
+  波士顿: { 风格: 'newworld', 宽: 20, 深: 15, 高: 14, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 7, d: 6, kind: 'temple', floors: 1, floorHeight: 4.6, roof: 'hip', wall: 'timber', variant: 1 }, { x: 9, z: 1, w: 6, d: 5, kind: 'house', floors: 3, roof: 'gable', roofTile: 'slate', wall: 'brick', features: ['chimney'], variant: 2 }, { x: 16, z: 1, w: 3, d: 3, kind: 'landmark', floors: 4, floorHeight: 2.4, roof: 'flat', wall: 'stone', features: ['belltower'], variant: 0 },
+    { x: 0, z: 10, w: 6, d: 5, kind: 'market', floors: 2, roof: 'gable', wall: 'timber', variant: 4 }, { x: 8, z: 10, w: 5, d: 5, kind: 'house', floors: 2, roof: 'gable', ridge: 'z', wall: 'timber', features: ['chimney'], variant: 1 }, { x: 15, z: 10, w: 5, d: 4, kind: 'warehouse', floors: 2, roof: 'gable', wall: 'timber', variant: 3 },
+  ] },
+  // 纽约：南头的风车、荷兰人留下的阶梯山墙，夹着几栋英国木板房
+  纽约: { 风格: 'newworld', 宽: 18, 深: 13, 高: 12, 比: 0.13, 屋: [
+    { x: 2, z: 0, w: 4, d: 4, kind: 'landmark', floors: 3, roof: 'gable', wall: 'timber', variant: 1 }, { x: 9, z: 0, w: 5, d: 6, kind: 'temple', floors: 1, floorHeight: 4, roof: 'gable', wall: 'stone', features: ['belltower'], variant: 1 },
+    { x: 0, z: 8, w: 4, d: 5, kind: 'house', floors: 3, wall: 'brick', variant: 0, style: 'northern' }, { x: 5, z: 8, w: 4, d: 5, kind: 'house', floors: 2, wall: 'brick', variant: 4, style: 'northern' }, { x: 11, z: 9, w: 5, d: 4, kind: 'house', floors: 2, roof: 'gable', wall: 'timber', features: ['chimney'], variant: 5 },
+  ] },
+  // 查尔斯顿：带两层游廊的白房子，宽街尽头的法国教堂
+  查尔斯顿: { 风格: 'newworld', 宽: 16, 深: 11, 高: 9, 比: 0.12, 屋: [
+    { x: 0, z: 0, w: 6, d: 5, kind: 'house', floors: 2, roof: 'hip', wall: 'whitewash', features: ['arcade', 'balcony'], variant: 0 }, { x: 9, z: 0, w: 4, d: 5, kind: 'temple', floors: 1, roof: 'gable', wall: 'whitewash', features: ['belltower'], variant: 0 },
+    { x: 2, z: 7, w: 5, d: 4, kind: 'house', floors: 2, roof: 'gable', wall: 'plaster', variant: 1 }, { x: 10, z: 7, w: 5, d: 4, kind: 'house', floors: 1, roof: 'gable', wall: 'timber', variant: 3 },
+  ] },
+  // 阿卡普尔科：山头的圣迭戈堡，底下一片草屋，一座小教堂
+  阿卡普尔科: { 风格: 'iberian', 宽: 16, 深: 11, 高: 9, 比: 0.12, 屋: [
+    { x: 0, z: 0, w: 8, d: 6, kind: 'landmark', floors: 1, floorHeight: 2.8, roof: 'flat', roofTile: 'slate', wall: 'stone', variant: 2 }, { x: 11, z: 0, w: 4, d: 6, kind: 'temple', floorHeight: 3.2, roofTile: 'slate', wall: 'whitewash', features: ['belltower'], variant: 1 },
+    { x: 1, z: 8, w: 4, d: 3, kind: 'house', wall: 'adobe', variant: 1, style: 'sahel' }, { x: 6, z: 8, w: 4, d: 3, kind: 'house', wall: 'adobe', variant: 4, style: 'sahel' }, { x: 11, z: 8, w: 5, d: 3, kind: 'house', wall: 'adobe', variant: 7, style: 'sahel' },
+  ] },
+  // 利马的船停在卡亚俄：平泥顶、双塔的教堂、临街的木箱阳台
+  卡亚俄: { 风格: 'iberian', 宽: 21, 深: 16, 高: 14, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 9, d: 9, kind: 'temple', floorHeight: 4.8, roof: 'flat', roofTile: 'plastered', wall: 'adobe', features: ['belltower'], variant: 0 }, { x: 12, z: 0, w: 8, d: 6, kind: 'landmark', floors: 1, floorHeight: 2.8, roof: 'flat', roofTile: 'slate', wall: 'stone', variant: 1 },
+    { x: 0, z: 12, w: 6, d: 4, kind: 'house', floors: 2, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'adobe', features: ['balcony'], variant: 1 }, { x: 8, z: 11, w: 6, d: 5, kind: 'house', floors: 2, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'adobe', features: ['balcony'], variant: 2 }, { x: 16, z: 11, w: 5, d: 5, kind: 'house', floors: 1, floorHeight: 2.6, roof: 'flat', roofTile: 'plastered', wall: 'adobe', variant: 4 },
+  ] },
+  // 卡塔赫纳：红瓦、长木阳台，海边一座带岗亭的棱堡
+  卡塔赫纳: { 风格: 'iberian', 宽: 19, 深: 14, 高: 14, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 8, d: 6, kind: 'landmark', floors: 1, floorHeight: 2.8, roof: 'flat', roofTile: 'slate', wall: 'stone', variant: 3 }, { x: 11, z: 0, w: 6, d: 8, kind: 'temple', floorHeight: 4.4, roofTile: 'slate', wall: 'plaster', features: ['belltower'], variant: 0 },
+    { x: 0, z: 9, w: 5, d: 5, kind: 'house', floors: 2, floorHeight: 2.9, roofTile: 'slate', wall: 'plaster', features: ['balcony'], variant: 0 }, { x: 6, z: 9, w: 5, d: 5, kind: 'house', floors: 2, floorHeight: 2.9, roofTile: 'slate', wall: 'plaster', features: ['balcony'], variant: 6 }, { x: 13, z: 10, w: 5, d: 4, kind: 'house', floors: 2, floorHeight: 2.9, roofTile: 'slate', wall: 'plaster', features: ['balcony'], variant: 9 },
+  ] },
+  // 累西腓：窄高的彩色楼房一栋挨一栋，礁石后头一座小堡
+  累西腓: { 风格: 'iberian', 宽: 18, 深: 13, 高: 13, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 5, kind: 'landmark', floors: 1, floorHeight: 2.6, roof: 'flat', roofTile: 'slate', wall: 'whitewash', variant: 1 }, { x: 10, z: 0, w: 6, d: 7, kind: 'temple', floorHeight: 4.2, roofTile: 'slate', wall: 'brick', features: ['belltower'], variant: 4 },
+    { x: 0, z: 8, w: 4, d: 5, kind: 'house', floors: 3, roofTile: 'slate', wall: 'brick', features: ['balcony'], variant: 1 }, { x: 4, z: 8, w: 4, d: 5, kind: 'house', floors: 4, roofTile: 'slate', wall: 'brick', variant: 2 }, { x: 8, z: 8, w: 4, d: 5, kind: 'house', floors: 3, roofTile: 'slate', wall: 'brick', features: ['balcony'], variant: 3 }, { x: 13, z: 9, w: 5, d: 4, kind: 'warehouse', floors: 2, roofTile: 'slate', wall: 'brick', variant: 0 },
+  ] },
+  // 里约热内卢：山脚几栋白墙红瓦，一座方塔教堂
+  里约热内卢: { 风格: 'iberian', 宽: 16, 深: 11, 高: 12, 比: 0.12, 屋: [
+    { x: 1, z: 0, w: 6, d: 7, kind: 'temple', floorHeight: 4.2, roofTile: 'slate', wall: 'whitewash', features: ['belltower'], variant: 0 }, { x: 9, z: 1, w: 6, d: 4, kind: 'house', floors: 2, roof: 'hip', roofTile: 'slate', wall: 'whitewash', features: ['balcony'], variant: 1 },
+    { x: 0, z: 8, w: 5, d: 3, kind: 'house', floors: 1, roofTile: 'slate', wall: 'whitewash', variant: 4 }, { x: 8, z: 7, w: 5, d: 4, kind: 'house', floors: 1, roofTile: 'slate', wall: 'whitewash', variant: 9 },
+  ] },
+  // 维达：低土墙的商馆堡，红土草顶屋，蟒神庙的尖锥顶
+  维达: { 风格: 'sahel', 宽: 17, 深: 12, 高: 8, 比: 0.12, 屋: [
+    { x: 0, z: 0, w: 9, d: 7, kind: 'landmark', roof: 'gable', wall: 'adobe', features: ['crenellated'], variant: 1 }, { x: 12, z: 1, w: 4, d: 4, kind: 'temple', roof: 'dome', wall: 'whitewash', variant: 1 },
+    { x: 0, z: 9, w: 5, d: 3, kind: 'house', roof: 'hip', wall: 'stone', variant: 2 }, { x: 6, z: 9, w: 4, d: 3, kind: 'house', roof: 'gable', wall: 'brick', variant: 5 }, { x: 12, z: 8, w: 5, d: 4, kind: 'house', roof: 'hip', wall: 'stone', variant: 8 },
+  ] },
+  // 罗安达：上城的总督府和堡，下城的草顶屋
+  罗安达: { 风格: 'iberian', 宽: 17, 深: 13, 高: 10, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 5, kind: 'landmark', floors: 1, floorHeight: 2.8, roof: 'flat', roofTile: 'slate', wall: 'whitewash', variant: 2 }, { x: 9, z: 0, w: 8, d: 5, kind: 'palace', floors: 2, roof: 'hip', roofTile: 'slate', wall: 'whitewash', variant: 1 },
+    { x: 0, z: 9, w: 5, d: 3, kind: 'house', wall: 'whitewash', roof: 'hip', variant: 1, style: 'sahel' }, { x: 6, z: 9, w: 5, d: 3, kind: 'house', wall: 'whitewash', roof: 'gable', variant: 4, style: 'sahel' }, { x: 12, z: 8, w: 5, d: 4, kind: 'house', roofTile: 'slate', wall: 'whitewash', variant: 4 },
+  ] },
+  // 开普敦：五角堡和它的黄门楼，草顶白山墙的房子
+  开普敦: { 风格: 'northern', 宽: 18, 深: 13, 高: 9, 比: 0.12, 屋: [
+    { x: 1, z: 1, w: 9, d: 6, kind: 'landmark', floors: 1, floorHeight: 2.8, roof: 'flat', wall: 'stone', features: ['crenellated', 'belltower'], variant: 1 }, { x: 13, z: 0, w: 5, d: 6, kind: 'temple', floorHeight: 3.4, roofTile: 'plastered', wall: 'whitewash', variant: 1 },
+    { x: 0, z: 10, w: 7, d: 3, kind: 'house', floorHeight: 2.6, roofTile: 'plastered', wall: 'whitewash', variant: 0 }, { x: 9, z: 9, w: 7, d: 4, kind: 'house', floorHeight: 2.6, roofTile: 'plastered', wall: 'whitewash', variant: 5 },
+  ] },
+  // 蒙巴萨：礁石上的耶稣堡，平顶的珊瑚石房子，几间棕榈顶
+  蒙巴萨: { 风格: 'swahili', 宽: 18, 深: 13, 高: 8, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 9, d: 7, kind: 'landmark', floors: 1, floorHeight: 3, roof: 'flat', roofTile: 'slate', wall: 'plaster', variant: 1, style: 'iberian' }, { x: 12, z: 0, w: 5, d: 5, kind: 'house', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', variant: 1 },
+    { x: 0, z: 9, w: 5, d: 4, kind: 'house', floors: 1, roof: 'flat', roofTile: 'plastered', wall: 'stone', variant: 3 }, { x: 7, z: 9, w: 4, d: 3, kind: 'house', wall: 'timber', roof: 'hip', variant: 1 }, { x: 13, z: 8, w: 5, d: 4, kind: 'house', floors: 1, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', variant: 6 },
+  ] },
+  // 桑给巴尔：海滩上的渔村，一栋女王的石头房子，其余都是棕榈顶
+  桑给巴尔: { 风格: 'swahili', 宽: 15, 深: 11, 高: 7, 比: 0.115, 屋: [
+    { x: 0, z: 0, w: 6, d: 5, kind: 'house', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'whitewash', variant: 2 }, { x: 9, z: 1, w: 4, d: 3, kind: 'house', wall: 'timber', roof: 'hip', variant: 3 },
+    { x: 0, z: 8, w: 4, d: 3, kind: 'house', wall: 'timber', roof: 'hip', variant: 5 }, { x: 6, z: 7, w: 4, d: 4, kind: 'house', wall: 'timber', roof: 'hip', variant: 7 }, { x: 11, z: 7, w: 4, d: 3, kind: 'house', wall: 'timber', roof: 'hip', variant: 1 },
+  ] },
+  // 开罗的船停在亚历山大：海角上的盖特贝堡，横条石的宣礼塔，挑出木格窗的楼
+  亚历山大: { 风格: 'arabian', 宽: 20, 深: 14, 高: 14, 比: 0.14, 屋: [
+    { x: 0, z: 0, w: 7, d: 6, kind: 'landmark', floors: 2, floorHeight: 2.8, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 1 }, { x: 9, z: 0, w: 7, d: 7, kind: 'temple', floorHeight: 3.2, roof: 'dome', roofTile: 'slate', wall: 'brick', variant: 1 }, { x: 17, z: 1, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.5, roof: 'flat', roofTile: 'slate', wall: 'stone', features: ['belltower'], variant: 1 },
+    { x: 0, z: 9, w: 5, d: 5, kind: 'house', floors: 2, floorHeight: 2.6, roof: 'flat', roofTile: 'slate', wall: 'stone', variant: 2 }, { x: 7, z: 10, w: 5, d: 4, kind: 'house', floors: 3, floorHeight: 2.6, roof: 'flat', roofTile: 'slate', wall: 'brick', variant: 5 }, { x: 14, z: 9, w: 6, d: 5, kind: 'house', floors: 2, floorHeight: 2.6, roof: 'flat', roofTile: 'slate', wall: 'stone', variant: 7 },
+  ] },
+  // 突尼斯的船停在古莱特：海口的堡，一片白房子，八角塔和绿瓦小墓
+  古莱特: { 风格: 'arabian', 宽: 18, 深: 13, 高: 13, 比: 0.13, 屋: [
+    { x: 0, z: 0, w: 7, d: 5, kind: 'landmark', floors: 2, floorHeight: 2.4, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 }, { x: 9, z: 0, w: 3, d: 3, kind: 'landmark', floors: 5, floorHeight: 2.4, roof: 'flat', roofTile: 'glazed', wall: 'whitewash', features: ['belltower'], variant: 2 }, { x: 14, z: 1, w: 4, d: 4, kind: 'landmark', floors: 1, floorHeight: 3, roof: 'hip', roofTile: 'glazed', wall: 'whitewash', variant: 1 },
+    { x: 0, z: 8, w: 6, d: 5, kind: 'house', floors: 2, roof: 'flat', roofTile: 'glazed', wall: 'whitewash', variant: 1 }, { x: 7, z: 8, w: 5, d: 5, kind: 'house', floors: 1, roof: 'flat', roofTile: 'glazed', wall: 'whitewash', variant: 4 }, { x: 13, z: 8, w: 5, d: 4, kind: 'house', floors: 1, roof: 'flat', roofTile: 'glazed', wall: 'whitewash', variant: 7 },
+  ] },
+  // 达尔文：沙滩上一座熏海参的长棚，两间干栏屋。全图最小的一处
+  达尔文: { 风格: 'malay', 宽: 11, 深: 7, 高: 6, 比: 0.115, 屋: [
+    { x: 0, z: 0, w: 7, d: 3, kind: 'warehouse', floorHeight: 2.5, wall: 'adobe', variant: 1 }, { x: 1, z: 4, w: 4, d: 3, kind: 'house', floorHeight: 3, wall: 'plaster', roofTile: 'plastered', variant: 2 }, { x: 7, z: 4, w: 4, d: 3, kind: 'house', floorHeight: 3, wall: 'timber', variant: 5 },
+  ] },
   闽村: { 风格: 'chinese', 宽: 14, 深: 11, 高: 7, 比: 0.12, 屋: [{ x: 0, z: 0, w: 6, d: 5, kind: 'temple', wall: 'brick', variant: 2 }, { x: 8, z: 1, w: 5, d: 4, floors: 2, wall: 'brick', variant: 5 }, { x: 1, z: 7, w: 4, d: 4, wall: 'stone', variant: 6 }, { x: 7, z: 7, w: 5, d: 4, wall: 'brick', variant: 14 }] },
   // 海岛上的村子：几间房、一小片，比哪座城都小
   英岛: { 风格: 'english', 宽: 11, 深: 8, 高: 7, 比: 0.1, 屋: [{ x: 0, z: 0, w: 4, d: 4, kind: 'landmark', floors: 2, roof: 'flat', roofTile: 'plastered', wall: 'stone', features: ['crenellated'], variant: 2 }, { x: 6, z: 0, w: 4, d: 3, wall: 'whitewash', variant: 2 }, { x: 3, z: 5, w: 4, d: 3, wall: 'whitewash', roofTile: 'slate', variant: 7 }] },
@@ -315,6 +394,22 @@ export const 站: [string, string, number, number, string][] = [
   ['salvador', '萨尔瓦多', -38.51, -12.97, '萨尔瓦多'],
   ['havana', '哈瓦那', -82.35, 23.15, '哈瓦那'],
   ['veracruz', '韦拉克鲁斯', -96.13, 19.2, '韦拉克鲁斯'],
+  ['boston', '波士顿', -71.06, 42.36, '波士顿'],
+  ['new-york', '纽约', -74.01, 40.71, '纽约'],
+  ['charleston', '查尔斯顿', -79.94, 32.78, '查尔斯顿'],
+  ['acapulco', '阿卡普尔科', -99.9, 16.85, '阿卡普尔科'],
+  ['cartagena', '卡塔赫纳', -75.55, 10.42, '卡塔赫纳'],
+  ['lima', '卡亚俄', -77.14, -12.05, '卡亚俄'],
+  ['recife', '累西腓', -34.88, -8.06, '累西腓'],
+  ['rio', '里约热内卢', -43.18, -22.9, '里约热内卢'],
+  ['ouidah', '维达', 2.09, 6.35, '维达'],
+  ['luanda', '罗安达', 13.24, -8.81, '罗安达'],
+  ['cape-town', '开普敦', 18.43, -33.93, '开普敦'],
+  ['mombasa', '蒙巴萨', 39.67, -4.06, '蒙巴萨'],
+  ['zanzibar', '桑给巴尔', 39.2, -6.16, '桑给巴尔'],
+  ['cairo', '亚历山大', 29.9, 31.19, '亚历山大'],
+  ['tunis-1700', '古莱特', 10.3, 36.82, '古莱特'],
+  ['darwin', '达尔文', 130.85, -12.46, '达尔文'],
   ['yuegang', '月港', 117.85, 24.41, '闽村'],
 ];
 /** 船从哪儿下水：港口本来的经纬。摆件可能为了站稳挪到半岛另一侧，不能拿它找水 */

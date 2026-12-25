@@ -5,8 +5,8 @@ import { INK, mix, shade, 填矩, 水彩带, 水彩挑, 画椭, 精描边 } from
 import type { 表情型, 身份型, 风格型 } from './类型.ts';
 
 type 发式 = '高髻' | '岛田' | '低髻' | '双辫' | '披发' | '盘髻';
-type 头饰 = '簪' | '梳' | '褶帽' | '白头巾' | '花' | '发带' | '披头巾' | '纱丽' | '缠布' | '横簪' | '长簪';
-type 衣式 = '交领' | '紧身衣' | '长袍' | '纱丽' | '裹布' | '袄裙' | '宽衣';
+type 头饰 = '簪' | '梳' | '褶帽' | '白头巾' | '花' | '发带' | '披头巾' | '纱丽' | '缠布' | '横簪' | '长簪' | '软帽' | '小梳';
+type 衣式 = '交领' | '紧身衣' | '长袍' | '纱丽' | '裹布' | '袄裙' | '宽衣' | '方巾衣' | '短纱衣';
 
 interface 打扮 {
   发: 发式;
@@ -30,6 +30,8 @@ const 打扮表: Record<风格型, 打扮> = {
   sahel: { 发: '高髻', 饰: '缠布', 衣: '裹布', 色: ['#c4822a', '#2c5885', '#9c3a22'] },
   swahili: { 发: '高髻', 饰: '缠布', 衣: '裹布', 色: ['#266156', '#a8482c', '#c79338'] },
   korean: { 发: '盘髻', 饰: '横簪', 衣: '袄裙', 色: ['#e2dbca', '#a3bcae', '#cf9a94'] },
+  malay: { 发: '低髻', 饰: '小梳', 衣: '短纱衣', 色: ['#a8433a', '#3d6a5c', '#b8862e'] },
+  newworld: { 发: '低髻', 饰: '软帽', 衣: '方巾衣', 色: ['#6a5442', '#3f5668', '#7a3c34'] },
   ryukyuan: { 发: '高髻', 饰: '长簪', 衣: '宽衣', 色: ['#c8963c', '#3f6e86', '#a2543f'] },
 };
 
@@ -111,7 +113,7 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
   }
 
   // 3. 衣裳与衣袖褶皱
-  const 袖 = 扮.衣 === '紧身衣' ? 白布 : 衣;
+  const 袖 = 扮.衣 === '紧身衣' ? 白布 : 衣; // 方巾衣、短纱衣的袖子和衣身一样料
   const 袒肩 = 扮.衣 === '裹布';
   for (let y = 72; y < 128; y++) {
     const 半 = 肩宽(y);
@@ -264,6 +266,58 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
     };
     襟(-1, 98);
     襟(1, 127);
+  } else if (扮.衣 === '方巾衣') {
+    // 北美殖民地妇人：素呢长袖衣，肩上对折披一块白方巾，胸前用别针收住，腰下系白围裙
+    for (let y = 86; y < 128; y++) {
+      for (const s of [-1, 1]) p.put(cx + s * (15 - Math.min(3, Math.floor((y - 86) / 9))), y, 衣[1]!);
+      p.put(cx, y, 衣[2]!);
+    }
+    for (let y = 70; y < 105; y++) {
+      const 外 = y < 76 ? 8 + (y - 70) * 1.9 : y < 88 ? 19.5 + (y - 76) * 0.24 : 22 - (y - 88) * 1.24;
+      const 内 = Math.max(0, 6.5 - (y - 70) * 0.5);
+      for (let x = Math.ceil(cx - 外); x <= Math.floor(cx + 外); x++) {
+        const d = Math.abs(x - cx);
+        if (d < 内) { p.put(x, y, 水彩挑(肤, 0.7 - d * 0.02, x, y)); continue; }
+        const 折 = Math.sin((d + y * 0.72) * 0.62) * 0.07;
+        p.put(x, y, d > 外 - 1.2 ? 白布[3]! : d < 内 + 1.2 ? 白布[4]! : 水彩挑(白布, 0.88 - ((x - cx) / 24) * 0.14 + 折 - (x === cx ? 0.3 : 0), x, y));
+      }
+    }
+    填矩(p, cx - 1, 84, 3, 3, hex('#8c8e92'));
+    p.put(cx - 1, 84, hex('#eef0f0'));
+    for (let y = 110; y < 128; y++) {
+      const 半 = 13 + (y - 110) * 0.12;
+      for (let x = Math.ceil(cx - 半); x <= cx + 半; x++) p.put(x, y, y < 112 ? 白布[3]! : 水彩挑(白布, 0.82 - ((x - cx) / 半) * 0.14 - ((x + 96) % 5 === 0 ? 0.16 : 0), x, y));
+    }
+  } else if (扮.衣 === '短纱衣') {
+    // 望加锡妇人：圆领短袖的薄纱衣，隐约透出里头的布；腰下格子纱笼，胳膊露着，戴一圈金镯
+    const 线 = 老 ? hex('#cfc6ae') : hex('#ecd79a');
+    for (let y = 72; y < 128; y++) {
+      const 半 = 肩宽(y);
+      for (let x = Math.ceil(cx - 半); x <= cx + 半; x++) {
+        const nx = (x - cx) / 半, 臂 = Math.abs(x - cx) > 18;
+        if (臂 && y > 103) p.put(x, y, y > 112 && y < 116 ? (y === 113 ? 亮金 : y === 115 ? 暗金 : 金) : 水彩挑(肤, 0.66 - nx * 0.14 - Math.abs(nx) * 0.22, x, y));
+        else if (!臂 && y > 86 && y < 112) p.put(x, y, mix(p.get(x, y), 饰带[2]!, 0.24 + ((x + y) % 2) * 0.06)); // 纱底下透出的深色
+        else if (臂 && y > 88) p.put(x, y, mix(p.get(x, y), 肤[4]!, 0.3 + ((x + y) % 2) * 0.08));
+        if (臂 && y === 103) p.put(x, y, 衣[8]!);
+      }
+      if (y > 100) for (const s of [-1, 1]) p.put(cx + s * 18, y, 衣[1]!);
+    }
+    for (let y = 72; y < 81; y++) {
+      const 半 = 11 * Math.sqrt(Math.max(0, 1 - ((y - 72) / 9) ** 2));
+      for (let x = Math.ceil(cx - 半); x <= cx + 半; x++) p.put(x, y, 水彩挑(肤, 0.7 - Math.abs(x - cx) * 0.018, x, y));
+    }
+    for (let i = -11; i <= 11; i++) 填矩(p, cx + i, 72 + Math.round(9 * Math.sqrt(1 - (i / 11.5) ** 2)), 1, 2, 衣[8]!);
+    // 细金链坠一枚圆片
+    for (let i = -8; i <= 8; i++) p.put(cx + i, 82 + Math.round(6 * (1 - (i / 8) ** 2)), i % 2 ? 金 : 亮金);
+    画椭(p, cx, 90, 2.8, 2.8, (_x, _y, nx, ny) => (nx + ny < 0 ? 亮金 : 金));
+    const 纱笼 = 水彩带(主[0] > 主[2] + 40 ? ['#1e2c42', '#38527a', '#6c8ab0'] : ['#4c1a1a', '#8e3630', '#bc6a56']);
+    for (let y = 110; y < 128; y++) {
+      const 半 = 17 + (y - 110) * 0.08;
+      for (let x = Math.ceil(cx - 半); x <= cx + 半; x++) {
+        const a = (x + 96) % 9, b = y % 9;
+        p.put(x, y, y === 110 ? 衣[1]! : a === 0 || b === 0 ? 线 : 水彩挑(纱笼, 0.68 - ((x - cx) / 半) * 0.18 - (a < 5 !== b < 5 ? 0.22 : 0), x, y));
+      }
+    }
   } else if (扮.衣 === '长袍') {
     for (let y = 73; y < 128; y++) {
       const 半 = y < 86 ? 9 : 7;
@@ -345,7 +399,7 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
       p.put(x, y, 水彩挑(肤, 0.74 - nx * 0.14 - ny * 0.12 + cheekLight - rimShade, x, y));
     }
   }
-  if (!蒙头) {
+  if (!蒙头 && 扮.饰 !== '软帽') {
     for (const s of [-1, 1]) {
       画椭(p, cx + s * 17, 47, 2.5, 4.2, () => (s < 0 ? 肤[5]! : 肤[3]!));
       填矩(p, cx + s * 17 - (s < 0 ? 1 : 0), 52, 2, 3, 老 ? 肤暗 : 金);
@@ -521,6 +575,31 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
       }
     }
     for (let x = cx - 18; x <= cx + 18; x++) p.put(x, Math.round(26 + (Math.abs(x - cx) / 21) * 14), 饰带[5]!);
+  } else if (扮.饰 === '软帽') {
+    // 贴头的白麻软帽：包住两耳，帽边一道细褶，带子系在颏下
+    画椭(p, cx, 36, 21.5, 25, (x, y, nx, ny) => {
+      const 内 = ((x - cx) / 16.4) ** 2 + ((y - 49) / 22) ** 2 < 1;
+      return 内 || y > 58 ? null : 水彩挑(白布, 0.9 - nx * 0.16 - Math.abs(nx) * 0.2 - Math.max(0, ny) * 0.1 - (y < 24 && (x + y * 2 + 96) % 9 === 0 ? 0.12 : 0), x, y);
+    });
+    for (let a = -0.36; a < 3.5; a += 0.02) {
+      const x = Math.round(cx + Math.cos(a) * 17.2), y = Math.round(49 - Math.sin(a) * 23);
+      if (y < 58) p.put(x, y, (x + y + 96) % 3 === 0 ? 白布[4]! : 白布[8]!);
+      const u = Math.round(cx + Math.cos(a) * 19), v = Math.round(49 - Math.sin(a) * 25.4);
+      if (v < 58) p.put(u, v, 白布[3]!);
+    }
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) 填矩(p, Math.round(cx + s * (16.5 - i * 1.7)), 58 + i, 2, 1, 白布[s < 0 ? 7 : 5]!);
+    for (const s of [-1, 1]) { 画椭(p, cx + s * 3, 68, 3, 1.8, () => 白布[s < 0 ? 8 : 6]!); for (let i = 0; i < 6; i++) p.put(cx + s * (1 + Math.floor(i / 2)), 70 + i, 白布[6]!); }
+  } else if (扮.饰 === '小梳') {
+    // 髻上插一把小金梳，鬓边两朵白茉莉，耳下一粒金坠
+    for (let x = cx - 8; x <= cx + 8; x++) {
+      const y = 17 + Math.round((x - cx) ** 2 / 30);
+      填矩(p, x, y, 1, 3, (x - cx + 48) % 3 === 0 ? 暗金 : 金);
+      p.put(x, y, 亮金);
+    }
+    for (const [dx, dy] of [[17, 36], [18, 42]] as const) {
+      for (const [a, b] of [[0, -2], [2, 0], [0, 2], [-2, 0]] as const) 画椭(p, cx + dx + a, dy + b, 1.7, 1.7, () => 白布[a + b < 0 ? 8 : 7]!);
+      p.put(cx + dx, dy, 亮金);
+    }
   } else if (扮.饰 === '花') {
     for (let x = cx - 9; x <= cx + 9; x++) 填矩(p, x, 14 + Math.round((x - cx) ** 2 / 22), 1, 7, (x - cx) % 3 === 0 ? 金 : hex('#5a3420'));
     for (const [dx, dy] of [[0, -3], [3, 0], [0, 3], [-3, 0]] as const) 画椭(p, cx + 16 + dx, 33 + dy, 2.6, 2.6, () => hex('#d03a34'));
@@ -573,7 +652,7 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
   };
   if (身份 === '酒保') {
     const x = cx + 20;
-    if (风格 === 'english' || 风格 === 'northern') {
+    if (风格 === 'english' || 风格 === 'northern' || 风格 === 'newworld') {
       const 锡 = 水彩带(['#5c6066', '#94989e', '#d5d8dc']);
       填矩(p, x + 7, 96, 4, 10, 锡[2]!);
       填矩(p, x + 7, 98, 2, 6, 衣[2]!);
@@ -583,7 +662,7 @@ export function 画女像(风格: 风格型, 身份: 身份型, 种子: number, 
       画椭(p, x, 91, 7.5, 3.6, () => hex('#fbf4e2'));
       画椭(p, x - 3, 89, 3, 2.4, () => hex('#ffffff'));
       手(x - 2, 111);
-    } else if (扮.衣 === '裹布') {
+    } else if (扮.衣 === '裹布' || 风格 === 'malay') {
       const 瓢 = 水彩带(['#6e4316', '#a8702e', '#d8a258']);
       画椭(p, x, 104, 9, 7, (px, py, nx) => (py < 103 ? null : 水彩挑(瓢, 0.76 - nx * 0.25, px, py)));
       填矩(p, x - 8, 102, 17, 2, hex('#f0e6cc'));

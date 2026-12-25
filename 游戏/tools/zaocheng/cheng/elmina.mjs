@@ -130,6 +130,9 @@ const 火 = (id, building, t, h = 2) => 城.props.push({ id, type: 'wall-torch',
 const 酋长 = 'wa-chief', 商 = 'wa-merchant', 渔 = 'wa-fisherman', 夫 = 'wa-porter', 贩 = 'wa-vendor', 妇 = 'wa-woman', 民 = 'wa-townsman', 孩 = 'wa-child';
 城.泊(37, 56).生(37.5, 46.5);
 城.信('xin-amsterdam', '阿姆斯特丹来的荷兰商人', 33, 47, 'nl-gentleman').信('xin-salvador', '萨尔瓦多来的船主', 41, 45, 'br-townsman', { palette: 'ochre' });
+城.信('xin-ouidah', '维达来的布商', 19, 44, 'yo-man', { palette: 'teal' });
+// 海滩东头，安静的一角：补网的老人，愿意说旧事（src/命运/旧事.ts）
+城.信('jiushi', '补网的老人', 67, 48, 'wa-townsman', { palette: 'olive' }).摆多('net-rack', [[68, 47]]).摆多('lantern', [[66, 46]]);
 城.块('matou', '码头', ['quay', 'work'], [[32, 44, 13, 5]])
   .块('shatan', '独木舟沙滩', ['quay', 'work'], [[46, 40, 18, 11]])
   .块('dashi', '大市场', ['market', 'plaza'], [[32, 20, 37, 5]])

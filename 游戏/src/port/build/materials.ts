@@ -50,6 +50,7 @@ export const MAT_DEFS = M({
   zellige: { tex: 'zellige' },
   // Swahili coast (styles/swahili.ts)
   coralRag: { tex: 'coralRag' },
+  bedrock: { tex: 'bedrock' },
   coralLime: { tex: 'coralLime' },
   salt: { tex: 'salt' },
   makuti: { tex: 'makuti' },

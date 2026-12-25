@@ -3,6 +3,7 @@
 // the public methods/fields below.
 import * as THREE from 'three';
 import { makeArt, type ArtSet } from '../art/placeholder';
+import { seasonalTrees, type TreeSeason } from '../art/trees2';
 import { Character, DEFAULT_HERO, loadHeroSheet, moveCharacter, worldFacing, type SpriteSheet } from '../character';
 import { Input } from '../input';
 import type { PortLayout } from '../port/layout';
@@ -177,6 +178,16 @@ export class App {
     this.placePlayer(opts.keepPlayer ?? true);
     this.emit('layout', { layout, stats, source: opts.source ?? 'set' });
     return stats;
+  }
+
+  private treeSeason: TreeSeason | null = null;
+  /** Show the seasonal trees (cherry, maple) as they look in this season: repaints their cells of the tree atlas, no rebuild. */
+  setTreeSeason(season: TreeSeason): void {
+    if (this.treeSeason === season) return;
+    this.treeSeason = season;
+    const tex = this.art.trees2, ctx = (tex.image as HTMLCanvasElement).getContext('2d')!;
+    for (const { x, y, pix } of seasonalTrees(season)) ctx.putImageData(new ImageData(new Uint8ClampedArray(pix.data), pix.w, pix.h), x, y);
+    tex.needsUpdate = true;
   }
 
   /** Load another port from the store and show it (player at its spawn). */

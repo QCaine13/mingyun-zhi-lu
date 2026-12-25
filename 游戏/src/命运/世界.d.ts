@@ -14,6 +14,13 @@ declare module '*/经济.mjs' {
   export function 年份(本体: 本体型, 世: 世型): number;
   export function 活货(本体: 本体型): string[];
 }
+declare module '*/打包.mjs' {
+  /** 压短的世界里，字对应的名字 */
+  export interface 名册 { 货序: string[][]; 名: string[]; 表?: string[] }
+  export function 打包<世>(世: 世, 怎么压?: { 合并?: boolean }): { 世: unknown; 册: 名册 };
+  export function 拆包<世>(世: 世, 册: 名册): 世;
+  export function 展价(文: string, 货序: string[][], 起?: number, 疏?: boolean): [Record<string, number>, number];
+}
 interface 本体型 {
   开始年: number;
   天气: Record<string, { 范围: [number, number, number, number]; 月: number[]; 常见: number }>;

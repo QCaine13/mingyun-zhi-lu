@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "mk-merchant",
+  "label": "望加锡船主",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [4, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "短外衣、格子纱笼，头巾折出尖角，腰带里插一把短剑。"
+}

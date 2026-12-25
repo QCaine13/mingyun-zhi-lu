@@ -34,7 +34,9 @@
     "japanese": { "absent": true },
     "french": { "absent": true },
     "korean": { "absent": true },
-    "ryukyuan": { "absent": true }
+    "ryukyuan": { "absent": true },
+    "malay": { "absent": true },
+    "newworld": { "absent": true }
   },
   "budget": { "triangles": 160 },
   "notes": "马拉巴尔的寺庙水池（kulam）：红土石砌的方池，四面两级台阶下到水面，矮池沿。占 3×3 格、挡路、不挡视线。只用于印度风格的港口（别的风格不存在）。摆在寺庙或清真寺旁边。"

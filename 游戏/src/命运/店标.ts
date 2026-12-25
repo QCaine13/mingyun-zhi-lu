@@ -14,7 +14,7 @@ export const 店图 = (b: { id: string; kind: string; name?: string }, 城: 城�
   const 名 = b.name ?? '';
   if (名.includes('咖啡') && b.kind === 'tavern') return '咖啡';
   if (/茶/.test(名) && b.kind === 'tavern') return '茶';
-  if (名.includes('骡')) return null; // 没有骡子的图，别拿骆驼顶
+  if (名.includes('骡')) return '骡';
   if (b.kind === 'market' && /船[坞厂]/.test(名)) return 类图.shipyard ?? null; // 石拱船坞
   return 类图[b.kind] ?? null;
 };
@@ -48,6 +48,22 @@ const 特色牌: Record<string, Record<string, string>> = {
   江户: { kezhan: '旅笼', liangti: '两替', mitang: '米问屋', yanpu: '盐问屋', wufu: '越后屋', wuju: '刀具屋', muchang: '木场', chayan: '茶烟屋' },
   那霸: { kezhan: '渡地宿', paosheng: '泡盛', heitang: '黑糖屋', hongxing: '绸布屋', miyan: '米盐屋', tanghuo: '唐货屋', tiemu: '铁木屋' },
   釜山: { kezhan: '客主', jiumu: '酒幕', mianbu: '棉布铺', sihang: '丝行', migu: '米谷铺', piwu: '皮木铺', kaishi: '开市厅' },
+  波士顿: { kezhan: 'GREEN DRAGON', yuyan: 'FISH & SALT', weigan: 'MASTS', tiejiang: 'ANCHORS', bujing: 'WHALEMEN', yanghuo: 'CLOCKS & GLASS', buhang: 'WOOLLENS', pihuo: 'DEERSKINS', zhengong: 'TOWN HOUSE', jiuguan: 'BLUE ANCHOR', duiqian: 'PINE SHILLINGS', yucang: 'SALT COD' },
+  纽约: { kezhan: 'WHITE HORSE', mianfen: 'FLOUR', jiuyan: 'MADEIRA', pihuo: 'FURS', tiepu: 'IRON & COPPER', yancao: 'TOBACCO', helan: 'DELFT & CLOTH', jiuguan: 'THE CODFISH', shizheng: 'CITY HALL' },
+  查尔斯顿: { kezhan: 'HALF MOON', pizhan: 'DEERSKINS', mitang: 'RICE & SUGAR', shihai: 'AMBERGRIS', tieqi: 'GUNS & BRASS', faguo: 'LA ROCHELLE', jiuguan: 'LIVE OAK', micang: 'RICE BARN' },
+  阿卡普尔科: { kezhan: 'LOS ARRIEROS', jiupeng: 'VINO DE COCO', luozhan: 'RECUAS', chuanzhan: 'LA NAO', dafan: 'FERIA DE MANILA', dianlan: 'AÑIL', zhenzhu: 'PERLAS', liangjiu: 'MAIZ & VINOS', pimu: 'ARREOS' },
+  卡塔赫纳: { kezhan: 'LA PUERTA', jinpu: 'ORO', shuiyin: 'AZOGUE', liangshi: 'MAIZ & SAL', pimu: 'CUEROS', chouduan: 'SEDAS', yanzhuan: 'TABACO', tiepu: 'HERRERO', qiaotou: 'EL PUENTE' },
+  利马: { kezhan: 'MERCADERES', jiuhang: 'VINOS DE ICA', liangshi: 'PAPAS & MAIZ', yangtuo: 'ALPACA', tongjiang: 'COBRE', shuiyin: 'AZOGUE', zhenzhu: 'PERLAS & ORO', pimu: 'CUEROS', yancao: 'TABACO', zaobi: 'CASA DE MONEDA', qiqia: 'CHICHERÍA' },
+  累西腓: { kezhan: 'O ARRECIFE', tanghang: 'AÇÚCAR', liangjiu: 'VINHOS & SAL', muliao: 'PAU BRASIL', xiangzhi: 'BÁLSAMO', huazhuan: 'AZULEJOS', tongtie: 'FERRAGENS', jiuguan: 'CACHAÇA', tangcang: 'TRAPICHE' },
+  里约热内卢: { kezhan: 'RUA DIREITA', jiuguan: 'A GUANABARA', jinsha: 'OURO', tieqi: 'FERRAGENS', liangrou: 'CARNE SECA', pimu: 'COUROS', yanzhuan: 'TABACO' },
+  维达: { kezhan: 'GUEST HOUSE', bushi: 'ALLADA CLOTH', liangyan: 'GRAIN & SALT', xiangya: 'IVORY & GOLD', yancao: 'BAHIA TOBACCO', tieqi: 'HOES & KNIVES', jiupeng: 'PALM WINE', zhoupeng: 'CANOES' },
+  罗安达: { kezhan: 'CIDADE BAIXA', yanyan: 'SAL', xiangya: 'MARFIM', liangjiu: 'VINHOS', pimu: 'COUROS', zahuo: 'TABACO', jiuguan: 'A ILHA', qianzhuang: 'ZIMBO', chuanpeng: 'CANOAS' },
+  开普敦: { kezhan: 'DE UITKIJK', jiuzhuang: 'WIJN', caiyuan: 'GROENTEN', yangmao: 'WOL & LAKEN', piyan: 'HUIDEN & TABAK', gongsi: 'V.O.C.', xiangya: 'IVOOR', tiejiang: 'SMID', jiuguan: 'DE ZUIDOOSTER' },
+  蒙巴萨: { kezhan: 'THREE MASTS', kafei: 'KAHAWA', xiangya: 'IVORY', jintie: 'GOLD & IRON', hongshu: 'MANGROVE POLES', liangtang: 'GRAIN & SUGAR', bupu: 'GUJARAT CLOTH', xiangka: 'SPICE & COFFEE', chuanpeng: 'SEWN BOATS' },
+  桑给巴尔: { kezhan: 'PALM SHADE', yezi: 'MADAFU', shuzhi: 'COPAL', daotang: 'RICE & SUGAR', xiangya: 'IVORY', kadian: 'COFFEE & INDIGO', ganbu: 'POLES & CLOTH', chuanpeng: 'DHOWS' },
+  开罗: { kezhan: 'BULAQ KHAN', yinhua: 'PRINTED COTTON', gucang: 'GRANARY', hanhali: 'KHAN KHALILI', kafei: 'COFFEE KHAN', xiangyao: 'INDIGO', pimu: 'HIDES & TIMBER', tongjiang: 'COPPERSMITHS', zaofang: 'SOAP', kafeiguan: 'STORYTELLER', chuanchang: 'NILE BOATS' },
+  突尼斯: { kezhan: 'SEA GATE KHAN', hongmao: 'CHECHIA', liangyan: 'GRAIN & SALT', simao: 'SILK & WOOL', xiangyao: 'DYES', pihuo: 'LEATHER', shanhu: 'CORAL', kayan: 'COFFEE & TOBACCO' },
+  达尔文: { kezhan: 'LONGHOUSE', haishen: 'TREPANG', mipeng: 'RICE & SUGAR', tiebu: 'AXES & CLOTH', ciyan: 'BOWLS & TOBACCO', beike: 'PEARL SHELL', buchuan: 'BOATS MENDED' },
   长崎: {
     kezhan: '扇屋',
     jiuwu: '居酒屋',

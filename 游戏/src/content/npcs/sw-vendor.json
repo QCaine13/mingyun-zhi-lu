@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sw-vendor",
+  "label": "斯瓦希里小贩",
+  "kind": "person",
+  "speed": 1.1,
+  "pause": [3, 9],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "头上顶着果筐的小贩，也有包头巾、顶筐的妇人。"
+}

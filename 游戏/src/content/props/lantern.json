@@ -20,7 +20,9 @@
     "japanese": {},
     "french": {},
     "korean": {},
-    "ryukyuan": {}
+    "ryukyuan": {},
+    "malay": {},
+    "newworld": {}
   },
   "glyph": "*",
   "notes": "路灯：铁杆 + 玻璃灯头，入夜点亮并进入灯池（src/port/build/styles 的 lantern）。外形由风格包画：伊比利亚铁灯 / 阿拉伯镂空铜灯。"

@@ -56,6 +56,13 @@
 .信.近 { opacity: 1; z-index: 2; }
 .信.近 p { display: block; }
 
+.牌.旧, .牌.旧.近 { display: grid; justify-items: center; gap: 1px; padding: 4px 12px; font-size: 15px; background: #fffaf0; border-radius: 9px; }
+.牌.旧 small { display: none; font-size: 12px; font-weight: 700; color: #7a4b24; }
+.牌.旧.近 small { display: block; }
+.牌.旧 p { margin: 0; font-size: 17px; line-height: 1.6; width: max-content; max-width: 15em; text-align: left; }
+.牌.旧.说.近 { gap: 3px; padding: 8px 15px 6px; z-index: 5; }
+.牌.旧.说:not(.近) p { display: none; }
+
 .渡 { display: grid; gap: 4px; }
 .渡.近 { opacity: 1; z-index: 4; gap: 7px; pointer-events: auto; }
 .渡.多 { grid-template-columns: repeat(2, max-content); }
@@ -78,7 +85,9 @@
 .牌.入.近 { opacity: 1; font-size: 19px; padding: 5px 14px; }
 .牌.入 small, .牌 .进标 { display: none; font-size: 12px; color: #7a4b24; font-weight: 700; }
 .牌.近 .进标, .牌.入.近 small { display: inline-block; }
+.牌.铺.近 { cursor: pointer; }
 .牌.铺.近::after { content: "进入"; display: block; text-align: center; font-size: 12px; letter-spacing: .16em; color: #fff4d8; background: #6b4322; padding: 2px 6px; }
+.牌.铺.近:hover::after { background: #8a5a30; }
 .牌.小.近 { gap: 6px; padding: 4px 10px 4px 5px; font-size: 17px; }
 .牌.小.近::after { content: "进入"; font-size: 13px; color: #6b4322; }
 
@@ -112,7 +121,7 @@
 .格.赚 { box-shadow: 0 0 0 3px #f0bd4c inset; }
 .层 .格:focus-visible { outline: 2px solid #fff6dc; }
 
-.话 { position: absolute; left: 50%; top: 15%; transform: translateX(-50%); max-width: min(30em, 84vw); padding: 9px 22px; background: #1b120cd0; color: #fff1d6; font-size: 20px; line-height: 1.5; text-align: center; opacity: 0; transition: opacity .5s; }
+.话 { position: absolute; left: 50%; top: 15%; transform: translateX(-50%); max-width: min(30em, 84vw); padding: 9px 22px; background: #1b120cd0; color: #fff1d6; font-size: 20px; line-height: 1.5; text-align: center; white-space: pre-line; text-wrap: pretty; opacity: 0; transition: opacity .5s; }
 .话.亮 { opacity: 1; }
 .幕 { position: fixed; inset: 0; z-index: 10; background: #0d0a09; color: #f0deb8; display: grid; place-items: center; transition: opacity .85s; font: 500 28px/1.6 "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: .16em; }
 .幕.速 { transition: opacity .24s; }

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "sw-merchant",
+  "label": "斯瓦希里商人",
+  "kind": "person",
+  "speed": 1.2,
+  "pause": [4, 10],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "长袍外套深色背心，缠头，腰间插一把弯刀的东非商人。"
+}

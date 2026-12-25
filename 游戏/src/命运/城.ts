@@ -4,7 +4,7 @@ export interface 城型 {
   /** 方案定了、图还没造好：先不给玩家看见 */
   未造?: true;
   /** 内陆的城：船停在哪座真正的港口，下船以后、上船以前这段路怎么走（写在幕布上） */
-  外港?: { 名: string; 进城: string; 出城: string; /** 这段路跟骆驼走；不写就是换小船 */ 驼?: true };
+  外港?: { 名: string; 进城: string; 出城: string; /** 这段路跟着什么牲口走；不写就是换小船 */ 牲口?: '驼' | '骡' };
   /** 楼的 id → 这家卖什么（牌子上按这个次序排）。同一行的货只在一家，分法在 行当.ts */
   铺: Record<string, string[]>;
   /** 名产作坊：只卖自己做的那一样，不受“一行一家”管。一城最多一家 */
@@ -24,13 +24,13 @@ export const 方案: Record<string, 城型> = {
     铺: { mipu: ['粮食', '蔗糖'], buhang: ['生丝', '棉花', '羊毛', '绸缎', '印花棉布', '花树帐', '呢绒'], chuan: ['铁', '铜', '黄铜', '铁器'], mianhang: ['木材', '鹿皮'], chahang: ['茶', '丁香'], nawab: ['金刚石', '珍珠'], huozhan: ['白瓷', '水晶杯', '自鸣钟'] }, // 大颗的石头先归地方官，要到官邸去买
   },
   伦敦: {
-    港: 'london', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 马德拉斯: 'xin-yin', 阿勒颇: 'xin-lie', 阿姆斯特丹: 'xin-amsterdam', 斯德哥尔摩: 'xin-stockholm', 里斯本: 'xin-lisbon', 布里斯托尔: 'xin-bristol', 巴黎: 'xin-paris', 丰沙尔: 'xin-funchal', 哥德堡: 'xin-gothenburg' },
+    港: 'london', 栈: 'kezhan', 信: { 泉州: 'xin-ke', 马德拉斯: 'xin-yin', 阿勒颇: 'xin-lie', 阿姆斯特丹: 'xin-amsterdam', 斯德哥尔摩: 'xin-stockholm', 里斯本: 'xin-lisbon', 布里斯托尔: 'xin-bristol', 巴黎: 'xin-paris', 丰沙尔: 'xin-funchal', 哥德堡: 'xin-gothenburg', 波士顿: 'xin-boston' },
     名产: 'guild',
     铺: { mipu: ['粮食', '蔗糖', '海盐', '葡萄酒'], buhang: ['生丝', '羊毛', '绸缎', '绣品', '印花棉布', '花树帐'], guild: ['呢绒'], mianhang: ['铁', '铜', '黄铜', '铁器', '火枪', '火炮'], ware1: ['木材', '焦油', '煤', '鹿皮'], chahang: ['茶'], bank: ['金刚石'], exch: ['白瓷', '水晶杯', '自鸣钟', '花砖', '月桂皂'] },
   },
   // 英国的港从伦敦往外排：越远，铺子越少、货越少（tests/shili.test.ts 看着）
   布里斯托尔: {
-    港: 'bristol', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 里斯本: 'xin-lisbon', 利物浦: 'xin-liverpool', 波尔图: 'xin-porto' },
+    港: 'bristol', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 里斯本: 'xin-lisbon', 利物浦: 'xin-liverpool', 波尔图: 'xin-porto', 查尔斯顿: 'xin-charleston' },
     名产: 'tongfang',
     铺: { tangliang: ['粮食', '蔗糖', '葡萄酒'], buhang: ['羊毛', '呢绒'], qiangpu: ['铁', '铜', '铁器', '火枪'], tongfang: ['黄铜'], muliao: ['木材'], yancao: ['烟草'], yanghuo: ['水晶杯', '花砖'] },
   },
@@ -52,18 +52,18 @@ export const 方案: Record<string, 城型> = {
     铺: { tangjiu: ['粮食', '葡萄酒', '蔗糖'], yancang: ['海盐'], buhang: ['生丝', '羊毛', '呢绒'], tiejiang: ['铁', '铁器', '黄铜', '火枪'], muliao: ['木材', '鹿皮'], yaocai: ['水银', '靛蓝', '丁香', '烟草'], zahuo: ['地图册', '花砖', '水晶杯', '象牙', '琥珀'] },
   },
   马赛: {
-    港: 'marseille', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 阿勒颇: 'xin-aleppo', 巴塞罗那: 'xin-barcelona' },
+    港: 'marseille', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 阿勒颇: 'xin-aleppo', 巴塞罗那: 'xin-barcelona', 开罗: 'xin-cairo' },
     名产: 'nifang',
     铺: { jiuliang: ['粮食', '葡萄酒', '蔗糖'], sihang: ['生丝', '羊毛', '绸缎', '印花棉布'], nifang: ['呢绒'], tiemu: ['铁', '铁器', '刀剑', '木材'], yaocai: ['水银', '靛蓝', '烟草'], yanghuo: ['月桂皂', '花砖', '水晶杯'] },
   },
   阿勒颇: {
     港: 'aleppo', 栈: 'kezhan', 信: { 伦敦: 'xin-ying', 马斯喀特: 'xin-tuo', 威尼斯: 'xin-venice', 君士坦丁堡: 'xin-constantinople', 马赛: 'xin-marseille' },
-    外港: { 名: '伊斯肯德伦', 进城: '换上骆驼，翻过山，往阿勒颇。', 出城: '跟着驼队下山，到伊斯肯德伦上船。', 驼: true },
+    外港: { 名: '伊斯肯德伦', 进城: '换上骆驼，翻过山，往阿勒颇。', 出城: '跟着驼队下山，到伊斯肯德伦上船。', 牲口: '驼' },
     名产: 'zaofang',
     铺: { liangshi: ['粮食'], bushi: ['生丝', '棉花', '羊毛', '绸缎', '印花棉布', '呢绒', '地毯'], tiejiang: ['铁', '铁器', '刀剑'], tuozhan: ['木材'], yingguan: ['水晶杯', '玻璃镜'], zaofang: ['月桂皂'] },
   },
   阿姆斯特丹: {
-    港: 'amsterdam', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 但泽: 'xin-danzig', 里窝那: 'xin-livorno', 埃尔米纳: 'xin-elmina', 巴达维亚: 'xin-batavia', 南特: 'xin-nantes', 鹿特丹: 'xin-rotterdam', 马拉加: 'xin-malaga', 卑尔根: 'xin-bergen', 里加: 'xin-riga', 柯尼斯堡: 'xin-konigsberg' },
+    港: 'amsterdam', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 但泽: 'xin-danzig', 里窝那: 'xin-livorno', 埃尔米纳: 'xin-elmina', 巴达维亚: 'xin-batavia', 南特: 'xin-nantes', 鹿特丹: 'xin-rotterdam', 马拉加: 'xin-malaga', 卑尔根: 'xin-bergen', 里加: 'xin-riga', 柯尼斯堡: 'xin-konigsberg', 开普敦: 'xin-cape-town' },
     名产: 'yinfang',
     铺: { 'cang-1': ['粮食', '蔗糖', '葡萄酒'], buhang: ['生丝', '羊毛', '呢绒', '印花棉布'], qiangjiang: ['铁', '铜', '铁器', '火枪'], 'cang-2': ['木材', '焦油', '鹿皮'], xiangliao: ['丁香'], zhubao: ['红珊瑚', '琥珀', '象牙', '金砂', '水晶杯'], yinfang: ['地图册'] },
   },
@@ -113,7 +113,7 @@ export const 方案: Record<string, 城型> = {
     铺: { liangyan: ['粮食', '海盐', '葡萄酒', '蔗糖'], buyan: ['羊毛', '呢绒'], tieqi: ['铁', '铜', '铁器'], pimu: ['木材', '鹿皮'], yancao: ['烟草'] },
   },
   里斯本: {
-    港: 'lisbon', 栈: 'estalagem-corpo-santo', 信: { 伦敦: 'xin-london', 加的斯: 'xin-cadiz', 萨尔瓦多: 'xin-salvador', 布里斯托尔: 'xin-bristol', 米德尔堡: 'xin-middelburg', 波尔图: 'xin-porto', 丰沙尔: 'xin-funchal' },
+    港: 'lisbon', 栈: 'estalagem-corpo-santo', 信: { 伦敦: 'xin-london', 加的斯: 'xin-cadiz', 萨尔瓦多: 'xin-salvador', 布里斯托尔: 'xin-bristol', 米德尔堡: 'xin-middelburg', 波尔图: 'xin-porto', 丰沙尔: 'xin-funchal', 波士顿: 'xin-boston', 累西腓: 'xin-recife' },
     名产: 'loja-especiarias',
     铺: { 'ribeira-velha': ['粮食', '蔗糖', '海盐', '葡萄酒'], 'armazem-cais-2': ['铁', '黄铜', '铁器', '火枪'], 'armazem-cais-1': ['木材', '巴西木'], 'casa-da-india': ['烟草', '水银'], 'loja-ourives': ['金砂', '琥珀'], 'confraria-mercadores': ['水晶杯'], 'loja-especiarias': ['花砖'] },
   },
@@ -124,12 +124,12 @@ export const 方案: Record<string, 城型> = {
     铺: { jiuku: ['葡萄酒'], tangliang: ['粮食', '蔗糖', '海盐'], tiemu: ['铁', '铁器', '木材'], buhang: ['呢绒', '羊毛'], yaoyan: ['烟草', '水银'], yanghuo: ['花砖', '水晶杯'] },
   },
   丰沙尔: {
-    港: 'funchal-1700', 栈: 'kezhan', 信: { 里斯本: 'xin-lisbon', 伦敦: 'xin-london', 萨尔瓦多: 'xin-salvador' },
+    港: 'funchal-1700', 栈: 'kezhan', 信: { 里斯本: 'xin-lisbon', 伦敦: 'xin-london', 萨尔瓦多: 'xin-salvador', 纽约: 'xin-new-york' },
     名产: 'jiucang',
     铺: { jiucang: ['葡萄酒'], liangtang: ['粮食', '蔗糖', '海盐'], chuanju: ['木材', '巴西木', '铁器'], yancao: ['烟草'], yanghuo: ['花砖', '水晶杯', '呢绒'] },
   },
   加的斯: {
-    港: 'cadiz', 栈: 'taberna', 信: { 里斯本: 'xin-lisbon', 里窝那: 'xin-livorno', 韦拉克鲁斯: 'xin-veracruz', 哈瓦那: 'xin-havana', 南特: 'xin-nantes', 马赛: 'xin-marseille', 马拉加: 'xin-malaga', 热那亚: 'xin-genoa' },
+    港: 'cadiz', 栈: 'taberna', 信: { 里斯本: 'xin-lisbon', 里窝那: 'xin-livorno', 韦拉克鲁斯: 'xin-veracruz', 哈瓦那: 'xin-havana', 南特: 'xin-nantes', 马赛: 'xin-marseille', 马拉加: 'xin-malaga', 热那亚: 'xin-genoa', 卡塔赫纳: 'xin-cartagena' },
     名产: 'almacen-2',
     铺: { lonja: ['粮食', '蔗糖', '海盐', '葡萄酒'], tienda: ['铁', '铁器'], 'almacen-1': ['木材'], aduana: ['胭脂虫红', '靛蓝', '烟草'], 'almacen-2': ['水银'], banco: ['红珊瑚'], consulado: ['花砖', '生丝', '绸缎'] },
   },
@@ -145,7 +145,7 @@ export const 方案: Record<string, 城型> = {
     铺: { qiangpu: ['火枪'], tiemu: ['铁', '铁器', '木材'], buhang: ['呢绒', '羊毛', '生丝'], jiuliang: ['粮食', '葡萄酒', '海盐'], yaoyan: ['水银', '烟草'] },
   },
   里窝那: {
-    港: 'livorno', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 阿姆斯特丹: 'xin-amsterdam', 君士坦丁堡: 'xin-constantinople', 热那亚: 'xin-genoa', 那不勒斯: 'xin-naples', 士麦那: 'xin-smyrna' },
+    港: 'livorno', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 阿姆斯特丹: 'xin-amsterdam', 君士坦丁堡: 'xin-constantinople', 热那亚: 'xin-genoa', 那不勒斯: 'xin-naples', 士麦那: 'xin-smyrna', 突尼斯: 'xin-tunis' },
     铺: { liangshi: ['粮食', '海盐', '葡萄酒'], sihang: ['生丝', '羊毛', '绸缎', '地毯', '呢绒'], jiuku: ['铁', '铜', '铁器'], muliao: ['木材'], yaohang: ['水银'], shanhu: ['红珊瑚'], zahuo: ['地图册', '烟草'] },
   },
   // 意大利诸邦从里窝那往外排：那不勒斯把丝运上来，热那亚织成天鹅绒，再卖给加的斯
@@ -176,7 +176,7 @@ export const 方案: Record<string, 城型> = {
     铺: { jiucang: ['葡萄酒'], liangyan: ['粮食', '海盐', '烟草'], zahuo: ['羊毛', '呢绒', '地毯', '铁器', '刀剑'] },
   },
   君士坦丁堡: {
-    港: 'constantinople', 栈: 'kezhan', 信: { 里窝那: 'xin-livorno', 威尼斯: 'xin-venice', 阿勒颇: 'xin-aleppo', 摩卡: 'xin-mocha', 科孚: 'xin-corfu', 士麦那: 'xin-smyrna', 萨洛尼卡: 'xin-salonica' },
+    港: 'constantinople', 栈: 'kezhan', 信: { 里窝那: 'xin-livorno', 威尼斯: 'xin-venice', 阿勒颇: 'xin-aleppo', 摩卡: 'xin-mocha', 科孚: 'xin-corfu', 士麦那: 'xin-smyrna', 萨洛尼卡: 'xin-salonica', 开罗: 'xin-cairo' },
     外港: { 名: '特内多斯', 进城: '换小船等南风，过了达达尼尔，进金角湾。', 出城: '坐小船出金角湾，到特内多斯上大船。' },
     名产: 'ditan',
     铺: { liangshi: ['粮食', '葡萄酒'], maohang: ['生丝', '羊毛', '绸缎', '呢绒'], ditan: ['地毯'], tiejiang: ['铁', '铜', '铁器', '火枪', '火炮'], huozhan: ['木材'], aiji: ['咖啡', '烟草'], zahuo: ['玻璃镜', '月桂皂', '红珊瑚'] },
@@ -193,25 +193,25 @@ export const 方案: Record<string, 城型> = {
     铺: { cunni: ['呢绒'], maohang: ['羊毛', '绸缎', '地毯'], liangshi: ['粮食', '葡萄酒'], yancang: ['烟草'], zahuo: ['月桂皂', '刀剑'] },
   },
   摩卡: {
-    港: 'mocha', 栈: 'kezhan', 信: { 苏拉特: 'xin-surat', 马斯喀特: 'xin-muscat', 君士坦丁堡: 'xin-constantinople' },
+    港: 'mocha', 栈: 'kezhan', 信: { 苏拉特: 'xin-surat', 马斯喀特: 'xin-muscat', 君士坦丁堡: 'xin-constantinople', 桑给巴尔: 'xin-zanzibar', 开罗: 'xin-cairo' },
     铺: { liangshi: ['粮食'], mutie: ['铁', '铁器', '木材'], ruxiang: ['乳香', '靛蓝'], kafei: ['咖啡'], xiangya: ['象牙', '印花棉布'] },
   },
   马斯喀特: {
-    港: 'muscat', 栈: 'kezhan', 信: { 摩卡: 'xin-mocha', 苏拉特: 'xin-surat', 阿勒颇: 'xin-aleppo' },
+    港: 'muscat', 栈: 'kezhan', 信: { 摩卡: 'xin-mocha', 苏拉特: 'xin-surat', 阿勒颇: 'xin-aleppo', 蒙巴萨: 'xin-mombasa' },
     铺: { liangshi: ['粮食'], buhang: ['印花棉布'], chuanchang: ['铁', '铁器', '木材'], ruxiang: ['乳香', '靛蓝'], kafei: ['咖啡'], xiangya: ['象牙'] },
   },
   苏拉特: {
-    港: 'surat', 栈: 'kezhan', 信: { 摩卡: 'xin-mocha', 马斯喀特: 'xin-muscat', 马德拉斯: 'xin-coromandel', 巴达维亚: 'xin-batavia' },
+    港: 'surat', 栈: 'kezhan', 信: { 摩卡: 'xin-mocha', 马斯喀特: 'xin-muscat', 马德拉斯: 'xin-coromandel', 巴达维亚: 'xin-batavia', 蒙巴萨: 'xin-mombasa' },
     名产: 'dianlan',
     铺: { liangshi: ['粮食', '蔗糖'], mianhang: ['棉花', '印花棉布'], chuanwu: ['铁', '铁器'], huozhan: ['木材'], xiangliao: ['丁香', '乳香', '咖啡'], dianlan: ['靛蓝'], zhubao: ['金刚石', '象牙'], shangguan: ['白瓷'] },
   },
   巴达维亚: {
-    港: 'batavia', 栈: 'kezhan', 信: { 苏拉特: 'xin-surat', 阿姆斯特丹: 'xin-amsterdam', 马德拉斯: 'xin-coromandel', 泉州: 'xin-fujian', 长崎: 'xin-nagasaki', 广州: 'xin-guangzhou' },
+    港: 'batavia', 栈: 'kezhan', 信: { 苏拉特: 'xin-surat', 阿姆斯特丹: 'xin-amsterdam', 马德拉斯: 'xin-coromandel', 泉州: 'xin-fujian', 长崎: 'xin-nagasaki', 广州: 'xin-guangzhou', 开普敦: 'xin-cape-town', 达尔文: 'xin-darwin' },
     名产: 'tanghang',
     铺: { liangshi: ['粮食'], tanghang: ['蔗糖'], buhang: ['生丝', '羊毛', '印花棉布'], chuanchang: ['铁', '铜', '铁器'], 'cang-2': ['木材'], xiangliao: ['丁香', '靛蓝'], zhubao: ['金刚石'], huaren: ['白瓷', '漆器', '地图册', '茶', '咖啡'] },
   },
   马尼拉: {
-    港: 'manila', 栈: 'kezhan', 信: { 马德拉斯: 'xin-coromandel', 泉州: 'xin-fujian' },
+    港: 'manila', 栈: 'kezhan', 信: { 马德拉斯: 'xin-coromandel', 泉州: 'xin-fujian', 阿卡普尔科: 'xin-acapulco', 达尔文: 'xin-darwin' },
     铺: { liangshi: ['粮食', '蔗糖'], balian: ['生丝', '绸缎'], chuanchang: ['铁', '铁器'], pihang: ['木材', '鹿皮'], zahuo: ['丁香'], zhenzhu: ['珍珠', '金刚石'], cihang: ['白瓷', '漆器', '水晶杯', '茶'] },
   },
   长崎: {
@@ -292,24 +292,108 @@ export const 方案: Record<string, 城型> = {
     铺: { mianbu: ['印花棉布', '绸缎'], sihang: ['生丝'], migu: ['粮食', '海盐', '烟草'], piwu: ['鹿皮', '木材'], kaishi: ['铜', '铁', '铁器', '漆器'] },
   },
   埃尔米纳: {
-    港: 'elmina', 栈: 'kezhan', 信: { 阿姆斯特丹: 'xin-amsterdam', 萨尔瓦多: 'xin-salvador' },
+    港: 'elmina', 栈: 'kezhan', 信: { 阿姆斯特丹: 'xin-amsterdam', 萨尔瓦多: 'xin-salvador', 维达: 'xin-ouidah' },
     名产: 'jinsha',
     铺: { liangshi: ['粮食', '蔗糖', '葡萄酒'], baolei: ['羊毛', '呢绒'], tieqi: ['铁'], xiangya: ['木材', '巴西木', '象牙'], zahuo: ['烟草'], jinsha: ['金砂'] },
   },
   萨尔瓦多: {
-    港: 'salvador', 栈: 'kezhan', 信: { 里斯本: 'xin-lisbon', 埃尔米纳: 'xin-elmina', 丰沙尔: 'xin-funchal' },
+    港: 'salvador', 栈: 'kezhan', 信: { 里斯本: 'xin-lisbon', 埃尔米纳: 'xin-elmina', 丰沙尔: 'xin-funchal', 累西腓: 'xin-recife', 里约热内卢: 'xin-rio', 维达: 'xin-ouidah' },
     名产: 'tangcang',
     铺: { liangshi: ['粮食', '海盐', '葡萄酒'], tangcang: ['蔗糖'], tiepu: ['铁', '铁器'], mucang: ['木材', '巴西木'], yanhang: ['烟草'], zhubao: ['象牙', '金砂'], zahuo: ['花砖'] },
   },
   哈瓦那: {
-    港: 'havana', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 韦拉克鲁斯: 'xin-veracruz' },
+    港: 'havana', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 韦拉克鲁斯: 'xin-veracruz', 卡塔赫纳: 'xin-cartagena' },
     名产: 'tanghang',
     铺: { liangshi: ['粮食', '海盐', '葡萄酒'], tanghang: ['蔗糖'], chuanchang: ['铁', '铁器'], yindihang: ['胭脂虫红', '靛蓝', '水银', '木材'], yanhang: ['烟草'] },
   },
   韦拉克鲁斯: {
-    港: 'veracruz', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 哈瓦那: 'xin-havana' },
+    港: 'veracruz', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 哈瓦那: 'xin-havana', 阿卡普尔科: 'xin-acapulco' },
     名产: 'shuiyin',
     铺: { liangshi: ['粮食', '蔗糖', '海盐', '葡萄酒'], muliao: ['木材', '鹿皮', '铁'], yanzhi: ['胭脂虫红', '靛蓝'], shuiyin: ['水银'], tangyan: ['烟草'], zahuo: ['珍珠', '花砖'] },
+  },
+  // ── 非洲、美洲、澳洲：方案先定，图还在造 ──
+  波士顿: {
+    港: 'boston', 栈: 'kezhan', 信: { 伦敦: 'xin-london', 里斯本: 'xin-lisbon', 纽约: 'xin-new-york', 查尔斯顿: 'xin-charleston' },
+    名产: 'weigan',
+    铺: { yuyan: ['粮食', '海盐', '蔗糖', '葡萄酒'], weigan: ['木材'], tiejiang: ['铁', '铁器', '铜', '火枪'], bujing: ['琥珀', '烟草'], yanghuo: ['花砖', '水晶杯', '白瓷', '自鸣钟'], buhang: ['呢绒', '印花棉布'], pihuo: ['鹿皮'] },
+  },
+  纽约: {
+    港: 'new-york', 栈: 'kezhan', 信: { 波士顿: 'xin-boston', 丰沙尔: 'xin-funchal' },
+    名产: 'mianfen',
+    铺: { mianfen: ['粮食'], jiuyan: ['葡萄酒', '海盐'], pihuo: ['鹿皮', '木材', '巴西木'], tiepu: ['铁', '铜', '铁器'], yancao: ['烟草', '琥珀'], helan: ['花砖', '水晶杯', '白瓷', '呢绒', '羊毛', '印花棉布'] },
+  },
+  查尔斯顿: {
+    港: 'charleston', 栈: 'kezhan', 信: { 波士顿: 'xin-boston', 布里斯托尔: 'xin-bristol' },
+    名产: 'pizhan',
+    铺: { pizhan: ['鹿皮'], mitang: ['粮食', '蔗糖', '海盐', '葡萄酒'], shihai: ['琥珀', '木材'], tieqi: ['铁器', '铜', '黄铜', '火枪'], faguo: ['花砖', '水晶杯', '呢绒'] },
+  },
+  阿卡普尔科: {
+    港: 'acapulco', 栈: 'kezhan', 信: { 马尼拉: 'xin-manila', 韦拉克鲁斯: 'xin-veracruz', 利马: 'xin-lima' },
+    名产: 'dianlan',
+    铺: { dafan: ['绸缎', '生丝', '白瓷', '漆器'], dianlan: ['靛蓝'], zhenzhu: ['珍珠'], liangjiu: ['粮食', '蔗糖', '葡萄酒'], pimu: ['鹿皮', '铜', '铁器'] },
+  },
+  卡塔赫纳: {
+    港: 'cartagena', 栈: 'kezhan', 信: { 加的斯: 'xin-cadiz', 哈瓦那: 'xin-havana', 利马: 'xin-lima' },
+    名产: 'jinpu',
+    铺: { jinpu: ['金砂'], shuiyin: ['水银', '乳香', '靛蓝', '胭脂虫红'], liangshi: ['粮食', '蔗糖', '葡萄酒', '海盐'], pimu: ['鹿皮', '木材'], chouduan: ['绸缎', '生丝'], yanzhuan: ['烟草', '花砖'], tiepu: ['铁器'] },
+  },
+  利马: {
+    港: 'lima', 栈: 'kezhan', 信: { 卡塔赫纳: 'xin-cartagena', 阿卡普尔科: 'xin-acapulco', 里约热内卢: 'xin-rio' },
+    外港: { 名: '卡亚俄', 进城: '换上骡车，沿着白土路走两个时辰，进利马。', 出城: '坐骡车下到卡亚俄，上大船。', 牲口: '骡' },
+    名产: 'jiuhang',
+    铺: { jiuhang: ['葡萄酒'], liangshi: ['粮食', '蔗糖', '海盐'], yangtuo: ['羊毛', '绸缎'], tongjiang: ['铜', '铁器'], shuiyin: ['水银', '靛蓝', '胭脂虫红'], zhenzhu: ['珍珠', '金砂'], pimu: ['鹿皮', '木材', '巴西木'], yancao: ['烟草'] },
+  },
+  累西腓: {
+    港: 'recife', 栈: 'kezhan', 信: { 里斯本: 'xin-lisbon', 萨尔瓦多: 'xin-salvador', 罗安达: 'xin-luanda' },
+    名产: 'tanghang',
+    铺: { tanghang: ['蔗糖'], liangjiu: ['粮食', '葡萄酒', '海盐'], muliao: ['巴西木', '木材', '鹿皮'], xiangzhi: ['乳香', '烟草'], huazhuan: ['花砖'], tongtie: ['铁器'] },
+  },
+  里约热内卢: {
+    港: 'rio', 栈: 'kezhan', 信: { 利马: 'xin-lima', 萨尔瓦多: 'xin-salvador', 罗安达: 'xin-luanda' },
+    名产: 'jinsha',
+    铺: { jinsha: ['金砂'], tieqi: ['铁器'], liangrou: ['粮食', '蔗糖', '葡萄酒', '海盐'], pimu: ['鹿皮', '木材', '巴西木'], yanzhuan: ['烟草'] },
+  },
+  维达: {
+    港: 'ouidah', 栈: 'kezhan', 信: { 埃尔米纳: 'xin-elmina', 萨尔瓦多: 'xin-salvador' },
+    名产: 'bushi',
+    铺: { bushi: ['印花棉布'], liangyan: ['粮食', '海盐', '蔗糖', '葡萄酒'], xiangya: ['象牙', '金砂'], yancao: ['烟草', '巴西木'], tieqi: ['铁器'] },
+  },
+  罗安达: {
+    港: 'luanda', 栈: 'kezhan', 信: { 里约热内卢: 'xin-rio', 累西腓: 'xin-recife' },
+    名产: 'yanyan',
+    铺: { yanyan: ['海盐'], xiangya: ['象牙', '金砂'], liangjiu: ['粮食', '葡萄酒', '蔗糖'], pimu: ['鹿皮', '木材', '巴西木'], zahuo: ['烟草', '花砖'] },
+  },
+  开普敦: {
+    港: 'cape-town', 栈: 'kezhan', 信: { 阿姆斯特丹: 'xin-amsterdam', 巴达维亚: 'xin-batavia' },
+    名产: 'jiuzhuang',
+    铺: { jiuzhuang: ['葡萄酒'], caiyuan: ['粮食', '蔗糖'], yangmao: ['羊毛', '呢绒'], piyan: ['鹿皮', '烟草'], gongsi: ['丁香', '靛蓝', '白瓷', '漆器', '地图册'], xiangya: ['象牙', '琥珀'], tiejiang: ['铁器', '火枪'] },
+  },
+  蒙巴萨: {
+    港: 'mombasa', 栈: 'kezhan', 信: { 马斯喀特: 'xin-muscat', 苏拉特: 'xin-surat', 桑给巴尔: 'xin-zanzibar' },
+    名产: 'xiangya',
+    铺: { xiangya: ['象牙'], jintie: ['金砂', '铁', '铁器'], hongshu: ['木材'], liangtang: ['粮食', '蔗糖'], bupu: ['印花棉布'], xiangka: ['乳香', '丁香', '靛蓝', '咖啡'] },
+  },
+  桑给巴尔: {
+    港: 'zanzibar', 栈: 'kezhan', 信: { 蒙巴萨: 'xin-mombasa', 摩卡: 'xin-mocha' },
+    名产: 'shuzhi',
+    铺: { shuzhi: ['乳香'], daotang: ['粮食', '蔗糖'], xiangya: ['象牙', '金砂'], kadian: ['咖啡', '靛蓝'], ganbu: ['木材', '印花棉布'] },
+  },
+  开罗: {
+    港: 'cairo', 栈: 'kezhan', 信: { 君士坦丁堡: 'xin-constantinople', 马赛: 'xin-marseille', 突尼斯: 'xin-tunis', 摩卡: 'xin-mocha' },
+    外港: { 名: '亚历山大', 进城: '换上尼罗河的三角帆小船，逆水走六天，到布拉克码头。', 出城: '坐小船顺尼罗河下去，到亚历山大上大船。' },
+    名产: 'yinhua',
+    铺: { yinhua: ['印花棉布'], gucang: ['粮食', '蔗糖'], hanhali: ['棉花', '羊毛', '呢绒', '绸缎', '地毯'], kafei: ['咖啡', '烟草'], xiangyao: ['靛蓝', '水银'], pimu: ['鹿皮', '木材'], tongjiang: ['铜', '铁器'], zaofang: ['月桂皂'] },
+  },
+  突尼斯: {
+    港: 'tunis-1700', 栈: 'kezhan', 信: { 开罗: 'xin-cairo', 里窝那: 'xin-livorno' },
+    外港: { 名: '古莱特', 进城: '换平底小船划过一片浅湖，惊起一群火烈鸟，到海门。', 出城: '坐小船过浅湖，到古莱特上大船。' },
+    名产: 'hongmao',
+    铺: { hongmao: ['呢绒'], liangyan: ['粮食', '蔗糖', '海盐'], simao: ['羊毛', '绸缎', '生丝'], xiangyao: ['靛蓝', '水银', '胭脂虫红'], pihuo: ['鹿皮'], shanhu: ['红珊瑚'], kayan: ['咖啡', '烟草'] },
+  },
+  达尔文: {
+    港: 'darwin', 栈: 'kezhan', 信: { 巴达维亚: 'xin-batavia', 马尼拉: 'xin-manila' },
+    名产: 'haishen',
+    铺: { haishen: ['海参'], mipeng: ['粮食', '蔗糖'], tiebu: ['铁器', '铁', '印花棉布'], ciyan: ['白瓷', '烟草'], beike: ['珍珠', '木材'] },
   },
 };
 export const 城们: Record<string, 城型> = Object.fromEntries(Object.entries(方案).filter(([, 城]) => !城.未造));

@@ -4,8 +4,8 @@
 // with these species draw one more tree mesh (+1 call per pass, +1 for the swaying variant). Same
 // technique as trees.ts: 16 texels per unit, sprite bottom on the trunk foot, crossed cards built
 // by buildPort's P.tree, swaying via the animated layer.
-import { Pix, type Ramp, clamp01, hex, pick, ramp, rng } from './pixel';
-import { BARK, LEAF, type Blob, canopy, outline, trunk } from './trees';
+import { PixCore as Pix, type Ramp, clamp01, hex, pick, ramp, rng } from './pixcore.ts';
+import { BARK, LEAF, type Blob, canopy, outline, trunk } from './trees.ts';
 const softOutline = (p: Pix) => p.outline((c) => [c[0] * 0.8, c[1] * 0.82, c[2] * 0.8]);
 
 export const TREE2_ATLAS_W = 976;
@@ -291,8 +291,8 @@ function bamboo(): Pix {
   return p;
 }
 const CHERRY_BARK = ramp('#241a1b', '#392a29', '#523d39', '#6c534b', '#856a5f');
-const BLOSSOM = ramp('#9a6076', '#bd7f92', '#d79fac', '#e8bcc4', '#f3d5d8', '#fbeae9');
-const MAPLE = ramp('#3d1014', '#5f1a18', '#84291d', '#a83c22', '#c8562b', '#e07c3c');
+const CHERRY_FLOWER = ramp('#9a6076', '#bd7f92', '#d79fac', '#e8bcc4', '#f3d5d8', '#fbeae9');
+const MAPLE_RED = ramp('#3d1014', '#5f1a18', '#84291d', '#a83c22', '#c8562b', '#e07c3c');
 
 /** A branch as a tapering line of bark. */
 function branch(p: Pix, x0: number, y0: number, x1: number, y1: number, w: number, pal: Ramp): void {
@@ -303,23 +303,54 @@ function branch(p: Pix, x0: number, y0: number, x1: number, y1: number, w: numbe
   }
 }
 
-/** Mountain cherry in flower: dark forked trunk, wide loose clouds of pale pink with the boughs showing through, petals dropping. */
-function sakura(): Pix {
+/** 0 spring, 1 summer, 2 autumn, 3 winter: only the trees in SEASONAL look different. */
+export type TreeSeason = 0 | 1 | 2 | 3;
+const CHERRY_LEAF = ramp('#20341f', '#304a28', '#446233', '#5b7d3e', '#78994d', '#98b562');
+const CHERRY_RUST = ramp('#4a2618', '#6d3a20', '#92522a', '#b36e36', '#cb8d49', '#deac66');
+const MAPLE_SPRING = ramp('#2c4420', '#42602a', '#5d7f35', '#7b9c42', '#9ab857', '#b9d073');
+const MAPLE_SUMMER = ramp('#1c3220', '#2a4828', '#3b6031', '#507a3b', '#6b944a', '#89ae5e');
+
+// weathered grey-brown, much lighter than the trunk: thin dark twigs vanish against roofs and evergreens
+const TWIG = ramp('#4b4239', '#6a5f53', '#8a7d6e', '#a89a88', '#c0b3a0');
+/** The same tree with its leaves down: each bough forks into finer and finer twigs. */
+function bareTwigs(p: Pix, x: number, y: number, a: number, len: number, w: number, r: () => number): void {
+  const x1 = x + Math.cos(a) * len, y1 = y + Math.sin(a) * len;
+  branch(p, Math.round(x), Math.round(y), Math.round(x1), Math.round(y1), w, TWIG);
+  if (len < 4) return;
+  for (const s of [-1, 1]) bareTwigs(p, x1, y1, a + s * (0.32 + r() * 0.3), len * (0.62 + r() * 0.14), w > 2 ? 2 : 1, r);
+}
+
+/** Mountain cherry: dark forked trunk, wide loose clouds of pale pink with the boughs showing through, petals dropping; in leaf in summer, rust in autumn, bare in winter. */
+function sakura(season: TreeSeason = 0): Pix {
   const p = new Pix(72, 72), r = rng(171), out = p.outline.bind(p);
+  const trunkUp = () => { for (let y = 40; y < 72; y++) { const w = y > 68 ? 6 : 4, x0 = 34 + Math.round(Math.sin(y * 0.22) * 1.2) - (y > 68 ? 1 : 0); for (let k = 0; k < w; k++) p.put(x0 + k, y, CHERRY_BARK[y % 5 === 0 && k < w - 1 ? 1 : k === 0 ? 4 : k === w - 1 ? 0 : 2]); } };
+  if (season === 3) {
+    for (const [a, len] of [[-2.65, 13], [-2.05, 15], [-1.52, 13], [-1.05, 15], [-0.5, 13]] as const) bareTwigs(p, 36, 43, a, len, 4, r);
+    trunkUp();
+    return p;
+  }
+  const BLOSSOM = season === 0 ? CHERRY_FLOWER : season === 1 ? CHERRY_LEAF : CHERRY_RUST;
   canopy(p, [{ x: 36, y: 20, r: 17, ry: 12 }, { x: 18, y: 28, r: 13, ry: 9 }, { x: 54, y: 27, r: 13, ry: 9 }, { x: 26, y: 13, r: 12, ry: 8 }, { x: 47, y: 14, r: 12, ry: 8 }, { x: 11, y: 35, r: 8, ry: 5 }, { x: 62, y: 34, r: 8, ry: 5 }], BLOSSOM, 171, 0.6);
   // gaps between the clouds, then the boughs over them
   for (const [gx, gy] of [[29, 27], [45, 25], [21, 21], [51, 21]] as const) for (let k = 0; k < 7; k++) p.put(gx + Math.floor(r() * 6) - 3, gy + Math.floor(r() * 3) - 1, BLOSSOM[0]);
   out((c) => [c[0] * 0.68, c[1] * 0.58, c[2] * 0.66]);
-  for (let y = 40; y < 72; y++) { const w = y > 68 ? 6 : 4, x0 = 34 + Math.round(Math.sin(y * 0.22) * 1.2) - (y > 68 ? 1 : 0); for (let k = 0; k < w; k++) p.put(x0 + k, y, CHERRY_BARK[y % 5 === 0 && k < w - 1 ? 1 : k === 0 ? 4 : k === w - 1 ? 0 : 2]); }
+  trunkUp();
   for (const [x, y, w] of [[17, 29, 3], [55, 28, 3], [28, 16, 3], [45, 17, 3]] as const) branch(p, 35, 43, x, y, w, CHERRY_BARK);
   for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()); const x = Math.round(36 + Math.cos(a) * d * 26), y = Math.round(24 + Math.sin(a) * d * 12); if (p.alpha(x, y)) { p.put(x, y, BLOSSOM[5]); p.put(x + 1, y, BLOSSOM[4]); } }
-  for (const [x, y] of [[14, 46], [23, 52], [51, 47], [60, 55], [46, 60], [27, 63]] as const) p.put(x, y, BLOSSOM[4]);
+  if (season !== 1) for (const [x, y] of [[14, 46], [23, 52], [51, 47], [60, 55], [46, 60], [27, 63]] as const) p.put(x, y, BLOSSOM[4]); // petals, or the first leaves, coming down
   return p;
 }
 
-/** Japanese maple, one of the garden kinds that are red all year: low, several thin stems, flat layers of small leaves. */
-function maple(): Pix {
+/** Japanese maple: low, several thin stems, flat layers of small leaves; fresh green, deep green, red, bare. */
+function maple(season: TreeSeason = 2): Pix {
   const p = new Pix(52, 56), r = rng(172);
+  const foot = () => { for (let y = 48; y < 56; y++) for (let k = 0; k < 4; k++) p.put(24 + k - (y > 53 && k === 0 ? 1 : 0), y, CHERRY_BARK[k === 0 ? 3 : k === 3 ? 0 : 2]); };
+  if (season === 3) {
+    for (const [a, len] of [[-2.35, 12], [-1.85, 14], [-1.4, 13], [-0.85, 12]] as const) bareTwigs(p, 26, 48, a, len, 3, r);
+    foot();
+    return p;
+  }
+  const MAPLE = season === 0 ? MAPLE_SPRING : season === 1 ? MAPLE_SUMMER : MAPLE_RED;
   const tiers: Blob[] = [{ x: 26, y: 11, r: 13, ry: 6 }, { x: 14, y: 20, r: 12, ry: 6 }, { x: 38, y: 19, r: 12, ry: 6 }, { x: 26, y: 26, r: 15, ry: 6 }, { x: 10, y: 31, r: 8, ry: 4 }, { x: 43, y: 30, r: 7, ry: 4 }];
   for (const [x1, y1, w] of [[13, 22, 3], [39, 21, 3], [26, 14, 3]] as const) branch(p, 25, 54, x1, y1, w, CHERRY_BARK);
   for (const [i, t] of tiers.entries()) {
@@ -329,7 +360,7 @@ function maple(): Pix {
     for (let y = 0; y < 56; y++) for (let x = 0; x < 52; x++) if (layer.alpha(x, y)) p.put(x, y, layer.get(x, y));
   }
   for (let i = 0; i < 40; i++) { const t = tiers[Math.floor(r() * tiers.length)], x = Math.round(t.x + (r() - 0.6) * t.r * 1.3), y = Math.round(t.y - r() * (t.ry ?? t.r) * 0.7); if (p.alpha(x, y)) p.put(x, y, MAPLE[5]); }
-  for (let y = 48; y < 56; y++) for (let k = 0; k < 4; k++) p.put(24 + k - (y > 53 && k === 0 ? 1 : 0), y, CHERRY_BARK[k === 0 ? 3 : k === 3 ? 0 : 2]);
+  foot();
   return p;
 }
 const WILLOW = ramp('#1f2e18', '#304a20', '#48662a', '#648535', '#86a647', '#abc663');
@@ -420,6 +451,12 @@ export const TREE2_RECTS: Record<string, TreeRect2> = (() => {
   if (x - 2 > TREE2_ATLAS_W) throw new Error('tree atlas 2 overflow');
   return out;
 })();
+
+/** Trees that change with the season. The atlas starts with each one's best-known look (cherry in flower, maple in red); the game repaints them in place. */
+const SEASONAL: Record<string, (season: TreeSeason) => Pix> = { sakura, maple };
+/** The pictures to put over the atlas for a season, with the corner each one goes to. */
+export const seasonalTrees = (season: TreeSeason): { id: string; x: number; y: number; pix: Pix }[] =>
+  Object.entries(SEASONAL).map(([id, draw]) => ({ id, x: TREE2_RECTS[id].x, y: TREE2_RECTS[id].y, pix: draw(season) }));
 
 export function paintTreeAtlas2(): Pix {
   const atlas = new Pix(TREE2_ATLAS_W, TREE2_ATLAS_H);

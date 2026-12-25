@@ -490,6 +490,8 @@
     { "id": "huo-5", "type": "wall-torch", "attach": { "building": "xiaobao", "side": "south", "t": 0.2, "h": 2 } },
     { "id": "huo-6", "type": "wall-torch", "attach": { "building": "jinsha", "side": "south", "t": 0.1, "h": 2 } },
     { "id": "huo-7", "type": "wall-torch", "attach": { "building": "xiangya", "side": "south", "t": 0.1, "h": 2 } },
+    { "type": "net-rack", "x": 68, "z": 47 },
+    { "type": "lantern", "x": 66, "z": 46 },
     { "type": "cannon", "x": 4, "z": 46 },
     { "type": "cannon", "x": 7, "z": 46 },
     { "type": "cannon", "x": 10, "z": 46 },
@@ -497,7 +499,9 @@
   ],
   "npcs": [
     { "id": "xin-amsterdam", "label": "阿姆斯特丹来的荷兰商人", "x": 33, "z": 47, "facing": "down", "palette": "teal", "archetype": "nl-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-salvador", "label": "萨尔瓦多来的船主", "x": 41, "z": 45, "facing": "down", "palette": "ochre", "archetype": "br-townsman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-salvador", "label": "萨尔瓦多来的船主", "x": 41, "z": 45, "facing": "down", "palette": "ochre", "archetype": "br-townsman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-ouidah", "label": "维达来的布商", "x": 19, "z": 44, "facing": "down", "palette": "teal", "archetype": "yo-man", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "jiushi", "label": "补网的老人", "x": 67, "z": 48, "facing": "down", "palette": "olive", "archetype": "wa-townsman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "码头", "tags": ["quay", "work"], "rects": [{ "x": 32, "z": 44, "w": 13, "d": 5 }] },

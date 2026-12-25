@@ -111,5 +111,5 @@ test('preview_prop / animate_prop: every ready style; the default is the first s
   const anim = await callTool('animate_prop', { id: 'temple-tank', style: 'swahili' });
   assert.ok(anim.isError);
   assert.match(textOf(anim), /absent in swahili/);
-  assert.ok((await callTool('preview_prop', { id: 'treadwheel-crane', style: 'malay' })).isError, 'styles without a kit are refused');
+  assert.ok((await callTool('preview_prop', { id: 'treadwheel-crane', style: 'nosuch' })).isError, 'styles without a kit are refused');
 });

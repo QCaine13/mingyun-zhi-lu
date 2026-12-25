@@ -236,7 +236,8 @@
   "npcs": [
     { "id": "xin-cadiz", "label": "加的斯来的船主", "x": 33, "z": 24, "facing": "down", "palette": "ochre", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-aleppo", "label": "阿勒颇来的丝商", "x": 25, "z": 23, "facing": "down", "palette": "plum", "archetype": "sy-merchant", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-barcelona", "label": "巴塞罗那来的塔坦船长", "x": 30, "z": 26, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-barcelona", "label": "巴塞罗那来的塔坦船长", "x": 30, "z": 26, "facing": "down", "palette": "teal", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-cairo", "label": "开罗来的印花布商", "x": 18, "z": 26, "facing": "down", "palette": "teal", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "matou", "label": "老港码头", "tags": ["quay", "work"], "rects": [{ "x": 9, "z": 22, "w": 43, "d": 5 }] },

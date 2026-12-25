@@ -34,7 +34,9 @@
     "japanese": {},
     "french": {},
     "korean": {},
-    "ryukyuan": {}
+    "ryukyuan": {},
+    "malay": {},
+    "newworld": {}
   },
   "budget": { "triangles": 420 },
   "notes": "架在四轮木炮车上的前装炮，1×2 格，炮口默认朝南（out 方向），可旋转。放在炮台、堡垒石台、铸炮场前。奥斯曼样式是青铜炮，其余是铁炮。挡路，不挡视线。样子凭一般知识。"

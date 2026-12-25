@@ -302,7 +302,8 @@
     { "id": "xin-london", "label": "伦敦来的商人", "x": 45, "z": 43, "facing": "down", "palette": "teal", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-lisbon", "label": "里斯本来的酒商", "x": 36, "z": 19, "facing": "down", "palette": "plum", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
     { "id": "xin-liverpool", "label": "利物浦来的盐船船长", "x": 40, "z": 29, "facing": "down", "palette": "ochre", "archetype": "en-sailor", "routine": [{ "when": "*", "do": "idle" }] },
-    { "id": "xin-porto", "label": "波尔图来的酒船船主", "x": 39, "z": 40, "facing": "down", "palette": "olive", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
+    { "id": "xin-porto", "label": "波尔图来的酒船船主", "x": 39, "z": 40, "facing": "down", "palette": "olive", "archetype": "ib-gentleman", "routine": [{ "when": "*", "do": "idle" }] },
+    { "id": "xin-charleston", "label": "查尔斯顿来的鹿皮商", "x": 53, "z": 41, "facing": "down", "palette": "ochre", "archetype": "en-gentleman", "routine": [{ "when": "*", "do": "idle" }] }
   ],
   "zones": [
     { "id": "dongan", "label": "水道东岸", "tags": ["quay", "work"], "rects": [{ "x": 39, "z": 23, "w": 5, "d": 16 }] },

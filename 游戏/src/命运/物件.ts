@@ -277,6 +277,18 @@ const 画法: Record<string, (p: Pix) => void> = {
     圆(10, 12, 7.5, 3.8); 圆(9.5, 7.5, 3.6, 3.6); for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) p.put(16 + Math.round(i * 0.35) + j, 13 - i, 毛[3 - (j >> 1)]); 圆(20.5, 4, 2.6, 1.7); p.put(20, 3, hex('#1d140e'));
     for (let y = 6; y < 13; y++) for (let x = 7; x < 13; x++) p.put(x, y, y === 9 || y === 12 ? hex('#d9a83c') : 毯);
   },
+  骡(p) { // 驮着两只口袋的骡子，耳朵长，脖子上挂个铜铃
+    const 毛 = ramp('#2e2018', '#4c3626', '#6d4f38', '#8e6c4e', '#b39474'), 袋 = ramp('#9a7a44', '#c9a866', '#eed79c');
+    const 圆 = (cx: number, cy: number, rx: number, ry: number) => { for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++) { const u = (x - cx) / rx, v = (y - cy) / ry; if (u * u + v * v <= 1) p.put(x, y, pick(毛, 0.62 - v * 0.34, x, y, 0.2)); } };
+    for (const x of [4, 6, 13, 15]) for (let y = 14; y < 22; y++) { p.put(x, y, y > 20 ? 毛[0] : 毛[x === 4 || x === 15 ? 2 : 1]); p.put(x + 1, y, 毛[y > 20 ? 0 : 1]); }
+    for (let y = 11; y < 18; y++) p.put(y < 13 ? 2 : 1, y, 毛[y > 15 ? 0 : 1]);
+    圆(9.8, 12.6, 7.6, 3.4);
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) p.put(14 + i + (j >> 1), 13 - i + (j & 1), 毛[j === 0 ? 0 : 3 - (j >> 1)]);
+    圆(20, 8, 2.9, 2); 圆(21.8, 9.2, 1.5, 1.4); p.put(22, 9, 毛[0]); p.put(20, 7, hex('#1d140e'));
+    for (const [x, y] of [[17, 2], [17, 3], [18, 3], [18, 4], [18, 5], [20, 2], [20, 3], [19, 4], [19, 5]]) p.put(x, y, 毛[x < 19 ? 1 : 3]);
+    for (let y = 9; y < 15; y++) for (let x = 5; x < 14; x++) if (!((y === 9 || y === 14) && (x === 5 || x === 9 || x === 13))) p.put(x, y, x === 9 ? 毛[0] : y === 11 ? hex('#a83324') : pick(袋, 0.9 - (y - 9) * 0.12, x, y, 0.3));
+    p.put(16, 15, hex('#f3cd63')); p.put(16, 16, hex('#c08a2a'));
+  },
   船(p) { // 福船剪影
     const 木 = ramp('#3a2212', '#6b4224', '#96643a', '#bb8853'), 帆 = ramp('#8a5a34', '#b98452', '#dcae78');
     for (let y = 16; y < 22; y++) for (let x = 1; x < 23; x++) { const 上 = x < 6 ? 14 : x > 19 ? 15 : 17; if (y >= 上 && y < 22 - Math.max(0, (Math.abs(x - 11) - 7) * 0.9)) p.put(x, y, pick(木, 0.8 - (y - 14) * 0.09, x, y, 0.3)); }
@@ -429,6 +441,18 @@ const 画法: Record<string, (p: Pix) => void> = {
     for (const [x, y] of [[15, 7], [14, 10], [19, 8]]) p.put(x, y, hex('#ffffff')), p.put(x + 1, y, 粉[2]), p.put(x, y + 1, 粉[1]);
     形(p, 多边([1.5, 16], [4, 12.4], [8, 9.6], [10, 9.6], [14, 12.6], [16.5, 16]), (x, y) => pick(粉, 0.74 - (x - 4) * 0.05 + ((x * 5 + y * 3) % 7 === 0 ? 0.2 : 0), x, y, 0.4));
     形(p, (x, y) => (y === 15 && x > 0 && x < 18) || (y > 15 && y < 22 && Math.abs(x - 9) < 8 * Math.sqrt(1 - ((y - 15) / 8) ** 2)) || (y === 22 && x > 4 && x < 14), (x, y) => y === 15 ? 碗[3] : pick(碗, 0.8 - (x - 2) * 0.05, x, y, 0.3));
+  },
+  海参(p) { // 晒干的海参，斜放两条：背上一排排肉刺，肚皮颜色浅些
+    const 身 = ramp('#1a1210', '#33261f', '#503d31', '#75594a', '#a3836c');
+    const 条 = (x0: number, y0: number, x1: number, y1: number, r: number, 亮: number) => {
+      const 长 = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / 长, uy = (y1 - y0) / 长, 在 = 粗线(x0, y0, x1, y1, r);
+      const 刺: [number, number][] = [];
+      for (let t = -0.5; t < 长 + 1; t += 2.9) 刺.push([x0 + ux * t + uy * r, y0 + uy * t - ux * r]);
+      形(p, (x, y) => 在(x, y) || 刺.some(([a, b]) => Math.hypot(x - a, y - b) < 1.25), (x, y) => pick(身, 亮 - ((x - x0) * -uy + (y - y0) * ux) / r * 0.3, x, y, 0.3));
+      for (let t = 1; t < 长; t += 2.9) for (const h of [0.45, -0.35]) { const a = Math.round(x0 + ux * (t + h) + uy * r * h), b = Math.round(y0 + uy * (t + h) - ux * r * h); p.put(a, b, 身[4]); p.put(a, b + 1, 身[0]); }
+      for (const [a, b] of 刺) if (p.alpha(Math.round(a), Math.round(b))) p.put(Math.round(a), Math.round(b), 身[4]);
+    };
+    条(6, 10.5, 15.5, 4.5, 2.8, 0.42); 条(5, 18.5, 18.5, 11.5, 3.6, 0.55);
   },
   烟草(p) { // 一把扎好的褐色烟叶，斜放着
     const 叶 = ramp('#3a200e', '#6a3f1c', '#94602a', '#bd8944', '#e2b974');

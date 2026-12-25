@@ -152,6 +152,7 @@ const 火 = (id, building, t, h = 2.2) => 城.props.push({ id, type: 'wall-torch
 城.信('xin-livorno', '里窝那来的珊瑚商人', 33, 55, 人.意商).信('xin-corfu', '科孚来的船主', 24, 56, 'it-sailor', { palette: 'olive' }).信('xin-venice', '威尼斯来的商人', 30, 56, 人.意商, { palette: 'plum' })
   .信('xin-aleppo', '阿勒颇来的丝绸商', 48, 56, 人.叙商).信('xin-mocha', '摩卡来的咖啡商人', 54, 56, 人.也门商)
   .信('xin-smyrna', '士麦那来的丝绸商', 20, 56, 人.商, { palette: 'plum' }).信('xin-salonica', '萨洛尼卡来交粗呢的布商', 45, 55 - 1, 人.民, { palette: 'ochre' });
+城.信('xin-cairo', '开罗来的粮船船主', 61, 53, 'ar-merchant', { palette: 'plum' });
 // 地块从门口往外一格开始
 城.块('matou', '金角湾码头', ['quay', 'work'], [[24, 54, 36, 5]])
   .块('ximatou', '西码头', ['quay', 'shipyard', 'work'], [[1, 54, 22, 5]])

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "af-sailor",
+  "label": "非洲水手",
+  "kind": "person",
+  "speed": 1.4,
+  "pause": [2, 8],
+  "carries": ["crate", "sack", "barrel", "jar", "water", "fish"],
+  "height": [1.5, 2.4],
+  "routine": [
+    { "when": "*", "do": "wander", "zone": "$zone" }
+  ],
+  "notes": "在英国船上做事的非洲水手，短褂、长裤，戴红毛线帽或包花头巾。"
+}
