@@ -24,7 +24,7 @@ function 开局(舱: 室玩家['舱'] = []) {
   const 点 = (哪: keyof typeof 门, 题: string) => {
     const 话 = 进(哪).flatMap((p) => p.话题).find((t) => t.题.includes(题));
     assert.ok(话?.办, `${哪} 没有「${题}」，或者点了没用`);
-    const 复 = 办事(话.办, { 我, 季: 世.季, 仓位: 6 });
+    const 复 = 办事(话.办, { 我, 世, 季: 世.季, 仓位: 6 });
     assert.ok(复 && 复.答.length > 5, 题);
     return 复.答;
   };
@@ -85,13 +85,13 @@ test('船满了接不了箱子，腾出一格就行', () => {
 
 test('做过的事不能再做一遍，乱来的键什么也不改', () => {
   const g = 开局(); g.到见人(); g.点('铺', '接下箱子'); g.点('宫', '船沉在昆仑岛');
-  const 扫 = (季: number) => { for (const 做 of Object.keys(轶闻们[0]!.办)) 办事(`死活信/${做}`, { 我: g.我, 季, 仓位: 6 }); return JSON.stringify(g.我); };
+  const 扫 = (季: number) => { for (const 做 of Object.keys(轶闻们[0]!.办)) 办事(`死活信/${做}`, { 我: g.我, 世: g.世, 季, 仓位: 6 }); return JSON.stringify(g.我); };
   const 前 = JSON.stringify(g.我);
   assert.equal(扫(g.世.季 + 1), 前, '还没过两季，香灰袋也要不到');
   g.世.季 += 2; g.点('宫', '手里缝的是什么');
   const 后 = JSON.stringify(g.我); assert.notEqual(后, 前);
   assert.equal(扫(g.世.季 + 9), 后, '袋子只给一回');
-  assert.equal(办事('没有的事/x', { 我: g.我, 季: 9, 仓位: 6 }), null);
+  assert.equal(办事('没有的事/x', { 我: g.我, 世: g.世, 季: 9, 仓位: 6 }), null);
 });
 
 test('箱子有图，不在货物表里', () => {

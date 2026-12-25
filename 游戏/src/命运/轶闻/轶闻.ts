@@ -1,8 +1,9 @@
 // 轶闻：跨着几座城的小故事。每桩一个文件，说清楚谁在哪扇门里、能问什么、做了什么决定（纯 Node 可导入）
-import type { 推演境, 室内人物, 话题项, 室玩家, 表情型 } from '../室内/类型.ts';
+import type { 推演境, 室内人物, 话题项, 室世态, 室玩家, 表情型 } from '../室内/类型.ts';
 import { 死活信 } from './死活信.ts';
+import { 孤品 } from './孤品.ts';
 
-export interface 手 { 我: 室玩家; 季: number; 仓位: number }
+export interface 手 { 我: 室玩家; 世: 室世态; 季: number; 仓位: number }
 export interface 答复 { 答: string; 表情?: 表情型 }
 /** 故事里用得上的本事，由 人物.ts 递进来 */
 export interface 帮手 { /** 这一带最赚的几条路，现成的一句话 */ 肥路: (境: 推演境) => string }
@@ -17,7 +18,7 @@ export interface 轶闻型 {
   办: Record<string, (手: 手) => 答复>;
 }
 
-export const 轶闻们: readonly 轶闻型[] = [死活信];
+export const 轶闻们: readonly 轶闻型[] = [死活信, 孤品];
 
 /** 键写作「故事/做什么」。认不出来的返回 null，什么也不改 */
 export function 办事(键: string, 手: 手): 答复 | null {

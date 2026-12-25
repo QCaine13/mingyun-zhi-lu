@@ -30,6 +30,7 @@ test('每件都有图、有一句话；不是货；钉子一件一枚，不重�
   const 用 = new Set<string>();
   for (const [名, 件] of Object.entries(物件本体)) {
     assert.ok(件 && 有图(名), 名); assert.ok(!(名 in 本体.物), `${名} 不该在货里`); assert.ok(件.话.length > 5 && 件.话.length < 30, 名);
+    if (件.类 === '孤品') { const 我: 带着的 = {}; 补身(我); assert.ok(!得件(我, 名) && !带上(我, 名), `${名} 占船舱，不上身`); continue; }
     assert.ok(件.钉 >= 0 && 件.钉 < (件.类 === '传奇' ? 传奇钉 : 兵器位), 名); const 键 = `${件.类}${件.钉}`; assert.ok(!用.has(键), `${名} 和别的挂在同一枚钉子上`); 用.add(键);
   }
 });

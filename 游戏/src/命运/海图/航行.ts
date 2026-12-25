@@ -100,7 +100,7 @@ export class 航行 {
     let 近 = 6.5; this.近物 = null; let 港近 = 4.2; this.近港 = null;
     for (const q of this.物们) {
       const d = 距(q, this.处); if (d < 11 && q.现 > 0.6 && !this.见过.has(q.id)) { this.见过.add(q.id); this.事.见(q); }
-      if (d < 近 && q.现 > 0.4 && (q.种 === '鱼群' || q.种 === '货箱' || q.种 === '沉船' || q.种 === '岛')) { 近 = d; this.近物 = q; }
+      if (d < 近 && q.现 > 0.4 && (q.种 === '鱼群' || q.种 === '货箱' || q.种 === '龙涎' || q.种 === '沉船' || q.种 === '岛')) { 近 = d; this.近物 = q; }
     }
     for (const g of this.港们) { const d = 距(g.点, this.处); if (d < 港近) { 港近 = d; this.近港 = g.港; } }
   }

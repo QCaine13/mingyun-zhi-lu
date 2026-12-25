@@ -13,11 +13,12 @@ import { 画城图, 格 } from './城图';
 import { 步路 } from './步路';
 import { 画海图, 界, 每度, 海名 } from './海图纸';
 import { 找程 } from './航程';
+import { 记得, type 孤册 } from '../轶闻/孤品';
 import 海线 from './海线.json';
 
 export interface 图宿主 {
   app: App; 世: 世型;
-  我: { 在: string; 记: Record<string, unknown>; 往?: string };
+  我: { 在: string; 记: Record<string, unknown>; 往?: string; 天种?: number; 孤?: 孤册 };
   取海: () => Promise<Pick<World, 'grid' | 'mask' | 'relief'>>;
   /** 在海上时：船在哪、船头朝哪、去哪座城（自由航行可以没有）、打算走的路 */
   船: () => { 处: readonly [number, number]; 航: number; 去: string | null; 前路: [number, number][] } | null;
@@ -226,6 +227,8 @@ export class 地图层 {
       造('h3', '', 边, '买得到'); const 列 = 造('div', '货列', 边);
       for (const 物 of 摆着(名)) 造('span', 物 === (定.名产 && 定.铺[定.名产][0]) ? '名' : '', 列, `${像(物)}<small>${物}</small>`);
     }
+    const 有人要 = 记得(世, 我).filter((q) => q.城 === 名);
+    if (有人要.length) { 造('h3', '', 边, '有人想要'); const 列 = 造('div', '闻列', 边); for (const q of 有人要) 造('p', '', 列, `${像(q.物)}<b>${q.物}</b>`); }
     if (船 && 船.去 !== 名) 开过去({ 城: 名 });
     if (!在这 && !船) {
       const 可说 = 闻 ? 活货(本体).filter((k) => 闻.价[k] > 世.价[我.在][k] ? 摆着(我.在).includes(k) : 摆着(名).includes(k)).map((k): [string, number] => [k, 闻.价[k] / 世.价[我.在][k]]).filter(([, 比]) => Math.abs(Math.log(比)) > 0.25).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1]))).slice(0, 4) : [];

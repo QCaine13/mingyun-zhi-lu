@@ -8,7 +8,9 @@ import 沉表 from './沉位.json' with { type: 'json' };
 import { 到点, 点到, 是海, 距, type 点 } from './航线.ts';
 
 export type 活种 = '鲸' | '海豚' | '鱼群' | '飞鱼' | '海龟' | '浮冰';
-export type 物种 = 活种 | '货箱' | '沉船' | '岛';
+/** 漂着的：不会游，捞得上来 */
+export type 漂种 = '货箱' | '龙涎';
+export type 物种 = 活种 | 漂种 | '沉船' | '岛';
 /** 海上的一样东西。现：0 没有 … 1 看得清（活物浮上来、沉下去） */
 export interface 海物 { id: string; 种: 物种; x: number; z: number; 向: number; 现: number; 名?: string }
 
@@ -79,7 +81,9 @@ const 杂货 = ['葡萄酒', '铜', '铁器', '白瓷', '呢绒', '水晶杯', '
 const 漂货 = ['木材', '粮食', '葡萄酒', '烟草', '棉花', '蔗糖'];
 
 const 格 = 32;
-interface 籽 { 种: 活种 | '货箱'; x: number; z: number; 向: number }
+/** 离岸这么远才算外海（经纬一度是 8） */
+const 外海 = 60;
+interface 籽 { 种: 活种 | 漂种; x: number; z: number; 向: number }
 export class 见闻册 {
   /** 岛边船能停的水 */
   readonly 岛水: { id: string; x: number; z: number; 岸: 点 }[];
@@ -100,8 +104,8 @@ export class 见闻册 {
     for (let i = 0; i < 3; i++) {
       const s = this.种 + 轮 * 97 + i * 13, r = (n: number) => hash2(cx * 7 + n, cz * 11 - n, s), x = (cx + 0.1 + 0.8 * r(1)) * 格, z = (cz + 0.1 + 0.8 * r(2)) * 格, q = this.水深(x, z); if (!q || q.岸 < 14) continue;
       const 寒 = Math.abs(q.lat), 夏 = q.lat >= 0 ? 月 >= 5 && 月 <= 10 : 月 <= 4 || 月 >= 11;
-      // 鲸夏天在冷海里吃，冬天到暖海里过；飞鱼、海龟只在热带；鱼群爱浅海；浮冰只在高纬
-      const 签: [籽['种'], number][] = [['鲸', 寒 > 38 ? (夏 ? 0.3 : 0.08) : 寒 < 26 ? (夏 ? 0.05 : 0.2) : 0.12], ['海豚', 寒 < 55 ? 0.2 : 0.06], ['鱼群', q.浅 ? 0.4 : q.岸 < 120 ? 0.16 : 0.05], ['飞鱼', 寒 < 27 && !q.浅 ? 0.24 : 0], ['海龟', 寒 < 27 ? 0.09 : 0], ['浮冰', q.lat > 59 ? 0.22 : q.lat < -50 ? 0.4 : 0], ['货箱', 0.045]];
+      // 鲸夏天在冷海里吃，冬天到暖海里过；飞鱼、海龟只在热带；鱼群爱浅海；浮冰只在高纬；龙涎香只在离岸远的暖海里，排在最后，不挪动别的
+      const 签: [籽['种'], number][] = [['鲸', 寒 > 38 ? (夏 ? 0.3 : 0.08) : 寒 < 26 ? (夏 ? 0.05 : 0.2) : 0.12], ['海豚', 寒 < 55 ? 0.2 : 0.06], ['鱼群', q.浅 ? 0.4 : q.岸 < 120 ? 0.16 : 0.05], ['飞鱼', 寒 < 27 && !q.浅 ? 0.24 : 0], ['海龟', 寒 < 27 ? 0.09 : 0], ['浮冰', q.lat > 59 ? 0.22 : q.lat < -50 ? 0.4 : 0], ['货箱', 0.045], ['龙涎', 寒 < 42 && q.岸 > 外海 ? 0.0025 : 0]];
       let v = r(3) * 1.25; for (const [种, p] of 签) if ((v -= p) < 0) { 出.push({ 种, x, z, 向: r(4) * Math.PI * 2 }); break; }
     }
     if (this.记.size > 400) this.记.clear();
@@ -119,7 +123,7 @@ export class 见闻册 {
     const 出: 海物[] = [], 近 = (x: number, z: number) => Math.hypot(差经(x - p.x), z - p.z) < 远, 圈格 = 2880 / 格;
     for (let cz = Math.floor((p.z - 远) / 格); cz <= Math.floor((p.z + 远) / 格); cz++) for (let c = Math.floor((p.x - 远) / 格); c <= Math.floor((p.x + 远) / 格); c++) {
       const cx = ((c % 圈格) + 圈格) % 圈格, 相 = hash2(cx, cz, this.种 + 3), 轮 = Math.floor(T + 相), f = T + 相 - 轮, 现 = Math.min(1, f / 0.05, (1 - f) / 0.05);
-      this.生(cx, cz, 轮).forEach((q, i) => { const 游 = q.种 === '货箱' || q.种 === '浮冰' ? 3 : 9, x = q.x + Math.sin(q.向) * (f - 0.5) * 游, z = q.z - Math.cos(q.向) * (f - 0.5) * 游; if (近(x, z)) 出.push({ id: `${q.种}:${cx},${cz},${轮},${i}`, 种: q.种, x, z, 向: q.向, 现 }); });
+      this.生(cx, cz, 轮).forEach((q, i) => { const 游 = q.种 === '货箱' || q.种 === '龙涎' || q.种 === '浮冰' ? 3 : 9, x = q.x + Math.sin(q.向) * (f - 0.5) * 游, z = q.z - Math.cos(q.向) * (f - 0.5) * 游; if (近(x, z)) 出.push({ id: `${q.种}:${cx},${cz},${轮},${i}`, 种: q.种, x, z, 向: q.向, 现 }); });
       const h = this.骸(cx, cz); if (h && 近(h.x, h.z)) 出.push(h);
     }
     for (const h of this.名骸) if (近(h.x, h.z)) 出.push(h);
@@ -129,6 +133,7 @@ export class 见闻册 {
   /** 沉船里、货箱里有什么：货的名字，或者几两银子；0 是空的 */
   捞(id: string): { 话: string; 有: string | number } {
     const 名 = id.startsWith('沉:') ? 名沉船[id.slice(2)] : undefined; if (名) return { 话: 名.话, 有: 名.有 };
+    if (id.startsWith('龙涎')) return { 话: '灰白的一大块，像蜡，凑近了一股怪香，叫人头晕。老水手抢着来闻：“龙涎香！别和茶、绸缎放一处，串了味可没人要。”', 有: '龙涎香' };
     let h = 0; for (const c of id) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
     const a = hash2(h, 1, this.种), b = hash2(h, 2, this.种);
     if (id.startsWith('货箱')) return { 话: '不知道哪条船上冲下来的货箱，泡了些日子了。', 有: a < 0.25 ? 0 : 漂货[Math.floor(b * 漂货.length)] };
@@ -141,7 +146,7 @@ export class 见闻册 {
   }
 }
 /** 头一回看见时说的话 */
-export const 初见: Record<活种 | '货箱' | '沉船', string> = {
+export const 初见: Record<活种 | 漂种 | '沉船', string> = {
   鲸: '有鲸！水柱喷得比船舷还高。', 海豚: '一群海豚追上来，在船头前面抢着跳。', 鱼群: '水面发暗，底下全是鱼。撒一网试试。', 飞鱼: '一片银光从浪里飞起来，掠过去老远才落下。',
-  海龟: '一只大海龟慢吞吞地浮上来，看了你一眼。', 浮冰: '前头漂着一座冰山，露出来的只是一小截。', 货箱: '浪里漂着个货箱，不知是谁丢的。', 沉船: '水下有黑影，露出半截桅杆。是条沉船。',
+  海龟: '一只大海龟慢吞吞地浮上来，看了你一眼。', 浮冰: '前头漂着一座冰山，露出来的只是一小截。', 货箱: '浪里漂着个货箱，不知是谁丢的。', 龙涎: '水面上漂着灰白的一团，海鸟绕着它飞，就是不肯落。', 沉船: '水下有黑影，露出半截桅杆。是条沉船。',
 };

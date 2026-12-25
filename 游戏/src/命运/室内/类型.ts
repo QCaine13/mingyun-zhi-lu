@@ -1,5 +1,6 @@
 // 室内场景核心类型定义（纯 Node 可导入，无 DOM 依赖）
 import type { 带着的 } from '../身上.ts';
+import type { 孤册 } from '../轶闻/孤品.ts';
 
 export type 时辰型 = 'dawn' | 'day' | 'dusk' | 'night';
 
@@ -67,6 +68,8 @@ export interface 话题项 {
   表情?: 表情型;
   /** 点下去要做一件事（见 轶闻/）；答话由那件事给 */
   办?: string;
+  /** 右边的签：要收、要付多少银子 */
+  签?: string;
 }
 
 export interface 请客档 {
@@ -126,20 +129,25 @@ export interface 室世态 {
   常价: Record<string, Record<string, number>>;
   存货: Record<string, Record<string, number>>;
   听闻: Record<string, Record<string, { 价: Record<string, number>; 季: number }>>;
+  兴旺?: Record<string, number>;
   事: { 类: string; 处: string; 余: number }[];
 }
 
 export interface 室玩家 {
   在: string;
   银: number;
-  /** 托：替人带的，不是货，没有价，不能卖；写的是哪一桩轶闻 */
-  舱: { 物: string; 本: number; 托?: string }[];
+  /** 托：替人带的，写的是哪一桩轶闻；味：串了龙涎香的味。能不能当货卖，看 是货() */
+  舱: { 物: string; 本: number; 托?: string; 味?: true }[];
   前: Record<string, number>;
   /** 每桩轶闻走到哪一步、哪一季走到的 */
   事迹?: Record<string, { 步: string; 季: number }>;
   /** 身上三处带着什么、船长室里挂着什么（见 ../身上.ts） */
   身?: 带着的['身'];
   挂?: string[];
+  /** 这一局定了就不变的种子：天气、谁在哪季想要什么，都从它算 */
+  天种?: number;
+  /** 孤品：买过、送过、听说过（见 ../轶闻/孤品.ts） */
+  孤?: 孤册;
 }
 
 export interface 推演境 {

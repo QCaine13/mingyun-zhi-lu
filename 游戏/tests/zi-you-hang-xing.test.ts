@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadWorld } from '../tools/world/load.ts';
+import { shoreDistanceAt } from '../src/world/world.ts';
 import { 天候, 几月, 差经, 风暴深, type 天气表 } from '../src/命运/海图/天候.ts';
 import { 见闻册, 岛们, 名沉船, 初见 } from '../src/命运/海图/见闻.ts';
 import { 找路, 前头撞, 点到, 到点, 长, 距, 是海 } from '../src/命运/海图/航线.ts';
@@ -76,6 +77,15 @@ test('捞上来的、岛上换的都是市面上有的货；换货占不了大�
   for (const q of Object.values(岛们)) for (const [给, 得] of q.换 ?? []) { 真货(给); 真货(得); const 比 = 中(得) / 中(给); assert.ok(比 > 0.45 && 比 < 2.1, `${q.名}：${给}换${得} ${比.toFixed(2)}`); }
   for (const id of Object.keys(名沉船)) { const { 有 } = 册.捞(`沉:${id}`); if (typeof 有 === 'string') 真货(有); }
   for (let i = 0; i < 200; i++) for (const id of [`沉:${i},7`, `货箱:${i},3,20,0`]) { const { 有 } = 册.捞(id); if (typeof 有 === 'string') 真货(有); else assert.ok(有 >= 0 && 有 < 40); assert.deepEqual(册.捞(id), 册.捞(id)); }
+  assert.equal(册.捞('龙涎:3,9,20,1').有, '龙涎香');
+});
+
+test('龙涎香只漂在离岸远的暖海里，比货箱难遇得多', () => {
+  let 香 = 0, 箱 = 0; const 看过 = new Set<string>();
+  for (let 种 = 1; 种 <= 14; 种++) { const 局 = new 见闻册(w, 种 * 733); for (let 经 = -180; 经 < 180; 经 += 8) for (let 纬 = -48; 纬 <= 48; 纬 += 8) for (const q of 局.附近(点到([经, 纬]), 20.5, 34)) {
+    if (q.种 === '货箱') 箱++; if (q.种 !== '龙涎') continue; 香++; 看过.add(q.id); const ll = 到点(q); assert.ok(Math.abs(ll[1]) < 43 && (shoreDistanceAt(w, ll) ?? 0) > 50, `${ll} 离岸太近`);
+  } }
+  assert.ok(看过.size >= 5 && 香 < 箱 * 0.1, `龙涎香 ${香}，货箱 ${箱}`);
 });
 
 test('打听到的是没见过的，问完就没有了', () => {

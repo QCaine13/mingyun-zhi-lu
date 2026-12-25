@@ -416,7 +416,7 @@ export class 大海图 {
         continue;
       }
       if (物 >= 物数) continue;
-      const 大 = q.种 === '浮冰' ? 1.15 + (籽 % 5) * 0.16 : q.种 === '沉船' ? 1.1 : q.种 === '货箱' ? 0.85 : q.种 === '海龟' ? 0.95 : 1, 现 = q.种 === '沉船' ? 1 : q.现; if (现 < 0.3) continue;
+      const 大 = q.种 === '浮冰' ? 1.15 + (籽 % 5) * 0.16 : q.种 === '沉船' ? 1.1 : q.种 === '货箱' ? 0.85 : q.种 === '龙涎' ? 0.8 : q.种 === '海龟' ? 0.95 : 1, 现 = q.种 === '沉船' ? 1 : q.现; if (现 < 0.3) continue;
       const 沉 = q.种 === '沉船' || q.种 === '浮冰'; m.makeScale(大, 大 * 现, 大).setPosition(w.x, 沉 ? 0 : Math.sin(this.时 * 1.3 + 籽) * 0.03, w.z); this.物网.setMatrixAt(物, m); 物格.setXYZ(物++, 物序.indexOf(q.种 as never) * 4 + (Math.floor(this.时 * (q.种 === '飞鱼' || q.种 === '鱼群' ? 5 : 2) + 籽) % 4), 镜, 0);
       if (q.种 === '鱼群' || q.种 === '沉船') { m.makeScale(大 * (q.种 === '鱼群' ? 1.15 : 0.9), 1, 大 * (q.种 === '鱼群' ? 0.62 : 0.5)).setPosition(w.x, 0.02, w.z); if (影 < 物数) this.影网.setMatrixAt(影++, m); } // 水底下的黑影
     }

@@ -12,6 +12,9 @@ import { 招牌 } from './命运/招牌';
 import { 要挂 } from './命运/店标';
 import { 铺行, 行当 } from './命运/行当';
 import { 办事 } from './命运/轶闻/轶闻';
+import { 记得, type 孤册 } from './命运/轶闻/孤品';
+import { 串味, 件价, 是货, 最贱, 浪卷 } from './命运/舱';
+import 物件本体 from '../../世界/物件本体.mjs';
 import { 档案 } from './命运/存档';
 import { 补身, type 带着的 } from './命运/身上';
 import { 图 } from './命运/物件';
@@ -32,11 +35,11 @@ import type { World } from './world/world';
 import { 清晰度 } from './命运/海图/清晰';
 import './命运/界面.css';
 
-interface 我型 { 在: string; 银: number; 舱: { 物: string; 本: number; /** 替人带的，不是货 */ 托?: string }[]; /** 每桩轶闻走到哪一步 */ 事迹?: Record<string, { 步: string; 季: number }>; 记: Record<string, Record<string, number>>; 前: Record<string, number>; 会航?: boolean; /** 海图上插了旗、打算去的城 */ 往?: string; 时?: { 天: number; 刻: number; 过: number };
+interface 我型 { 在: string; 银: number; 舱: { 物: string; 本: number; /** 替人带的，不是货 */ 托?: string; /** 串了龙涎香的味 */ 味?: true }[]; /** 每桩轶闻走到哪一步 */ 事迹?: Record<string, { 步: string; 季: number }>; 记: Record<string, Record<string, number>>; 前: Record<string, number>; 会航?: boolean; /** 海图上插了旗、打算去的城 */ 往?: string; 时?: { 天: number; 刻: number; 过: number };
   /** 正在自由航行：船在哪、第几季出的港 */ 海?: { 处: [number, number]; 航: number; T: number; 时: number; 起: number; /** 帆张了几成 */ 帆?: number; 到?: { 点: [number, number]; 港?: string } };
   /** 这一局的天气种子 */ 天种?: number; 会游?: boolean; /** 海上镜头拉远拉近了几倍 */ 望?: number;
   /** 海上见过的、听说过的（听:…），在经纬哪儿 */ 见?: Record<string, [number, number]>; /** 捞过、网过的 */ 用?: string[]; /** 舱面上几网鱼 */ 鱼?: number; /** 岛上哪一样在第几季换过 */ 岛换?: Record<string, number>;
-  /** 身上三处带着什么、船长室里挂着什么（见 命运/身上.ts） */ 身?: 带着的['身']; 挂?: string[] }
+  /** 身上三处带着什么、船长室里挂着什么（见 命运/身上.ts） */ 身?: 带着的['身']; 挂?: string[]; /** 孤品：买过、送过、听说过（见 命运/轶闻/孤品.ts） */ 孤?: 孤册 }
 // ?档=名字 另开一份存档（试验时不碰玩家的进度）
 const 舱位 = 6, 存处 = `命运之路-存档-${new URLSearchParams(location.search).get('档') ?? '1'}`;
 // ?快=20 让一天走得快些（试验用）；一天多长写在 命运/时日.ts
@@ -123,11 +126,17 @@ async function 开场(): Promise<void> {
     我.银 -= p; 世.存货[我.在][物] -= 1; 我.舱.push({ 物, 本: p }); 存(); 画舱(); 声.响('买');
     return { ok: true };
   };
+  /** 没有价牌的，点一下只说说它：是什么，听说谁想要 */
+  const 不卖话 = (件: 我型['舱'][number]): string => {
+    if (件.托) return '这是替人带的，不能卖。';
+    const 谁 = 记得(世, 我).filter((q) => q.物 === 件.物), 这 = 谁.find((q) => q.城 === 我.在 && !在海);
+    return `${件.物}。${物件本体[件.物]?.话 ?? ''}${这 ? `送到${这.门}去。` : 谁.length ? `听说${谁.map((q) => q.城).join('、')}有人想要。` : '没有价牌，得找到想要它的人。'}`;
+  };
   const 卖 = (i: number): { ok: boolean; 话?: string } => {
     if (切幕 || (忙 && !在屋) || !我.舱[i]) return { ok: false };
-    if (我.舱[i].托) { 说('这是替人带的，不能卖。', '闷'); return { ok: false, 话: '这是替人带的，不能卖。' }; }
-    const { 物 } = 我.舱.splice(i, 1)[0];
-    我.银 += 价(物); 世.存货[我.在][物] += 1; 存(); 画舱(); 声.响('卖');
+    if (!是货(我.舱[i].物)) { const 句 = 不卖话(我.舱[i]); 说(句, 我.舱[i].托 ? '闷' : '信'); return { ok: false, 话: 句 }; }
+    const [件] = 我.舱.splice(i, 1), { 物 } = 件;
+    我.银 += 件价(件, 价(物)); 世.存货[我.在][物] += 1; 存(); 画舱(); 声.响('卖');
     return { ok: true };
   };
 
@@ -141,8 +150,8 @@ async function 开场(): Promise<void> {
     for (let i = 0; i < 舱位; i++) {
       const 件 = 我.舱[i], e = 造('button', 件 ? '格' : '格 空', 船舱, 件 ? 像(件.物) : '');
       if (!件) { e.disabled = true; e.setAttribute('aria-label', '空舱'); continue; }
-      if (件.托) { e.setAttribute('aria-label', `${件.物}，替人带的`); 造('em', '', e, 件.物); e.onclick = () => 卖(i); continue; }
-      const p = 价(件.物);
+      if (!是货(件.物)) { e.setAttribute('aria-label', `${件.物}，${件.托 ? '替人带的' : '没有价牌'}`); 造('em', '', e, 件.物); e.onclick = () => 卖(i); continue; }
+      const p = 件价(件, 价(件.物));
       if (p > 件.本) e.classList.add('赚');
       e.setAttribute('aria-label', `卖掉${件.物}，${p}两`);
       造('em', '', e, `${件.物} ${p}`);
@@ -219,8 +228,10 @@ async function 开场(): Promise<void> {
       过一季(本体, 世);
       句 = 事话(前事) ?? 句;
     }
-    return 句;
+    return 染话() ?? 句;
   }
+  /** 龙涎香同舱走了一程，染了谁 */
+  const 染话 = (): string | null => { const 染 = 串味(我.舱); return 染.length ? `${染.join('和')}串了龙涎香的味，卖不上价了。` : null; };
   const 涨落话 = (旧: Record<string, number> | undefined): string | null => {
     if (!旧) return null;
     const [物, 比] = 摆着(我.在).map((k): [string, number] => [k, 价(k) / (旧[k] ?? 价(k))]).sort((a, b) => Math.abs(Math.log(b[1])) - Math.abs(Math.log(a[1])))[0];
@@ -261,7 +272,7 @@ async function 开场(): Promise<void> {
     年季文: () => `${年份(本体, 世)}年 ${季话(世.季, 天)}`,
     买, 卖,
     扣银: (两) => { if (我.银 < 两) return false; 我.银 -= 两; return true; },
-    办事: (键) => { const 前 = 我.舱.length, 复 = 办事(键, { 我, 季: 世.季, 仓位: 舱位 }); if (!复) return null; if (我.舱.length !== 前) 声.响(我.舱.length > 前 ? '买' : '卖'); 画舱(); 存(); return 复; },
+    办事: (键) => { const 前 = 我.舱.length, 复 = 办事(键, { 我, 世, 季: 世.季, 仓位: 舱位 }); if (!复) return null; if (我.舱.length !== 前) 声.响(我.舱.length > 前 ? '买' : '卖'); 画舱(); 存(); return 复; },
     歇一季: async () => {
       let 句: string | null = null;
       声.响('季'); await 合幕('住了一季。');
@@ -314,7 +325,7 @@ async function 开场(): Promise<void> {
     const 用掉 = (id: string) => { const 旧 = 我.用 ?? []; 我.用 = [...旧.filter((q) => q.startsWith('沉')), ...旧.filter((q) => !q.startsWith('沉')).slice(-40), id]; };
     const 程: 航行 = new 造航(海图, 世界, 天候们, 册, 港们, 单, {
       说, 换季: (季) => { 显季 = 季; if (!商着) 欠季 = Math.max(欠季, 季); 写时地(); },
-      丢货: () => { const 货 = 我.舱.filter((q) => !q.托), 件 = 货[Math.floor(Math.random() * 货.length)]; if (件) 我.舱.splice(我.舱.indexOf(件), 1); 画舱(); /* 替人带的捆在铺位底下，浪卷不走 */ 写时地(); return 件?.物 ?? null; },
+      丢货: () => { const 件 = 浪卷(我.舱, Math.random()); 画舱(); 写时地(); return 件?.物 ?? null; },
       用过: (id) => !!我.用?.includes(id),
       见: (q) => {
         if (q.种 === '岛' || q.种 === '沉船') { const 头 = !(q.id in 见); 见[q.id] = 经纬(q); delete 见[`听:${q.id}`]; if (头) { 说(q.种 === '岛' ? `前头有座岛。${q.名}。` : 初见.沉船); return; } }
@@ -333,11 +344,13 @@ async function 开场(): Promise<void> {
     if (续) 结到(Math.floor(续.T)); // 小的那份存档里，世界还停在出港那一季
     if (!商着) { 存(); 在海 = true; 记住(); }
     let 抵 = '', 存钟 = 0, 字钟 = 0, 手边是 = '';
+    /** 船满时碰见龙涎香，扔哪一箱：眼下最不值钱的那箱货。舱里没有一箱是货就没得扔 */
+    const 该扔 = (q: 海物) => (q.种 === '龙涎' && 我.舱.length >= 舱位 ? 最贱(我.舱, 价) : null);
     const 捞 = (q: 海物) => {
-      const { 话: 句, 有 } = 册.捞(q.id);
-      if (typeof 有 === 'string' && 我.舱.length >= 舱位) { 说(`${q.名 ? `${q.名}。` : ''}${句}有一箱${有}，可船舱满了。`, '闷'); return; }
+      const { 话: 句, 有 } = 册.捞(q.id), 扔 = 该扔(q); if (扔) 我.舱.splice(我.舱.indexOf(扔), 1);
+      if (typeof 有 === 'string' && 我.舱.length >= 舱位) { 说(是货(有) ? `${q.名 ? `${q.名}。` : ''}${句}有一箱${有}，可船舱满了。` : `是${有}！可船舱满了，一样也扔不得。`, '闷'); return; }
       用掉(q.id); 手边是 = ''; if (typeof 有 === 'string') 我.舱.push({ 物: 有, 本: 0 }); else 我.银 += 有;
-      画舱(); 写时地(); 记住(); 说(`${q.名 ? `${q.名}。` : ''}${句}${typeof 有 === 'string' ? `捞上来一箱${有}。` : 有 ? `数了数，值${有}两。` : ''}`, 有 ? '买' : '闷');
+      画舱(); 写时地(); 记住(); 说(`${q.名 ? `${q.名}。` : ''}${句}${typeof 有 === 'string' ? (是货(有) ? `捞上来一箱${有}。` : '') : 有 ? `数了数，值${有}两。` : ''}`, 有 ? '买' : '闷');
     };
     停船 = () => { 程.舵 = null; 程.转 = 程.加 = 0; 程.催 = false; };
     const 上岛 = async (q: 海物) => {
@@ -365,7 +378,7 @@ async function 开场(): Promise<void> {
           const q = 程.近物, 港 = 程.几季 ? null : 程.近港, 是 = `${港 ?? ''}|${q && !(q.种 === '鱼群' && (我.鱼 ?? 0) >= 3) ? q.id : ''}`; if (是 === 手边是) return; 手边是 = 是; 手边.replaceChildren();
           if (港) { const 名 = 港城(港), b = 造('button', '', 手边, `进港 · ${城们[名].外港?.名 ?? 名}`); b.onclick = () => { b.blur(); 进港(名); }; }
           if (!q || 是.endsWith('|')) return;
-          const b = 造('button', '', 手边, q.种 === '岛' ? `靠岸 · ${q.名}` : q.种 === '鱼群' ? '撒网' : q.种 === '货箱' ? '捞上来' : '下水看看');
+          const 扔 = 该扔(q), b = 造('button', '', 手边, q.种 === '岛' ? `靠岸 · ${q.名}` : q.种 === '鱼群' ? '撒网' : q.种 === '货箱' || q.种 === '龙涎' ? (扔 ? `扔下一箱${扔.物}，捞上来` : '捞上来') : '下水看看');
           b.onclick = () => { b.blur(); if (q.种 === '岛') void 上岛(q); else if (q.种 === '鱼群') { 我.鱼 = (我.鱼 ?? 0) + 1; 用掉(q.id); 手边是 = ''; 记住(); 说(我.鱼 >= 3 ? '又是一网。舱面上堆不下了，到港卖掉。' : '一网上来，沉甸甸的。到港能换几两银子。', '买'); } else 捞(q); };
         };
         app.externalTick = (dt) => {
@@ -429,7 +442,7 @@ async function 开场(): Promise<void> {
     我.在 = 到; 旗店 = null; if (我.往 === 到) delete 我.往; await app.loadPort(城们[到].港); 定时(1, true); 匾.挂(城们[到]);
     const 旧 = 我.记[到];
     我.前 = 旧 ? { ...旧 } : Object.fromEntries(活货(本体).map((k) => [k, 价(k)])); // 箭头跟你上次来时比
-    return (鱼银 ? `鲜鱼一上岸就抢光了，卖了${鱼银}两。` : '') + (涨落话(旧) ?? 事话(new Set()) ?? '') || null;
+    return (鱼银 ? `鲜鱼一上岸就抢光了，卖了${鱼银}两。` : '') + (染话() ?? 涨落话(旧) ?? 事话(new Set()) ?? '') || null;
   };
   const 记价 = () => { 我.记[我.在] = Object.fromEntries(活货(本体).map((k) => [k, 价(k)])); };
   const 出海 = (到: string, n: number) => 忙 ? undefined : 落幕(启程话(到), () => {

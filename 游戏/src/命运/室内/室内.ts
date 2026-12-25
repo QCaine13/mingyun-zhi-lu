@@ -1,5 +1,6 @@
 // 室内场景控制器：转场进屋、背景 + 多人物立绘舞台、打字机对话栏、四套独立交互弹窗
 import { 图 } from '../物件';
+import { 件价, 是货 } from '../舱';
 import { 构室, 算请客情报 } from './人物';
 import { 取背景图, 取立绘图 } from './画境';
 import { 灯影 } from './灯影';
@@ -480,19 +481,19 @@ export class 室内层 {
       return;
     }
     this.宿主.我.舱.forEach((件, i) => {
-      if (件.托) {
+      if (!是货(件.物)) {
         const 项 = 造('div', '室货项', 右);
-        项.innerHTML = `<img src="${图(件.物)}" alt=""><div class="名"><b>${件.物}</b><small>替人带的，不卖</small></div>`;
+        项.innerHTML = `<img src="${图(件.物)}" alt=""><div class="名"><b>${件.物}</b><small>${件.托 ? '替人带的，不卖' : '没有价牌，得找想要的人'}</small></div>`;
         return;
       }
-      const 价 = this.宿主.价(境.城, 件.物);
+      const 价 = 件价(件, this.宿主.价(境.城, 件.物));
       const 盈 = 价 - 件.本;
       const 项 = 造('div', '室货项', 右);
       const img = document.createElement('img');
       img.src = 图(件.物);
       img.alt = '';
       项.appendChild(img);
-      造('div', '名', 项, `<b>${件.物}</b><small>本 ${件.本} 两</small>`);
+      造('div', '名', 项, `<b>${件.物}</b><small>${件.味 ? '串了香味 · ' : ''}本 ${件.本} 两</small>`);
       造('div', '价', 项, `${价} 两${盈 > 0 ? `<i class="跌">+${盈}</i>` : 盈 < 0 ? `<i class="涨">${盈}</i>` : ''}`);
       const 卖按 = 造('button', '卖', 项, '卖');
       卖按.type = 'button';
@@ -527,7 +528,7 @@ export class 室内层 {
       const 卡 = 造('button', '室卡', 表);
       卡.type = 'button';
       造('div', '', 卡, `<b><span class="室标">${题.标}</span>${题.题}</b>${聊过 ? '<small>已听过</small>' : ''}`);
-      造('span', '室价签', 卡, '▸');
+      造('span', '室价签', 卡, 题.签 ?? '▸');
       卡.onclick = () => {
         this.关窗();
         if (题.办) { this.办(题.办); return; }
