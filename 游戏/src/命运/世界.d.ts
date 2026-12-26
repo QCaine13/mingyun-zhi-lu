@@ -47,7 +47,7 @@ interface 世型 {
 declare module '*/物件本体.mjs' {
   interface 有来历 { 话: string; 出自: string; 出自谁手: string; 引发?: string; 伤痛?: string }
   /** 带在身上、挂在船长室里的 */
-  export interface 随身型 extends 有来历 { 类: '托付' | '兵器' | '护具' | '传奇'; 处: '手' | '身' | '怀'; 钉: number; 渴望: { 谁: string; 缘由: string } }
+  export interface 随身型 extends 有来历 { 类: '托付' | '兵器' | '护具' | '传奇'; 处: '手' | '身' | '怀'; 钉: number; 渴望: { 谁: string; 缘由: string }; /** 匠人打的兵器、护具才有下面这几栏 */ 作坊?: { 城: string; 楼: string }; 同行?: string; 工?: number; 隔?: number; 样?: string; 使?: string }
   /** 想要一件孤品的人家 */
   export interface 人家 { 城: string; 楼: string; 门: string; 传: string; 收: string; 值: number; 程: number }
   /** 占一格船舱的孤品：名匠做的，或者海里捞的 */
@@ -55,6 +55,7 @@ declare module '*/物件本体.mjs' {
   export type 物件型 = 随身型 | 孤品型;
   export const 传奇钉: number;
   export const 兵器位: number;
+  export const 护具位: number;
   const 物件本体: Record<string, 物件型 | undefined>;
   export default 物件本体;
 }

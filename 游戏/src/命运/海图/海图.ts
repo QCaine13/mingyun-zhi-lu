@@ -105,7 +105,7 @@ const 物数 = 48;
 
 interface 块 { id: string; tx: number; ty: number; 料: Pick<地料, 'frame' | 'side' | 'kind'>; 组: THREE.Group; 海: 海面; 段: { 物: THREE.Object3D; x: number; z: number }[]; 用: number; 扔: () => void }
 export interface 船况 { x: number; z: number; 航: number; 速: number }
-export interface 路人船 { 影: 船影; 经: number; 纬: number; 航: number; 速: number }
+export interface 路人船 { 影: 船影; 经: number; 纬: number; 航: number; 速: number; /** 冲着你来的：怎么开由 拦路.ts 管 */ 冲?: true }
 
 export class 大海图 {
   readonly scene = new THREE.Scene();
@@ -169,7 +169,10 @@ export class 大海图 {
     this.工.onmessage = ({ data }: MessageEvent<{ 块: string; 料?: 地料; 错?: string }>) => { if (data.料) { this.待装.push({ id: data.块, 步: this.装步(data.块, data.料) }); if (this.急) this.赶装(1e9); } else { console.error('海图', data.块, data.错); this.装好(data.块); } };
   }
 
-  private 船库 = new Map<船种, 船影>(); // 每种船只造一次，下趟接着用
+  private 船库 = new Map<string, 船影>(); // 每种船只造一次，下趟接着用
+  /** 冲着你来的那条船。和过路的船同种也不共用一张牌 */
+  来船(种: 船种, 经: number, 纬: number, 航: number): 路人船 { const 键 = `冲:${种}`; let q = this.船库.get(键); if (!q) this.船库.set(键, (q = new 船影(this.art, 种))); this.scene.add(q.牌); const 船: 路人船 = { 影: q, 经, 纬, 航, 速: 0, 冲: true }; this.路船.push(船); return 船; }
+  去船(船: 路人船): void { const i = this.路船.indexOf(船); if (i >= 0) { this.scene.remove(船.影.牌); this.路船.splice(i, 1); } }
   加路船(种: 船种, 经: number, 纬: number, 航: number, 速 = 0.25): void { let q = this.船库.get(种); if (!q) this.船库.set(种, (q = new 船影(this.art, 种))); this.scene.add(q.牌); this.路船.push({ 影: q, 经, 纬, 航, 速 }); }
 
   /** 经纬度 → 场景坐标 */
@@ -310,7 +313,7 @@ export class 大海图 {
       const w = this.到景([q.经, q.纬]), 见 = Math.abs(w.x - p.x) < 远 + 3 && Math.abs(w.z - p.z) < 远 + 3; q.影.牌.visible = 见;
       if (!见) return;
       if (i % 3 === this.轮 % 3) { q.影.摆(q.航, this.时 + i * 9, this.风, this.风.k); q.影.拍(this.renderer, 机, s); }
-      q.影.立(w.x, 0, w.z, 机); if (尾.length < 8) 尾.push({ x: w.x, z: w.z, fx: Math.sin(q.航), fz: -Math.cos(q.航), length: q.影.图长, speed: q.速 * 1.6 });
+      q.影.立(w.x, 0, w.z, 机); if (尾.length < 8) 尾.push({ x: w.x, z: w.z, fx: Math.sin(q.航), fz: -Math.cos(q.航), length: q.影.图长, speed: q.冲 ? Math.min(1, q.速 / 7) : q.速 * 1.6 });
     });
     this.轮++;
     this.底.update(s, p.x, p.z);

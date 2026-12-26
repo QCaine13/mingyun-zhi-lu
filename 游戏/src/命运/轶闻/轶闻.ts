@@ -2,6 +2,7 @@
 import type { 推演境, 室内人物, 话题项, 室世态, 室玩家, 表情型 } from '../室内/类型.ts';
 import { 死活信 } from './死活信.ts';
 import { 孤品 } from './孤品.ts';
+import { 兵器铺 } from './兵器铺.ts';
 
 export interface 手 { 我: 室玩家; 世: 室世态; 季: number; 仓位: number }
 export interface 答复 { 答: string; 表情?: 表情型 }
@@ -18,7 +19,7 @@ export interface 轶闻型 {
   办: Record<string, (手: 手) => 答复>;
 }
 
-export const 轶闻们: readonly 轶闻型[] = [死活信, 孤品];
+export const 轶闻们: readonly 轶闻型[] = [死活信, 孤品, 兵器铺];
 
 /** 键写作「故事/做什么」。认不出来的返回 null，什么也不改 */
 export function 办事(键: string, 手: 手): 答复 | null {

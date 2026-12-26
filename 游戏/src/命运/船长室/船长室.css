@@ -1,5 +1,5 @@
 /* 船长室：外头的牌子、船舱、按钮都收起来，只留这一间 */
-.层.在舱 > *:not(.舱房层, .话) { display: none !important; }
+.层.在舱 > *:not(.舱房层, .话, .斗层) { display: none !important; }
 .舱房层 { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; }
 .舱房层.见 { opacity: 1; }
 .舱房层[hidden] { display: none; }
@@ -17,6 +17,11 @@
 .舱牌[hidden] { display: none; }
 .舱牌 b { font-size: 20px; }
 .舱牌 p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.5; }
+/* 架子上、箱子里的，点哪件换哪件 */
+.舱件 { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 2px; }
+.层 .舱牌 .舱件 button { display: grid; justify-items: center; margin: 0; padding: 3px 7px 2px; background: #fbf2da; color: #2f1d12; border: 2px solid #b99a62; font-size: 14px; }
+.舱件 img { width: 48px; height: 48px; image-rendering: pixelated; }
+.层 .舱牌 .舱件 button:hover, .层 .舱牌 .舱件 button:focus-visible { background: #fffaf0; border-color: #b3482c; }
 .层 .舱牌 button { justify-self: center; margin-top: 3px; padding: 4px 18px; background: #b3482c; color: #fff4dc; border: 2px solid #4a2c18; font-size: 17px; }
 .层 .舱牌 button:hover, .层 .舱牌 button:focus-visible { background: #c95c3b; outline: none; }
 @media (max-width: 560px), (max-height: 460px) { .层 .身三 button { width: 62px; padding: 4px 0 3px; font-size: 13px; } .身三 i, .身三 img { width: 40px; height: 40px; } .舱牌 b { font-size: 18px; } .舱牌 p { font-size: 14px; } }

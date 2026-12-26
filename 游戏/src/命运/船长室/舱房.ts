@@ -16,7 +16,7 @@ const 宽 = 10, 深 = 6, 高 = 3;
 const 窗 = { x0: 3.4, x1: 6.6, y0: 1.02, y1: 2.42 };
 /** 十二枚钉子：窗两边各六枚，上下两排。位置定了就不动，见 世界/物件本体.mjs */
 export const 钉处 = (i: number): V3 => { const 列 = i % 6; return [列 < 3 ? 0.72 + 列 * 0.92 : 7.44 + (列 - 3) * 0.92, i < 6 ? 2.42 : 1.42, 0.1]; };
-export const 桌 = { x: 5, z: 2.05 }, 门口 = { x: 5, z: 5.35 };
+export const 桌 = { x: 5, z: 2.05 }, 门口 = { x: 5, z: 5.35 }, 架 = { x: 9.2, z0: 1.4, z1: 3.6 }, 箱 = { x: 9.1, z: 4.4 };
 /** 走不进去的地方：桌、铺、箱、兵器架、神龛 */
 const 挡: [number, number, number, number][] = [[3.85, 1.5, 6.15, 2.6], [0, 3.05, 1.72, 5.45], [8.35, 4.35, 10, 5.5], [9.2, 1.3, 10, 3.7], [0, 1.05, 0.85, 2.35]];
 const 地 = { heightAt: (x: number, z: number): number | null => (x < 0.12 || x > 宽 - 0.12 || z < 0.42 || z > 深 - 0.12 || 挡.some(([a, b, c, d]) => x > a && x < c && z > b && z < d) ? null : 0) };
@@ -96,8 +96,9 @@ export class 舱房 {
     m.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }); return m;
   }
   /** 墙上挂着哪几样（名 → 第几枚钉子） */
-  摆墙(们: Map<string, number>, 有托: boolean): void {
-    for (const [名, m] of this.挂着) m.visible = 们.has(名);
+  摆墙(们: Map<string, number>, 有托: boolean, 架上: Map<string, number> = new Map()): void {
+    for (const [名, m] of this.挂着) m.visible = 们.has(名) || 架上.has(名);
+    for (const [名, i] of 架上) { let m = this.挂着.get(名); if (!m) { m = this.牌(名, 0.92); this.景.add(m); this.挂着.set(名, m); } m.position.set(9.26, 0.94, 1.5 + i * 0.29); m.rotation.set(0, -0.5, -Math.PI / 4); m.visible = true; }
     for (const [名, i] of 们) { let m = this.挂着.get(名); if (!m) { m = this.牌(名, 0.84); this.景.add(m); this.挂着.set(名, m); } const [x, y, z] = 钉处(i); m.position.set(x, y - 0.34, z + 0.05); m.visible = true; }
     this.托箱.visible = 有托;
   }

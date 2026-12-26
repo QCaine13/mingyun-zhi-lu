@@ -33,6 +33,7 @@ export class 航行 {
   /** 键盘：转 −1 往左、1 往右；加 1 加速、−1 减速 */ 转 = 0; 加 = 0;
   /** 帆张了几成：松手也不变，收到 0 就是下了锚 */ 帆 = 1; private 转速 = 0; private 收着 = false;
   get 泊着(): boolean { return this.帆 === 0; } set 泊着(停: boolean) { this.帆 = 停 ? 0 : 1; }
+  /** 有船冲着来的时候，两边都放慢些，看得清、躲得及；0 是照常 */ 拦速 = 0; /** 正躲着人：松了舵也照着你给的方向开，躲开了再自己找回航线 */ 守航 = false; /** 满帆、不催的时候这会儿开多快 */ 本速 = 6;
   终: 去处 | null = null; 几季: number | null;
   /** 眼前的天 */ 天气: 海况;
   /** 够得着的东西、进得去的港 */ 近物: 海物 | null = null; 近港: string | null = null;
@@ -57,6 +58,8 @@ export class 航行 {
   }
   /** 商路走到一半，不照说好的走了，改成自己开。留终：还是去那儿，只是时间照实走 */
   转自由(留终 = false): void { this.几季 = null; this.快 = 10; if (!留终) { this.终 = null; this.路 = []; } }
+  /** 从别处回到海上（刚打完一架），船还停着：先把海画一遍 */
+  重画(): void { this.图.画(0, 到点(this.处), this.航, 0, 0); }
   /** 在岸边等风暴过去 */
   等风(): void {
     if (this.几季) this.转自由(true);
@@ -83,10 +86,10 @@ export class 航行 {
   private 添路船(们: ReturnType<typeof 海上的船>): void { for (const 种 of 们) { this.图.加路船(种, 0, 0, 0, 0.25 + Math.random() * 0.35); this.图.路船.at(-1)!.纬 = 89; } }
   /** 走远了的船，换到前方去再遇见；开到了别的海，换成那片海上的船 */
   private 遇船(): void {
-    const 合 = 海上的船(到点(this.处)), 有 = new Set(this.图.路船.map((q) => q.影.种)), 缺 = 合.filter((种) => !有.has(种));
-    if (缺.length) { for (let i = this.图.路船.length - 1; i >= 0; i--) { const q = this.图.路船[i]; if (!合.includes(q.影.种) && 距(点到([q.经, q.纬]), this.处) > 34) { this.图.scene.remove(q.影.牌); this.图.路船.splice(i, 1); } } this.添路船(缺); }
+    const 合 = 海上的船(到点(this.处)), 有 = new Set(this.图.路船.filter((q) => !q.冲).map((q) => q.影.种)), 缺 = 合.filter((种) => !有.has(种));
+    if (缺.length) { for (let i = this.图.路船.length - 1; i >= 0; i--) { const q = this.图.路船[i]; if (!q.冲 && !合.includes(q.影.种) && 距(点到([q.经, q.纬]), this.处) > 34) { this.图.scene.remove(q.影.牌); this.图.路船.splice(i, 1); } } this.添路船(缺); }
     for (const q of this.图.路船) {
-      if (距(点到([q.经, q.纬]), this.处) < 34) continue;
+      if (q.冲 || 距(点到([q.经, q.纬]), this.处) < 34) continue;
       if (!合.includes(q.影.种) || Math.random() > 0.12) continue;
       const a = this.航 + (Math.random() - 0.5) * 1.5, R = 24 + Math.random() * 8, p = { x: this.处.x + Math.sin(a) * R, z: this.处.z - Math.cos(a) * R };
       if (this.天.深(p, this.T) > 0.2) continue; // 别的船也躲风暴
@@ -155,6 +158,8 @@ export class 航行 {
       const 岸慢 = 阶(Math.min(this.走了 + 3, 剩), 1, 26);
       想快 = (2.4 + (5.6 + (this.快 - 8) * (this.快 > 8 ? 敞着 : 0)) * 岸慢) * (1 + 0.14 * 顺 * Math.min(1, h.力) + 流 * 0.08) * (1 - 0.45 * h.深) * 催 * 满;
     }
+    if (满 > 0.05) this.本速 = 想快 / 催 / 满;
+    if (this.拦速) 想快 = Math.min(想快, this.拦速 * 催 * 满);
     this.速 += (Math.min(32, Math.max(0, 想快)) - this.速) * Math.min(1, dt * (满 ? 1.6 : 2.4)); if (!满 && this.速 < 0.05) this.速 = 0;
 
     // 往哪开。图块还没装好的地方，先按粗的海岸线认水
@@ -162,7 +167,7 @@ export class 航行 {
     let 向: number;
     if (this.舵) { 向 = Math.atan2(this.舵.x, this.舵.y); this.偏 = true; }
     else if (this.转) { 向 = this.航; this.偏 = true; this.重算 = 1.2; } // 松了舵，过一会儿才自己找回航线
-    else if (!this.终 || !满) 向 = this.航;
+    else if (!this.终 || !满 || this.守航) 向 = this.航;
     else {
       if (this.偏 && (this.重算 -= dt) <= 0) { // 松手了：从这儿重新找一条路
         this.重算 = 0.6; const 新 = 接回(w, this.路, this.段, this.处) ?? 找路(w, 是海(w, this.处.x, this.处.z) ? this.处 : 近水(w, 到点(this.处), 0), this.终.点);
@@ -179,7 +184,7 @@ export class 航行 {
     for (let i = 0; i < 步 && l > 0; i++) {
       const p = 挪(this.处, this.航, l, 水);
       if (!p) { this.速 *= 0.8; break; }
-      if (!this.终 && !掌) { const a = Math.atan2(p.x - this.处.x, this.处.z - p.z); this.航 += Math.atan2(Math.sin(a - this.航), Math.cos(a - this.航)) * 0.06; } // 没人掌舵，擦着岸就顺着岸走
+      if ((!this.终 || this.守航) && !掌) { const a = Math.atan2(p.x - this.处.x, this.处.z - p.z); this.航 += Math.atan2(Math.sin(a - this.航), Math.cos(a - this.航)) * 0.06; } // 没人掌舵，擦着岸就顺着岸走
       this.处 = p; this.走了 += l;
     }
     // 风和流推着船横走：平常只是一点点，风暴里推得动一条大船

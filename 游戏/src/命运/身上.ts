@@ -34,6 +34,14 @@ export function 带上(我: 带着的, 名: string): boolean {
   const 旧 = 我.身?.[件.处]; 我.挂!.splice(i, 1); if (旧) 我.挂!.push(旧);
   (我.身 ??= {})[件.处] = 名; return true;
 }
+/** 兵器、护具离了身（卖了、叫人拿走了、沉了）。手里换回旧腰剑，身上换回红披风：这两样谁也拿不走 */
+export function 失件(我: 带着的, 名: string): boolean {
+  const 件 = 随身(名); if (!件 || 名 === '旧腰剑' || (件.类 !== '兵器' && 件.类 !== '护具')) return false;
+  const i = 我.挂?.indexOf(名) ?? -1; if (i >= 0) { 我.挂!.splice(i, 1); return true; }
+  if (我.身?.[件.处] !== 名) return false;
+  delete 我.身[件.处]; const 底 = 件.处 === '手' ? '旧腰剑' : '红披风', k = 我.挂?.indexOf(底) ?? -1;
+  if (k >= 0) { 我.挂!.splice(k, 1); 我.身[件.处] = 底; } return true;
+}
 /** 只有怀里的能空着：手里和身上的画在小人身上，有别的换才换得下来 */
 export function 挂回(我: 带着的, 处: 处): boolean {
   const 名 = 我.身?.[处]; if (!名 || 处 !== '怀') return false;

@@ -81,7 +81,7 @@ float mm = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)); if (mm > 0.
 }
 
 // ── 船 ──
-const 船表: Record<船种, { kind: BoatProp['kind']; 味: ShipFlavor; 长: number; 宽: number; 图长: number }> = {
+export const 船表: Record<船种, { kind: BoatProp['kind']; 味: ShipFlavor; 长: number; 宽: number; 图长: number }> = {
   福船: { kind: 'junk', 味: 'chinese', 长: 16, 宽: 5, 图长: 1.9 }, 戎克: { kind: 'junk', 味: 'chinese', 长: 10, 宽: 3.4, 图长: 1.15 }, 舢板: { kind: 'sampan', 味: 'chinese', 长: 6, 宽: 2, 图长: 0.75 },
   大帆船: { kind: 'nau', 味: 'iberian', 长: 18, 宽: 5.6, 图长: 2 }, 三桅船: { kind: 'caravel', 味: 'iberian', 长: 14, 宽: 4.4, 图长: 1.6 },
   阿拉伯帆船: { kind: 'caravel', 味: 'dhow', 长: 14, 宽: 4.2, 图长: 1.6 }, 印度帆船: { kind: 'pattamar', 味: 'malabar', 长: 13, 宽: 3.8, 图长: 1.45 }, 缝合船: { kind: 'mtepe', 味: 'swahili', 长: 11, 宽: 3.4, 图长: 1.2 }, 渔船: { kind: 'fishing', 味: 'dhow', 长: 8, 宽: 2.6, 图长: 0.9 },
