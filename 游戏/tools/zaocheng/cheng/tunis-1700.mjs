@@ -68,7 +68,7 @@ const 楼 = (id, 名, kind, x, z, w, d, f, variant, o = {}) => 城.楼(id, 名, 
 // 湖边。yuanzi 是等人来赎的那座低低的院子，不起名字、不开门，事情由门口的修士说
 楼('yuanzi', null, 'house', 8, 33, 6, 6, 1, 4, { floorHeight: 2.2 });
 楼('shuiguan', '税关', 'harbor', 33, 34, 5, 4, 1, 2);
-楼('cang', null, 'warehouse', 21, 34, 3, 3, 1, 7);
+楼('chuanpeng', '补船棚', 'shipyard', 21, 34, 3, 3, 1, 7); // 只修过湖的平底船
 楼('min-8', null, 'house', 48, 31, 4, 3, 1, 1);
 
 // ---------------- 海门：城墙只留门两边一小段，墙一长，墙后的街就看不见 ----------------
@@ -120,7 +120,7 @@ const 橘 = 0, 榄 = 2, 柏 = 3, 椰枣 = 5;
 城.拉('hong-1', 'laundry-line', [27, 9], [32, 9], 2.2).拉('hong-2', 'laundry-line', [32, 11], [36, 12], 2.2).拉('yi-1', 'laundry-line', [7, 9], [7, 12], 2.2).拉('yi-2', 'laundry-line', [54, 26], [54, 29], 2.2);
 城.拉('qi-1', 'bunting', [16, 21], [24, 21], 3.2).拉('qi-2', 'bunting', [32, 21], [40, 21], 3.2);
 const 挂 = (id, type, building, t, h) => 城.props.push({ id, type, attach: { building, side: 'south', t, h } });
-挂('huo-1', 'wall-torch', 'shuiguan', 0.12, 2.1); 挂('huo-2', 'wall-torch', 'cang', 0.12, 2.1);
+挂('huo-1', 'wall-torch', 'shuiguan', 0.12, 2.1); 挂('huo-2', 'wall-torch', 'chuanpeng', 0.12, 2.1);
 
 // ---------------- 人 ----------------
 城.泊(28, 47).生(28.5, 40.5);

@@ -1,7 +1,7 @@
 // 船长单挑：规矩公道、难易有别、每件兵器各有用处、一场总有个完；人和东西都对得上。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { 开局, 走局, 按, 放, 亮着, 亮出, 舷, 拍, type 局, type 对手性 } from '../src/命运/单挑/规则.ts';
 import { 兵器们, 护具们, 手上, 护着, 没护 } from '../src/命运/单挑/兵器.ts';
 import { 船长们, 找船长, 船老大 } from '../src/命运/单挑/船长们.ts';
@@ -78,7 +78,7 @@ test('空着手、披着披风，也打得起来', () => {
 test('十一位船长：图、货、认得的人都真有；话干净；除了波罗的海，哪座港外头都有人', () => {
   assert.equal(new Set(船长们.map((q) => q.名)).size, 船长们.length);
   for (const 人 of [...船长们, 船老大(0)]) {
-    assert.ok(existsSync(new URL(`../public/sprites/npc/${人.小人}.png`, import.meta.url)), 人.小人); for (const 货 of 人.得) assert.ok(货 in 本体.物 && 是货(货), `${人.名} 的 ${货}`); for (const 名 of 人.认) assert.ok(找船长(名) && 名 !== 人.名, 名);
+    assert.ok(existsSync(new URL(`../public/sprites/npc/${人.小人}.png`, import.meta.url)), 人.小人); for (const 货 of 人.得) assert.ok(是货(货) && 有图(货), `${人.名} 的 ${货}`); for (const 名 of 人.认) assert.ok(找船长(名) && 名 !== 人.名, 名);
     for (const 句 of Object.values(人.话)) assert.doesNotMatch(句, /奴|死|杀|1[67]\d\d/, 句);
   }
   const 位 = JSON.parse(readFileSync(new URL('../src/命运/海图/城位.json', import.meta.url), 'utf8')) as Record<string, number[]>, 静: string[] = [], 见 = new Set<string>();
@@ -156,4 +156,9 @@ test('打输：先丢货，再丢手里的兵器，再丢银子；香灰袋、�
   输账(我, 鲤, false, 值); assert.equal(我.身!.手, '旧腰剑'); assert.equal(我.身!.身, '胸甲', '没落水，铁甲还在'); assert.equal(我.舱.length, 1); assert.equal(我.银, 200);
   输账(我, 鲤, true, 值); assert.equal(我.身!.身, '红披风', '落了水，铁甲沉了'); assert.equal(我.银, 160); assert.deepEqual(我.身, { 手: '旧腰剑', 身: '红披风', 怀: '香灰袋' }); assert.deepEqual(我.挂, []);
   我 = 船({ 舱: [], 银: 0 }); const 话 = 输账(我, 鲤, true, 值); assert.ok(话.length > 5 && 我.银 === 0);
+});
+
+test('十一位船长各有自己的画像，画好的都有人用', () => {
+  const 画着 = readdirSync(new URL('../public/interiors/captains/', import.meta.url)).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)).sort();
+  assert.deepEqual(船长们.map((人) => 人.像 ?? `${人.名}没有画像`).sort(), 画着);
 });

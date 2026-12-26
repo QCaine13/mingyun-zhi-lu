@@ -16,5 +16,13 @@
   "npcs__trade__ea-banker": [0],
   "npcs__trade__ea-curios": [1, 2],
   "americas__npc-shop": [0],
-  "npcs__trade__orient-jeweler": [1, 2, 3, 4]
+  "npcs__trade__orient-jeweler": [1, 2, 3, 4],
+  "angola__npc-inn": [0, 1, 2, 3, 4, 5],
+  "malay__npc-tavern": [4, 5, 6],
+  "newworld__npc-guild": [0, 1, 2, 3],
+  "swahili__npc-temple": [0],
+  "tunis__npc-temple": [0, 1, 2, 3],
+  "captains__chen": [0, 2],
+  "captains__bernardo": [0],
+  "captains__raghu": [0]
 }

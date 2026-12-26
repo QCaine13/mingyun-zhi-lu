@@ -309,6 +309,7 @@ test('掌柜的脸合当地：没有本地画像就用像素像，不借别处�
         const 同道 =
           (/清真寺/.test(b.name ?? '') && (来自 === 'ottoman' || 来自 === 'aleppo')) || // 印度的教长
           (城 === '马尼拉' && 来自 === 'iberian') || // 西班牙的官、神父和船匠
+          (区 === 'newworld' && 主.址 === 'interiors/london/npc-shop.webp') || // 英国来的布商、烟草商
           主.址 === 'interiors/italian/npc-orthodox.webp'; // 希腊神父
         assert.ok(异乡人[`${城}/${b.id}`] || 华人的 || 荷兰人的.has(`${城}/${b.id}`) || 同道, `${城}/${b.name} 借了 ${来自} 的脸`);
         遇到的外乡脸.add(`${城}/${b.id}`);
@@ -330,6 +331,24 @@ test('画好的人像都登记在册，登记的都真有图', () => {
     .map((p) => `interiors/${p.replaceAll('\\', '/').normalize('NFC')}`)
     .filter((p) => p.endsWith('.webp') && (/\/npc-/.test(p) || p.startsWith('interiors/npcs/')));
   assert.deepEqual(有.sort(), [...已画人像].sort());
+});
+
+test('新画的掌柜都站在自己那一行的铺子里，没有画好了却没人用的', () => {
+  const 用过 = new Set<string>(), 脸 = new Map<string, string>();
+  走遍各门((城, b, 室) => {
+    for (const p of 室.人物们) if (p.立绘.方式 === '图片') 用过.add(p.立绘.址);
+    const 主 = 室.人物们[0]!.立绘;
+    脸.set(`${城}/${b.id}`, 主.方式 === '图片' ? 主.址.replace(/^interiors\/|\.webp$/g, '') : '像素');
+  });
+  for (const 区 of ['newworld', 'swahili', 'malay', 'egypt', 'tunis', 'angola', 'benin'])
+    for (const 像 of 已画人像) if (像.startsWith(`interiors/${区}/`)) assert.ok(用过.has(像), `${像} 没人用`);
+  // 拿象牙的卖象牙，拿珊瑚的卖珊瑚，拿斧头的卖铁器，端着米饭的管米
+  for (const [处, 像] of Object.entries({
+    '罗安达/xiangya': 'angola/npc-shop', '罗安达/zahuo': '像素', '蒙巴萨/xiangya': 'swahili/npc-shop', '蒙巴萨/bupu': 'indian/npc-shop',
+    '桑给巴尔/xiangya': 'swahili/npc-shop', '桑给巴尔/kadian': '像素', '开罗/kafei': 'egypt/npc-shop', '开罗/hanhali': '像素',
+    '突尼斯/shanhu': 'tunis/npc-shop', '突尼斯/hongmao': '像素', '达尔文/tiebu': 'malay/npc-shop', '达尔文/mipeng': 'malay/npc-tavern',
+    '波士顿/tiejiang': 'npcs/trade/eu-blacksmith', '波士顿/buhang': 'london/npc-shop', '纽约/tiepu': 'newworld/npc-shop', '维达/jiupeng': 'sahel/npc-tavern',
+  })) assert.equal(脸.get(处), 像, 处);
 });
 
 test('还没有画像的重要人物不登场；画好的只在自己的地盘露面', () => {

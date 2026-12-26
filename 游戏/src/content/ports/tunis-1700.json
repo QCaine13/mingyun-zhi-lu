@@ -187,7 +187,7 @@
     { "id": "min-7", "kind": "house", "x": 49, "z": 25, "w": 4, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "flat", "roofTile": "glazed", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 6 },
     { "id": "yuanzi", "kind": "house", "x": 8, "z": 33, "w": 6, "d": 6, "floors": 1, "floorHeight": 2.2, "roof": "flat", "roofTile": "glazed", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 4 },
     { "id": "shuiguan", "name": "税关", "kind": "harbor", "x": 33, "z": 34, "w": 5, "d": 4, "floors": 1, "floorHeight": 2.6, "roof": "flat", "roofTile": "glazed", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 2 },
-    { "id": "cang", "kind": "warehouse", "x": 21, "z": 34, "w": 3, "d": 3, "floors": 1, "floorHeight": 2.6, "roof": "flat", "roofTile": "glazed", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 7 },
+    { "id": "chuanpeng", "name": "补船棚", "kind": "shipyard", "x": 21, "z": 34, "w": 3, "d": 3, "floors": 1, "floorHeight": 2.6, "roof": "flat", "roofTile": "glazed", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 7 },
     { "id": "min-8", "kind": "house", "x": 48, "z": 31, "w": 4, "d": 3, "floors": 1, "floorHeight": 2.6, "roof": "flat", "roofTile": "glazed", "wall": "whitewash", "door": "south", "litWindows": true, "variant": 1 }
   ],
   "props": [
@@ -409,7 +409,7 @@
     { "id": "qi-1", "type": "bunting", "span": [{ "x": 16, "z": 21, "h": 3.2 }, { "x": 24, "z": 21, "h": 3.2 }] },
     { "id": "qi-2", "type": "bunting", "span": [{ "x": 32, "z": 21, "h": 3.2 }, { "x": 40, "z": 21, "h": 3.2 }] },
     { "id": "huo-1", "type": "wall-torch", "attach": { "building": "shuiguan", "side": "south", "t": 0.12, "h": 2.1 } },
-    { "id": "huo-2", "type": "wall-torch", "attach": { "building": "cang", "side": "south", "t": 0.12, "h": 2.1 } }
+    { "id": "huo-2", "type": "wall-torch", "attach": { "building": "chuanpeng", "side": "south", "t": 0.12, "h": 2.1 } }
   ],
   "npcs": [
     { "id": "xin-cairo", "label": "从开罗回来的香客", "x": 25, "z": 38, "facing": "down", "palette": "olive", "archetype": "ar-merchant", "routine": [{ "when": "*", "do": "idle" }] },

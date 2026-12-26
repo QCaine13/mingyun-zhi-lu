@@ -29,12 +29,16 @@
 @media (prefers-reduced-motion: reduce) { .层 .斗键.叫, .层 .斗铳.叫 { animation: none; box-shadow: 0 0 0 3px #ffd98a inset, 0 0 0 6px #ffd98a70; } .斗教.摇 { animation: none; } }
 
 /* 隔着船舷说话 */
-.喊话 { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 7; box-sizing: border-box; width: min(680px, 94vw); max-height: 88vh; overflow-y: auto; display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: end; padding: 16px 20px; background: #ecdcb4; color: #2f1d12; border: 3px solid #4a2c18; box-shadow: 0 0 0 2px #d9c08a inset, 0 6px 22px #0007; pointer-events: auto; outline: none; }
-.层 .喊像 { width: 150px; height: 176px; margin-bottom: -16px; object-fit: cover; object-position: 50% 8%; align-self: end; image-rendering: pixelated; }
-.喊字 { display: grid; gap: 7px; align-self: center; } .喊字 b { font-size: 23px; } .喊字 p { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
+.喊话 { position: absolute; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 7; box-sizing: border-box; width: min(880px, 94vw); pointer-events: auto; outline: none; }
+/* 船长半身站在板子左边，头和肩膀高出板子 */
+.层 .喊像 { position: absolute; left: 6px; bottom: 3px; z-index: 1; width: 296px; height: min(372px, 82vh); object-fit: contain; object-position: 50% 100%; image-rendering: auto; pointer-events: none; filter: drop-shadow(0 3px 8px #1c100866); }
+.喊字 { box-sizing: border-box; min-height: 196px; max-height: 88vh; overflow-y: auto; display: grid; gap: 7px; align-content: center; padding: 16px 22px; background: #ecdcb4; color: #2f1d12; border: 3px solid #4a2c18; box-shadow: 0 0 0 2px #d9c08a inset, 0 6px 22px #0007; }
+.喊像 + .喊字 { padding-left: 312px; } .喊字 b { font-size: 23px; } .喊字 p { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; }
 .喊选 { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 5px; }
 .层 .喊选 button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 15px; background: #f8ecce; color: #2f1d12; border: 2px solid #b99a62; font-size: 18px; }
 .层 .喊选 img { width: 30px; height: 30px; image-rendering: pixelated; }
 .层 .喊选 button.红 { background: #b3482c; color: #fff4dc; border-color: #4a2c18; }
 .层 .喊选 button:hover { background: #fffaf0; } .层 .喊选 button.红:hover { background: #c95c3b; } .层 .喊选 button:focus-visible { outline: 3px solid #e0a93a; outline-offset: 1px; }
-@media (max-width: 560px) { .喊话 { grid-template-columns: 84px 1fr; gap: 12px; padding: 12px 14px; } .层 .喊像 { width: 84px; height: 100px; margin: 0; align-self: start; } .喊字 p { font-size: 16px; } .层 .喊选 button { flex: 1 1 100%; justify-content: center; } }
+@media (max-width: 760px) { .层 .喊像 { left: 2px; width: 220px; } .喊像 + .喊字 { padding-left: 226px; } }
+/* 竖着的手机：人站在板子后头，下半身被板子挡住 */
+@media (max-width: 560px) { .层 .喊像 { position: static; display: block; margin: 0 0 -26px 6px; width: auto; max-width: 78vw; height: min(270px, 36vh); object-position: 0 100%; } .喊字, .喊像 + .喊字 { position: relative; z-index: 2; min-height: 0; max-height: 56vh; padding: 12px 14px; } .喊字 p { font-size: 16px; } .层 .喊选 button { flex: 1 1 100%; justify-content: center; } }

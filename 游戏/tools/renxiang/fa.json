@@ -1,0 +1,19 @@
+{
+  "malay__npc-inn": [[540, 150, 1150, 780]],
+  "malay__npc-tavern": [[480, 170, 1160, 900]],
+  "malay__npc-guild": [[680, 200, 880, 330]],
+  "newworld__npc-guild": [[560, 150, 1160, 800]],
+  "newworld__npc-shop": [[500, 500, 1160, 780]],
+  "egypt__npc-tavern": [[1000, 350, 1160, 680]],
+  "tunis__npc-tavern": [[1040, 380, 1160, 560]],
+  "tunis__npc-shop": [[600, 380, 1200, 740]],
+  "angola__npc-guild": [[600, 150, 1200, 700], [500, 650, 700, 850]],
+  "captains__genji": [[680, 140, 1110, 680]],
+  "captains__salim": [[620, 200, 1140, 770]],
+  "captains__ned": [[570, 330, 1150, 760]],
+  "captains__raghu": [[640, 480, 740, 740]],
+  "captains__hassan": [[550, 420, 960, 740]],
+  "captains__jacques": [[530, 400, 1100, 690], [530, 680, 630, 790]],
+  "captains__bernardo": [[620, 480, 1110, 740]],
+  "captains__joao": [[640, 380, 1160, 700]]
+}

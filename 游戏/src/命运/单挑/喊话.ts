@@ -1,17 +1,20 @@
-// 两条船靠在一起，隔着船舷说话：一张脸、一句话、几个选择。
+// 两条船靠在一起，隔着船舷说话：人站在话旁边，一句话、几个选择。
 import { 图 } from '../物件';
-import { 取立绘图 } from '../室内/画境';
 import type { 船长型 } from './船长们';
 import './单挑.css';
 
 export interface 选项 { 键: string; 字: string; 图?: string; 红?: boolean }
 const 造 = <K extends keyof HTMLElementTagNameMap>(名: K, 类: string, 爹: HTMLElement, 文 = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(名); e.className = 类; e.textContent = 文; if (e instanceof HTMLButtonElement) e.type = 'button'; 爹.appendChild(e); return e; };
-export const 脸 = (人: 船长型, 笑 = false): string => 取立绘图({ 方式: '像素', ...人.立绘 }, 笑 ? '笑' : '平常');
+
+const 像址 = (像: string): string => `${import.meta.env.BASE_URL}interiors/captains/${像}.webp`;
+/** 远远看见他的船就先把画像取来，等说上话，人已经在那儿了 */
+export const 备像 = (人: 船长型): void => { if (人.像) new Image().src = 像址(人.像); };
 
 /** 选了哪一个。没有默认的一项：正按着空格赶路的人，不会一头撞进哪个选择里 */
-export function 喊话(爹: HTMLElement, 人: 船长型, 句们: string[], 选: 选项[], 笑 = false): Promise<string> {
+export function 喊话(爹: HTMLElement, 人: 船长型, 句们: string[], 选: 选项[]): Promise<string> {
   return new Promise((成) => {
-    const 根 = 造('div', '喊话', 爹), 像 = 造('img', '喊像', 根), 字 = 造('div', '喊字', 根), 时 = performance.now(); 像.src = 脸(人, 笑); 像.alt = ''; 像.draggable = false;
+    const 根 = 造('div', '喊话', 爹), 字 = 造('div', '喊字', 根), 时 = performance.now();
+    if (人.像) { const 像 = document.createElement('img'); 像.className = '喊像'; 像.src = 像址(人.像); 像.alt = ''; 像.draggable = false; 根.prepend(像); }
     根.setAttribute('role', 'dialog'); 根.setAttribute('aria-modal', 'true'); 根.setAttribute('aria-label', 人.名); 根.tabIndex = -1;
     造('b', '', 字, 人.名); for (const 句 of 句们) if (句) 造('p', '', 字, 句); const 排 = 造('div', '喊选', 字);
     const 键 = (e: KeyboardEvent) => {

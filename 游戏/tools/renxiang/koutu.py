@@ -4,12 +4,15 @@
   python3 tools/renxiang/koutu.py french__npc-temple ...   抠这几张，写进 public/interiors/
   python3 tools/renxiang/koutu.py --kan 目录 名字...        只出检查图：深底预览，围起来的白块标上号
 
-原图放在 ~/Pictures/命运之路人物原图/，文件名是目标路径，斜杠换成两个下划线。
+要先装好 numpy、pillow、scipy。原图放在仓库外的 信箱/原图/ 或 ~/Pictures/命运之路人物原图/，png、jpg 都行，
+文件名是目标路径，斜杠换成两个下划线。
 外围白底和胳膊、天平围出来的白块自动去掉。先看检查图：要是把白领子、白帽子也标了号，
 就在 liu.json 里写下要留住的编号，比如 {"dutch__npc-inn": [0, 2]}。
 反过来，哪块背景发灰没去掉，就在 wa.json 里写它在白块图上的一个点和最低亮度，
 比如 {"nordic__npc-inn": [[546, 1548, 234]]}。
-飘在白底上的烟，在 yan.json 里圈一圈，抠出来是半透明的。
+飘在白底上的烟，在 yan.json 里圈一圈，抠出来是半透明的；残得不成样子的，在 ca.json 里圈一圈擦掉。
+黑头发的碎发丝和头发之间常夹着一道白，在 fa.json 里框出头发，框里贴边的小白缝就抠透。
+坐标都按检查图（白块图）上的来。
 """
 import json
 import os
@@ -21,16 +24,26 @@ from scipy import ndimage as nd
 
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.expanduser('~/Pictures/命运之路人物原图')
+SRC = [os.path.join(HERE, '../../../信箱/原图'), os.path.expanduser('~/Pictures/命运之路人物原图')]
 PUB = os.path.join(HERE, '../../public/interiors')
 宽 = 1752  # 先统一缩到这个宽度再抠
 留表 = json.load(open(os.path.join(HERE, 'liu.json'), encoding='utf8'))
 挖表 = json.load(open(os.path.join(HERE, 'wa.json'), encoding='utf8'))
 烟表 = json.load(open(os.path.join(HERE, 'yan.json'), encoding='utf8'))
+擦表 = json.load(open(os.path.join(HERE, 'ca.json'), encoding='utf8'))
+发表 = json.load(open(os.path.join(HERE, 'fa.json'), encoding='utf8'))
+
+
+def 找原图(名):
+    for 处 in SRC:
+        for 尾 in ('.png', '.jpg'):
+            if os.path.exists(os.path.join(处, 名 + 尾)):
+                return os.path.join(处, 名 + 尾)
+    sys.exit(f'没找到 {名} 的原图')
 
 
 def 抠(名):
-    im = Image.open(os.path.join(SRC, 名 + '.png')).convert('RGB')
+    im = Image.open(找原图(名)).convert('RGB')
     im = im.resize((宽, round(im.height * 宽 / im.width)), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32)
     暗 = a.min(axis=2)
@@ -54,6 +67,11 @@ def 抠(名):
         灰, _ = nd.label((暗 >= 亮) & ~底)
         assert 灰[y, x], f'{名} 的 ({x}, {y}) 没有那么亮'
         底 |= 灰 == 灰[y, x]
+    if 名 in 擦表:
+        圈 = Image.new('L', im.size)
+        for 点们 in 擦表[名]:
+            ImageDraw.Draw(圈).polygon([tuple(p) for p in 点们], fill=255)
+        底 |= np.asarray(圈) > 0
     # 只留人：离主体远的零星脏点不要
     体, _ = nd.label(~底)
     大 = np.bincount(体.ravel())
@@ -66,6 +84,19 @@ def 抠(名):
     透 = np.where(底, 0.0, 1.0)
     沿 = (~底) & (远 <= 4)
     透[沿] = np.clip((255 - 暗[沿]) / np.maximum(255 - 深[沿], 24), 0, 1)
+    # 碎发和头发之间夹的白缝：贴着外沿、不大、四周是深色头发的才算，衣领白帽不会中
+    for x0, y0, x1, y1 in 发表.get(名, []):
+        框 = np.zeros_like(底)
+        框[y0:y1, x0:x1] = True
+        缝, _ = nd.label(框 & ~底 & (暗 >= 205) & (np.ptp(a, axis=2) < 26))
+        for i, 块 in enumerate(nd.find_objects(缝), 1):
+            宽块 = tuple(slice(max(0, k.start - 12), k.stop + 12) for k in 块)
+            这 = 缝[宽块] == i
+            圈外 = nd.binary_dilation(这, iterations=9) & ~nd.binary_dilation(这, iterations=3) & ~底[宽块]
+            if 这.sum() > 2500 or 远[宽块][这].min() > 14 or not 圈外.any() or np.percentile(暗[宽块][圈外], 40) > 130:
+                continue
+            近缝 = nd.binary_dilation(这, iterations=2) & ~底[宽块]
+            透[宽块] = np.where(近缝, np.minimum(透[宽块], np.clip((250 - 暗[宽块]) / 170, 0, 1)), 透[宽块])
     # 下沿的淡彩晕开处，越白越透
     行 = np.where((~底).any(axis=1))[0]
     高 = 行[-1] - 行[0]

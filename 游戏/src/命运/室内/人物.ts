@@ -187,7 +187,8 @@ const 称呼货: [RegExp, RegExp][] = [
 export const 对得上 = (称呼: string, 货架: readonly string[]) => 称呼货.some(([称, 货]) => 称.test(称呼) && 货架.some((物) => 货.test(物)));
 
 // 房子借了别处的样式，掌柜却是这一方的人
-const 起名随: Record<string, 风格型> = { 马赛: 'french', 哈瓦那: 'iberian', '摩卡/xiangya': 'indian', '长崎/chudao': 'northern' };
+// 罗安达人受洗就起葡萄牙名字，不用黄金海岸的
+const 起名随: Record<string, 风格型> = { 马赛: 'french', 罗安达: 'iberian', 哈瓦那: 'iberian', '摩卡/xiangya': 'indian', '长崎/chudao': 'northern' };
 
 /** 一座城的铺子按次序分名字，同城不重名，也不跟城里有名有姓的人撞 */
 function 造掌柜名(种子: number, 房风格: 风格型, 境: 推演境): string {

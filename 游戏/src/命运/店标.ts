@@ -62,7 +62,7 @@ const 特色牌: Record<string, Record<string, string>> = {
   蒙巴萨: { kezhan: 'THREE MASTS', kafei: 'KAHAWA', xiangya: 'IVORY', jintie: 'GOLD & IRON', hongshu: 'MANGROVE POLES', liangtang: 'GRAIN & SUGAR', bupu: 'GUJARAT CLOTH', xiangka: 'SPICE & COFFEE', chuanpeng: 'SEWN BOATS' },
   桑给巴尔: { kezhan: 'PALM SHADE', yezi: 'MADAFU', shuzhi: 'COPAL', daotang: 'RICE & SUGAR', xiangya: 'IVORY', kadian: 'COFFEE & INDIGO', ganbu: 'POLES & CLOTH', chuanpeng: 'DHOWS' },
   开罗: { kezhan: 'BULAQ KHAN', yinhua: 'PRINTED COTTON', gucang: 'GRANARY', hanhali: 'KHAN KHALILI', kafei: 'COFFEE KHAN', xiangyao: 'INDIGO', pimu: 'HIDES & TIMBER', tongjiang: 'COPPERSMITHS', zaofang: 'SOAP', kafeiguan: 'STORYTELLER', chuanchang: 'NILE BOATS' },
-  突尼斯: { kezhan: 'SEA GATE KHAN', hongmao: 'CHECHIA', liangyan: 'GRAIN & SALT', simao: 'SILK & WOOL', xiangyao: 'DYES', pihuo: 'LEATHER', shanhu: 'CORAL', kayan: 'COFFEE & TOBACCO' },
+  突尼斯: { kezhan: 'SEA GATE KHAN', hongmao: 'CHECHIA', liangyan: 'GRAIN & SALT', simao: 'SILK & WOOL', xiangyao: 'DYES', pihuo: 'LEATHER', shanhu: 'CORAL', kayan: 'COFFEE & TOBACCO', chuanpeng: 'LAKE BOATS' },
   达尔文: { kezhan: 'LONGHOUSE', haishen: 'TREPANG', mipeng: 'RICE & SUGAR', tiebu: 'AXES & CLOTH', ciyan: 'BOWLS & TOBACCO', beike: 'PEARL SHELL', buchuan: 'BOATS MENDED' },
   长崎: {
     kezhan: '扇屋',

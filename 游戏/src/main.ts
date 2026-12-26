@@ -393,15 +393,15 @@ async function 开场(): Promise<void> {
         const 选 = await 喊话(层, 人, 要 ? [人.话.拦] : [人.话.拦, 太穷话(人)], [要 ? ('物' in 要 ? { 键: '交', 字: `交出一箱${要.物}`, 图: 要.物 } : { 键: '交', 字: `给他${要.银}两银子` }) : { 键: '走', 字: '开船' }, ...(旗 ? [{ 键: '旗', 字: `亮出${旗}的旗` }] : []), { 键: '打', 字: '拔剑', 红: true }]);
         遇过(我, 季);
         if (选 === '交') { 交货(我, 季, 价); 声.响('卖'); 上秤(); await 喊话(层, 人, [人.话.交], 好); }
-        else if (选 === '旗') { 声.响('旗'); await 喊话(层, 人, [让路话(人, 旗!)], 好, true); }
-        else if (选 === '打') { const 果 = await 打一架(人), 账 = 果 === '赢' ? 赢账(我, 人, Math.random(), 价) : 果 ? 输账(我, 人, 果 === '输', 价) : ''; 上秤(); if (账) await 喊话(层, 人, [账], 好, 果 === '赢'); }
+        else if (选 === '旗') { 声.响('旗'); await 喊话(层, 人, [让路话(人, 旗!)], 好); }
+        else if (选 === '打') { const 果 = await 打一架(人), 账 = 果 === '赢' ? 赢账(我, 人, Math.random(), 价) : 果 ? 输账(我, 人, 果 === '输', 价) : ''; 上秤(); if (账) await 喊话(层, 人, [账], 好); }
         记住();
       } catch (e) { console.error(e); } finally { 动身(); }
     };
     const 再比 = async (人: 船长型) => { 歇手(); try { await 打一架(人, '友'); 记住(); } finally { 动身(); } };
     const 拦: 拦路 = new 造拦(海图, 世界, 程, {
       挑: () => 该遇(我, Math.floor(程.T), ...经纬(程.处)), 熟: (人) => 赢过(我, 人.名) > 0,
-      来了: (_, 熟) => { 遇过(我, Math.floor(程.T)); 说(熟 ? '前头那条船朝你打旗号，是认得的人。' : '前头有条船没挂旗，直冲着这边来。\n不想碰上，就转舵躲开。', '亮下'); },
+      来了: (人, 熟) => { 遇过(我, Math.floor(程.T)); if (!熟) void import('./命运/单挑/喊话').then((m) => m.备像(人)).catch(() => {}); 说(熟 ? '前头那条船朝你打旗号，是认得的人。' : '前头有条船没挂旗，直冲着这边来。\n不想碰上，就转舵躲开。', '亮下'); },
       追上: (人) => void 拦下(人), 甩开: () => 说('那条船追了一阵，越落越远，掉头走了。'),
       招呼: (人) => {
         let 那话 = ''; const 那 = 册.打听(程.处, (k) => k in 见 || `听:${k}` in 见); if (那 && 那.种 === '沉船' && Math.hypot(差经(那.x - 程.处.x), 那.z - 程.处.z) < 420) { 见[`听:${那.id}`] = 经纬(那); 那话 = `\n他还说起一条沉船，${那.名}，给你标在海图上了。`; }
@@ -421,11 +421,13 @@ async function 开场(): Promise<void> {
           const 扔 = 该扔(q), b = 造('button', '', 手边, q.种 === '岛' ? `靠岸 · ${q.名}` : q.种 === '鱼群' ? '撒网' : q.种 === '货箱' || q.种 === '龙涎' ? (扔 ? `扔下一箱${扔.物}，捞上来` : '捞上来') : '下水看看');
           b.onclick = () => { b.blur(); if (q.种 === '岛') void 上岛(q); else if (q.种 === '鱼群') { 我.鱼 = (我.鱼 ?? 0) + 1; 用掉(q.id); 手边是 = ''; 记住(); 说(我.鱼 >= 3 ? '又是一网。舱面上堆不下了，到港卖掉。' : '一网上来，沉甸甸的。到港能换几两银子。', '买'); } else 捞(q); };
         };
+        let 变了 = false; app.onResize = () => { 变了 = true; };
         app.externalTick = (dt) => {
           try {
             if (抵) return;
             声.环境(海声(程.速, 海图.风.k, 海图.深), 0, 地图.开着 ? 0.45 : 1); 声.配([]);
-            if (地图.开着 || 靠着) return; // 看图、上岸的时候船停着
+            if (地图.开着 || 靠着) { if (变了) { 变了 = false; 程.重画(); } return; } // 看图、上岸的时候船停着；窗口一变画布就空了，补画一帧
+            变了 = false;
             const a = input.axis(), 按 = a === input.stick; 程.舵 = 按 ? a : null; 程.转 = 按 ? 0 : a.x; 程.加 = 按 ? 0 : a.y; // 按住海面朝那边开；键盘是上加速、下减速、左右转舵
             const 清 = document.hasFocus() ? 海清.记(dt) : null; if (清) app.setDprOverride(清);
             { // 怀里揣着香灰袋，风暴夜里桅尖就亮起蓝火
@@ -477,7 +479,7 @@ async function 开场(): Promise<void> {
       const 外 = 城们[抵].外港; await 合幕(外 ? `${外.名}到了。${外.进城}` : `${抵}到了。`);
       return 抵;
     } finally {
-      在海 = false; 慢结(Infinity); app.externalTick = null; app.setDprOverride(null); 航程 = null; 靠着 = false; input.stick = null; 层.classList.remove('海上'); 话.classList.remove('亮');
+      在海 = false; 慢结(Infinity); app.externalTick = null; app.onResize = null; app.setDprOverride(null); 航程 = null; 靠着 = false; input.stick = null; 层.classList.remove('海上'); 话.classList.remove('亮');
       for (const q of 名牌) q.元.remove(); 催.remove(); 望钮.remove(); input.wheelHandler = 旧滚; 缩海 = null; 停船 = null; 泊钮.remove(); 舱钮.remove(); 手边.remove(); 拦.收(); 拦着 = null; 拦牌.remove(); 层.querySelector('.岸')?.remove(); 层.querySelector('.喊话')?.remove(); removeEventListener('keydown', 键); removeEventListener('keyup', 键);
     }
   }
