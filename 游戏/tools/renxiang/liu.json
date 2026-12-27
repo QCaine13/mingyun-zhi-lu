@@ -24,5 +24,9 @@
   "tunis__npc-temple": [0, 1, 2, 3],
   "captains__chen": [0, 2],
   "captains__bernardo": [0],
-  "captains__raghu": [0]
+  "captains__raghu": [0],
+  "angola__npc-salt": [0, 2, 3],
+  "korean__npc-cloth": [0],
+  "korean__npc-silk": [0, 1, 2],
+  "malay__npc-pearl": [0, 1, 2, 3]
 }

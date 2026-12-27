@@ -340,13 +340,16 @@ test('新画的掌柜都站在自己那一行的铺子里，没有画好了却�
     const 主 = 室.人物们[0]!.立绘;
     脸.set(`${城}/${b.id}`, 主.方式 === '图片' ? 主.址.replace(/^interiors\/|\.webp$/g, '') : '像素');
   });
-  for (const 区 of ['newworld', 'swahili', 'malay', 'egypt', 'tunis', 'angola', 'benin'])
+  for (const 区 of ['newworld', 'swahili', 'malay', 'egypt', 'tunis', 'angola', 'benin', 'americas', 'korean', 'ryukyuan', 'fujian'])
     for (const 像 of 已画人像) if (像.startsWith(`interiors/${区}/`)) assert.ok(用过.has(像), `${像} 没人用`);
   // 拿象牙的卖象牙，拿珊瑚的卖珊瑚，拿斧头的卖铁器，端着米饭的管米
   for (const [处, 像] of Object.entries({
-    '罗安达/xiangya': 'angola/npc-shop', '罗安达/zahuo': '像素', '蒙巴萨/xiangya': 'swahili/npc-shop', '蒙巴萨/bupu': 'indian/npc-shop',
-    '桑给巴尔/xiangya': 'swahili/npc-shop', '桑给巴尔/kadian': '像素', '开罗/kafei': 'egypt/npc-shop', '开罗/hanhali': '像素',
-    '突尼斯/shanhu': 'tunis/npc-shop', '突尼斯/hongmao': '像素', '达尔文/tiebu': 'malay/npc-shop', '达尔文/mipeng': 'malay/npc-tavern',
+    '罗安达/xiangya': 'angola/npc-shop', '罗安达/zahuo': 'angola/npc-curios', '罗安达/yanyan': 'angola/npc-salt', '罗安达/qianzhuang': 'angola/npc-bank', '蒙巴萨/xiangya': 'swahili/npc-shop', '蒙巴萨/bupu': 'indian/npc-shop',
+    '桑给巴尔/xiangya': 'swahili/npc-shop', '桑给巴尔/kadian': 'swahili/npc-spice', '桑给巴尔/shuzhi': 'swahili/npc-resin', '开罗/kafei': 'egypt/npc-shop', '开罗/hanhali': 'egypt/npc-cloth', '开罗/zaofang': 'egypt/npc-soap',
+    '突尼斯/shanhu': 'tunis/npc-shop', '突尼斯/hongmao': 'tunis/npc-chechia', '突尼斯/simao': 'tunis/npc-silk', '达尔文/tiebu': 'malay/npc-shop', '达尔文/mipeng': 'malay/npc-tavern', '达尔文/haishen': 'malay/npc-trepang', '达尔文/beike': 'malay/npc-pearl',
+    '那霸/heitang': 'ryukyuan/npc-sugar', '那霸/tanghuo': 'ryukyuan/npc-curios', '那霸/tiemu': 'ryukyuan/npc-forge', '鹿儿岛/liuqiuguan': 'ryukyuan/npc-envoy',
+    '釜山/kaishi': 'korean/npc-forge', '釜山/sihang': 'korean/npc-silk', '釜山/mianbu': 'korean/npc-cloth', '釜山/jiumu': 'korean/npc-tavern',
+    '利马/qiqia': 'americas/npc-chicha', '累西腓/jiuguan': 'americas/npc-tavern', '广州/huaisheng': 'fujian/npc-imam',
     '波士顿/tiejiang': 'npcs/trade/eu-blacksmith', '波士顿/buhang': 'london/npc-shop', '纽约/tiepu': 'newworld/npc-shop', '维达/jiupeng': 'sahel/npc-tavern',
   })) assert.equal(脸.get(处), 像, 处);
 });

@@ -29,7 +29,7 @@ export type 文化区 =
   | 'malay';
 
 export type 铺风 = 'ea' | 'eu-n' | 'eu-s' | 'isl' | 'ind' | 'amer' | 'sahel';
-/** 最后三种还没画分行当的掌柜：先走像素像，不拿别处的脸来顶 */
+/** 最后三种没有通用的行当掌柜，每间铺子在 `指定画像` 里点名 */
 export type 商系 = 'ea' | 'eu' | 'orient' | 'sahel' | 'angola' | 'swahili' | 'malay';
 
 export interface 城风定 {
@@ -382,10 +382,7 @@ const 本地人像: Partial<Record<文化区, 'fujian' | 'london' | 'aleppo'>> =
  */
 export function 解析图册立绘(境: 推演境, 主行?: 行名): string | null {
   const 目标 = 解析目标立绘(境, 主行);
-  // 朝鲜人、琉球人还没有手绘像，不拿汉人掌柜或萨摩役人的脸顶
-  if (境.城 === '鹿儿岛' && 境.楼.id === 'liuqiuguan') return null;
-  // 怀圣寺的教长是广州本地的回回，不是土耳其人
-  if (境.城 === '广州' && 境.楼.id === 'huaisheng') return null;
+  // 朝鲜、琉球的掌柜都点了名；以后新添的铺子没点名，也不拿汉人掌柜的脸顶
   if (目标?.includes('/trade/') && ['korean', 'ryukyuan'].includes(城图册[境.城]!.区)) return null;
   if (!目标 || 人像已画(目标)) return 目标;
   const 职 = /^interiors\/npcs\/trade\/[a-z]+-([a-z]+)\.webp$/.exec(目标)?.[1];
@@ -421,9 +418,49 @@ const 指定画像: Record<string, string> = {
   '达尔文/tiebu': 'interiors/malay/npc-shop.webp',
   // 营地没有酒馆，管火塘的娘子守着米糖棚
   '达尔文/mipeng': 'interiors/malay/npc-tavern.webp',
+  '达尔文/ciyan': 'interiors/malay/npc-curios.webp',
+  '达尔文/haishen': 'interiors/malay/npc-trepang.webp',
+  '达尔文/beike': 'interiors/malay/npc-pearl.webp',
+  '罗安达/yanyan': 'interiors/angola/npc-salt.webp',
+  '罗安达/zahuo': 'interiors/angola/npc-curios.webp',
+  '罗安达/liangjiu': 'interiors/angola/npc-grain.webp',
+  '罗安达/qianzhuang': 'interiors/angola/npc-bank.webp',
+  '罗安达/pimu': 'interiors/angola/npc-hides.webp',
+  '罗安达/huocang': 'interiors/angola/npc-wharf.webp',
+  // 蒙巴萨、桑给巴尔同一片海岸，同行当的两家共用一张
+  '蒙巴萨/jintie': 'interiors/swahili/npc-forge.webp',
+  '蒙巴萨/xiangka': 'interiors/swahili/npc-spice.webp',
+  '桑给巴尔/kadian': 'interiors/swahili/npc-spice.webp',
+  '蒙巴萨/liangtang': 'interiors/swahili/npc-grain.webp',
+  '桑给巴尔/daotang': 'interiors/swahili/npc-grain.webp',
+  '蒙巴萨/hongshu': 'interiors/swahili/npc-poles.webp',
+  '桑给巴尔/ganbu': 'interiors/swahili/npc-poles.webp',
+  '桑给巴尔/shuzhi': 'interiors/swahili/npc-resin.webp',
+  '开罗/yinhua': 'interiors/egypt/npc-printer.webp',
+  '开罗/hanhali': 'interiors/egypt/npc-cloth.webp',
+  '开罗/zaofang': 'interiors/egypt/npc-soap.webp',
+  '突尼斯/hongmao': 'interiors/tunis/npc-chechia.webp',
+  '突尼斯/simao': 'interiors/tunis/npc-silk.webp',
+  // 安第斯山里来的酒娘，卖的是玉米酒；别的美洲酒馆是另一位
+  '利马/qiqia': 'interiors/americas/npc-chicha.webp',
+  '那霸/hongxing': 'interiors/ryukyuan/npc-cloth.webp',
+  '那霸/heitang': 'interiors/ryukyuan/npc-sugar.webp',
+  '那霸/miyan': 'interiors/ryukyuan/npc-grain.webp',
+  '那霸/tanghuo': 'interiors/ryukyuan/npc-curios.webp',
+  '那霸/tiemu': 'interiors/ryukyuan/npc-forge.webp',
+  '那霸/yuwucheng': 'interiors/ryukyuan/npc-warehouse.webp',
+  // 常驻萨摩的琉球官员
+  '鹿儿岛/liuqiuguan': 'interiors/ryukyuan/npc-envoy.webp',
+  '釜山/kaishi': 'interiors/korean/npc-forge.webp',
+  '釜山/piwu': 'interiors/korean/npc-warehouse.webp',
+  '釜山/mianbu': 'interiors/korean/npc-cloth.webp',
+  '釜山/sihang': 'interiors/korean/npc-silk.webp',
+  '釜山/migu': 'interiors/korean/npc-grain.webp',
+  // 怀圣寺的教长是广州本地的回回，不是土耳其人
+  '广州/huaisheng': 'interiors/fujian/npc-imam.webp',
 };
-/** 这几处的掌柜只画了一位，手里是他自己那行的货，上面指定了站哪间；别的铺子等画好再说，不让他一人顶几家 */
-const 只画一位掌柜 = new Set<文化区>(['angola', 'swahili', 'egypt', 'tunis', 'malay']);
+/** 这几处的掌柜手里都拿着自己那行的货，上面一间间点了名；以后新添的铺子没点名就用像素像，不让一个人顶几家 */
+const 掌柜要点名 = new Set<文化区>(['angola', 'swahili', 'egypt', 'tunis', 'malay']);
 
 function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   const 城定 = 城图册[境.城];
@@ -501,7 +538,7 @@ function 解析目标立绘(境: 推演境, 主行?: 行名): string | null {
   if (行 === '货栈' || (境.功能 === '货栈' && !行)) return `interiors/npcs/trade/${商}-warehouse.webp`;
   if (行 === '布行' && 商 === 'ea') return 'interiors/npcs/trade/ea-cloth.webp';
   if (行 === '百货行' && (商 === 'eu' || 商 === 'ea')) return `interiors/npcs/trade/${商}-curios.webp`;
-  if (只画一位掌柜.has(区)) return null;
+  if (掌柜要点名.has(区)) return null;
   // 北美的布商、烟草商是英国来的，用伦敦那位带账本的；自家那位是卖铁器的
   if (区 === 'newworld') return 'interiors/london/npc-shop.webp';
   return 文化立绘(区, 'shop');
@@ -527,18 +564,28 @@ export const 已画人像: ReadonlySet<string> = new Set([
   ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/iberian/npc-${角}.webp`),
   ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple', 'rabbi', 'orthodox'].map((角) => `interiors/italian/npc-${角}.webp`),
   ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/ottoman/npc-${角}.webp`),
-  ...['shop', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/americas/npc-${角}.webp`),
+  ...['shop', 'tavern', 'chicha', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/americas/npc-${角}.webp`),
   ...['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple', 'forge', 'market', 'warehouse'].map((角) => `interiors/sahel/npc-${角}.webp`),
   ...['guild', 'temple'].map((角) => `interiors/benin/npc-${角}.webp`),
   ...['newworld', 'swahili', 'malay', 'egypt', 'tunis', 'angola'].flatMap((区) =>
     ['shop', 'tavern', 'inn', 'shipyard', 'guild', 'temple'].map((角) => `interiors/${区}/npc-${角}.webp`),
   ),
+  ...Object.entries({
+    fujian: ['imam'],
+    ryukyuan: ['tavern', 'inn', 'shipyard', 'guild', 'temple', 'cloth', 'sugar', 'grain', 'curios', 'forge', 'warehouse', 'envoy'],
+    korean: ['tavern', 'inn', 'forge', 'warehouse', 'cloth', 'silk', 'grain'],
+    angola: ['salt', 'curios', 'grain', 'bank', 'hides', 'wharf'],
+    swahili: ['forge', 'spice', 'grain', 'poles', 'resin'],
+    egypt: ['printer', 'cloth', 'soap'],
+    tunis: ['chechia', 'silk'],
+    malay: ['curios', 'trepang', 'pearl'],
+  }).flatMap(([区, 们]) => 们.map((角) => `interiors/${区}/npc-${角}.webp`)),
   ...['shop', 'inn'].map((角) => `interiors/seasia/npc-${角}.webp`),
   ...['eu-grain', 'eu-blacksmith', 'eu-warehouse', 'eu-curios', 'eu-apothecary', 'eu-jeweler', 'eu-banker', 'orient-grain', 'orient-blacksmith', 'orient-apothecary', 'orient-jeweler', 'orient-warehouse',
     'ea-banker', 'ea-blacksmith', 'ea-grain', 'ea-apothecary', 'ea-warehouse', 'ea-cloth', 'ea-curios'].map(
     (行) => `interiors/npcs/trade/${行}.webp`,
   ),
-  ...['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan', 'kwame', 'catalina', 'sigurd', 'yoshio'].map((名) => `interiors/npcs/${名}.webp`),
+  ...['chen-sanye', 'lorenzo', 'vanderbeek', 'marco', 'hassan', 'kwame', 'catalina', 'sigurd', 'yoshio', 'xu-apo', 'xu-tiansong'].map((名) => `interiors/npcs/${名}.webp`),
 ]);
 
 export const 人像已画 = (址: string): boolean => 已画人像.has(址);
