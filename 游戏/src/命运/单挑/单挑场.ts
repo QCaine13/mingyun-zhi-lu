@@ -13,7 +13,7 @@ import './单挑.css';
 
 export type 斗果 = '赢' | '输' | '认';
 export interface 斗设 { 人: 船长型; 我: 带着的; /** 练手：两个人都拿木棍 */ 练?: boolean; /** 熟人比着玩：真兵器，不赌东西 */ 友?: boolean; 天: 甲板天; 种: number; /** 学会了哪几样，学会了就往里添 */ 会: string[] }
-const 刃表: Record<string, 刃形> = { 腰刀: '腰刀', 水手短弯刀: '短弯刀', 萨摩刀: '倭刀', 托莱多刺剑: '刺剑', 大马士革弯刀: '弯刀' }, 铳表: Record<string, 刃形> = { 里波尔手铳: '短铳', 堺短筒: '火绳铳' };
+const 刃表: Record<string, 刃形> = { 腰刀: '腰刀', 水手短弯刀: '短弯刀', 萨摩刀: '倭刀', 托莱多刺剑: '刺剑', 大马士革弯刀: '弯刀', 浪平: '倭刀', 塔明沙里: '短弯刀' }, 铳表: Record<string, 刃形> = { 里波尔手铳: '短铳', 堺短筒: '火绳铳', 寒鸦: '短铳' };
 const 造 = <K extends keyof HTMLElementTagNameMap>(名: K, 类: string, 爹: HTMLElement, 内 = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(名); e.className = 类; e.innerHTML = 内; if (e instanceof HTMLButtonElement) e.type = 'button'; 爹.appendChild(e); return e; };
 type 教法 = { 键: string; /** 按哪边才算；空着就是哪边都行 */ 线?: 线; 文: string };
 
@@ -91,6 +91,7 @@ export class 单挑场 {
       case '被架': this.摆出('我', 势们.被架, 0.3); this.摆出('敌', 势们.架, 0.2); 台.火花(0.7); this.响('铛', 0.8); this.顿 = 0.05; break;
       case '哑火': this.铳钮.hidden = true; this.响('闷'); this.冒('铳叫雨打湿了，没响。'); setTimeout(() => this.段 === '打' && this.冒(''), 1500); break;
       case '靠舷': this.响('闷', 0.8); break;
+      case '站住': this.响('铛', 0.7); this.顿 = 0.12; this.台.喝彩('我', 0.8); this.冒('“怎么还站着？”'); setTimeout(() => this.段 === '打' && this.冒(''), 1600); break;
       case '完': this.果 = e.赢 ? '赢' : '输'; this.段 = '落'; this.段时 = 0; this.教完(); this.慢 = 0.5; this.冒(''); break;
     }
   }

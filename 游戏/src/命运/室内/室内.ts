@@ -1,4 +1,5 @@
 // 室内场景控制器：转场进屋、背景 + 多人物立绘舞台、打字机对话栏、四套独立交互弹窗
+import 物件本体 from '../../../../世界/物件本体.mjs';
 import { 图 } from '../物件';
 import { 件价, 是货 } from '../舱';
 import { 构室, 算请客情报 } from './人物';
@@ -80,6 +81,8 @@ export class 室内层 {
   private readonly 名牌元: HTMLDivElement;
   private readonly 文元: HTMLParagraphElement;
   private readonly 续元: HTMLSpanElement;
+  /** 刚到手的那样东西 */
+  private readonly 得元: HTMLDivElement;
   private readonly 行元: HTMLDivElement;
   private readonly 窗罩: HTMLDivElement;
   private readonly 窗元: HTMLDivElement;
@@ -126,6 +129,7 @@ export class 室内层 {
     this.名牌元 = 造('div', '室名牌', 话框);
     this.文元 = 造('p', '室文', 话框);
     this.续元 = 造('span', '室续', 话框);
+    this.得元 = 造('div', '室得', 话框);
     话框.onclick = () => this.瞬显();
     this.行元 = 造('div', '室行', 底);
 
@@ -346,6 +350,7 @@ export class 室内层 {
     this.名牌元.className = 人.重要 ? '室名牌 重' : '室名牌';
     this.名牌元.innerHTML = `<span class="称标">${人.称呼}</span><b>${人.名字}</b><small>${人.衔}</small>`;
     this.画舞台();
+    this.得元.replaceChildren();
     this.停打字();
     this.全文 = 句;
     if (减动() || 句.length <= 2) {
@@ -546,6 +551,7 @@ export class 室内层 {
     if (i >= 0) { this.境 = 新; if (this.客序 !== null) this.客序 = i; this.人序 = i; }
     this.画顶栏();
     this.说(复.答, 复.表情 ?? '谈');
+    if (复.得) { const 件 = 物件本体[复.得]; this.得元.innerHTML = `<img src="${图(复.得)}" alt="" draggable="false"><div><b>${件 ? 复.得 : `一箱${复.得}`}</b>${件 ? `<small>${件.话}</small>` : ''}</div>`; }
   }
 
   private 画请客窗(): void {

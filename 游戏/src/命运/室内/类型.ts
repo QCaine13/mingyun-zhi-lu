@@ -150,6 +150,8 @@ export interface 室玩家 {
   天种?: number;
   /** 孤品：买过、送过、听说过（见 ../轶闻/孤品.ts） */
   孤?: 孤册;
+  /** 海图上记下的岛和沉船（听:… 是听人说的），在经纬哪儿 */
+  见?: Record<string, [number, number]>;
 }
 
 export interface 推演境 {

@@ -42,6 +42,12 @@ test('逼到船舷还有一口气，再挨一下才下水', () => {
   assert.equal(q.位, -舷); assert.equal(q.果, null); assert.ok(q.事们.some((e) => e.事 === '靠舷' && e.谁 === '我')); for (let i = 0; i < 1200 && !q.果; i++) 走局(q, 拍); assert.equal(q.果, '输');
 });
 
+test('塔明沙里：头一回要下水的时候又站住了，第二回就真下去；别人手里没有这一下', () => {
+  const 猛: 对手性 = { ...难, 劈比: 1, 虚: 0, 推: { 劈: 30, 刺: 30, 铳: 30 } }, 剑们 = 手上({ 身: { 手: '塔明沙里' } }), q = 开局(1, 剑们, 没护, 猛); let 站 = 0, 靠 = 0;
+  for (let i = 0; i < 6000 && !q.果; i++) { q.事们.length = 0; 走局(q, 拍); for (const e of q.事们) { if (e.事 === '站住') { 站++; assert.equal(q.位, 3 - 舷); } if (e.事 === '靠舷') 靠++; } }
+  assert.equal(q.果, '输'); assert.equal(站, 1); assert.equal(靠, 2); for (const [名, 兵] of Object.entries(兵器们)) assert.ok(!兵!.再站, 名);
+});
+
 test('同一粒骰子、同样的按法，打出来一模一样；画面卡了也不会替你挨一下', () => {
   const 打 = (dt: number) => { const q = 开局(77, 剑, 没护, 易); for (let t = 0; t < 12 && !q.果; t += dt) 走局(q, dt); return [q.位, q.果, q.rng]; };
   assert.deepEqual(打(1 / 60), 打(1 / 60)); const q = 开局(77, 剑, 没护, 易); 走局(q, 30); assert.ok(q.时 < 0.12);

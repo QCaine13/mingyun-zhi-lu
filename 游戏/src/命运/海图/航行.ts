@@ -14,6 +14,7 @@ export interface 船事 {
   /** 时间走到了世界的第几季（只在跨季时叫一次） */ 换季: (第几季: number) => void;
   /** 看清了一样东西。每样只叫一次 */ 见: (物: 海物) => void;
   /** 这样东西已经捞过、网过了 */ 用过: (id: string) => boolean;
+  /** 浪平在船上：大浪到了船边就矮下去 */ 压浪?: () => boolean; /** 星盘在怀里：风暴推不歪船 */ 不偏?: () => boolean;
 }
 export interface 去处 { 点: 点; /** 城的港口 id；海上随手点的地方没有 */ 港?: string }
 export interface 航单 {
@@ -65,6 +66,12 @@ export class 航行 {
     if (this.几季) this.转自由(true);
     for (let i = 0; i < 60 && this.天.看(this.处, this.T).深 > 0.02; i++) { const 前 = Math.floor(this.T); this.T += 0.02; if (Math.floor(this.T) > 前) this.事.换季(Math.floor(this.T)); }
     this.天气 = this.天.看(this.处, this.T); this.速 = 0; this.淋 = 0; this.大浪 = null;
+  }
+  /** 在岛上住几季再走 */
+  住(季: number): void {
+    if (this.几季) this.转自由(true); const 到 = this.T + 季;
+    for (let k = Math.floor(this.T) + 1; k <= 到; k++) { this.T = k; this.事.换季(k); }
+    this.T = 到; this.天气 = this.天.看(this.处, this.T); this.速 = 0; this.淋 = 0; this.大浪 = null;
   }
   /** 眼下打算走的路，海图上画出来 */
   前路(): [number, number][] { return this.终 ? [this.处, ...this.路.slice(this.段 + 1)].map((p) => [p.x / 8 - 180, 90 - p.z / 8]) : []; }
@@ -129,6 +136,7 @@ export class 航行 {
     if (q.过 || q.离 > 0) return; q.过 = true;
     if (this.天气.深 < 0.3) return; // 已经从风暴里出来了
     if (-(Math.sin(this.航) * q.dx - Math.cos(this.航) * q.dz) > 0.7) { this.事.说('船头顶了上去，浪从两边分开了。'); return; }
+    if (this.事.压浪?.()) { this.事.说('大浪到了船边，自己矮了下去。'); return; }
     const 头 = !this.丢过++, 物 = this.事.丢货(); this.事.说(`${物 ? `大浪扑上甲板，卷走了一箱${物}。` : '大浪扑上甲板，好在舱里没货。'}${头 ? '船头迎着浪，才顶得住。' : ''}`);
   }
 
@@ -189,7 +197,7 @@ export class 航行 {
     }
     // 风和流推着船横走：平常只是一点点，风暴里推得动一条大船
     if (自由 || h.深 > 0.2) {
-      const 推 = this.泊着 ? 0 : (0.25 + 2.2 * h.深) * dt, dx = h.风.x * 推 + (自由 && !this.泊着 ? h.流.x * dt : 0), dz = h.风.z * 推 + (自由 && !this.泊着 ? h.流.z * dt : 0), p = { x: this.处.x + dx, z: this.处.z + dz };
+      const 推 = this.泊着 ? 0 : (0.25 + (this.事.不偏?.() ? 0 : 2.2 * h.深)) * dt, dx = h.风.x * 推 + (自由 && !this.泊着 ? h.流.x * dt : 0), dz = h.风.z * 推 + (自由 && !this.泊着 ? h.流.z * dt : 0), p = { x: this.处.x + dx, z: this.处.z + dz };
       if (水({ x: p.x + dx * 3, z: p.z + dz * 3 }) && 水(p) && 是海(w, p.x, p.z)) this.处 = p;
     }
     if (!this.终) this.处.x = ((this.处.x % 2880) + 2880) % 2880;

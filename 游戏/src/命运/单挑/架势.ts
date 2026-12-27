@@ -115,8 +115,17 @@ const 衣样: Record<string, { 色: readonly RGB[]; 到: number; 纹?: (x: numbe
   牛皮大衣: { 色: ramp('#6a4a20', '#a07a3e', '#cda562', '#f0d49a'), 到: 57, 袖: true }, 锁子甲: { 色: ramp('#262b31', '#58626c', '#94a0aa', '#d8e1e6'), 到: 52, 袖: true, 纹: (x, y) => ((x + y) % 2 ? 0.16 : -0.16) },
   胸甲: { 色: ramp('#262e36', '#56626d', '#93a0ab', '#dbe4ea'), 到: 46 },
 };
+/** 羽毛斗篷：红披风的样子不变，红的上头排开一弯一弯的黄羽毛 */
+function 换羽(图: 图块): 图块 {
+  const 出 = { w: 图.w, h: 图.h, px: new Uint8ClampedArray(图.px) }, 黄 = ramp('#7a4a10', '#c08a1c', '#eac040', '#fbe38a'), 赤 = ramp('#4a0c10', '#8e1a18', '#c8321f', '#ea5a34');
+  for (let y = 0; y < 图.h; y++) for (let x = 0; x < 图.w; x++) {
+    const i = (y * 图.w + x) * 4, c: RGB = [图.px[i]!, 图.px[i + 1]!, 图.px[i + 2]!]; if (!图.px[i + 3] || y % 格.h < 24 || !是红(c)) continue;
+    const u = (x % 格.w) - 32, v = y % 格.h, 弯 = (v + Math.round(Math.abs(u) * 0.55)) % 9 < 4, 新 = pick(弯 ? 黄 : 赤, 0.1 + 亮度(c) * 1.15 + ((u + v) % 3 === 0 ? 0.1 : 0), x, y, 0.2); 出.px[i] = 新[0]; 出.px[i + 1] = 新[1]; 出.px[i + 2] = 新[2];
+  }
+  return 出;
+}
 export function 换装(图: 图块, 护具: string, 背 = true): 图块 {
-  const 样 = 衣样[护具]; if (!样) return 图; const 出 = { w: 图.w, h: 图.h, px: new Uint8ClampedArray(图.px) }, 藤 = ramp('#5a3a18', '#8a6028', '#b98a42', '#e2bc74');
+  if (护具 === '羽毛斗篷') return 换羽(图); const 样 = 衣样[护具]; if (!样) return 图; const 出 = { w: 图.w, h: 图.h, px: new Uint8ClampedArray(图.px) }, 藤 = ramp('#5a3a18', '#8a6028', '#b98a42', '#e2bc74');
   for (let 行 = 0; 行 < 4; 行++) for (let 列 = 0; 列 < 9; 列++) {
     const p = 取格(图, 列, 行), 去 = new Set<number>(), 键 = (x: number, y: number) => y * 格.w + x, 侧 = 行 === 1 || 行 === 2, 后 = 行 === 3;
     for (let y = 24; y < 格.h; y++) for (let x = 0; x < 格.w; x++) { // 披风：贴着身子的当衣裳，飘在外头的摘掉

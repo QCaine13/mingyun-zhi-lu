@@ -31,7 +31,7 @@ export interface 图宿主 {
   旗店: () => string | null; 插店: (id: string | null) => void; 插城: (城: string | null) => void;
   开合: (开: boolean) => void;
 }
-export interface 海记 { id: string; 名: string; 种: '岛' | '沉船'; 经: number; 纬: number; /** 还没亲眼见过 */ 听说: boolean; /** 捞空了 */ 空: boolean }
+export interface 海记 { id: string; 名: string; 种: '岛' | '沉船'; 经: number; 纬: number; /** 还没亲眼见过 */ 听说: boolean; /** 捞空了 */ 空: boolean; /** 偏针秘记上画着的，淡淡一个影子 */ 影?: boolean }
 const 造 = <K extends keyof HTMLElementTagNameMap>(名: K, 类: string, 爹: HTMLElement, 内 = ''): HTMLElementTagNameMap[K] => { const e = document.createElement(名); e.className = 类; e.innerHTML = 内; if (e instanceof HTMLButtonElement) e.type = 'button'; 爹.appendChild(e); return e; };
 const 像 = (名: string) => `<img src="${图(名)}" alt="" draggable="false">`;
 const 线们 = 海线 as unknown as Record<string, [number, number][]>;
@@ -197,9 +197,9 @@ export class 地图层 {
     }
     g.textBaseline = 'middle'; g.textAlign = 'left';
     for (const q of this.主.海上记()) { const x = X(q.经), y = Y(q.纬), 选 = this.选点?.记?.id === q.id; if (x < -80 || y < -20 || x > W + 20 || y > H + 20) continue;
-      g.globalAlpha = q.空 ? 0.45 : 1; g.lineWidth = 2.5; g.strokeStyle = q.种 === '岛' ? '#4a2c18' : '#26323e'; g.fillStyle = q.听说 ? '#f6e9c8' : '#6d7d3a';
+      g.globalAlpha = q.影 ? 0.38 : q.空 ? 0.45 : 1; g.lineWidth = 2.5; g.strokeStyle = q.种 === '岛' ? '#4a2c18' : '#26323e'; g.fillStyle = q.听说 ? '#f6e9c8' : '#6d7d3a';
       if (q.种 === '岛') { g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.fill(); g.lineWidth = 1.8; g.stroke(); } else { g.beginPath(); g.moveTo(x - 5, y - 5); g.lineTo(x + 5, y + 5); g.moveTo(x + 5, y - 5); g.lineTo(x - 5, y + 5); g.stroke(); }
-      if (k > 9 || 选) { g.font = '600 13px "Songti SC", "Noto Serif CJK SC", serif'; g.lineWidth = 3.5; g.strokeStyle = '#f3e6c6'; g.strokeText(q.名, x + 9, y); g.fillStyle = 选 ? '#b3301c' : '#2f1d12'; g.fillText(q.名, x + 9, y); } g.globalAlpha = 1; }
+      if ((k > 9 && !q.影) || 选) { g.font = '600 13px "Songti SC", "Noto Serif CJK SC", serif'; g.lineWidth = 3.5; g.strokeStyle = '#f3e6c6'; g.strokeText(q.名, x + 9, y); g.fillStyle = 选 ? '#b3301c' : '#2f1d12'; g.fillText(q.名, x + 9, y); } g.globalAlpha = 1; }
     if (this.选点) { const x = X(this.选点.经), y = Y(this.选点.纬); g.strokeStyle = '#fff3d6'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke(); g.strokeStyle = '#b3301c'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke(); }
     // 城：点总在，名字挤在一起时先让要紧的写
     const 占: [number, number, number, number][] = [], 近城 = new Set(Object.keys(线们).filter((名) => 本体.路[名].连着.includes(在)).flatMap((名) => 本体.路[名].连着));
@@ -221,7 +221,7 @@ export class 地图层 {
     const 开过去 = (去: { 城: string } | { 点: [number, number] }) => { const b = 造('button', '插旗', 边, '开到这里'); b.onclick = () => { this.合(); this.主.驶(去); }; };
     if (this.选点) {
       const q = this.选点, 记 = q.记, 度 = (v: number, 正: string, 负: string) => `${v < 0 ? 负 : 正} ${Math.abs(v).toFixed(0)} 度`;
-      造('h2', '', 边, 记?.名 ?? '海上'); 造('p', '图话', 边, 记 ? (记.空 ? '沉船，已经捞过了。' : 记.听说 ? `听岛上的人说起过，这一带有${记.种 === '岛' ? '座岛' : '条沉船'}。` : 记.种 === '岛' ? '你见过的岛。' : '你见过的沉船。') : `${度(q.纬, '北纬', '南纬')}，${度(q.经, '东经', '西经')}`);
+      造('h2', '', 边, 记?.名 ?? '海上'); 造('p', '图话', 边, 记 ? (记.影 ? '秘记上在这儿画了一笔，墨很淡。' : 记.空 ? '沉船，已经捞过了。' : 记.听说 ? `听岛上的人说起过，这一带有${记.种 === '岛' ? '座岛' : '条沉船'}。` : 记.种 === '岛' ? '你见过的岛。' : '你见过的沉船。') : `${度(q.纬, '北纬', '南纬')}，${度(q.经, '东经', '西经')}`);
       if (船) 开过去({ 点: [q.经, q.纬] }); return;
     }
     const 在这 = 名 === 我.在 && !船, 闻 = 世.听闻[我.在]?.[名], 定 = 城们[名];

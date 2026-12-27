@@ -11,7 +11,7 @@ const 像址 = (像: string): string => `${import.meta.env.BASE_URL}interiors/ca
 export const 备像 = (人: 船长型): void => { if (人.像) new Image().src = 像址(人.像); };
 
 /** 选了哪一个。没有默认的一项：正按着空格赶路的人，不会一头撞进哪个选择里 */
-export function 喊话(爹: HTMLElement, 人: 船长型, 句们: string[], 选: 选项[]): Promise<string> {
+export function 喊话(爹: HTMLElement, 人: { 名: string; 像?: string }, 句们: string[], 选: 选项[]): Promise<string> {
   return new Promise((成) => {
     const 根 = 造('div', '喊话', 爹), 字 = 造('div', '喊字', 根), 时 = performance.now();
     if (人.像) { const 像 = document.createElement('img'); 像.className = '喊像'; 像.src = 像址(人.像); 像.alt = ''; 像.draggable = false; 根.prepend(像); }

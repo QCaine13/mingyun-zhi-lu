@@ -16,7 +16,7 @@ const 宽 = 10, 深 = 6, 高 = 3;
 const 窗 = { x0: 3.4, x1: 6.6, y0: 1.02, y1: 2.42 };
 /** 十二枚钉子：窗两边各六枚，上下两排。位置定了就不动，见 世界/物件本体.mjs */
 export const 钉处 = (i: number): V3 => { const 列 = i % 6; return [列 < 3 ? 0.72 + 列 * 0.92 : 7.44 + (列 - 3) * 0.92, i < 6 ? 2.42 : 1.42, 0.1]; };
-export const 桌 = { x: 5, z: 2.05 }, 门口 = { x: 5, z: 5.35 }, 架 = { x: 9.2, z0: 1.4, z1: 3.6 }, 箱 = { x: 9.1, z: 4.4 };
+export const 桌 = { x: 5, z: 2.05 }, 门口 = { x: 5, z: 5.35 }, 架 = { x: 9.2, z0: 1.4, z1: 3.6 }, 箱 = { x: 9.1, z: 4.4 }, 枕 = { x: 1.55, z: 3.5 };
 /** 走不进去的地方：桌、铺、箱、兵器架、神龛 */
 const 挡: [number, number, number, number][] = [[3.85, 1.5, 6.15, 2.6], [0, 3.05, 1.72, 5.45], [8.35, 4.35, 10, 5.5], [9.2, 1.3, 10, 3.7], [0, 1.05, 0.85, 2.35]];
 const 地 = { heightAt: (x: number, z: number): number | null => (x < 0.12 || x > 宽 - 0.12 || z < 0.42 || z > 深 - 0.12 || 挡.some(([a, b, c, d]) => x > a && x < c && z > b && z < d) ? null : 0) };
@@ -70,7 +70,7 @@ export class 舱房 {
   private 景 = new THREE.Scene(); private 机: DioramaCamera; private 态 = new LightState();
   private 日 = new THREE.DirectionalLight('#fff', 4); private 底 = new THREE.HemisphereLight('#fff', '#4a3524', 1.4); private 灯 = new THREE.PointLight('#ffc07a', 10, 16, 1.3); private 迎 = new THREE.DirectionalLight('#ffe6c8', 1);
   private 吊 = new THREE.Group(); private 时 = 0; private 外 = { t: { value: 0 }, roll: { value: 0 }, ye: { value: 0 }, bao: { value: 0 }, su: { value: 0 }, gang: { value: 0 }, huo: { value: 0 }, tian: { value: new THREE.Color() }, yuan: { value: new THREE.Color() }, hai: { value: new THREE.Color() } };
-  private 挂着 = new Map<string, THREE.Mesh>(); private 托箱: THREE.Mesh; private 材: Materials; private 静 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private 挂着 = new Map<string, THREE.Mesh>(); private 托箱 = new Map<string, THREE.Mesh>(); private 材: Materials; private 静 = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private 点 = new THREE.Vector3(); private 焦 = new THREE.Vector3();
 
   private app: App;
@@ -86,7 +86,6 @@ export class 舱房 {
     this.迎.position.set(6.5, 5, 12); this.迎.target.position.set(5, 0.8, 2); // 镜头这边补一点光，人背着窗也看得清
     this.景.add(this.日, this.日.target, this.底, this.迎, this.迎.target);
     this.人 = new Character(app.heroSheet); this.景.add(this.人.mesh);
-    this.托箱 = this.牌('托带的箱子', 0.8); this.托箱.position.set(2.05, 0.36, 4.7); this.景.add(this.托箱);
   }
 
   /** 一件东西的像素图，做成挂得住、投得出影子的一片 */
@@ -96,11 +95,13 @@ export class 舱房 {
     m.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }); return m;
   }
   /** 墙上挂着哪几样（名 → 第几枚钉子） */
-  摆墙(们: Map<string, number>, 有托: boolean, 架上: Map<string, number> = new Map()): void {
+  摆墙(们: Map<string, number>, 托着: string | undefined, 架上: Map<string, number> = new Map()): void {
     for (const [名, m] of this.挂着) m.visible = 们.has(名) || 架上.has(名);
     for (const [名, i] of 架上) { let m = this.挂着.get(名); if (!m) { m = this.牌(名, 0.92); this.景.add(m); this.挂着.set(名, m); } m.position.set(9.26, 0.94, 1.5 + i * 0.29); m.rotation.set(0, -0.5, -Math.PI / 4); m.visible = true; }
     for (const [名, i] of 们) { let m = this.挂着.get(名); if (!m) { m = this.牌(名, 0.84); this.景.add(m); this.挂着.set(名, m); } const [x, y, z] = 钉处(i); m.position.set(x, y - 0.34, z + 0.05); m.visible = true; }
-    this.托箱.visible = 有托;
+    // 替人带的大件搁在床边：带的是什么就画什么
+    for (const [名, m] of this.托箱) m.visible = 名 === 托着;
+    if (托着 && !this.托箱.has(托着)) { const m = this.牌(托着, 0.8); m.position.set(2.05, 0.36, 4.7); this.景.add(m); this.托箱.set(托着, m); }
   }
 
   private 搭(): void {
@@ -147,7 +148,7 @@ export class 舱房 {
     const 灯件 = new Kit(), 灯盒 = (料: MatKey, a: V3, b: V3, 色: Tint) => box(灯件.tinted(料, 色), a, b, { skip: { bottom: false } });
     灯盒('iron', [-0.012, -0.62, -0.012], [0.012, 0, 0.012], [1.2, 1.1, 1]); 灯盒('wood', [-0.15, -0.68, -0.15], [0.15, -0.62, 0.15], 铜); 灯盒('wood', [-0.15, -1.06, -0.15], [0.15, -1.0, 0.15], 铜);
     for (const [键, g] of 灯件.parts) this.吊.add(new THREE.Mesh(g.build(), this.材.get(键 as MatKey)));
-    this.吊.add(new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.32, 0.21).translate(0, -0.84, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.6, 0.7) }))); this.吊.position.set(6.95, 高 + 0.1, 2.9); this.灯.position.set(0, -0.84, 0); this.吊.add(this.灯); this.景.add(this.吊);
+    this.吊.add(new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.32, 0.21).translate(0, -0.84, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.6, 0.7) }))); this.吊.position.set(6.5, 高 + 0.1, 2.9); this.灯.position.set(0, -0.84, 0); this.吊.add(this.灯); this.景.add(this.吊);
   }
 
   /** 人站到门口 */
