@@ -207,6 +207,9 @@ const 借屋: Partial<Record<文化区, Partial<Record<屋种, string>>>> = {
   egypt: { guild: 'ottoman/guild', bank: 'arabian/bank' },
   tunis: { tavern: 'arabian/mocha-coffee', inn: 'aleppo/inn', shipyard: 'arabian/omani-shipyard', guild: 'ottoman/guild', bank: 'arabian/bank' },
   malay: { inn: 'malay/tavern', bank: 'malay/guild' },
+  // 那霸没有钱庄；釜山没有这几样门，只有倭馆里的东向寺，那是对马人的日本寺
+  ryukyuan: { bank: 'japanese/bank' },
+  korean: { shipyard: 'fujian/shipyard', guild: 'fujian/guild', temple: 'japanese/buddhist', bank: 'fujian/bank' },
 };
 /** 这几处的清真寺有自己的样子，不借土耳其人的 */
 const 自家清真寺 = new Set<文化区>(['swahili', 'egypt', 'tunis', 'malay']);
@@ -229,9 +232,6 @@ function 文化背景(区: 文化区, 种: 屋种): string {
     if (区 === 'ottoman' || 区 === 'aleppo') return 'interiors/arabian/bank.webp';
     if (区 === 'sahel') return 'interiors/sahel/shop-gold.webp';
   }
-  // 琉球、朝鲜的屋子还没有自己的手绘背景，先借最像的：琉球借日本的，朝鲜的官署、寺庙借福建和日本的
-  if (区 === 'ryukyuan') return 种 === 'guild' || 种 === 'shipyard' ? `interiors/fujian/${种}.webp` : `interiors/japanese/${种}.webp`;
-  if (区 === 'korean') return 种 === 'temple' ? 'interiors/japanese/buddhist.webp' : 种 === 'inn' ? 'interiors/japanese/inn.webp' : `interiors/fujian/${种}.webp`;
   return `interiors/${区}/${种}.webp`;
 }
 
@@ -276,8 +276,6 @@ export const 换角度: Record<string, 1 | 2> = {
   '台湾府/miyan': 1,
   '苏州/xiufang': 1,
   '天津/yanhao': 1,
-  '那霸/miyan': 1,
-  '釜山/sihang': 1,
   '埃尔米纳/zahuo': 1,
   '埃尔米纳/xiangya': 2,
   '萨尔瓦多/liangshi': 1,
@@ -295,6 +293,23 @@ export const 换角度: Record<string, 1 | 2> = {
   '纽约/jiuyan': 1,
 };
 
+/** 单独给这一扇门画的屋子：那霸、釜山的铺子不借福建、日本的铺面 */
+const 指定背景: Record<string, string> = {
+  '广州/huaisheng': 'fujian/mosque',
+  '鹿儿岛/liuqiuguan': 'ryukyuan/guild', // 和那霸的亲见世合用
+  '那霸/hongxing': 'ryukyuan/cloth',
+  '那霸/heitang': 'ryukyuan/sugar',
+  '那霸/miyan': 'ryukyuan/grain',
+  '那霸/tanghuo': 'ryukyuan/curios',
+  '那霸/tiemu': 'ryukyuan/forge',
+  '那霸/yuwucheng': 'ryukyuan/warehouse',
+  '釜山/kaishi': 'korean/market',
+  '釜山/mianbu': 'korean/cloth',
+  '釜山/sihang': 'korean/silk',
+  '釜山/migu': 'korean/grain',
+  '釜山/piwu': 'korean/warehouse',
+};
+
 /** 解析建筑专属手绘背景 WebP 路径；未知虚构测试城返回 null 供回退像素生成 */
 export function 解析图册背景(境: 推演境): string | null {
   const 原始 = 解析目标背景(境);
@@ -308,6 +323,9 @@ function 解析目标背景(境: 推演境): string | null {
   const 名 = 境.楼.name || '';
   const id = 境.楼.id;
 
+  const 专 = 指定背景[`${境.城}/${id}`];
+  if (专) return `interiors/${专}.webp`;
+
   // 1. 跨文化飞地与特殊地标优先匹配
   if (境.城 === '伦敦' && id === 'coffee') return 'interiors/london/coffee.webp';
   if (境.城 === '巴黎' && /普罗科普|咖啡/.test(名)) return 'interiors/french/coffee.webp';
@@ -317,7 +335,6 @@ function 解析目标背景(境: 推演境): string | null {
   if (境.城 === '马尼拉' && /茶楼/.test(名)) return 'interiors/fujian/teahouse.webp';
   if (境.城 === '巴达维亚' && id === 'guanyin') return 'interiors/fujian/temple.webp';
   if (境.城 === '长崎' && id === 'tushen') return 'interiors/fujian/temple.webp';
-  if (境.城 === '鹿儿岛' && id === 'liuqiuguan') return 'interiors/fujian/guild.webp'; // 和那霸的亲见世借同一张
   if (境.城 === '巴达维亚' && id === 'huaren') return 'interiors/shops/ea/baihuo.webp';
   if (境.城 === '马尼拉' && id === 'balian') return 'interiors/shops/ea/bu.webp';
   if (境.城 === '马尼拉' && id === 'cihang') return 'interiors/shops/ea/baihuo.webp';
@@ -619,6 +636,7 @@ export function 收集图册资源(): string[] {
   for (const f of ['shop-gold', 'shop-market', 'shop-forge']) 集.add(落盘图(`interiors/sahel/${f}.webp`));
   for (const f of ['teahouse', 'bank']) 集.add(落盘图(`interiors/fujian/${f}.webp`));
   集.add('interiors/tunis/chechia.webp');
+  for (const 画 of Object.values(指定背景)) 集.add(`interiors/${画}.webp`);
   集.add(落盘图('interiors/london/bank.webp'));
   for (const s of ['ea', 'eu-n', 'eu-s', 'isl', 'ind']) {
     for (const t of ['liang', 'bu', 'tie', 'huo', 'xiang', 'chayan', 'zhubao', 'baihuo']) {

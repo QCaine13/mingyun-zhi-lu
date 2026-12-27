@@ -473,6 +473,21 @@ test('女招待没有本地画像时，像素像也是女子；每个地域五�
   }
 });
 
+test('那霸、釜山和怀圣寺用自己的屋子，不借福建、日本和土耳其的', () => {
+  const 屋 = new Map<string, string>();
+  走遍各门((城, b, 室) => {
+    if (室.背景.方式 === '图片') 屋.set(`${城}/${b.id}`, 室.背景.址.replace(/^interiors\/|\.webp$/g, ''));
+  });
+  for (const [门, 画] of 屋) {
+    if (门.startsWith('那霸/')) assert.match(画, /^ryukyuan\//, 门);
+    if (门.startsWith('釜山/') && 门 !== '釜山/dongxiang') assert.match(画, /^korean\//, 门);
+    if (/^(korean|ryukyuan)\/|^fujian\/mosque/.test(画)) assert.ok(取灯位(`interiors/${画}.webp`).length >= 2, `${画} 没点灯`);
+  }
+  assert.equal(屋.get('釜山/dongxiang'), 'japanese/buddhist'); // 倭馆里对马人的寺
+  assert.equal(屋.get('广州/huaisheng'), 'fujian/mosque');
+  assert.equal(屋.get('鹿儿岛/liuqiuguan'), 'ryukyuan/guild');
+});
+
 test('灯位都点在真有的画上，坐标落在画里', () => {
   for (const 址 of 有灯的画) {
     assert.ok(statSync(new URL(`../public/${址}`, import.meta.url)).size > 0, 址);
