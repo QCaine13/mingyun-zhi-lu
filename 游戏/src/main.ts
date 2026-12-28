@@ -393,7 +393,7 @@ async function 开场(): Promise<void> {
             return `往${向}去，${那.种 === '岛' ? `有座岛叫${那.名}` : `听说沉着一条船，${那.名}`}。给你标在海图上了。`;
           },
           风暴里: 程.天气.深 > 0.05, 等风: () => 程.等风(),
-          岛上: () => { const 们 = 岛上事({ 岛: id, 季: 季(), 我, 世 }); return { 景: 们.flatMap((k) => k.景 ?? []), 项: 们.flatMap((k) => k.话题).map((t) => ({ 题: t.题, 签: t.签, 做: () => (t.办 ? 海上办(t.办) : { 答: t.答 }) })) }; },
+          岛上: () => { const 们 = 岛上事({ 岛: id, 季: 季(), 我, 世 }); return { 景: 们.flatMap((k) => k.景 ?? []), 露面: 们.some((k) => k.露面), 项: 们.flatMap((k) => k.话题).map((t) => ({ 题: t.题, 签: t.签, 露面: t.露面, 做: () => (t.办 ? 海上办(t.办) : { 答: t.答 }) })) }; },
         });
       } finally { 靠着 = false; input.enabled = true; 手边是 = ''; }
     };
@@ -496,7 +496,7 @@ async function 开场(): Promise<void> {
       return 抵;
     } finally {
       在海 = false; 慢结(Infinity); app.externalTick = null; app.onResize = null; app.setDprOverride(null); 航程 = null; 靠着 = false; input.stick = null; 层.classList.remove('海上'); 话.classList.remove('亮');
-      for (const q of 名牌) q.元.remove(); 催.remove(); 望钮.remove(); input.wheelHandler = 旧滚; 缩海 = null; 停船 = null; 泊钮.remove(); 舱钮.remove(); 手边.remove(); 拦.收(); 拦着 = null; 拦牌.remove(); 层.querySelector('.岸')?.remove(); 层.querySelector('.喊话')?.remove(); removeEventListener('keydown', 键); removeEventListener('keyup', 键);
+      for (const q of 名牌) q.元.remove(); 催.remove(); 望钮.remove(); input.wheelHandler = 旧滚; 缩海 = null; 停船 = null; 泊钮.remove(); 舱钮.remove(); 手边.remove(); 拦.收(); 拦着 = null; 拦牌.remove(); 层.querySelector('.岸外')?.remove(); 层.querySelector('.喊话')?.remove(); removeEventListener('keydown', 键); removeEventListener('keyup', 键);
     }
   }
   const 启程话 = (到: string) => 城们[我.在].外港?.出城 ?? `开船，往${到}。`;

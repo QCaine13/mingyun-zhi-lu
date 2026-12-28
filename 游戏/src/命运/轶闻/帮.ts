@@ -15,6 +15,9 @@ export const 问 = (id: string, 做: string, 题: string, 标: string, 签?: str
 /** 只是听一句 */
 export const 说 = (id: string, 名: string, 题: string, 标: string, 答: string, 表情: 表情型 = '谈'): 话题项 => ({ id: `${id}-${名}`, 题, 标, 答, 表情 });
 
+/** 岛上有画像的那位来答这几句 */
+export const 他来答 = (们: 话题项[]): 话题项[] => 们.map((t) => ({ ...t, 露面: true }));
+
 // ── 托付的东西：揣得下的在身上，大件占一格船舱 ──
 const 占舱 = (物: string): boolean => { const 件 = 物件本体[物]; return 件?.类 === '托付' && !!件.占舱; };
 export const 拿着 = (我: 室玩家, 物: string): boolean => (占舱(物) ? 我.舱.some((q) => q.物 === 物) : 有件(我, 物));

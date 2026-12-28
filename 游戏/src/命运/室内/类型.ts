@@ -72,6 +72,8 @@ export interface 话题项 {
   办?: string;
   /** 右边的签：要收、要付多少银子 */
   签?: string;
+  /** 在岛上：答这句话的，就是岛上那位有画像的人 */
+  露面?: boolean;
 }
 
 export interface 请客档 {

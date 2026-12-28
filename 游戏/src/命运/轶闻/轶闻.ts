@@ -13,7 +13,7 @@ export interface 手 { 我: 室玩家; 世: 室世态; 季: number; 仓位: numb
 export interface 答复 { 答: string; 表情?: 表情型; /** 到手的那样东西，画出来给人看 */ 得?: string; /** 在岛上一住就是几季 */ 住?: number }
 /** 站在哪座岛上。海上的日子走在世界前头，所以季另外给 */
 export interface 岛境 { 岛: string; 季: number; 我: 室玩家; 世: 室世态 }
-export interface 岛事 { /** 看见什么 */ 景?: string; 话题: 话题项[] }
+export interface 岛事 { /** 看见什么 */ 景?: string; 话题: 话题项[]; /** 岛上有画像的那位，这会儿就在你面前 */ 露面?: boolean }
 /** 故事里用得上的本事，由 人物.ts 递进来 */
 export interface 帮手 { /** 这一带最赚的几条路，现成的一句话 */ 肥路: (境: 推演境) => string }
 

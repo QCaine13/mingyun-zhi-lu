@@ -5,7 +5,8 @@ import type { 岛境, 手, 答复, 轶闻型 } from './轶闻.ts';
 import { 步在, 过了, 记步, 处在, 问, 说, 拿着, 装得下, 收下, 交给, 得货 } from './帮.ts';
 
 /** 处写“城/楼”，岛上写“岛:哪座” */
-interface 句 { 处: string; 题: string; 标: string; 答: string; 表情?: 表情型 }
+interface 句 { 处: string; 题: string; 标: string; 答: string; 表情?: 表情型; /** 岛上有画像的那位来答 */ 露面?: true }
+const 脸 = (q: 句, t: 话题项): 话题项 => (q.露面 ? { ...t, 露面: true } : t);
 export interface 托定 {
   id: string; 物: string;
   /** 接过来。费：要先付多少；窘：付不起怎么说；满：船满了怎么说（大件才有） */
@@ -32,8 +33,8 @@ export function 托事(定: 托定, 另: Partial<轶闻型> = {}): 轶闻型 {
       for (const [i, q] of (定.引 ?? []).entries()) if (q.处 === 处) 出.push(说(id, `引${i}`, q.题, q.标, q.答, q.表情));
       if (起.处 === 处) 出.push(问(id, '接', 起.题, 起.标, 起.费 ? 付(起.费) : undefined));
     }
-    for (const q of 头) if (q.处 === 处 && !了(步在(我, id)) && (拿着(我, 物) || (q.早 && 没起(我)))) 出.push(问(id, q.步, q.题, q.标, q.银 ? 收(q.银) : undefined));
-    后.forEach((q, i) => { if (q.处 !== 处 || !听得(q, 我, 季)) return; 出.push(q.货 && 步在(我, `${id}:${i}`) === undefined ? 问(id, `后${i}`, q.题, q.标) : 说(id, `后${i}`, q.题, q.标, q.答.replace('{行市}', 肥路), q.表情)); });
+    for (const q of 头) if (q.处 === 处 && !了(步在(我, id)) && (拿着(我, 物) || (q.早 && 没起(我)))) 出.push(脸(q, 问(id, q.步, q.题, q.标, q.银 ? 收(q.银) : undefined)));
+    后.forEach((q, i) => { if (q.处 !== 处 || !听得(q, 我, 季)) return; 出.push(脸(q, q.货 && 步在(我, `${id}:${i}`) === undefined ? 问(id, `后${i}`, q.题, q.标) : 说(id, `后${i}`, q.题, q.标, q.答.replace('{行市}', 肥路), q.表情))); });
     return 出;
   }
   const 办: Record<string, (手: 手) => 答复> = {

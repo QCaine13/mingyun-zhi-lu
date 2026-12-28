@@ -1,7 +1,7 @@
 // 道具第四步：八件托付之物、其余的传奇。真的进门、上岛、点话题，一步步走到底：两头都走得通，东西不会多也不会丢，本事带在身上才管用。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import 物件本体 from '../../世界/物件本体.mjs';
 import { 城们 } from '../src/命运/城.ts';
 import { 构室 } from '../src/命运/室内/人物.ts';
@@ -225,4 +225,19 @@ test('乱点一万下：舱不超、银子不成负的、传奇不会有两件�
     }
     assert.ok(最多 < 80 + 1700, `银子涨到了 ${最多}`);
   }
+});
+
+test('岛上五位的画像：图和岛一一对上，没有画了没人用的', () => {
+  const 画着 = readdirSync(new URL('../public/interiors/isles/', import.meta.url)).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)).sort();
+  assert.deepEqual(Object.values(岛们).flatMap((q) => q.像 ?? []).sort(), 画着); assert.equal(画着.length, 5);
+});
+
+test('岛上五位：故事里露了脸才看得见，别人答话时不顶着他的脸', () => {
+  const g = 开局(['粮食', '木材', '铁']), 在场 = (id: string) => g.岛(id).some((q) => q.露面), 他答 = (id: string, 题: string) => { const t = g.岛(id).flatMap((q) => q.话题).find((q) => q.题.includes(题)); assert.ok(t, `${id} 没有「${题}」`); return !!t.露面; };
+  到(g, 1); assert.ok(!在场('socotra'), '还没划过去，看不见人'); assert.ok(他答('socotra', '划过去')); g.点('岛:socotra', '划过去'); assert.ok(在场('socotra') && 他答('socotra', '一箱粮食')); g.点('岛:socotra', '一箱粮食'); assert.ok(!在场('socotra'), '他走了');
+  assert.ok(!在场('karimata'), '背对着你'); assert.ok(他答('karimata', '叫他一声')); g.点('岛:karimata', '叫他一声'); assert.ok(在场('karimata') && 他答('karimata', '喝杯茶') && 他答('karimata', '旧腰剑'));
+  g.点('泉州/cipu', '粗陶罐'); assert.ok(!他答('karimata', '粗陶罐'), '罐子是长老收的');
+  assert.ok(在场('tahiti') && 他答('tahiti', '学着看')); assert.ok(!在场('hawaii'), '斗篷还在他肩上，跟画对不上'); assert.ok(他答('hawaii', '一箱铁')); g.点('岛:hawaii', '一箱铁'); assert.ok(在场('hawaii')); 带上(g.我, '羽毛斗篷');
+  assert.ok(!他答('hawaii', '送的东西') && !他答('tahiti', '送的东西') && !在场('guam')); assert.ok(他答('hawaii', '还给首领')); g.点('岛:hawaii', '还给首领'); assert.ok(在场('hawaii'));
+  得件(g.我, '割鲍小刀'); assert.ok(!在场('jeju') && 他答('jeju', '小刀')); g.点('岛:jeju', '小刀'); g.过(1); assert.ok(他答('jeju', '看看婆婆')); assert.ok(!g.岛('miyako').some((q) => q.露面));
 });
