@@ -43,5 +43,8 @@
   "ryukyuan__npc-warehouse": [[611, 123, 1124, 726]],
   "swahili__npc-forge": [[629, 303, 1094, 827]],
   "tunis__npc-chechia": [[616, 259, 1239, 897]],
-  "tunis__npc-silk": [[651, 380, 1166, 819]]
+  "tunis__npc-silk": [[651, 380, 1166, 819]],
+  "isles__ambon-book": [[1050, 440, 1520, 920]],
+  "isles__miyako": [[620, 120, 1200, 800]],
+  "isles__bermuda": [[540, 140, 1240, 680]]
 }

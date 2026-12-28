@@ -227,9 +227,12 @@ test('乱点一万下：舱不超、银子不成负的、传奇不会有两件�
   }
 });
 
-test('岛上五位的画像：图和岛一一对上，没有画了没人用的', () => {
+test('岛上八处的画像：图和岛一一对上，没有画了没人用的，故事点了名的岛上真有', () => {
   const 画着 = readdirSync(new URL('../public/interiors/isles/', import.meta.url)).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)).sort();
-  assert.deepEqual(Object.values(岛们).flatMap((q) => q.像 ?? []).sort(), 画着); assert.equal(画着.length, 5);
+  assert.deepEqual(Object.values(岛们).flatMap((q) => q.像 ?? []).sort(), 画着); assert.equal(画着.length, 9);
+  const 源 = readFileSync(new URL('../src/命运/轶闻/托付.ts', import.meta.url), 'utf8') + readFileSync(new URL('../src/命运/轶闻/传奇.ts', import.meta.url), 'utf8');
+  const 点名 = [...源.matchAll(/处: '岛:(\w+)'[^\n]*?露面: '([\w-]+)'/g)].map((m) => `${m[1]} ${m[2]}`), 另备 = Object.entries(岛们).flatMap(([id, q]) => (q.像 ?? []).slice(1).map((x) => `${id} ${x}`));
+  assert.deepEqual(点名.sort(), 另备.sort()); assert.deepEqual(点名, ['ambon ambon-book']);
 });
 
 test('岛上五位：故事里露了脸才看得见，别人答话时不顶着他的脸', () => {
@@ -240,4 +243,13 @@ test('岛上五位：故事里露了脸才看得见，别人答话时不顶着�
   assert.ok(在场('tahiti') && 他答('tahiti', '学着看')); assert.ok(!在场('hawaii'), '斗篷还在他肩上，跟画对不上'); assert.ok(他答('hawaii', '一箱铁')); g.点('岛:hawaii', '一箱铁'); assert.ok(在场('hawaii')); 带上(g.我, '羽毛斗篷');
   assert.ok(!他答('hawaii', '送的东西') && !他答('tahiti', '送的东西') && !在场('guam')); assert.ok(他答('hawaii', '还给首领')); g.点('岛:hawaii', '还给首领'); assert.ok(在场('hawaii'));
   得件(g.我, '割鲍小刀'); assert.ok(!在场('jeju') && 他答('jeju', '小刀')); g.点('岛:jeju', '小刀'); g.过(1); assert.ok(他答('jeju', '看看婆婆')); assert.ok(!g.岛('miyako').some((q) => q.露面));
+});
+
+test('安汶、宫古、百慕大：老先生一上岸就看得见，书印成了换成父女俩那张；船长和婆婆只在那一刻露面', () => {
+  const 开 = (货?: string[]) => { const g = 开局(货); return { g, 在场: (id: string) => g.岛(id).find((q) => q.露面)?.露面, 他答: (id: string, 题: string) => { const t = g.岛(id).flatMap((q) => q.话题).find((q) => q.题.includes(题)); assert.ok(t, `${id} 没有「${题}」`); return t.露面; } }; };
+  const 印 = 开(); assert.equal(印.在场('ambon'), true); assert.equal(印.他答('ambon', '老先生'), true); 印.g.点('岛:ambon', '老先生'); assert.ok(!印.在场('ambon'), '出了门就不在眼前了');
+  印.g.点('阿姆斯特丹/yinfang', '锡筒'); 印.g.过(2); assert.equal(印.他答('ambon', '木屋'), 'ambon-book');
+  const 扣 = 开(); 扣.g.点('岛:ambon', '老先生'); 扣.g.点('巴达维亚/shizheng', '锡筒'); 扣.g.过(2); assert.equal(扣.他答('ambon', '木屋'), true);
+  const 船 = 开(); assert.ok(!船.在场('bermuda'), '远远看见的是船，不是他'); assert.equal(船.他答('bermuda', '喝那位船长'), true); assert.ok(!船.他答('bermuda', '撬一块'), '摸黑去的，谁也没碰见');
+  const 礁 = 开(); 到(礁.g, 0); assert.ok(!礁.在场('miyako')); assert.equal(礁.他答('miyako', '下礁石'), true);
 });

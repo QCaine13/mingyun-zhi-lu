@@ -62,6 +62,9 @@ export type 立绘来源 =
   | { 方式: '像素'; 风格: 风格型; 身份: 身份型; 种子: number; 女?: boolean; /** 老：花白头发、皱纹；疤：左眉上一道疤 */ 记号?: '老' | '疤' }
   | { 方式: '图片'; 址: string; 表情图?: Partial<Record<表情型, string>> };
 
+/** 岛上那位露不露面：true 是他平常那张画像，写名字就是另一张 */
+export type 露面型 = boolean | string;
+
 export interface 话题项 {
   id: string;
   题: string;
@@ -72,8 +75,8 @@ export interface 话题项 {
   办?: string;
   /** 右边的签：要收、要付多少银子 */
   签?: string;
-  /** 在岛上：答这句话的，就是岛上那位有画像的人 */
-  露面?: boolean;
+  /** 在岛上：答这句话的，就是岛上那位有画像的人。写名字就是换那一张画 */
+  露面?: 露面型;
 }
 
 export interface 请客档 {

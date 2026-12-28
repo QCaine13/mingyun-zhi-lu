@@ -1,5 +1,5 @@
 // 轶闻：跨着几座城的小故事。每桩一个文件，说清楚谁在哪扇门里、能问什么、做了什么决定（纯 Node 可导入）
-import type { 推演境, 室内人物, 话题项, 室世态, 室玩家, 表情型 } from '../室内/类型.ts';
+import type { 推演境, 室内人物, 话题项, 室世态, 室玩家, 表情型, 露面型 } from '../室内/类型.ts';
 import { 死活信 } from './死活信.ts';
 import { 孤品 } from './孤品.ts';
 import { 兵器铺 } from './兵器铺.ts';
@@ -13,7 +13,7 @@ export interface 手 { 我: 室玩家; 世: 室世态; 季: number; 仓位: numb
 export interface 答复 { 答: string; 表情?: 表情型; /** 到手的那样东西，画出来给人看 */ 得?: string; /** 在岛上一住就是几季 */ 住?: number }
 /** 站在哪座岛上。海上的日子走在世界前头，所以季另外给 */
 export interface 岛境 { 岛: string; 季: number; 我: 室玩家; 世: 室世态 }
-export interface 岛事 { /** 看见什么 */ 景?: string; 话题: 话题项[]; /** 岛上有画像的那位，这会儿就在你面前 */ 露面?: boolean }
+export interface 岛事 { /** 看见什么 */ 景?: string; 话题: 话题项[]; /** 岛上有画像的那位，这会儿就在你面前 */ 露面?: 露面型 }
 /** 故事里用得上的本事，由 人物.ts 递进来 */
 export interface 帮手 { /** 这一带最赚的几条路，现成的一句话 */ 肥路: (境: 推演境) => string }
 

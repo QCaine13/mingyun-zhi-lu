@@ -28,5 +28,6 @@
   "angola__npc-salt": [0, 2, 3],
   "korean__npc-cloth": [0],
   "korean__npc-silk": [0, 1, 2],
-  "malay__npc-pearl": [0, 1, 2, 3]
+  "malay__npc-pearl": [0, 1, 2, 3],
+  "isles__ambon-book": [1]
 }
